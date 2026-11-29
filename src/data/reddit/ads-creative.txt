@@ -1,0 +1,14 @@
+Dear Ads Creative and Recommendations team,
+
+I am applying for the Senior Frontend Engineer, Ads Creative role. The line in the posting that stood out to me is about turning AI-backed capabilities into interfaces people can understand, steer, and refine. That is the problem I have been working on for the past couple of years, at KeyBank and in my own products.
+
+At KeyBank I own the complete React application for an internal AI agent chat platform that employees use for day-to-day work, plus a TypeScript/Express backend that retrieves chat sessions and collects feedback on agent responses. Before that I helped build a business account opening workflow from scratch: navigation, progress tracking, product selection, cart review, and long applicant and business forms. It replaced a process that took 60+ minutes with one that takes about 10, and grew from an 18-banker first version to 1,500+ bankers nationwide. Getting a banker from a blank application to a finished one with less friction is close in spirit to what you describe for advertisers and campaigns.
+
+In my own company I build Finnear (finnear.app), a personal finance app in React and TypeScript. Its transaction categorization applies the user's own rules first, then rules learned from their corrections, then a model, so the suggestions get better as the person refines them and the person always has the final say. In Kualia, the budgeting app I ran before it, I built an in-app AI assistant, tracked each model step's usage and cost in PostHog, and used analytics and A/B tests to decide what to change next. I use Claude Code every day.
+
+I have not worked on advertising products, and I would be learning Ads Manager and the advertiser's point of view from you. What I bring is a record of owning complicated business workflows from technical design through launch, a habit of measuring what I ship, and experience leading and mentoring a team of 5+ developers.
+
+Thank you for reading. I would be glad to talk about what the team is building next.
+
+Best,
+Igor Amidzic

@@ -1,0 +1,14 @@
+Dear Reddit Consumer Engineering team,
+
+I am applying for the Senior Frontend Software Engineer role. The posting describes a product-minded engineer who can carry a feature from design proposal through testing, experimentation, and release. That is how I have worked for the last several years, both inside a large company and on consumer products of my own.
+
+At KeyBank I joined a greenfield platform for business account opening at the start and built its navigation, progress tracking, product selection, cart review, and applicant and business forms. It went from an 18-banker first version to a 160-banker pilot and then to 1,500+ bankers nationwide, and cut account opening from 60+ minutes to about 10. I reviewed mockups with design, refined tickets with the product owner, defined API contracts with backend engineers, and pushed back when a requirement did not make sense. Today I own the complete React application for KeyBank's internal AI agent chat platform, along with a TypeScript/Express backend.
+
+On the consumer side, I founded Kualia, Inc. and built Kualia, a paid budgeting app on web and iOS. With no one else to hand a problem to, I used user feedback, analytics, and A/B tests to improve activation, engagement, and retention, which taught me to judge technical work by what it changes for the person using the product. I am now building Finnear (finnear.app) in React 19 and TypeScript. Before KeyBank I led a team of 5+ developers, where code review, onboarding, and mentoring junior engineers were a regular part of my week.
+
+To be plain about your stack: React and TypeScript are what I work in daily, and I have designed and built REST and JSON-RPC APIs. I have not shipped Next.js, GraphQL, or gRPC in production. I have moved between Angular, React, Flutter, and several backends over the years and pick up new tools quickly.
+
+Thank you for reading. I would be glad to talk about which of the consumer teams would be the best fit.
+
+Best,
+Igor Amidzic

@@ -1,0 +1,14 @@
+Dear Ad Formats team,
+
+I am applying for the Senior Frontend Engineer, Ads Formats role. The posting describes foundation work: modernizing shared infrastructure, rolling changes out in phases, and building the instrumentation that shows whether a change helped. Much of my own work has looked like that.
+
+At KeyBank I joined a greenfield Angular and TypeScript platform for business account opening at the start. We released it in phases, first to 18 bankers, then a 160-banker pilot, then 1,500+ bankers nationwide, and it cut account opening from 60+ minutes to about 10. I owned the frontend's quality along the way: unit tests, the Angular version upgrades that kept the app current, and the API contracts with backend engineers. I now own the complete React application for KeyBank's internal AI agent chat platform and its TypeScript/Express backend.
+
+Measurement has been part of my work since early on. At Vanguard I built Splunk dashboards to show whether a modernization effort was working and added Honeycomb instrumentation across several projects. In my own products, Kualia and Finnear (finnear.app), I instrument with PostHog, run A/B tests, and keep the code dependable with 60+ Vitest test files and CI that covers lint, typecheck, tests, and builds. Kualia ran on web and iOS at once, so keeping behavior consistent across platforms was a daily concern. I use Claude Code every day.
+
+I have not worked on ad formats or ad rendering before, and I would be learning that domain from you. I have spent more than seven years in JavaScript, TypeScript, HTML, and CSS, and I am comfortable working through unclear problems until there is something measurable to show for them.
+
+Thank you for reading. I would be glad to talk about the team's plans for the formats foundation.
+
+Best,
+Igor Amidzic
