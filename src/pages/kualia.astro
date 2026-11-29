@@ -5,28 +5,24 @@ import { orgs } from '../data/profile';
 
 <Experience org={orgs.kualia}>
   <p>
-    Kualia is a budgeting app that helps people give every dollar a job and feel
-    in control of their money. I built it because I was a paying <strong>YNAB</strong>
-    user and loved envelope budgeting, but wanted something that fit the way I
-    think about my money. Envelope budgeting is far from a new
-    idea; I just wanted my own take on it, and I designed, built, and launched it
-    entirely on my own.
+    Kualia was a budgeting app for iPhone and web built on envelope budgeting:
+    you give every dollar a job, then spend from those envelopes. I was a paying
+    <strong>YNAB</strong> user and loved the method, but wanted my own take on
+    it, so I designed, built, and launched Kualia on my own.
   </p>
 
   <p>
-    I originally built Kualia with <strong>Flutter</strong> and
-    <strong>Supabase</strong>, then rebuilt it from scratch with coding agents.
-    The current iPhone app uses <strong>SwiftUI</strong>, the website uses
-    <strong>Angular</strong>, and <strong>Convex</strong> powers them both. I built
-    the production iPhone app without ever writing SwiftUI by hand. Being the
-    only person on it means I also make the product calls, guided by what real
-    users tell me they need.
+    I first built it with <strong>Flutter</strong> and <strong>Supabase</strong>,
+    then rebuilt it from scratch with coding agents: <strong>SwiftUI</strong> for
+    iPhone, <strong>Angular</strong> for the web, and <strong>Convex</strong>
+    behind both. I never wrote the SwiftUI by hand. As the only person on it, I
+    also made every product call, guided by what users told me they needed.
   </p>
 
   <p>
-    It's live on the App Store today and earns around $300 in recurring revenue
-    every month. It's the project I'm proudest of, because every part of
-    it, good and bad, is a decision I made and shipped.
+    Kualia reached around $300 in monthly recurring revenue on the App Store.
+    I've since shut it down to focus on <a href="/finnear">Finnear</a>, which
+    keeps the best of what I learned here.
   </p>
 
   <figure class="shot shot--card">
@@ -39,28 +35,15 @@ import { orgs } from '../data/profile';
     />
   </figure>
 
-  <h2 class="section">Connecting your budget to AI</h2>
+  <h2 class="section">Connecting a budget to AI</h2>
 
   <p>
-    The piece I'm most excited about lately is the <a
-      href="https://kualia.com/mcp"
-      target="_blank"
-      rel="noopener noreferrer">MCP server<span class="ext" aria-hidden="true"
-        >↗</span
-      ></a
-    >. Kualia speaks the Model Context Protocol, so compatible assistants such
-    as Codex, Claude Code, and ChatGPT can read your transactions, envelopes,
-    recurring bills, and reports directly, with your permission. You ask
-    questions in plain English instead of opening dashboards: <em
-      >"What categories am I overspending in this month?"</em
-    > or <em>"How much am I spending on recurring subscriptions?"</em>
-  </p>
-
-  <p>
-    It does more than read. With your approval it can reassign money between
-    envelopes, set assigned amounts, and import a CSV of transactions straight
-    from the chat. Read-only tools run on their own; anything that writes asks
-    you first.
+    My favorite part was the <strong>MCP server</strong>. It let assistants like
+    Codex, Claude Code, and ChatGPT read your transactions, envelopes, and
+    recurring bills, with your permission. Instead of opening dashboards, you
+    could ask <em>"What am I overspending on this month?"</em> With your
+    approval, it could also move money between envelopes or import transactions
+    from a CSV.
   </p>
 
   <figure class="shot">
@@ -74,28 +57,15 @@ import { orgs } from '../data/profile';
   </figure>
 
   <p>
-    Under the hood it's a JSON-RPC endpoint on the Convex backend with a
-    <strong>secure sign-in flow</strong>, so there are no API keys to paste and
-    every connection is scoped to your workspace. The trick that keeps it sane
-    is a single TypeScript tool registry. Each tool is defined once, and the MCP
-    server dispatches it through the same backend scope and permission checks as
-    the rest of Kualia.
-  </p>
-
-  <p>
-    You can see it for yourself at <a
-      href="https://kualia.com"
-      target="_blank"
-      rel="noopener noreferrer">kualia.com<span class="ext" aria-hidden="true"
-        >↗</span
-      ></a
-    >.
+    Under the hood, each tool was defined once in a single
+    <strong>TypeScript</strong> registry and ran through the same permission
+    checks as the rest of the app, with a secure sign-in instead of API keys.
   </p>
 </Experience>
 
 <style>
   /* Screenshot figures. `.shot--card` sits the (transparent) app screenshot on
-     a soft gradient panel, mirroring the hero treatment on kualia.com; the
+     a soft gradient panel, the way kualia.com used to; the
      plain `.shot` is for screenshots that already carry their own frame. */
   .shot {
     margin: 2rem 0;
@@ -127,14 +97,5 @@ import { orgs } from '../data/profile';
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text);
-  }
-  /* trailing "open in new tab" arrow on prose links; inline-block keeps the
-     glyph clear of the link's underline */
-  .ext {
-    display: inline-block;
-    margin-left: 0.12em;
-    font-size: 0.78em;
-    color: var(--muted);
-    text-decoration: none;
   }
 </style>

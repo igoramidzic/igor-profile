@@ -28,15 +28,24 @@ export const orgs: Record<string, Org> = {
     summary:
       'Senior full stack engineer at KeyBank building an internal React and TypeScript platform for employees to work with specialized AI agents.',
   },
+  finnear: {
+    slug: 'finnear',
+    label: 'Finnear',
+    website: 'https://finnear.app',
+    logo: '/logos/finnear.png',
+    role: 'Founder & Engineer',
+    period: '2026 – Present',
+    summary:
+      'Founder and engineer of Finnear, a personal finance app that puts all your accounts in one place and works with AI assistants like Claude and ChatGPT.',
+  },
   kualia: {
     slug: 'kualia',
     label: 'Kualia',
-    website: 'https://kualia.com',
     logo: '/logos/kualia.jpg',
     role: 'Founder & Engineer',
-    period: 'Aug 2023 – Present',
+    period: '2023 – 2026',
     summary:
-      'Founder and sole engineer of Kualia, a budgeting app for iPhone and web that I designed, built, and shipped on my own.',
+      'Kualia was an envelope budgeting app for iPhone and web that I designed, built, and ran on my own before shutting it down to focus on Finnear.',
   },
   'foundations-it': {
     slug: 'foundations-it',
@@ -85,7 +94,6 @@ export const threadsPosts = [
   'https://www.threads.com/@igoramidzic/post/DPIQotjjdRb',
   'https://www.threads.com/@igoramidzic/post/DN80NLcCvLS',
   'https://www.threads.com/@igoramidzic/post/DNG3qAIPiZb',
-  ''
 ];
 
 export const socials = [

@@ -1,9 +1,10 @@
-# igoramidzic.com
+# amidzic.me
 
-Personal one-page site for Igor Amidzic — software engineer & founder of Kualia.
+Personal site for Igor Amidzic — software engineer at KeyBank & founder of
+Finnear (finnear.app).
 A clean, Linear-inspired light theme (indigo `#5E6AD2` accent, hairline borders,
 near-white surfaces, Inter), a profile hero, a scroll-animated career timeline
-(most recent first), and a Kualia spotlight. Written to be easily understood by
+(most recent first), and pages for Finnear, Kualia (sunset), and past roles. Written to be easily understood by
 anyone, recruiters included.
 
 ## Stack
@@ -26,16 +27,27 @@ pnpm build      # static site → dist/
 pnpm preview    # preview the production build
 ```
 
-## Make it yours
+## Job landing pages
 
-| What                    | Where                                                       |
-| ----------------------- | ----------------------------------------------------------- |
-| Your photo              | drop `public/images/igor.jpg` (auto-appears)                |
-| Kualia screenshot       | drop `public/images/kualia-screenshot.png` (auto-appears)   |
-| Social share image      | drop `public/og.png` (1200×630)                             |
-| Timeline & content      | `src/data/timeline.ts` (single source of truth; newest first)|
-| Brand logos             | `public/logos/*` — swap in official marks (any image format) |
-| Colors / theme          | `src/styles/global.css` (`:root` tokens)                    |
+Each company I apply to can get its own page, like `amidzic.me/linear`.
+
+1. Copy `src/content/jobs/_template.md` to `src/content/jobs/<company-slug>.md`
+   (lowercase, dashes: `linear.md`, `rocket-money.md`).
+2. Fill in `company`, `roles` (one or more), `applied`, and a short note.
+3. Build and deploy. The page shows the note, then the regular "about me" copy.
+
+Job pages are marked `noindex`, so they stay out of search results. A slug that
+matches an existing page (e.g. `keybank`) fails the build.
+
+## Where things live
+
+| What               | Where                                                  |
+| ------------------ | ------------------------------------------------------ |
+| About-me copy      | `src/components/Bio.astro` (home + job pages)          |
+| Org pages          | `src/pages/<slug>.astro`, data in `src/data/profile.ts` |
+| Job pages          | `src/content/jobs/*.md`, route `src/pages/[job].astro` |
+| Brand logos        | `public/logos/*`                                       |
+| Colors / theme     | `src/styles/global.css` (`:root` tokens)               |
 
 ## Deploy (Cloudflare Workers)
 
