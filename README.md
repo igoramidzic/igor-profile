@@ -39,6 +39,38 @@ Each company I apply to can get its own page, like `amidzic.me/linear`.
 Job pages are marked `noindex`, so they stay out of search results. A slug that
 matches an existing page (e.g. `keybank`) fails the build.
 
+### Company-styled pages
+
+For a company I especially want, the page can borrow that company's own
+landing-page look instead of the plain template. `src/pages/linear.astro` (dark,
+Linear's language) and `src/pages/campfire.astro` (Campfire's green and lime)
+are the two examples; read one before starting another.
+
+- **One self-contained file**: `src/pages/<company-slug>.astro`. It skips the
+  `Base` layout, so it carries its own `<head>` (title, description, `noindex`,
+  the two `rel="alternate"` links from "AI-readable pages" below) and one
+  `<style is:global>` block. Do not also add `src/content/jobs/<slug>.md` for
+  the same company.
+- **Take the look from the live site, not from memory.** Open the company's
+  landing page and read the computed styles: colors, fonts, type scale,
+  letter-spacing, button and card shapes, radii, container width, and the order
+  of the sections. Put them in `:root` tokens and mirror the structure with my
+  own content (their hero becomes my hero, their feature cards my work, and so
+  on).
+- **Fonts**: use the company's font only if it is open (Inter for Linear). If it
+  is licensed (Campfire's Denim), use the closest `@fontsource` font and name
+  the swap in the comment at the top of the file.
+- **Do not copy their assets.** No font files, photos, illustrations, customer
+  logos, or copy from their site. Product mock-ups are built in HTML and CSS
+  with my own content. Keep the footer line that says the page is personal and
+  not affiliated with or endorsed by the company.
+- **Files**: cover letter text in `src/data/<slug>/<role>.txt` (imported with
+  `?raw`), resume PDF in `public/<slug>/`, both copied from the vault
+  application folder.
+- **Check it** at desktop and phone widths, with reduced motion in mind, and
+  read `dist/<slug>.md` after `pnpm build` to see that the Markdown twin reads
+  well (`data-llm-skip` and `data-llm-text` fix what does not).
+
 ## AI-readable pages
 
 The site is set up for AI tools and agents to read cleanly:
@@ -70,6 +102,7 @@ Anything `aria-hidden="true"` is left out automatically.
 | About-me copy      | `src/components/Bio.astro` (home + job pages)          |
 | Org pages          | `src/pages/<slug>.astro`, data in `src/data/profile.ts` |
 | Job pages          | `src/content/jobs/*.md`, route `src/pages/[job].astro` |
+| Company-styled job pages | `src/pages/linear.astro`, `src/pages/campfire.astro` |
 | Brand logos        | `public/logos/*`                                       |
 | Colors / theme     | `src/styles/global.css` (`:root` tokens)               |
 

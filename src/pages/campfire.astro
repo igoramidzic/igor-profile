@@ -1,0 +1,1967 @@
+---
+// A standalone page for the Campfire hiring team. Like linear.astro, it skips
+// the Base layout and borrows the company's own landing-page language instead:
+// Campfire's deep green hero, lime pill buttons with the orange arrow, mint and
+// gray rounded cards, and its type scale. Campfire sets its site in Denim, a
+// licensed typeface, so this page uses Hanken Grotesk as the closest open one.
+import '@fontsource-variable/hanken-grotesk';
+import letterRaw from '../data/campfire/software-engineer.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Campfire';
+const description =
+  'Igor Amidzic is applying to Campfire as a Software Engineer. Founder of Finnear and Kualia, and a full-stack engineer on banking and AI agent platforms at KeyBank.';
+const email = 'igor@amidzic.me';
+const posting = 'https://jobs.ashbyhq.com/campfire/14daffc0-738c-40f4-ae9f-f3b9c7927a5b';
+const resume = '/campfire/igor-amidzic-software-engineer.pdf';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const arrow =
+  '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+const logos: Record<string, string> = {
+  finnear: '/logos/finnear.svg',
+  kualia: '/logos/kualia.jpg',
+  keybank: '/logos/keybank.jpg',
+  'foundations-it': '/logos/foundations-it.svg',
+  vanguard: '/logos/vanguard.jpg',
+};
+
+const shipped = [
+  { name: 'Finnear', logo: logos.finnear },
+  { name: 'Kualia', logo: logos.kualia },
+  { name: 'KeyBank', logo: logos.keybank },
+  { name: 'Foundations IT', logo: logos['foundations-it'] },
+  { name: 'Vanguard', logo: logos.vanguard },
+];
+
+// The rotating list under the hero, in the spot where Campfire lists what
+// accounting teams use it for.
+const built = [
+  'Plaid bank sync',
+  'Transaction reconciliation',
+  'Split transactions',
+  'Auto categorization',
+  'Merchant matching',
+  'Recurring detection',
+  'Paycheck modeling',
+  'Loan payoff plans',
+  'Business account opening',
+];
+
+const overview = [
+  {
+    title: 'Finance products',
+    body: 'Two personal finance apps built from an empty repo: Kualia, then Finnear.',
+    tiles: [
+      { label: 'Products founded', value: '2' },
+      { label: 'Platforms', value: 'Web + iOS' },
+      { label: 'Bank data', value: 'Plaid' },
+    ],
+  },
+  {
+    title: 'Banking at scale',
+    body: 'A business account opening platform used by bankers across the country.',
+    tiles: [
+      { label: 'Opening time', value: '60+ → 10 min' },
+      { label: 'Bankers', value: '1,500+' },
+      { label: 'Rollout', value: '18 → 160 → 1,500+' },
+    ],
+  },
+  {
+    title: 'AI agents',
+    body: 'MCP servers for two products and an agent chat platform at KeyBank.',
+    tiles: [
+      { label: 'Finnear MCP tools', value: '50+' },
+      { label: 'Kualia MCP tools', value: '35' },
+      { label: 'Access', value: 'OAuth scopes' },
+    ],
+  },
+  {
+    title: 'Team lead',
+    body: 'Led developers through planning, code review, and onboarding.',
+    tiles: [
+      { label: 'Developers led', value: '5+' },
+      { label: 'Experience', value: '7+ years' },
+      { label: 'Stack then', value: 'Angular + .NET' },
+    ],
+  },
+];
+
+const work = [
+  {
+    id: 'finnear',
+    heading: 'Finnear, my current product.',
+    body: 'Every account in one place through Plaid, with pay, savings, loan, and retirement planning on top. Built in React, TypeScript, Tailwind, and Convex, with a categorization pipeline and an MCP server so AI assistants can work with the data.',
+    link: { href: 'https://finnear.app', text: 'finnear.app' },
+  },
+  {
+    id: 'kualia',
+    heading: 'Kualia, shipped and open-sourced.',
+    body: 'An envelope budgeting app for web and iPhone that I designed, built, launched, and ran as a paid product. Plaid bank sync, reconciliation across manual, automatic, split, and transfer transactions, and PostgreSQL underneath. Now open source under MIT.',
+    link: { href: 'https://github.com/igoramidzic/kualia-oss', text: 'kualia-oss on GitHub' },
+  },
+  {
+    id: 'keybank',
+    heading: 'KeyBank, from 60 minutes to 10.',
+    body: 'I helped build the business account opening platform from the start. Today I work full stack on the internal AI agent chat platform, where I own the React application and a TypeScript and Express backend.',
+    link: { href: '/keybank', text: 'More about KeyBank' },
+  },
+];
+
+const reasons = [
+  {
+    title: 'Money has to be right.',
+    body: 'In Kualia, budgets, balances, and bank transactions all had to agree. A general ledger raises that bar, and I want to work where correctness is the product.',
+  },
+  {
+    title: 'AI on the real data.',
+    body: 'Ember works on the ledger itself. I have built that shape twice: assistants that act through the same tools the product uses.',
+  },
+  {
+    title: 'Days, not quarters.',
+    body: 'Your posting says work reaches production in days. That is the pace I keep on my own products, where I ship continuously.',
+  },
+];
+
+const stack = [
+  { name: 'React', note: 'Finnear, KeyBank AI platform', state: 'Daily' },
+  { name: 'TypeScript', note: 'Every project since 2018', state: 'Daily' },
+  { name: 'Tailwind CSS', note: 'Finnear', state: 'Daily' },
+  { name: 'PostgreSQL', note: 'Kualia data models, queries, and sync', state: 'Shipped' },
+  { name: 'Bank integrations', note: 'Plaid in Kualia and Finnear, with webhooks', state: 'Shipped' },
+  { name: 'LLMs and agents', note: 'MCP servers, assistants, an agent platform', state: 'Shipped' },
+  { name: 'Node.js and .NET', note: 'Express at KeyBank, .NET at Foundations IT', state: 'Shipped' },
+  { name: 'Next.js', note: 'React with Vite and TanStack Router so far', state: 'New to me' },
+  { name: 'Python and Django', note: 'Coursework only. Backends in TypeScript and .NET so far', state: 'New to me' },
+  { name: 'Celery', note: 'Convex and Cloudflare Workers so far', state: 'New to me' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#142d25" />
+    <link rel="alternate" type="text/markdown" href="/campfire.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/campfire/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <header class="top">
+      <a class="announce" href="#role">
+        <span>Applied November 29, 2026: Software Engineer at Campfire.</span>
+        <span class="announce-arrow" aria-hidden="true" set:html={arrow} />
+      </a>
+      <div class="bar">
+        <a class="brand" href="/campfire" data-top aria-label="Igor Amidzic, back to top">
+          <span class="brand-mark" aria-hidden="true">IA</span>
+          <span class="brand-name">igor amidzic</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#why">Why Campfire</a>
+          <a href="#stack">Stack</a>
+          <a href="#role">Role</a>
+          <a href="#letter">Letter</a>
+        </nav>
+        <div class="bar-actions">
+          <a class="btn-sm btn-gray" href={resume} target="_blank" rel="noopener">Resume</a>
+          <a class="btn-sm btn-green" href={`mailto:${email}`}>Email me</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>
+              Shipping shouldn't take <span>all quarter</span>
+            </h1>
+            <p class="hero-sub">
+              I'm Igor, a full-stack engineer with 7+ years building product,
+              the last four in banking and personal finance. I'm applying for
+              Software Engineer at Campfire.
+            </p>
+            <a class="field" href={`mailto:${email}?subject=Campfire%20%2B%20Igor`} data-llm-text={`Email Igor at ${email}`}>
+              <span class="field-text">{email}</span>
+              <span class="pill">
+                Email Igor
+                <span class="pill-dot" aria-hidden="true" set:html={arrow} />
+              </span>
+            </a>
+            <a class="hero-link" href="#letter" data-llm-skip>
+              Read the cover letter <span aria-hidden="true" set:html={arrow} />
+            </a>
+          </div>
+
+          <div class="stage" aria-hidden="true">
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+            <div class="close">
+              <div class="close-top">
+                <span class="close-dots"><i></i><i></i><i></i></span>
+                <span>Close management</span>
+              </div>
+              <div class="close-body">
+                <div class="close-head">
+                  <p>Software Engineer hire: close tasks</p>
+                  <span class="badge">Open</span>
+                </div>
+                <p class="close-label">Progress</p>
+                <div class="meter"><i></i></div>
+                <div class="rows">
+                  <div class="row row-head"><span>Action</span><span>Owner</span><span></span></div>
+                  <div class="row"><span>Tailor resume to the role</span><span>Igor A.</span><span class="done">Complete</span></div>
+                  <div class="row"><span>Write the cover letter</span><span>Igor A.</span><span class="done">Complete</span></div>
+                  <div class="row"><span>Build this page</span><span>Igor A.</span><span class="done">Complete</span></div>
+                  <div class="row"><span>Interview Igor</span><span>Campfire</span><span class="run">Run</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="float float-1">
+              <span class="float-avatar">IA</span>
+              <span>Igor</span>
+            </div>
+            <div class="float float-2">
+              <small>Account opening</small>
+              <b>60+ → 10 min</b>
+              <small>KeyBank</small>
+            </div>
+            <div class="float float-3">
+              <small>Bankers on the platform</small>
+              <div class="bars"><i></i><i></i><i></i></div>
+              <small>18 → 160 → 1,500+</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shipped at -->
+      <section class="shipped" aria-label="Where I have shipped">
+        <p class="shipped-label" data-llm-skip>Where I have shipped product:</p>
+        <div class="marquee" data-llm-text={`Where I have shipped product: ${shipped.map((s) => s.name).join(', ')}.`}>
+          <ul class="marquee-track">
+            {[...shipped, ...shipped, ...shipped, ...shipped].map((s) => (
+              <li>
+                <img src={s.logo} alt="" width="28" height="28" loading="lazy" />
+                {s.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Rotator -->
+      <section class="uses">
+        <div class="container uses-grid">
+          <h2 class="uses-label reveal">I have built finance software for:</h2>
+          <div class="rotator reveal" data-rotator>
+            <ul>
+              {[0, 1, 2].map((copy) =>
+                built.map((b, i) => (
+                  <li class={copy === 0 && i === 4 ? 'is-active' : undefined} aria-hidden={copy ? 'true' : undefined}>
+                    {b}
+                  </li>
+                )),
+              )}
+            </ul>
+          </div>
+          <a class="pill reveal" href="#work" data-llm-skip>
+            See the work
+            <span class="pill-dot" aria-hidden="true" set:html={arrow} />
+          </a>
+        </div>
+      </section>
+
+      <!-- Overview cards -->
+      <section class="section white">
+        <div class="container">
+          <div class="center-head reveal">
+            <h2>Get to know Igor</h2>
+            <p>Seven years across personal finance, banking, and e-commerce.</p>
+          </div>
+          <div class="cards cards-4">
+            {
+              overview.map((o, i) => (
+                <article class="card reveal" style={`--d:${i * 0.07}s`}>
+                  <h3>{o.title}</h3>
+                  <p>{o.body}</p>
+                  <div class="tiles">
+                    {o.tiles.map((t) => (
+                      <div class="tile" data-llm-text={`${t.label}: ${t.value}. `}>
+                        <small>{t.label}</small>
+                        <b>{t.value}</b>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+          <div class="center-cta reveal" data-llm-skip>
+            <a class="pill" href={resume} target="_blank" rel="noopener">
+              Get the resume
+              <span class="pill-dot" aria-hidden="true" set:html={arrow} />
+            </a>
+          </div>
+
+          <figure class="quote reveal">
+            <blockquote>
+              “Budgets, balances, and bank transactions all have to agree. I
+              have spent three years building the software that keeps them
+              that way.”
+            </blockquote>
+            <div class="quote-foot">
+              <a class="btn-dark" href="#letter" data-llm-skip>Read the cover letter</a>
+              <figcaption>
+                <b>Igor Amidzic</b>
+                <span>Founder, Kualia, Inc.</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section class="section paper" id="work">
+        <div class="container">
+          <div class="center-head reveal">
+            <h2>Built from scratch. Shipped for real.</h2>
+            <p>Two products of my own and a banking platform, each one owned from the data model to the last pixel.</p>
+          </div>
+
+          {
+            work.map((w, i) => (
+              <article class={`feature ${i % 2 ? 'is-flipped' : ''}`} id={w.id}>
+                <div class="feature-copy reveal">
+                  <img class="feature-logo" src={logos[w.id]} alt="" width="40" height="40" loading="lazy" />
+                  <h3>{w.heading}</h3>
+                  <p>{w.body}</p>
+                  <a
+                    class="text-link"
+                    href={w.link.href}
+                    target={w.link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={w.link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  >
+                    {w.link.text} <span aria-hidden="true" set:html={arrow} />
+                  </a>
+                </div>
+
+                <div class="panel reveal" style="--d:.08s">
+                  {w.id === 'finnear' && (
+                    <div class="chat">
+                      <p class="chat-head">Assistant, connected to Finnear</p>
+                      <p class="bubble you">How much did I spend on groceries last month, and am I on pace for my 401(k)?</p>
+                      <p class="tool"><span class="tool-dot" />summarize_transactions <em>category: groceries</em></p>
+                      <p class="tool"><span class="tool-dot" />get_401k_pace</p>
+                      <p class="bubble">Groceries came to a little under your usual month. Your 401(k) is on pace to hit the limit in December.</p>
+                      <ul class="chips" data-llm-text="MCP tools include get_accounts, search_transactions, get_recurring, get_paychecks, set_savings_goal, and create_category_rule.">
+                        {['get_accounts', 'search_transactions', 'get_recurring', 'get_paychecks', 'set_savings_goal', 'create_category_rule'].map((t) => (
+                          <li>{t}</li>
+                        ))}
+                        <li class="chips-more">50+ tools</li>
+                      </ul>
+                    </div>
+                  )}
+                  {w.id === 'kualia' && (
+                    <img
+                      class="panel-shot"
+                      src="/images/kualia-main.png"
+                      alt="The Kualia budget on web and iPhone, showing envelopes with assigned, activity, and available amounts."
+                      width="3118"
+                      height="2166"
+                      loading="lazy"
+                    />
+                  )}
+                  {w.id === 'keybank' && (
+                    <div class="metrics">
+                      <div class="tile big">
+                        <small>Business account opening time</small>
+                        <b>60+ → 10 <i>min</i></b>
+                      </div>
+                      <div class="tile big">
+                        <small>Bankers, first version to nationwide rollout</small>
+                        <b>18 → 1,500+</b>
+                      </div>
+                      <div class="tile big">
+                        <small>Layers of the AI agent platform I own</small>
+                        <b>2 <i>React app and TypeScript backend</i></b>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Why Campfire -->
+      <section class="section white" id="why">
+        <div class="container">
+          <div class="center-head reveal">
+            <h2>Why Campfire</h2>
+            <p>Finance software is what I build when nobody is asking me to. I would like it to be my day job too.</p>
+          </div>
+          <div class="cards cards-3">
+            {
+              reasons.map((r, i) => (
+                <article class="card card-short reveal" style={`--d:${i * 0.07}s`}>
+                  <h3>{r.title}</h3>
+                  <p>{r.body}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section class="section paper" id="stack">
+        <div class="container stack-grid">
+          <div class="stack-copy reveal">
+            <h2>Your stack, honestly.</h2>
+            <p>
+              The posting asks for comfort across the stack with real depth on
+              one side. Mine is the frontend and the data model. Here is what
+              I work in today, and what I would be learning in my first weeks.
+            </p>
+          </div>
+          <ul class="stack reveal" style="--d:.08s">
+            {
+              stack.map((s) => (
+                <li data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
+                  <span class="stack-name">{s.name}</span>
+                  <span class="stack-note">{s.note}</span>
+                  <span class={`stack-state ${s.state === 'New to me' ? 'is-new' : ''}`}>{s.state}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Role and letter -->
+      <section class="section white" id="role">
+        <div class="container apply-grid">
+          <article class="role reveal">
+            <p class="role-meta">Applied Nov 29, 2026 · San Francisco or New York</p>
+            <h2>Software Engineer</h2>
+            <p class="role-fit">
+              Seven-plus years building product, the last four in banking and
+              personal finance. Deep on the frontend, comfortable down to the
+              data model, and used to owning a feature from the first sketch to
+              production.
+            </p>
+            <div class="role-actions">
+              <a class="pill" href={resume} target="_blank" rel="noopener">
+                Resume, PDF
+                <span class="pill-dot" aria-hidden="true" set:html={arrow} />
+              </a>
+              <a class="btn-dark" href={posting} target="_blank" rel="noopener noreferrer">View posting</a>
+            </div>
+          </article>
+
+          <article class="letter reveal" id="letter" style="--d:.08s" data-llm-heading="Cover letter">
+            <h3 data-llm-skip>Cover letter</h3>
+            {letter.map((p) => (
+              <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <div class="container">
+          <h2 class="reveal">
+            See what your team could do with <span>Igor</span>.
+          </h2>
+          <a class="pill reveal" style="--d:.08s" href={`mailto:${email}?subject=Campfire%20%2B%20Igor`}>
+            Email Igor
+            <span class="pill-dot" aria-hidden="true" set:html={arrow} />
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div data-llm-skip>
+            <h3>Work</h3>
+            <a href="#finnear">Finnear</a>
+            <a href="#kualia">Kualia</a>
+            <a href="#keybank">KeyBank</a>
+          </div>
+          <div data-llm-skip>
+            <h3>Application</h3>
+            <a href="#why">Why Campfire</a>
+            <a href="#stack">Stack</a>
+            <a href="#role">Role</a>
+            <a href="#letter">Cover letter</a>
+          </div>
+          <div>
+            <h3>More</h3>
+            <a href="/">About me</a>
+            <a href="/kualia">Kualia story</a>
+            <a href="https://finnear.app" target="_blank" rel="noopener noreferrer">finnear.app</a>
+          </div>
+          <div>
+            <h3>Connect</h3>
+            <a href={`mailto:${email}`}>{email}</a>
+            {
+              socials.map((s) => (
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.name}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="contact" data-llm-skip>
+          <p class="contact-title">Start a conversation.</p>
+          <p class="contact-sub">Email is the fastest way to reach me.</p>
+          <a class="field field-dark" href={`mailto:${email}`}>
+            <span class="field-text">{email}</span>
+            <span class="pill">
+              Email
+              <span class="pill-dot" aria-hidden="true" set:html={arrow} />
+            </span>
+          </a>
+        </div>
+
+        <p class="footer-note">
+          A personal page by Igor Amidzic, made for the Campfire hiring team.
+          Not affiliated with or endorsed by Campfire.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Reveal on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Logo: scroll to the top of this page without leaving it or adding a hash.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+
+      // Rotating list: the track holds three copies of the list. It steps one
+      // row at a time and quietly jumps back a copy so it can run forever.
+      const rotator = document.querySelector<HTMLElement>('[data-rotator]');
+      const track = rotator?.querySelector<HTMLElement>('ul');
+      if (rotator && track) {
+        const items = [...track.children] as HTMLElement[];
+        const n = items.length / 3;
+        const centre = 4; // rows above the highlighted one
+        let index = n + centre;
+        const place = (animate: boolean) => {
+          const pitch = items[0].offsetHeight;
+          track.classList.toggle('is-still', !animate);
+          track.style.transform = `translateY(${-(index - centre) * pitch}px)`;
+          items.forEach((el, k) => el.classList.toggle('is-active', k === index));
+          if (!animate) void track.offsetHeight;
+        };
+        place(false);
+        window.addEventListener('resize', () => place(false));
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.setInterval(() => {
+            if (document.hidden) return;
+            if (index >= 2 * n + centre) {
+              index -= n;
+              place(false);
+            }
+            index += 1;
+            place(true);
+          }, 1900);
+        }
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        --forest: #142d25;
+        --green: #0a4733;
+        --lime: #b3ed97;
+        --lime-deep: #a2e383;
+        --orange: #ff862f;
+        --mint: #daecde;
+        --mint-soft: #e8f3e9;
+        --paper: #f9f9f8;
+        --card: #f1f1f1;
+        --white: #fff;
+        --ink: #101012;
+        --ink-green: #2e3a2b;
+        --body: #535353;
+        --dim: #d2d2d2;
+        --sage: #869c80;
+        --moss: #52644d;
+        --line: rgba(16, 16, 18, 0.08);
+        --top-h: 108px;
+        --pad: clamp(20px, 7.64vw, 110px);
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--top-h) + 24px);
+        -webkit-text-size-adjust: 100%;
+        background: var(--forest);
+      }
+
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family:
+          'Hanken Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.25;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      figure,
+      blockquote {
+        margin: 0;
+        padding: 0;
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      svg {
+        display: block;
+      }
+      ::selection {
+        background: var(--lime);
+        color: var(--ink);
+      }
+      :focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .skip:focus {
+        top: 16px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding-inline: max(env(safe-area-inset-left), var(--pad)) max(env(safe-area-inset-right), var(--pad));
+      }
+
+      /* ---- header ---- */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+      }
+      .announce {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 56px;
+        background: var(--mint-soft);
+        color: var(--moss);
+        font-size: 16px;
+        line-height: 20px;
+        letter-spacing: -0.01em;
+        text-align: center;
+        transition: background 0.2s var(--ease);
+      }
+      .announce:hover {
+        background: var(--mint);
+      }
+      .announce-arrow {
+        position: absolute;
+        right: max(20px, calc(var(--pad) - 56px));
+        top: 50%;
+        translate: 0 -50%;
+        color: var(--ink);
+        transition: transform 0.2s var(--ease);
+      }
+      .announce:hover .announce-arrow {
+        transform: translateX(3px);
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+        height: 64px;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding-inline: clamp(20px, 3.9vw, 56px);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        width: fit-content;
+        font-size: 23px;
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        color: var(--nav, #1e1e1e);
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+      }
+      .nav a {
+        padding: 8px 12px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 17.5px;
+        color: #1e1e1e;
+        border-radius: 8px;
+        transition: background 0.15s var(--ease);
+      }
+      .nav a:hover {
+        background: #f5f5f5;
+      }
+      .bar-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      /* ---- buttons ---- */
+      .btn-sm {
+        display: inline-flex;
+        align-items: center;
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 999px;
+        font-size: 14px;
+        line-height: 1;
+        white-space: nowrap;
+        transition:
+          background 0.15s var(--ease),
+          transform 0.15s var(--ease);
+      }
+      .btn-sm:active,
+      .btn-dark:active,
+      a.pill:active,
+      .field:active .pill {
+        transform: scale(0.98);
+      }
+      .btn-gray {
+        background: #f5f5f5;
+        color: #1e1e1e;
+      }
+      .btn-gray:hover {
+        background: #ebebeb;
+      }
+      .btn-green {
+        background: var(--green);
+        color: #fff;
+        font-weight: 500;
+      }
+      .btn-green:hover {
+        background: var(--forest);
+      }
+      .btn-dark {
+        display: inline-flex;
+        align-items: center;
+        height: 48px;
+        padding: 0 24px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        transition:
+          background 0.15s var(--ease),
+          transform 0.15s var(--ease);
+      }
+      .btn-dark:hover {
+        background: var(--green);
+      }
+      /* Campfire's main button: a lime pill with an orange arrow circle. */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        height: 56px;
+        padding: 0 10px 0 25px;
+        border-radius: 999px;
+        background: var(--lime);
+        color: var(--ink);
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+        transition:
+          background 0.2s var(--ease),
+          transform 0.15s var(--ease);
+      }
+      .pill-dot {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: #fff;
+        flex: none;
+        transition: transform 0.25s var(--ease);
+      }
+      a.pill:hover,
+      .field:hover .pill {
+        background: var(--lime-deep);
+      }
+      a.pill:hover .pill-dot,
+      .field:hover .pill-dot {
+        transform: translateX(3px);
+      }
+
+      /* The hero's email field, with the button sitting inside it. */
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: min(100%, 560px);
+        height: 56px;
+        padding-left: 30px;
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: inset 0 0 0 0.5px var(--mint);
+        color: var(--forest);
+      }
+      .field-text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: #8b938c;
+      }
+      .field .pill {
+        padding-left: 16px;
+        gap: 20px;
+      }
+      .field-dark {
+        background: rgba(218, 236, 222, 0.42);
+        box-shadow: none;
+      }
+      .field-dark .field-text {
+        color: var(--paper);
+      }
+
+      /* ---- hero ---- */
+      .hero {
+        background: var(--forest);
+        color: var(--paper);
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: center;
+        min-height: min(752px, calc(100svh - var(--top-h)));
+        padding-block: clamp(56px, 8vw, 100px);
+      }
+      .hero h1 {
+        max-width: 8.2em;
+        font-size: clamp(44px, 5.83vw, 84px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.023em;
+      }
+      .hero h1 span {
+        display: block;
+        color: var(--lime);
+      }
+      .hero-sub {
+        max-width: 25em;
+        margin-top: 28px;
+        font-size: clamp(17px, 1.39vw, 20px);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+      }
+      .hero .field {
+        margin-top: 36px;
+      }
+      .hero-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 28px;
+        color: var(--lime);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      .hero-link span,
+      .text-link span {
+        transition: transform 0.2s var(--ease);
+      }
+      .hero-link:hover span,
+      .text-link:hover span {
+        transform: translateX(3px);
+      }
+
+      /* hero illustration: a close checklist with floating cards */
+      .stage {
+        position: relative;
+        justify-self: center;
+        width: min(100%, 520px);
+        padding: 44px 0;
+      }
+      .ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        border-radius: 50%;
+        border: 1px solid rgba(179, 237, 151, 0.14);
+        pointer-events: none;
+      }
+      .ring-1 {
+        width: 118%;
+        aspect-ratio: 1;
+      }
+      .ring-2 {
+        width: 86%;
+        aspect-ratio: 1;
+        border-style: dashed;
+      }
+      .close {
+        position: relative;
+        border-radius: 18px;
+        background: #fff;
+        color: var(--ink);
+        box-shadow:
+          0 0 0 6px rgba(255, 255, 255, 0.08),
+          0 40px 80px -30px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+        transform: perspective(1400px) rotateY(-9deg) rotateX(3deg);
+        transform-origin: 60% 50%;
+      }
+      .close-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 38px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--body);
+      }
+      .close-dots {
+        display: inline-flex;
+        gap: 5px;
+      }
+      .close-dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #e3e3e3;
+      }
+      .close-body {
+        padding: 22px 22px 24px;
+      }
+      .close-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+      }
+      .badge {
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: var(--lime);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .close-label {
+        margin-top: 22px;
+        font-size: 11px;
+        color: var(--body);
+      }
+      .meter {
+        height: 6px;
+        margin-top: 7px;
+        border-radius: 999px;
+        background: #eee;
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        width: 75%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--lime);
+      }
+      .rows {
+        margin-top: 22px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 12.5px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) 74px;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+      }
+      .row + .row {
+        border-top: 1px solid var(--line);
+      }
+      .row-head {
+        background: var(--paper);
+        font-size: 11px;
+        color: var(--body);
+      }
+      .row span:nth-child(2) {
+        color: var(--body);
+      }
+      .done,
+      .run {
+        justify-self: end;
+        padding: 4px 9px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .done {
+        background: #f1f1f1;
+        color: #8a8a8a;
+      }
+      .run {
+        background: var(--lime);
+        color: var(--ink);
+        box-shadow: 0 0 0 0 rgba(179, 237, 151, 0.9);
+        animation: run-pulse 2.6s ease-out infinite;
+      }
+      @keyframes run-pulse {
+        60%,
+        100% {
+          box-shadow: 0 0 0 9px rgba(179, 237, 151, 0);
+        }
+      }
+      .float {
+        position: absolute;
+        display: grid;
+        gap: 4px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #3b5746;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--paper);
+        box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.7);
+        animation: bob 7s ease-in-out infinite;
+      }
+      .float small {
+        font-size: 10.5px;
+        color: rgba(249, 249, 248, 0.7);
+      }
+      .float b {
+        font-size: 19px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .float-1 {
+        top: 4px;
+        right: 18%;
+        justify-items: center;
+        font-size: 11px;
+        animation-delay: -2s;
+      }
+      .float-avatar {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--mint);
+        color: var(--forest);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .float-2 {
+        top: 54px;
+        right: -22px;
+      }
+      .float-3 {
+        left: -34px;
+        bottom: -30px;
+        animation-delay: -4s;
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        height: 34px;
+      }
+      .bars i {
+        width: 14px;
+        border-radius: 2px;
+        background: var(--lime);
+      }
+      .bars i:nth-child(1) {
+        height: 18%;
+      }
+      .bars i:nth-child(2) {
+        height: 46%;
+      }
+      .bars i:nth-child(3) {
+        height: 100%;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+
+      /* ---- shipped strip ---- */
+      .shipped {
+        padding: 30px 0 34px;
+        background: var(--paper);
+      }
+      .shipped-label {
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--body);
+      }
+      .marquee {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+      }
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: scroll 40s linear infinite;
+      }
+      .marquee-track li {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 38px;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: #6c6c6c;
+        white-space: nowrap;
+      }
+      .marquee-track img {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        object-fit: cover;
+        filter: grayscale(1);
+        opacity: 0.75;
+      }
+      .marquee:hover .marquee-track {
+        animation-play-state: paused;
+      }
+      @keyframes scroll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---- reveal ---- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.7s var(--ease) var(--d, 0s),
+          transform 0.7s var(--ease) var(--d, 0s);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---- rotating list ---- */
+      .uses {
+        padding: clamp(40px, 5vw, 64px) 0 clamp(56px, 6vw, 80px);
+        background: var(--paper);
+      }
+      .uses-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 32px;
+      }
+      .uses-label {
+        max-width: 11em;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .rotator {
+        --pitch: clamp(40px, 3.6vw, 52px);
+        height: calc(var(--pitch) * 9);
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+      }
+      .rotator ul {
+        transition: transform 0.7s var(--ease);
+      }
+      .rotator li {
+        height: var(--pitch);
+        display: flex;
+        align-items: center;
+        font-size: clamp(26px, 2.78vw, 40px);
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+        color: var(--dim);
+        transition: color 0.5s var(--ease);
+      }
+      .rotator li.is-active {
+        color: var(--ink-green);
+      }
+      .rotator ul.is-still,
+      .rotator ul.is-still li {
+        transition: none;
+      }
+
+      /* ---- sections ---- */
+      .section {
+        padding: clamp(64px, 6.4vw, 96px) 0;
+      }
+      .section.white {
+        background: var(--white);
+      }
+      .section.paper {
+        background: var(--paper);
+      }
+      .center-head {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .center-head h2,
+      .stack-copy h2 {
+        font-size: clamp(32px, 3.33vw, 48px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .center-head p,
+      .stack-copy p {
+        max-width: 34em;
+        margin: 22px auto 0;
+        font-size: clamp(17px, 1.39vw, 20px);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: var(--body);
+        text-wrap: pretty;
+      }
+      .center-cta {
+        margin-top: 36px;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* ---- cards ---- */
+      .cards {
+        margin-top: clamp(40px, 4.6vw, 64px);
+        display: grid;
+        gap: 16px;
+      }
+      .cards-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .cards-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        min-height: 440px;
+        padding: 32px;
+        border-radius: 32px;
+        background: var(--card);
+      }
+      .card-short {
+        min-height: 0;
+        padding-bottom: 40px;
+      }
+      .card h3 {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: var(--ink-green);
+      }
+      .card > p {
+        margin-top: 12px;
+        font-size: 16px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        color: var(--body);
+        text-wrap: pretty;
+      }
+      .tiles {
+        margin-top: auto;
+        padding-top: 32px;
+        display: grid;
+        gap: 8px;
+      }
+      .tile {
+        display: grid;
+        gap: 8px;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow:
+          0 0 0 1px rgba(16, 16, 18, 0.05),
+          0 2px 4px rgba(16, 16, 18, 0.04);
+        transition: transform 0.3s var(--ease);
+      }
+      .card:hover .tile:nth-child(1) {
+        transform: translateY(-4px);
+      }
+      .card:hover .tile:nth-child(2) {
+        transform: translateY(-2px);
+      }
+      .tile small {
+        font-size: 12px;
+        color: var(--body);
+      }
+      .tile b {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---- quote ---- */
+      .quote {
+        margin-top: clamp(56px, 6vw, 88px);
+        padding: clamp(28px, 4vw, 58px);
+        border-radius: 30px;
+        background: var(--mint);
+        color: var(--forest);
+      }
+      .quote blockquote {
+        max-width: 30em;
+        font-size: clamp(22px, 2.22vw, 32px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        text-wrap: pretty;
+      }
+      .quote-foot {
+        margin-top: 28px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .quote figcaption {
+        display: grid;
+        gap: 8px;
+        min-width: 180px;
+        font-size: 14px;
+        color: var(--ink-green);
+      }
+      .quote figcaption b {
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: var(--forest);
+      }
+
+      /* ---- work rows ---- */
+      .feature {
+        margin-top: clamp(48px, 6vw, 88px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+      }
+      .feature.is-flipped .feature-copy {
+        order: 2;
+      }
+      .feature-logo {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 24px;
+        border-radius: 10px;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      .feature-copy h3 {
+        font-size: clamp(28px, 2.78vw, 40px);
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: var(--ink-green);
+        text-wrap: balance;
+      }
+      .feature-copy p {
+        max-width: 27em;
+        margin-top: 20px;
+        font-size: clamp(17px, 1.39vw, 20px);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: var(--body);
+        text-wrap: pretty;
+      }
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 24px;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--green);
+      }
+      .panel {
+        border-radius: 16px;
+        background: var(--card);
+        overflow: hidden;
+      }
+      .panel-shot {
+        width: 100%;
+        height: auto;
+        background: linear-gradient(135deg, #dfe8e1, #eef2ee);
+      }
+      .chat {
+        display: grid;
+        gap: 12px;
+        padding: clamp(20px, 2.6vw, 36px);
+      }
+      .chat-head {
+        font-size: 12px;
+        color: var(--body);
+      }
+      .bubble {
+        max-width: 30em;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(16, 16, 18, 0.05);
+        font-size: 15px;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+      .bubble.you {
+        justify-self: end;
+        background: var(--forest);
+        color: var(--paper);
+        box-shadow: none;
+      }
+      .tool {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-green);
+      }
+      .tool em {
+        font-style: normal;
+        color: var(--body);
+      }
+      .tool-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 0 0 0 1px rgba(10, 71, 51, 0.25);
+        flex: none;
+      }
+      .chips {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chips li {
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(16, 16, 18, 0.05);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--body);
+      }
+      .chips .chips-more {
+        background: var(--lime);
+        box-shadow: none;
+        color: var(--ink);
+        font-family: inherit;
+        font-weight: 500;
+      }
+      .metrics {
+        display: grid;
+        gap: 10px;
+        padding: clamp(20px, 2.6vw, 36px);
+      }
+      .tile.big {
+        padding: 20px 22px;
+        border-radius: 14px;
+      }
+      .tile.big small {
+        font-size: 13px;
+      }
+      .tile.big b {
+        font-size: clamp(26px, 2.6vw, 36px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        color: var(--ink-green);
+      }
+      .tile.big b i {
+        font-style: normal;
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        color: var(--body);
+      }
+
+      /* ---- stack ---- */
+      .stack-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+      .stack-copy p {
+        margin-inline: 0;
+      }
+      .stack {
+        padding: 8px 24px;
+        border-radius: 24px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(16, 16, 18, 0.05);
+      }
+      .stack li {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) auto;
+        gap: 16px;
+        align-items: center;
+        padding: 15px 0;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+      .stack li + li {
+        border-top: 1px solid var(--line);
+      }
+      .stack-name {
+        font-weight: 500;
+        color: var(--ink-green);
+      }
+      .stack-note {
+        color: var(--body);
+      }
+      .stack-state {
+        justify-self: end;
+        padding: 5px 10px;
+        border-radius: 6px;
+        background: var(--lime);
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .stack-state.is-new {
+        background: var(--card);
+        color: var(--body);
+      }
+
+      /* ---- role + letter ---- */
+      .apply-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+      .role {
+        position: sticky;
+        top: calc(var(--top-h) + 24px);
+        padding: clamp(28px, 3.4vw, 48px);
+        border-radius: 30px;
+        background: var(--mint);
+        color: var(--forest);
+      }
+      .role-meta {
+        font-size: 14px;
+        color: var(--moss);
+      }
+      .role h2 {
+        margin-top: 16px;
+        font-size: clamp(32px, 3.33vw, 48px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .role-fit {
+        margin-top: 18px;
+        font-size: clamp(17px, 1.39vw, 20px);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: var(--ink-green);
+        text-wrap: pretty;
+      }
+      .role-actions {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+      .role .pill {
+        background: #fff;
+      }
+      .role a.pill:hover {
+        background: var(--paper);
+      }
+      .letter {
+        display: grid;
+        gap: 20px;
+        font-size: 18px;
+        line-height: 1.5;
+        letter-spacing: -0.012em;
+        color: var(--body);
+      }
+      .letter h3 {
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: var(--ink-green);
+      }
+      .letter p:first-of-type,
+      .letter p:last-of-type {
+        color: var(--ink);
+      }
+
+      /* ---- cta + footer ---- */
+      .cta {
+        padding: clamp(64px, 6.25vw, 90px) 0;
+        background: var(--green);
+        color: var(--paper);
+        text-align: center;
+      }
+      .cta h2 {
+        max-width: 16em;
+        margin: 0 auto 28px;
+        font-size: clamp(36px, 4.44vw, 64px);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .cta h2 span {
+        color: var(--orange);
+      }
+      .footer {
+        padding: clamp(56px, 6.4vw, 92px) 0 40px;
+        background: var(--forest);
+        color: var(--paper);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .footer h3 {
+        margin-bottom: 14px;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--sage);
+      }
+      .footer-grid a {
+        display: block;
+        width: fit-content;
+        padding: 5px 0;
+        font-size: 16px;
+        line-height: 20px;
+        letter-spacing: -0.01em;
+        transition: color 0.15s var(--ease);
+      }
+      .footer-grid a:hover {
+        color: var(--lime);
+      }
+      .contact {
+        width: min(100%, 560px);
+        margin-top: clamp(40px, 5vw, 72px);
+        padding: 26px 10px 10px;
+        border-radius: 34px;
+        background: rgba(218, 236, 222, 0.08);
+      }
+      .contact-title {
+        padding: 0 30px;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        color: var(--lime);
+      }
+      .contact-sub {
+        margin: 10px 0 22px;
+        padding: 0 30px;
+        font-size: 13px;
+        color: var(--sage);
+      }
+      .footer-note {
+        margin-top: 40px;
+        font-size: 12px;
+        color: #7d9485;
+      }
+
+      /* ---- responsive ---- */
+      @media (max-width: 1100px) {
+        .cards-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .card {
+          min-height: 0;
+        }
+        .uses-grid {
+          grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
+        }
+        .uses-grid > .pill {
+          grid-column: 2;
+          width: fit-content;
+        }
+      }
+      @media (max-width: 860px) {
+        :root {
+          --top-h: 100px;
+        }
+        .nav,
+        .btn-gray {
+          display: none;
+        }
+        .bar {
+          grid-template-columns: 1fr auto;
+          height: 56px;
+        }
+        .announce {
+          padding-inline: 44px;
+          font-size: 14px;
+        }
+        .hero-grid,
+        .feature,
+        .stack-grid,
+        .apply-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-grid {
+          min-height: 0;
+        }
+        .stage {
+          width: min(88%, 460px);
+          margin-top: 8px;
+        }
+        .float-1 {
+          display: none;
+        }
+        .float-2 {
+          top: -6px;
+        }
+        .feature.is-flipped .feature-copy {
+          order: 0;
+        }
+        .cards-3 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .role {
+          position: static;
+        }
+        .uses-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 20px;
+        }
+        .uses-grid > .pill {
+          grid-column: auto;
+        }
+        .rotator {
+          height: calc(var(--pitch) * 5);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 560px) {
+        .cards-4 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card {
+          padding: 26px;
+          border-radius: 26px;
+        }
+        .pill {
+          height: 52px;
+          font-size: 18px;
+          gap: 18px;
+        }
+        .field {
+          height: 52px;
+          padding-left: 20px;
+        }
+        .field-text {
+          font-size: 16px;
+        }
+        .float-2 {
+          right: -14px;
+        }
+        .float-3 {
+          left: -14px;
+        }
+        .stack {
+          padding: 4px 18px;
+        }
+        .stack li {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 4px 12px;
+        }
+        .stack-note {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          font-size: 14px;
+        }
+        .letter {
+          font-size: 17px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        .marquee-track,
+        .float,
+        .run {
+          animation: none;
+        }
+        .rotator ul,
+        .rotator li {
+          transition: none;
+        }
+      }
+    </style>
+  </body>
+</html>

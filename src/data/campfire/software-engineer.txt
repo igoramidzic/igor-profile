@@ -1,0 +1,12 @@
+Dear Campfire team,
+
+I am applying for the Software Engineer role. I have spent the last three years building finance software where the numbers have to be right, and I would like to do that work on a general ledger.
+
+I founded Kualia, an envelope budgeting app for web and iOS, and ran it as a paid product. Accuracy was the whole job: budgets, account balances, and bank transactions all had to agree. I built Plaid bank sync, reconciliation across manual, automatic, split, and transfer transactions, and the PostgreSQL data models and queries underneath. My current product, Finnear (finnear.app), links checking, credit, loan, and investment accounts through Plaid. It is built in React, TypeScript, and Tailwind, with a categorization pipeline and a remote MCP server whose 50+ tools let Claude and ChatGPT work with a user's finances.
+
+At KeyBank I helped build a business account opening platform from the start. It cut opening time from 60+ minutes to about 10 and rolled out to 1,500+ bankers. Today I work full stack on the bank's internal AI agent chat platform, owning the React application and a TypeScript/Express backend. Before that I led a team of 5+ developers, which is where I learned to review code carefully and help junior engineers take on larger pieces.
+
+One thing I would rather say up front: my backend work has been in TypeScript, Node.js, and .NET, not Python and Django. My depth is on the frontend and in data modeling, and I expect to pick up Django quickly. I use AI coding tools every day and have built agent tooling for two products, so building on Ember is the part of this role I am most curious about.
+
+Best,
+Igor Amidzic
