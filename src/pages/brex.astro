@@ -319,55 +319,133 @@ const footer = [
           </div>
 
           <div class="hero-art" aria-hidden="true">
-            <div class="plinth"></div>
+            <div class="stage">
+              <span class="trace"></span>
+            </div>
+
             <div class="pcard">
               <span class="pcard-mark">Igor Amidzic</span>
               <span class="pcard-chip"></span>
               <span class="pcard-line">Senior Frontend Engineer</span>
               <span class="pcard-dots"><i></i><i></i></span>
             </div>
+
+            <div class="float float-stack">
+              <p class="float-title">Daily stack</p>
+              <div class="tags">
+                <span class="tag tag-ok">React</span>
+                <span class="tag tag-ok">TypeScript</span>
+                <span class="tag">Vite</span>
+                <span class="tag">Tailwind CSS</span>
+              </div>
+            </div>
+
+            <div class="float float-ci">
+              <p class="float-title">Finnear CI</p>
+              {
+                ['Lint', 'Typecheck', '60+ test files'].map((c) => (
+                  <span class="line-row">
+                    <i class="tick" set:html={check} />
+                    {c}
+                  </span>
+                ))
+              }
+            </div>
+
             <div class="phone">
               <div class="phone-screen">
-                <p class="phone-time">9:41</p>
-                <p class="phone-title">Experience</p>
-                <ul class="phone-list">
-                  <li>
-                    <span class="tile tile-a">K</span>
-                    <span class="phone-row">
-                      <b>KeyBank</b>
-                      <small>Senior frontend</small>
+                <div class="p-top">
+                  <div class="p-status">
+                    <span>9:41</span>
+                    <span class="p-island"></span>
+                    <span class="p-sys">
+                      <i class="p-signal"></i>
+                      <i class="p-batt"></i>
                     </span>
-                    <span class="phone-when">2022 -</span>
-                  </li>
-                  <li>
-                    <span class="tile tile-b">F</span>
-                    <span class="phone-row">
-                      <b>Finnear</b>
-                      <small>Founder, building now</small>
-                    </span>
-                    <span class="phone-when">2026 -</span>
-                  </li>
-                  <li>
-                    <span class="tile tile-c">K</span>
-                    <span class="phone-row">
-                      <b>Kualia</b>
-                      <small>Founder, web and iOS</small>
-                    </span>
-                    <span class="phone-when">2023 -</span>
-                  </li>
-                  <li>
-                    <span class="tile tile-d">F</span>
-                    <span class="phone-row">
-                      <b>Foundations IT</b>
-                      <small>Team lead</small>
-                    </span>
-                    <span class="phone-when">2018 -</span>
-                  </li>
-                </ul>
-                <div class="phone-tags">
-                  <span class="tag tag-ok">React</span>
-                  <span class="tag tag-ok">TypeScript</span>
-                  <span class="tag">Angular</span>
+                  </div>
+                  <p class="p-eyebrow">Senior Frontend Engineer</p>
+                  <p class="p-name">Igor Amidzic</p>
+                  <div class="p-seg">
+                    <span class="on">Work</span>
+                    <span>Stack</span>
+                    <span>Role</span>
+                  </div>
+                </div>
+
+                <div class="p-sheet">
+                  <div class="p-feature">
+                    <p class="p-label">
+                      <span class="tile tile-a">K</span>
+                      Business account opening
+                    </p>
+                    <div class="p-compare">
+                      <span>Before</span>
+                      <i style="width:100%"></i>
+                      <b>60+ min</b>
+                      <span>After</span>
+                      <i class="hot" style="width:17%"></i>
+                      <b>~10 min</b>
+                    </div>
+                    <p class="p-foot">
+                      <em class="tag tag-ok">Rolled out</em>
+                      1,500+ bankers
+                    </p>
+                  </div>
+
+                  <p class="p-h">Experience</p>
+                  <ul class="phone-list">
+                    <li>
+                      <span class="tile tile-a">K</span>
+                      <span class="phone-row">
+                        <b>KeyBank</b>
+                        <small>Senior frontend</small>
+                      </span>
+                      <span class="phone-when">2022 - now</span>
+                    </li>
+                    <li>
+                      <span class="tile tile-b">K</span>
+                      <span class="phone-row">
+                        <b>Kualia, Inc.</b>
+                        <small>Founder</small>
+                      </span>
+                      <span class="phone-when">2023 - now</span>
+                    </li>
+                    <li>
+                      <span class="tile tile-d">F</span>
+                      <span class="phone-row">
+                        <b>Foundations IT</b>
+                        <small>Team lead</small>
+                      </span>
+                      <span class="phone-when">2018 - 2022</span>
+                    </li>
+                    <li>
+                      <span class="tile tile-c">U</span>
+                      <span class="phone-row">
+                        <b>Univ. of South Florida</b>
+                        <small>Computer Science</small>
+                      </span>
+                      <span class="phone-when">2020</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="p-tabs">
+                  <span class="on">
+                    <svg viewBox="0 0 20 20"><path d="M3 7.5h14v8.5H3zM7.5 7.5V5h5v2.5" /></svg>
+                    Work
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 20 20"><path d="M10 3.5 3.5 7 10 10.5 16.5 7zM3.5 10.5 10 14l6.5-3.5M3.5 13.5 10 17l6.5-3.5" /></svg>
+                    Stack
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 20 20"><path d="M5.5 3.5h6l3 3v10h-9zM11.5 3.5v3h3M8 10.5h4M8 13.5h4" /></svg>
+                    Resume
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 20 20"><path d="M3 5.5h14v9.5H3zM3 6l7 5.5L17 6" /></svg>
+                    Email
+                  </span>
                 </div>
               </div>
             </div>
@@ -838,6 +916,7 @@ const footer = [
         --orange: #ff3d00;
         --orange-deep: #e03600;
         --paper: #ffffff;
+        --hero: #fafafa;
         --band: #f3f3f7;
         --card: #f7f7fa;
         --night: #000710;
@@ -1123,9 +1202,7 @@ const footer = [
         position: relative;
         overflow: hidden;
         background:
-          radial-gradient(60% 55% at 8% 100%, rgba(255, 126, 80, 0.2), transparent 70%),
-          radial-gradient(50% 60% at 100% 40%, rgba(243, 243, 247, 0.9), transparent 75%),
-          var(--paper);
+          radial-gradient(55% 45% at 6% 100%, rgba(255, 126, 80, 0.16), transparent 70%), var(--hero);
       }
 
       .hero-in {
@@ -1133,9 +1210,9 @@ const footer = [
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
         align-items: center;
         gap: 48px;
-        min-height: 700px;
-        padding-top: 64px;
-        padding-bottom: 64px;
+        min-height: 740px;
+        padding-top: 48px;
+        padding-bottom: 48px;
       }
 
       .hero h1 {
@@ -1200,44 +1277,67 @@ const footer = [
         text-underline-offset: 3px;
       }
 
-      /* Hero art: a card and a phone on a white plinth, drawn in CSS. */
+      /* Hero art: a card and a phone on a pale stage, drawn flat in CSS. */
       .hero-art {
         position: relative;
-        height: 560px;
-        perspective: 1400px;
+        height: 644px;
       }
 
-      .plinth {
+      .stage {
         position: absolute;
-        inset: 60px -160px -200px 20px;
-        border-radius: 56px;
-        background: linear-gradient(160deg, #ffffff 0%, #f4f4f7 55%, #e9e9ee 100%);
-        box-shadow:
-          0 1px 0 rgba(255, 255, 255, 0.9) inset,
-          0 40px 80px rgba(21, 25, 30, 0.1);
-        transform: rotateX(8deg) rotateZ(-2deg);
+        top: -4px;
+        right: -50vw;
+        bottom: -160px;
+        left: -32px;
+        border-radius: 56px 0 0 0;
+        background: linear-gradient(180deg, #eeeef3 0%, #f0e7e5 58%, #f0d9d2 100%);
+        box-shadow: 0 1px 0 #fff inset;
+      }
+
+      .trace {
+        position: absolute;
+        top: 30px;
+        right: 0;
+        bottom: 0;
+        left: 30px;
+        border: 1px solid rgba(255, 61, 0, 0.38);
+        border-right: 0;
+        border-bottom: 0;
+        border-radius: 34px 0 0 0;
+      }
+
+      .trace::after {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 46%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--orange);
+        box-shadow: 0 0 0 4px rgba(255, 61, 0, 0.14);
       }
 
       .pcard {
         position: absolute;
-        top: 96px;
-        left: 0;
+        z-index: 1;
+        top: 34px;
+        left: -4px;
         display: grid;
         grid-template-columns: 1fr auto;
         align-content: space-between;
-        width: 312px;
-        height: 196px;
+        width: 304px;
+        height: 190px;
         padding: 22px 24px;
         border-radius: 16px;
         background:
-          linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent 40%),
-          linear-gradient(160deg, #23272e, #0b0e12);
+          radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
+          linear-gradient(160deg, #262a31, #0b0e12);
         box-shadow:
-          0 30px 50px rgba(21, 25, 30, 0.28),
-          0 2px 0 rgba(255, 61, 0, 0.9);
+          0 28px 44px rgba(21, 25, 30, 0.24),
+          0 2px 0 var(--orange);
         color: var(--snow);
-        transform: rotateZ(-14deg) rotateX(18deg);
-        transform-origin: 30% 50%;
+        transform: rotate(-9deg);
       }
 
       .pcard-mark {
@@ -1248,10 +1348,31 @@ const footer = [
       }
 
       .pcard-chip {
-        width: 38px;
-        height: 28px;
-        border-radius: 6px;
-        background: linear-gradient(135deg, #d9dbe2, #9a9ead);
+        position: relative;
+        width: 40px;
+        height: 30px;
+        overflow: hidden;
+        border-radius: 7px;
+        background: linear-gradient(135deg, #e3e5eb, #a3a7b5);
+      }
+
+      .pcard-chip::before,
+      .pcard-chip::after {
+        content: '';
+        position: absolute;
+        background: rgba(21, 25, 30, 0.28);
+      }
+
+      .pcard-chip::before {
+        inset: 9px 0 auto;
+        height: 1px;
+        box-shadow: 0 11px 0 rgba(21, 25, 30, 0.28);
+      }
+
+      .pcard-chip::after {
+        inset: 0 auto 0 13px;
+        width: 1px;
+        box-shadow: 13px 0 0 rgba(21, 25, 30, 0.28);
       }
 
       .pcard-line {
@@ -1279,60 +1400,288 @@ const footer = [
         background: rgba(252, 252, 253, 0.28);
       }
 
+      /* Small cards that sit behind the phone's left edge. */
+      .float {
+        position: absolute;
+        z-index: 1;
+        display: grid;
+        gap: 8px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--paper);
+        box-shadow:
+          0 0 0 1px var(--line),
+          0 18px 36px rgba(21, 25, 30, 0.1);
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .float-title {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+      }
+
+      .float .tags {
+        margin-top: 0;
+        max-width: 150px;
+      }
+
+      .float-stack {
+        top: 292px;
+        left: 4px;
+        width: 232px;
+      }
+
+      .float-ci {
+        top: 432px;
+        left: 34px;
+        width: 204px;
+      }
+
       .phone {
         position: absolute;
-        top: 150px;
-        right: -8px;
-        width: 276px;
-        height: 520px;
+        z-index: 2;
+        top: 12px;
+        right: 0;
+        width: 296px;
+        height: 620px;
         padding: 9px;
-        border-radius: 42px;
-        background: #0e1116;
+        border-radius: 48px;
+        background: linear-gradient(145deg, #4a4f59 0%, #0e1116 22%, #0e1116 76%, #3a3f48 100%);
         box-shadow:
-          0 40px 70px rgba(21, 25, 30, 0.3),
-          0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+          0 44px 70px rgba(21, 25, 30, 0.26),
+          0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+      }
+
+      .phone::before,
+      .phone::after {
+        content: '';
+        position: absolute;
+        width: 3px;
+        border-radius: 2px;
+        background: #2a2e36;
+      }
+
+      .phone::before {
+        top: 132px;
+        left: -3px;
+        height: 34px;
+        box-shadow: 0 50px 0 #2a2e36;
+      }
+
+      .phone::after {
+        top: 168px;
+        right: -3px;
+        height: 62px;
       }
 
       .phone-screen {
+        display: flex;
+        flex-direction: column;
         height: 100%;
-        padding: 14px 16px;
-        border-radius: 34px;
-        background: var(--paper);
+        overflow: hidden;
+        border-radius: 39px;
+        background: var(--night);
       }
 
-      .phone-time {
+      .p-top {
+        padding: 0 18px 34px;
+        background:
+          radial-gradient(95% 85% at 100% 0%, rgba(255, 61, 0, 0.55), transparent 62%),
+          radial-gradient(70% 70% at 0% 100%, rgba(91, 75, 214, 0.38), transparent 70%), var(--night);
+        color: var(--snow);
+      }
+
+      .p-status {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        height: 44px;
         font-size: 12px;
         font-weight: 600;
       }
 
-      .phone-title {
-        margin-top: 18px;
-        font-size: 22px;
+      .p-island {
+        width: 76px;
+        height: 22px;
+        border-radius: 12px;
+        background: #000;
+      }
+
+      .p-sys {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+
+      .p-signal {
+        width: 15px;
+        height: 10px;
+        background: linear-gradient(
+          90deg,
+          currentColor 0 3px,
+          transparent 3px 4px,
+          currentColor 4px 7px,
+          transparent 7px 8px,
+          currentColor 8px 11px,
+          transparent 11px 12px,
+          currentColor 12px 15px
+        );
+        clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+      }
+
+      .p-batt {
+        width: 22px;
+        height: 11px;
+        border: 1px solid rgba(252, 252, 253, 0.55);
+        border-radius: 3.5px;
+        background: linear-gradient(currentColor, currentColor) 1.5px 50% / 14px 6px no-repeat;
+      }
+
+      .p-eyebrow {
+        margin-top: 14px;
+        color: rgba(252, 252, 253, 0.7);
+        font-size: 11px;
+        line-height: 14px;
+      }
+
+      .p-name {
+        margin-top: 2px;
+        font-size: 25px;
         font-weight: 600;
-        letter-spacing: -0.5px;
+        line-height: 30px;
+        letter-spacing: -0.6px;
+      }
+
+      .p-seg {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 14px;
+        padding: 3px;
+        border-radius: 10px;
+        background: rgba(252, 252, 253, 0.12);
+        font-size: 11.5px;
+        font-weight: 500;
+        line-height: 24px;
+        text-align: center;
+      }
+
+      .p-seg span {
+        border-radius: 8px;
+        color: rgba(252, 252, 253, 0.72);
+      }
+
+      .p-seg .on {
+        background: var(--snow);
+        color: var(--ink);
+      }
+
+      .p-sheet {
+        flex: 1;
+        margin-top: -20px;
+        padding: 14px 14px 0;
+        border-radius: 20px 20px 0 0;
+        background: var(--paper);
+      }
+
+      .p-feature {
+        padding: 12px;
+        border-radius: 14px;
+        background: var(--card);
+        box-shadow: 0 0 0 1px var(--line);
+      }
+
+      .p-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+        line-height: 16px;
+      }
+
+      .p-label .tile {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        font-size: 10.5px;
+      }
+
+      .p-compare {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 7px 8px;
+        margin-top: 12px;
+        color: var(--soft);
+        font-size: 10.5px;
+        line-height: 14px;
+      }
+
+      .p-compare i {
+        height: 8px;
+        border-radius: 4px;
+        background: #d5d7df;
+      }
+
+      .p-compare .hot {
+        background: var(--orange);
+      }
+
+      .p-compare b {
+        min-width: 44px;
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .p-foot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        font-size: 11.5px;
+        font-weight: 500;
+        line-height: 16px;
+      }
+
+      .p-foot .tag {
+        height: 20px;
+        font-size: 10.5px;
+      }
+
+      .p-h {
+        margin: 16px 2px 8px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+        line-height: 16px;
       }
 
       .phone-list {
         display: grid;
-        gap: 8px;
-        margin-top: 14px;
       }
 
       .phone-list li {
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 9px 10px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
+        padding: 9px 2px;
+        border-top: 1px solid var(--line);
       }
 
       .tile {
         display: inline-grid;
         flex: none;
         place-items: center;
-        width: 28px;
-        height: 28px;
+        width: 30px;
+        height: 30px;
         border-radius: 8px;
         color: #fff;
         font-size: 12px;
@@ -1379,10 +1728,43 @@ const footer = [
         margin-left: auto;
         color: var(--soft);
         font-size: 10.5px;
+        font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
 
-      .phone-tags,
+      .p-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 8px 8px 18px;
+        border-top: 1px solid var(--line);
+        background: var(--paper);
+        color: var(--soft);
+        font-size: 9.5px;
+        font-weight: 500;
+        line-height: 12px;
+        text-align: center;
+      }
+
+      .p-tabs span {
+        display: grid;
+        justify-items: center;
+        gap: 3px;
+      }
+
+      .p-tabs svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .p-tabs .on {
+        color: var(--orange);
+      }
+
       .tags {
         display: flex;
         flex-wrap: wrap;
@@ -2231,6 +2613,10 @@ const footer = [
           line-height: 62px;
         }
 
+        .float {
+          display: none;
+        }
+
         .feat {
           gap: 56px;
         }
@@ -2253,21 +2639,21 @@ const footer = [
         }
 
         .hero-art {
-          height: 420px;
+          height: 520px;
           max-width: 520px;
+          margin-top: 16px;
         }
 
-        .plinth {
-          inset: 40px -80px -200px 0;
+        .stage {
+          top: 44px;
+          left: calc(var(--pad) * -1);
+          border-radius: 40px 40px 0 0;
         }
 
-        .pcard {
-          top: 56px;
-        }
-
-        .phone {
-          top: 90px;
-          right: 0;
+        .trace {
+          right: 30px;
+          border-right: 1px solid rgba(255, 61, 0, 0.38);
+          border-radius: 22px 22px 0 0;
         }
 
         .h2,
@@ -2380,21 +2766,18 @@ const footer = [
         }
 
         .hero-art {
-          height: 380px;
+          height: 470px;
         }
 
         .pcard {
-          left: -8px;
-          width: 250px;
-          height: 158px;
+          left: -14px;
+          width: 264px;
+          height: 166px;
           padding: 18px 20px;
         }
 
         .phone {
-          top: 96px;
-          right: -6px;
-          width: 232px;
-          height: 440px;
+          right: 4px;
         }
 
         .h2,
