@@ -1,0 +1,1566 @@
+---
+// A standalone page for the Anthropic hiring team. Like linear.astro,
+// campfire.astro, and owner.astro, it skips the Base layout and borrows the
+// company's own landing-page language: Anthropic's warm cream page and slate
+// footer, the pill navigation around a centered wordmark, the two-voice opening
+// statement (sans lead, serif continuation), a hero panel that widens to full
+// bleed as you scroll, 16px announcement cards with hairline detail rows, the
+// "Learn more" row of tall 4px media cards, and the dark footer of link rows.
+// Anthropic sets its site in Anthropic Sans and Anthropic Serif, both licensed,
+// so this page uses DM Sans and Source Serif 4 (open source) in their place.
+// The hero art and the product mock-ups are drawn in CSS with my own content.
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/source-serif-4';
+import letterRaw from '../data/anthropic/senior-software-engineer-full-stack.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Anthropic';
+const description =
+  'Igor Amidzic is applying to Anthropic as a Senior Software Engineer, Full-stack. He builds an AI agent platform at KeyBank and has shipped MCP servers for two products of his own, Finnear and Kualia.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=Anthropic%20%2B%20Igor`;
+const posting = 'https://job-boards.greenhouse.io/anthropic/jobs/5174743008';
+const resume = '/anthropic/igor-amidzic-senior-software-engineer-full-stack.pdf';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+// The opening statement: a sans lead, then a serif continuation.
+const lead = "I'm Igor Amidzic, a full-stack engineer applying to Anthropic.";
+const statement =
+  'I build an AI agent platform at KeyBank, and I have taken two products of my own from zero to shipped, each with an MCP server that Claude can use.';
+const words = [
+  ...lead.split(' ').map((w) => ({ w, lead: true })),
+  ...statement.split(' ').map((w) => ({ w, lead: false })),
+];
+
+const arrow =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg>';
+const out =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M4 3h5v5"/></svg>';
+const down =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1.5v7M3 5.5l3 3 3-3M1.5 10.5h9"/></svg>';
+const check =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6"/></svg>';
+
+// Where Anthropic shows its three latest announcements.
+const work = [
+  {
+    tag: 'Current product',
+    when: 'Oct 2026 to now',
+    title: 'Finnear: every account in one place',
+    body: 'The personal finance app I am building now. It links checking, credit, loan, and investment accounts through Plaid and adds pay, savings, loan-payoff, and retirement planning.',
+    rows: [
+      { k: 'Stack', v: 'React, TypeScript, Convex' },
+      { k: 'MCP server', v: '50+ tools, OAuth' },
+    ],
+    cta: 'Visit finnear.app',
+    href: 'https://finnear.app',
+  },
+  {
+    tag: 'Open source',
+    when: '2023 to 2026',
+    title: 'Kualia: envelope budgeting on web and iOS',
+    body: 'A paid budgeting app I built and ran, with real-time sync and Plaid bank connections. When I sunset the hosted product I open-sourced the whole app under MIT.',
+    rows: [
+      { k: 'MCP server', v: '35 tools, JSON-RPC' },
+      { k: 'In-app assistant', v: 'Same tool registry' },
+    ],
+    cta: 'View the source',
+    href: 'https://github.com/igoramidzic/kualia-oss',
+  },
+  {
+    tag: 'Day job',
+    when: '2022 to now',
+    title: 'KeyBank: an agent platform, and account opening',
+    body: 'I own the React app and a TypeScript/Express backend for an internal AI agent chat platform. Before that I built a greenfield account opening platform from its first version.',
+    rows: [
+      { k: 'Rollout', v: '1,500+ bankers' },
+      { k: 'Account opening', v: '60+ min to about 10' },
+    ],
+    cta: 'More on KeyBank',
+    href: '/keybank',
+  },
+];
+
+// Where Anthropic shows its "Learn more" row.
+const reasons = [
+  {
+    art: 'tools',
+    tag: 'Developer Experience',
+    title: 'I am one of your developers',
+    body: 'Your posting describes the path from first prompt to production agent. I have walked it twice, shipping MCP servers for Finnear (50+ tools) and Kualia (35 tools).',
+  },
+  {
+    art: 'agents',
+    tag: 'Extensibility',
+    title: 'Connectors, from the other side',
+    body: 'Enterprise AI Products works on connectors and the MCP ecosystem. I built OAuth sign-in for agents, read and write scopes, and the page where users disconnect them.',
+  },
+  {
+    art: 'chat',
+    tag: 'Enterprise',
+    title: 'Agents inside a bank',
+    body: 'At KeyBank, employees chat with agents to find related client information for a case. I own that React application and the backend for sessions and feedback.',
+  },
+  {
+    art: 'checks',
+    tag: 'How I work',
+    title: 'Claude Code, every day',
+    body: 'Claude Code is my primary development workflow. Finnear runs lint, typecheck, tests, and builds on every change, with an advisory Claude review on pull requests.',
+  },
+];
+
+const stack = [
+  {
+    tag: 'Daily',
+    title: 'What I work in every day',
+    rows: [
+      { k: 'TypeScript', v: 'KeyBank, Finnear' },
+      { k: 'React', v: 'KeyBank, Finnear' },
+      { k: 'Node.js and Express', v: 'KeyBank backend' },
+      { k: 'Convex', v: 'Finnear, Kualia' },
+      { k: 'Claude Code', v: 'Primary workflow' },
+    ],
+  },
+  {
+    tag: 'Shipped',
+    title: 'What I have shipped with',
+    rows: [
+      { k: 'Angular', v: 'KeyBank, Kualia web' },
+      { k: 'Flutter and SwiftUI', v: 'Kualia iOS' },
+      { k: 'PostgreSQL, Supabase', v: 'Kualia' },
+      { k: 'MCP and OAuth', v: 'Two servers' },
+      { k: '.NET', v: 'Foundations IT' },
+    ],
+  },
+  {
+    tag: 'New to me',
+    title: 'What I would be learning',
+    rows: [
+      { k: 'Millions of users', v: 'My largest rollout: 1,500+' },
+      { k: 'Working with researchers', v: 'Not yet' },
+      { k: 'Government environments', v: 'My regulated work is banking' },
+    ],
+  },
+];
+
+const footerLinks = [
+  { name: 'About me', href: '/' },
+  { name: 'KeyBank', href: '/keybank' },
+  { name: 'Finnear', href: '/finnear' },
+  { name: 'Kualia', href: '/kualia' },
+  ...socials.map((s) => ({ name: s.name, href: s.url })),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#faf9f5" />
+    <link rel="alternate" type="text/markdown" href="/anthropic.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/anthropic/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+
+    <header class="bar">
+      <nav class="bar-in" aria-label="Sections">
+        <div class="bar-start">
+          <a class="pill" href="#work">Work</a>
+          <a class="pill" href="#why">Why Anthropic</a>
+          <a class="pill" href="#stack">Stack</a>
+          <a class="pill" href="#role">Role</a>
+        </div>
+        <a class="wordmark" href="/anthropic" aria-label="Igor Amidzic, back to top">
+          <span class="wordmark-full">Igor Amidzic</span>
+          <span class="wordmark-short" aria-hidden="true">IA</span>
+        </a>
+        <div class="bar-end">
+          <a class="pill" href={resume} target="_blank" rel="noopener">
+            Resume <span aria-hidden="true" set:html={down} />
+          </a>
+          <a class="pill" href={mailto}>Email Igor</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Opening statement -->
+      <section class="opening">
+        <h1 class="statement" data-llm-text={`${lead} ${statement}`}>
+          {
+            words.map((x, i) => (
+              <>
+                <span class={x.lead ? 'w w-lead' : 'w'} style={`--i:${i}`}>
+                  {x.w}
+                </span>{' '}
+              </>
+            ))
+          }
+        </h1>
+      </section>
+
+      <!-- Hero panel -->
+      <section class="hero" data-hero>
+        <div class="hero-frame">
+          <div class="hero-art" aria-hidden="true">
+            <span class="glow glow-a"></span>
+            <span class="glow glow-b"></span>
+            <span class="glow glow-c"></span>
+            <span class="grain"></span>
+          </div>
+          <div class="hero-copy">
+            <h2 class="display" data-llm-skip>
+              <span class="display-a">Igor Amidzic</span>
+              <span class="display-b">for Anthropic</span>
+            </h2>
+            <p class="hero-lede">
+              Applying for Senior Software Engineer, Full-stack. 7+ years of production software,
+              from banking platforms to tools built for agents.
+            </p>
+            <div class="hero-actions" data-llm-skip>
+              <a class="btn btn-cream" href="#letter">Read the letter</a>
+              <a class="btn btn-slate" href={resume} target="_blank" rel="noopener">Resume</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Work, as announcement cards -->
+      <section class="block" id="work" data-llm-heading="Work">
+        <div class="cards">
+          {
+            work.map((c, i) => (
+              <article class="card reveal" style={`--d:${i * 0.07}s`}>
+                <header class="card-head" data-llm-text={`${c.tag}, ${c.when}`}>
+                  <span class="dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <p>{c.tag}</p>
+                  <p>{c.when}</p>
+                </header>
+                <h3 class="headline">{c.title}</h3>
+                <p class="card-body">{c.body}</p>
+                <dl class="rows">
+                  {c.rows.map((r) => (
+                    <div class="row" data-llm-text={`${r.k}: ${r.v}. `}>
+                      <dt>{r.k}</dt>
+                      <dd>{r.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <a
+                  class="btn btn-oat btn-wide"
+                  href={c.href}
+                  target={c.href.startsWith('http') ? '_blank' : undefined}
+                  rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {c.cta} <span aria-hidden="true" set:html={arrow} />
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Why Anthropic, as the "Learn more" row -->
+      <section class="more" id="why">
+        <h2 class="caption-head">Why Anthropic</h2>
+        <ul class="slides">
+          {
+            reasons.map((r, i) => (
+              <li class="slide reveal" style={`--d:${i * 0.06}s`}>
+                <header class="card-head" data-llm-skip>
+                  <span class="dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <p>{r.tag}</p>
+                </header>
+                <div class={`media media-${r.art}`} aria-hidden="true">
+                  {r.art === 'tools' && (
+                    <div class="mock">
+                      <p class="mock-title">finnear / mcp</p>
+                      <ul class="mock-list mono">
+                        <li>get_accounts</li>
+                        <li>search_transactions</li>
+                        <li>set_transaction_category</li>
+                        <li>get_loans</li>
+                        <li>get_retirement_plan</li>
+                        <li>set_savings_goal</li>
+                      </ul>
+                      <p class="mock-foot">50+ tools, read and write</p>
+                    </div>
+                  )}
+                  {r.art === 'agents' && (
+                    <div class="mock">
+                      <p class="mock-title">Connected agents</p>
+                      <div class="agent">
+                        <span class="agent-dot dot-clay" />
+                        <span class="agent-name">
+                          Claude <small>Read and write</small>
+                        </span>
+                        <span class="chip">Disconnect</span>
+                      </div>
+                      <div class="agent">
+                        <span class="agent-dot dot-olive" />
+                        <span class="agent-name">
+                          ChatGPT <small>Read only</small>
+                        </span>
+                        <span class="chip">Disconnect</span>
+                      </div>
+                      <p class="mock-foot">Signed in with OAuth. No API keys.</p>
+                    </div>
+                  )}
+                  {r.art === 'chat' && (
+                    <div class="mock mock-chat">
+                      <p class="bubble bubble-me">Find the related client information for this case.</p>
+                      <div class="bubble bubble-agent">
+                        <span class="line" style="width:92%" />
+                        <span class="line" style="width:78%" />
+                        <span class="line" style="width:58%" />
+                      </div>
+                      <div class="feedback">
+                        <span>Was this helpful?</span>
+                        <span class="chip">Yes</span>
+                        <span class="chip">No</span>
+                      </div>
+                    </div>
+                  )}
+                  {r.art === 'checks' && (
+                    <div class="mock">
+                      <p class="mock-title">Pull request checks</p>
+                      <ul class="mock-list checks">
+                        {['Lint', 'Typecheck', 'Vitest', 'Build'].map((c) => (
+                          <li>
+                            <span class="tick" set:html={check} />
+                            {c}
+                          </li>
+                        ))}
+                        <li>
+                          <span class="tick tick-soft" set:html={check} />
+                          Claude review <small>advisory</small>
+                        </li>
+                      </ul>
+                    </div>
+                  )}
+                </div>
+                <h3 class="headline">{r.title}</h3>
+                <p class="card-body">{r.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- My own statement -->
+      <section class="pull">
+        <blockquote class="statement reveal">
+          <p>
+            <span class="w-lead">Both of my products ship an MCP server.</span> I would like to help
+            build the platform they connect to.
+          </p>
+          <footer>Igor Amidzic</footer>
+        </blockquote>
+      </section>
+
+      <!-- Stack -->
+      <section class="more more-flat" id="stack">
+        <h2 class="caption-head">Stack, honestly</h2>
+        <div class="cards">
+          {
+            stack.map((c, i) => (
+              <article class="card reveal" style={`--d:${i * 0.07}s`}>
+                <header class="card-head" data-llm-skip>
+                  <span class="dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <p>{c.tag}</p>
+                </header>
+                <h3 class="headline">{c.title}</h3>
+                <dl class="rows rows-tight">
+                  {c.rows.map((r) => (
+                    <div class="row" data-llm-text={`${r.k}: ${r.v}. `}>
+                      <dt>{r.k}</dt>
+                      <dd>{r.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Role and letter -->
+      <section class="more more-flat" id="role">
+        <h2 class="caption-head">The role</h2>
+        <div class="role-grid">
+          <article class="card role reveal">
+            <header class="card-head" data-llm-text="Applied Nov 29, 2026">
+              <span class="dots" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+              <p>Applied</p>
+              <p>Nov 29, 2026</p>
+            </header>
+            <h3 class="headline">Senior Software Engineer, Full-stack</h3>
+            <p class="card-body">
+              Full stack and product-minded, with an AI agent platform at KeyBank, two products of
+              my own taken from zero to shipped, and a team lead role before that.
+            </p>
+            <dl class="rows">
+              <div class="row" data-llm-text="Organization: Product Engineering. ">
+                <dt>Organization</dt>
+                <dd>Product Engineering</dd>
+              </div>
+              <div class="row" data-llm-text="Closest teams: Developer Experience, Enterprise AI Products. ">
+                <dt>Closest teams</dt>
+                <dd>Developer Experience, Enterprise AI Products</dd>
+              </div>
+            </dl>
+            <div class="role-actions">
+              <a class="btn btn-ink" href={resume} target="_blank" rel="noopener">Resume, PDF</a>
+              <a class="btn btn-oat" href={posting} target="_blank" rel="noopener noreferrer">
+                View the posting <span aria-hidden="true" set:html={out} />
+              </a>
+            </div>
+          </article>
+
+          <article class="letter reveal" id="letter" style="--d:.08s" data-llm-heading="Cover letter">
+            <p class="letter-kicker" data-llm-skip>Cover letter</p>
+            {letter.map((p) => (
+              <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+            ))}
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-in">
+        <div class="foot-lead">
+          <p class="wordmark wordmark-light" data-llm-skip>Igor Amidzic</p>
+          <h2 class="foot-title">I would be glad to talk about what your teams are building.</h2>
+          <div class="hero-actions foot-actions">
+            <a class="btn btn-cream" href={mailto}>Email Igor</a>
+            <a class="btn btn-slate" href={resume} target="_blank" rel="noopener">Get the resume</a>
+          </div>
+        </div>
+        <ul class="foot-rows">
+          {
+            footerLinks.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  target={l.href.startsWith('http') ? '_blank' : undefined}
+                  rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {l.name}
+                  <span aria-hidden="true" set:html={l.href.startsWith('http') ? out : arrow} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="foot-copy">&copy; 2026 Igor Amidzic</p>
+        <div class="foot-notes">
+          <div>
+            <h3>About this page</h3>
+            <p>
+              A personal page by Igor Amidzic, made for the Anthropic hiring team. It is not
+              affiliated with or endorsed by Anthropic.
+            </p>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <p><a href={`mailto:${email}`}>{email}</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Reveal on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Hero: the panel starts inside the page margins and widens to full
+      // bleed by the time it reaches the header.
+      const hero = document.querySelector<HTMLElement>('[data-hero]');
+      const bar = document.querySelector<HTMLElement>('.bar');
+      if (hero && bar) {
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let queued = false;
+        const paint = () => {
+          queued = false;
+          const range = hero.offsetTop - bar.offsetHeight;
+          const p = still.matches || range <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / range));
+          hero.style.setProperty('--p', p.toFixed(4));
+        };
+        const queue = () => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(paint);
+        };
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        still.addEventListener('change', queue);
+        paint();
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        /* Anthropic's gray ramp and accents, read from the live site. */
+        --bg: #faf9f5;
+        --surface: #f5f4ed;
+        --line: #e8e6dc;
+        --line-strong: #dedcd1;
+        --ink: #141413;
+        --ink-2: #30302e;
+        --ink-3: #3d3d3a;
+        --muted: #5e5d59;
+        --faint: #87867f;
+        --slate: #141413;
+        --slate-2: #262624;
+        --slate-line: #30302e;
+        --oat: #e3dacc;
+        --olive: #788c5d;
+        --cactus: #bcd1ca;
+        --sky: #6a9bcc;
+        --heather: #cbcadb;
+        --coral: #ebcece;
+        --clay: #d97757;
+        --clay-deep: #c6613f;
+
+        --sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --serif: 'Source Serif 4 Variable', 'Source Serif 4', ui-serif, Georgia, 'Times New Roman', serif;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+        /* Type scale: phone value, then the 1440px value. */
+        --t-body: clamp(16px, 15.76px + 0.064vw, 16.68px);
+        --t-small: clamp(14px, 13.76px + 0.064vw, 14.68px);
+        --t-caption: 13px;
+        --t-headline: clamp(20px, 19.52px + 0.127vw, 21.35px);
+        --t-statement: clamp(25px, 19.52px + 1.461vw, 40.56px);
+        --t-display: clamp(44px, 34.97px + 2.409vw, 69.65px);
+
+        --edge: clamp(32px, 15.1px + 4.507vw, 80px);
+        --gutter: 16px;
+        --bar-h: 84px;
+        --r-card: 16px;
+        --r-btn: 10px;
+        --r-media: 4px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--bar-h) + 8px);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: var(--t-body);
+        line-height: 1.53;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl,
+      dd,
+      blockquote {
+        margin: 0;
+        padding: 0;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--clay-deep);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+        z-index: 100;
+        padding: 8px 16px;
+        border-radius: var(--r-btn);
+        background: var(--ink);
+        color: var(--bg);
+        font-size: var(--t-caption);
+      }
+
+      .skip:focus {
+        top: 16px;
+      }
+
+      /* Header */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: var(--bar-h);
+        background: var(--bg);
+      }
+
+      .bar-in {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: var(--gutter);
+        height: 100%;
+        padding: 0 var(--edge);
+      }
+
+      .bar-start,
+      .bar-end {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .bar-end {
+        justify-content: flex-end;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink-3);
+        font-size: var(--t-caption);
+        line-height: 1;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .pill:hover {
+        background: var(--line);
+        border-color: var(--line-strong);
+        color: var(--ink);
+      }
+
+      .pill span {
+        display: inline-flex;
+      }
+
+      .wordmark {
+        font-family: var(--sans);
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--ink);
+      }
+
+      .wordmark-short {
+        display: none;
+        letter-spacing: 0.04em;
+        font-size: 22px;
+      }
+
+      .wordmark-light {
+        color: var(--bg);
+      }
+
+      /* Opening statement */
+      .opening {
+        padding: 48px var(--edge) 0;
+      }
+
+      .statement {
+        font-family: var(--serif);
+        font-size: var(--t-statement);
+        font-weight: 400;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+
+      .statement .w-lead {
+        font-family: var(--sans);
+        font-weight: 600;
+      }
+
+      .opening .w {
+        color: rgba(20, 20, 19, 0.16);
+        animation: ink 0.7s ease forwards;
+        animation-delay: calc(var(--i) * 32ms + 120ms);
+      }
+
+      @keyframes ink {
+        to {
+          color: var(--ink);
+        }
+      }
+
+      /* Hero */
+      .hero {
+        --p: 0;
+        padding: 48px 0 48px;
+      }
+
+      .hero-frame {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: min(802px, calc(100svh - var(--bar-h)));
+        padding: 96px var(--edge);
+        overflow: hidden;
+        color: var(--bg);
+        background: var(--slate-2);
+        clip-path: inset(0 calc(var(--edge) * (1 - var(--p))) round calc(var(--r-media) * (1 - var(--p))));
+      }
+
+      .hero-art,
+      .hero-art span {
+        position: absolute;
+        inset: 0;
+      }
+
+      .hero-art {
+        background: linear-gradient(180deg, #2f2e2b 0%, #453c36 52%, #7a5140 100%);
+      }
+
+      .glow {
+        filter: blur(40px);
+      }
+
+      .glow-a {
+        background: radial-gradient(90% 70% at 50% 116%, #e89a78 0%, rgba(217, 119, 87, 0.8) 32%, transparent 72%);
+      }
+
+      .glow-b {
+        background: radial-gradient(48% 56% at 6% 2%, rgba(106, 155, 204, 0.6) 0%, transparent 72%);
+      }
+
+      .glow-c {
+        background: radial-gradient(42% 50% at 96% 14%, rgba(120, 140, 93, 0.5) 0%, transparent 72%);
+      }
+
+      .grain {
+        opacity: 0.22;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .hero-copy {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: min(100%, 640px);
+        text-align: center;
+      }
+
+      .display {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        font-family: var(--serif);
+        font-size: var(--t-display);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .display-a {
+        align-self: flex-start;
+      }
+
+      .display-b {
+        align-self: flex-end;
+      }
+
+      .hero-lede {
+        max-width: 26em;
+        margin-top: 24px;
+        font-size: var(--t-headline);
+        line-height: 1.45;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 4px 24px;
+        border: 1px solid transparent;
+        border-radius: var(--r-btn);
+        font: inherit;
+        font-size: var(--t-body);
+        line-height: 1.2;
+        white-space: nowrap;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .btn span {
+        display: inline-flex;
+      }
+
+      .btn-cream {
+        background: var(--bg);
+        border-color: var(--bg);
+        color: var(--ink);
+      }
+
+      .btn-cream:hover {
+        background: var(--line);
+        border-color: var(--line);
+      }
+
+      .btn-slate {
+        background: var(--ink-2);
+        border-color: var(--ink-2);
+        color: var(--bg);
+      }
+
+      .btn-slate:hover {
+        background: var(--ink-3);
+        border-color: var(--ink-3);
+      }
+
+      .btn-ink {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+
+      .btn-ink:hover {
+        background: var(--ink-3);
+        border-color: var(--ink-3);
+      }
+
+      .btn-oat {
+        background: var(--line);
+        border-color: var(--line-strong);
+        color: var(--ink-2);
+      }
+
+      .btn-oat:hover {
+        background: var(--line-strong);
+      }
+
+      .btn-wide {
+        width: 100%;
+        margin-top: 16px;
+      }
+
+      /* Announcement-style cards */
+      .block {
+        padding: 0 var(--edge) 48px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--gutter);
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        padding: 32px;
+        border-radius: var(--r-card);
+        background: var(--surface);
+      }
+
+      .card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 16px;
+        margin-bottom: 16px;
+        color: var(--muted);
+        font-size: var(--t-caption);
+        line-height: 1.54;
+        letter-spacing: 0.01em;
+      }
+
+      .dots {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        width: 36px;
+        height: 18px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: var(--line);
+      }
+
+      .dots i {
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background: var(--ink-2);
+      }
+
+      .headline {
+        font-size: var(--t-headline);
+        font-weight: 700;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      .card-body {
+        margin-top: 12px;
+        color: var(--ink-2);
+        font-size: var(--t-small);
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .rows {
+        margin-top: auto;
+        padding-top: 48px;
+        font-size: var(--t-small);
+        line-height: 1.5;
+      }
+
+      .rows-tight {
+        margin-top: 0;
+        padding-top: 24px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 2px;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .row dd {
+        color: var(--muted);
+        text-align: right;
+      }
+
+      /* "Learn more" row */
+      .more {
+        margin-top: 32px;
+        padding: 0 var(--edge) 96px;
+      }
+
+      .more-flat {
+        margin-top: 0;
+        padding-bottom: 80px;
+      }
+
+      .caption-head {
+        padding: 16px 0;
+        margin-bottom: 36px;
+        border-top: 1px solid var(--line-strong);
+        border-bottom: 1px solid var(--line-strong);
+        font-size: var(--t-caption);
+        font-weight: 700;
+        line-height: 1.54;
+        letter-spacing: 0.01em;
+      }
+
+      .slides {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--gutter);
+      }
+
+      .slide {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .slide .headline {
+        margin-top: 16px;
+      }
+
+      .slide .card-body {
+        margin-top: 8px;
+      }
+
+      .media {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 4 / 5;
+        padding: 20px;
+        border-radius: var(--r-media);
+        overflow: hidden;
+      }
+
+      .media-tools {
+        background: var(--oat);
+      }
+
+      .media-agents {
+        background: var(--cactus);
+      }
+
+      .media-chat {
+        background: var(--heather);
+      }
+
+      .media-checks {
+        background: var(--coral);
+      }
+
+      /* Mock-ups inside the media panels: my own content, drawn in CSS. */
+      .mock {
+        width: 100%;
+        max-width: 264px;
+        padding: 16px;
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 13px;
+        line-height: 1.45;
+        box-shadow: 0 1px 0 rgba(20, 20, 19, 0.04), 0 12px 32px -16px rgba(20, 20, 19, 0.28);
+      }
+
+      .mock-title {
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 700;
+      }
+
+      .mock-foot {
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .mock-list {
+        padding: 8px 0;
+      }
+
+      .mock-list li {
+        padding: 4px 0;
+      }
+
+      .mono {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--ink-2);
+      }
+
+      .mono li::before {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: var(--clay);
+        vertical-align: 1px;
+      }
+
+      .agent {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .agent:last-of-type {
+        border-bottom: 0;
+      }
+
+      .agent-dot {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+      }
+
+      .dot-clay {
+        background: var(--clay);
+      }
+
+      .dot-olive {
+        background: var(--olive);
+      }
+
+      .agent-name {
+        flex: 1;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .mock small {
+        display: block;
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 400;
+      }
+
+      .chip {
+        flex: none;
+        padding: 3px 9px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink-3);
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      .mock-chat {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .bubble {
+        padding: 12px 14px;
+        border-radius: 14px;
+        box-shadow: 0 12px 32px -18px rgba(20, 20, 19, 0.3);
+      }
+
+      .bubble-me {
+        align-self: flex-end;
+        max-width: 88%;
+        border-bottom-right-radius: 4px;
+        background: var(--ink-2);
+        color: var(--bg);
+      }
+
+      .bubble-agent {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-self: flex-start;
+        width: 92%;
+        padding: 16px 14px;
+        border-bottom-left-radius: 4px;
+        background: var(--bg);
+      }
+
+      .line {
+        height: 7px;
+        border-radius: 4px;
+        background: var(--line-strong);
+      }
+
+      .feedback {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--ink-3);
+        font-size: 11.5px;
+      }
+
+      .feedback span:first-child {
+        margin-right: auto;
+      }
+
+      .checks li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 0;
+      }
+
+      .checks small {
+        display: inline;
+        margin-left: 4px;
+      }
+
+      .tick {
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--olive);
+        color: var(--bg);
+      }
+
+      .tick-soft {
+        background: var(--line);
+        color: var(--ink-3);
+      }
+
+      /* Pull statement */
+      .pull {
+        padding: 0 var(--edge) 96px;
+      }
+
+      .pull .statement {
+        max-width: 28em;
+      }
+
+      .pull footer {
+        margin-top: 24px;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: var(--t-caption);
+        letter-spacing: 0.01em;
+      }
+
+      /* Role and letter */
+      .role-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 48px var(--gutter);
+        align-items: start;
+      }
+
+      .role {
+        position: sticky;
+        top: calc(var(--bar-h) + 16px);
+      }
+
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .role-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .letter {
+        max-width: 720px;
+        padding: 0 0 0 clamp(0px, 4vw, 64px);
+        font-family: var(--serif);
+        font-size: clamp(18px, 17.3px + 0.19vw, 20px);
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+
+      .letter p + p {
+        margin-top: 1.1em;
+      }
+
+      .letter-kicker {
+        margin-bottom: 20px;
+        color: var(--muted);
+        font-family: var(--sans);
+        font-size: var(--t-caption);
+        letter-spacing: 0.01em;
+      }
+
+      /* Footer */
+      .foot {
+        background: var(--slate);
+        color: var(--bg);
+      }
+
+      .foot-in {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 80px var(--gutter);
+        padding: var(--edge);
+      }
+
+      .foot-title {
+        max-width: 13em;
+        margin-top: 40px;
+        font-family: var(--serif);
+        font-size: clamp(26px, 22.5px + 0.94vw, 36px);
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+
+      .foot-actions {
+        justify-content: flex-start;
+        margin-top: 28px;
+      }
+
+      .foot-rows {
+        border-bottom: 1px solid var(--slate-line);
+      }
+
+      .foot-rows a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 52px;
+        border-top: 1px solid var(--slate-line);
+        letter-spacing: 0.012em;
+        transition: color 0.15s ease;
+      }
+
+      .foot-rows a span {
+        display: inline-flex;
+        color: var(--faint);
+        transition:
+          color 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      .foot-rows a:hover span {
+        color: var(--bg);
+        transform: translateX(2px);
+      }
+
+      .foot-copy,
+      .foot-notes {
+        color: var(--faint);
+        font-size: var(--t-caption);
+        line-height: 1.54;
+        letter-spacing: 0.01em;
+      }
+
+      .foot-notes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px var(--gutter);
+      }
+
+      .foot-notes h3 {
+        color: var(--bg);
+        font-size: inherit;
+        font-weight: 400;
+      }
+
+      .foot-notes a:hover {
+        color: var(--bg);
+      }
+
+      /* Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 0.6s ease var(--d, 0s),
+          transform 0.6s ease var(--d, 0s);
+      }
+
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Narrower screens */
+      @media (max-width: 1099px) {
+        .cards {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .rows {
+          padding-top: 32px;
+        }
+
+        .rows-tight {
+          padding-top: 24px;
+        }
+
+        .more:not(.more-flat) {
+          padding-inline: 0;
+        }
+
+        .more:not(.more-flat) .caption-head {
+          margin-inline: var(--edge);
+        }
+
+        .slides {
+          display: flex;
+          overflow-x: auto;
+          padding: 0 var(--edge);
+          scroll-padding-inline: var(--edge);
+          scroll-snap-type: x mandatory;
+          scrollbar-width: none;
+        }
+
+        .slides::-webkit-scrollbar {
+          display: none;
+        }
+
+        .slide {
+          flex: 0 0 min(304px, 78vw);
+          scroll-snap-align: start;
+        }
+
+        .role-grid,
+        .foot-in {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .role {
+          position: static;
+        }
+
+        .letter {
+          padding-left: 0;
+        }
+
+        .foot-in {
+          gap: 48px;
+        }
+      }
+
+      @media (max-width: 819px) {
+        .bar-in {
+          grid-template-columns: auto 1fr;
+        }
+
+        .bar-start {
+          display: none;
+        }
+
+        .wordmark-full {
+          display: none;
+        }
+
+        .wordmark-short {
+          display: inline;
+        }
+
+        .opening {
+          padding-top: 24px;
+        }
+
+        .hero-frame {
+          min-height: min(640px, calc(100svh - var(--bar-h)));
+          padding-block: 72px;
+        }
+
+        .display {
+          line-height: 1.08;
+        }
+
+        .display-a,
+        .display-b {
+          align-self: center;
+        }
+
+        .card {
+          padding: 28px 24px;
+        }
+
+        .more,
+        .pull {
+          padding-bottom: 64px;
+        }
+
+        .foot-notes {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 380px) {
+        .bar-end .pill:first-child span {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .opening .w {
+          animation: none;
+          color: var(--ink);
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+    </style>
+  </body>
+</html>
