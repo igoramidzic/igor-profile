@@ -113,20 +113,27 @@ This is a fully static Astro site. Cloudflare Workers serves `dist/` using
 adds Markdown for AI tools and a few headers; no Astro Cloudflare adapter is
 needed. Unknown URLs return 404 instead of falling back to the homepage.
 
+### Automatic deploys
+
+Every push to `main` (including a merged pull request) builds the site and
+deploys it, through `.github/workflows/deploy.yml`. It can also be run by hand
+from the repository's Actions tab. The workflow needs two repository secrets
+(GitHub: Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token made from the "Edit Cloudflare
+  Workers" template.
+- `CLOUDFLARE_ACCOUNT_ID`: the account ID shown on the Workers & Pages overview.
+
+Without the secrets the deploy step fails and the live site stays as it was.
+
+### Deploying by hand
+
 ```bash
 pnpm install --frozen-lockfile
 pnpm preview:cloudflare # build and preview using Cloudflare's local runtime
 pnpm exec wrangler login # authenticate once for local deployments
 pnpm run deploy         # build and deploy to Cloudflare Workers
 ```
-
-For Git deployments, connect this repository in Cloudflare Workers & Pages and
-create a **Worker** with these build settings:
-
-- Worker name: `igoramidzic` (must match `name` in `wrangler.jsonc`)
-- Build command: `pnpm build`
-- Deploy command: `pnpm exec wrangler deploy`
-- Root directory: repository root
 
 After checking the deployed `workers.dev` URL, attach `igoramidzic.com` under the
 Worker's **Settings → Domains & Routes** as a custom domain and complete the DNS
