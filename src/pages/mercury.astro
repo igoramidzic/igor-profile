@@ -141,6 +141,9 @@ const notes = [
         .acc-body {
           display: block !important;
         }
+        .hero {
+          height: 100svh !important;
+        }
       </style>
     </noscript>
   </head>
@@ -167,26 +170,228 @@ const notes = [
 
     <main id="main">
       <!-- Hero -->
-      <section class="hero dark" data-theme="dark">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <h1>A full-stack engineer who knows banking</h1>
-          <p class="hero-sub">
-            I'm Igor. Seven years building product, four of them inside a bank.
-            I'm applying for Senior Full-Stack Engineer at Mercury.
-          </p>
-          <div class="hero-actions">
-            <a class="field" href={mailto} data-llm-text={`Email Igor at ${email}`}>
-              <span class="field-text">{email}</span>
-              <span class="btn btn-primary">Email Igor</span>
-            </a>
-            <a class="btn btn-glass" href="#letter" data-llm-skip>Read the letter</a>
+      <section class="hero dark" data-theme="dark" data-hero>
+        <div class="stage">
+          <!-- The scene: sky, three ranges of hills, then a desk on a hilltop.
+               Scrolling zooms into the laptop until its screen is the page. -->
+          <div class="layer sky" data-depth="0.1" aria-hidden="true"></div>
+          <div class="layer" data-depth="0.2" aria-hidden="true">
+            <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="m-far" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0.38" stop-color="#a995a8" />
+                  <stop offset="0.6" stop-color="#7f809b" />
+                </linearGradient>
+              </defs>
+              <path fill="#c2a3ad" opacity="0.7" d="M0 418 C160 396 300 372 430 402 C540 426 640 420 740 412 C860 402 980 356 1120 348 C1260 340 1360 356 1440 346 L1440 900 L0 900Z" />
+              <path fill="url(#m-far)" d="M0 452 C110 410 220 392 330 418 C430 442 520 470 610 452 C670 440 715 424 790 440 C880 460 960 404 1075 384 C1200 362 1320 392 1440 372 L1440 900 L0 900Z" />
+            </svg>
           </div>
+          <div class="layer" data-depth="0.34" aria-hidden="true">
+            <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="m-mid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0.46" stop-color="#7d8576" />
+                  <stop offset="0.62" stop-color="#55685a" />
+                  <stop offset="0.85" stop-color="#34463c" />
+                </linearGradient>
+                <radialGradient id="m-mist">
+                  <stop offset="0" stop-color="#fff5ee" stop-opacity="0.5" />
+                  <stop offset="0.5" stop-color="#fff5ee" stop-opacity="0.22" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <path fill="url(#m-mid)" d="M0 505 C140 452 255 436 375 474 C465 502 540 536 640 516 C700 504 742 492 800 506 C900 530 1000 466 1120 446 C1240 428 1340 456 1440 436 L1440 900 L0 900Z" />
+              <ellipse fill="url(#m-mist)" cx="210" cy="492" rx="300" ry="52" />
+              <ellipse fill="url(#m-mist)" cx="1170" cy="470" rx="320" ry="56" />
+              <ellipse fill="url(#m-mist)" cx="700" cy="540" rx="260" ry="46" />
+            </svg>
+          </div>
+          <div class="layer" data-depth="0.52" aria-hidden="true">
+            <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="m-near" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0.5" stop-color="#3b4e3d" />
+                  <stop offset="0.85" stop-color="#1c2a22" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#m-near)" d="M0 548 C120 506 262 498 382 548 C462 582 524 628 606 668 L606 900 L0 900Z" />
+              <path fill="url(#m-near)" d="M1440 500 C1320 470 1180 490 1060 550 C980 590 902 640 840 680 L840 900 L1440 900Z" />
+              <ellipse fill="url(#m-mist)" cx="120" cy="566" rx="260" ry="44" opacity="0.7" />
+              <ellipse fill="url(#m-mist)" cx="722" cy="640" rx="330" ry="120" opacity="0.5" />
+              <ellipse fill="url(#m-mist)" cx="1330" cy="528" rx="270" ry="46" opacity="0.7" />
+            </svg>
+          </div>
+
+          <div class="layer" data-depth="1" aria-hidden="true">
+            <!-- Units are hundredths of the laptop screen's width; 0,0 is its centre. -->
+            <svg class="rig" viewBox="-300 -150 600 520">
+              <defs>
+                <linearGradient id="m-hill" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="520">
+                  <stop offset="0" stop-color="#87915a" />
+                  <stop offset="0.12" stop-color="#55693f" />
+                  <stop offset="0.45" stop-color="#27352a" />
+                  <stop offset="1" stop-color="#12181a" />
+                </linearGradient>
+                <linearGradient id="m-wood" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#b58d68" />
+                  <stop offset="0.5" stop-color="#d0ab85" />
+                  <stop offset="1" stop-color="#ad8560" />
+                </linearGradient>
+                <linearGradient id="m-leather" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#5a4236" />
+                  <stop offset="1" stop-color="#2a1d18" />
+                </linearGradient>
+                <linearGradient id="m-alu" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e2e4ea" />
+                  <stop offset="1" stop-color="#a5a8b4" />
+                </linearGradient>
+              </defs>
+
+              <!-- hilltop -->
+              <ellipse cx="0" cy="560" rx="1100" ry="420" fill="url(#m-hill)" />
+              <g fill="#f4f1ea">
+                <circle cx="212" cy="176" r="1.6" /><circle cx="226" cy="186" r="1.3" /><circle cx="240" cy="172" r="1.5" />
+                <circle cx="251" cy="192" r="1.2" /><circle cx="268" cy="180" r="1.6" /><circle cx="233" cy="204" r="1.3" />
+                <circle cx="-236" cy="198" r="1.2" /><circle cx="-258" cy="184" r="1.4" />
+              </g>
+              <g stroke="#6f8050" stroke-width="0.9" stroke-linecap="round" opacity="0.8">
+                <path d="M-205 196 l-3 -14 M-200 196 l1 -17 M-195 196 l5 -12 M190 214 l-4 -15 M196 214 l1 -18 M202 214 l5 -13 M-60 232 l-3 -13 M-55 232 l1 -16 M-50 232 l4 -12 M96 240 l-3 -12 M101 240 l1 -15 M106 240 l4 -11" />
+              </g>
+              <ellipse cx="0" cy="197" rx="210" ry="9" fill="#0d120f" opacity="0.35" />
+
+              <!-- desk -->
+              <rect x="-154" y="50" width="3.4" height="142" fill="#141316" />
+              <rect x="150" y="50" width="3.4" height="142" fill="#141316" />
+              <rect x="64" y="60" width="78" height="66" rx="1.5" fill="#c7a47c" />
+              <rect x="64" y="60" width="78" height="66" rx="1.5" fill="#000" opacity="0.12" />
+              <rect x="67" y="64" width="72" height="27" rx="1" fill="#d3b28c" />
+              <rect x="67" y="95" width="72" height="27" rx="1" fill="#cfad86" />
+              <rect x="96" y="76" width="14" height="1.6" rx="0.8" fill="#6b5340" />
+              <rect x="96" y="107" width="14" height="1.6" rx="0.8" fill="#6b5340" />
+              <polygon points="-160,26 160,26 176,54 -176,54" fill="url(#m-wood)" />
+              <polygon points="-160,26 160,26 163,31 -163,31" fill="#fff" opacity="0.14" />
+              <rect x="-176" y="54" width="352" height="6.5" fill="#7c5a3f" />
+              <rect x="-171" y="60.5" width="4.6" height="136" fill="#1b1a1e" />
+              <rect x="166.4" y="60.5" width="4.6" height="136" fill="#1b1a1e" />
+
+              <!-- laptop -->
+              <ellipse cx="0" cy="45" rx="66" ry="4" fill="#000" opacity="0.28" />
+              <polygon points="-53,34 53,34 61,43.5 -61,43.5" fill="url(#m-alu)" />
+              <polygon points="-48.5,35.2 48.5,35.2 52.5,39.6 -52.5,39.6" fill="#24242c" />
+              <polygon points="-11,40.4 11,40.4 12,42.7 -12,42.7" fill="#c9cbd4" />
+              <rect x="-61" y="43.5" width="122" height="1.4" rx="0.7" fill="#8b8e9a" />
+              <rect x="-53.4" y="-34.6" width="106.8" height="69" rx="3.2" fill="#0d0d12" stroke="#4a4a57" stroke-width="0.5" />
+              <rect x="-50" y="-31.25" width="100" height="62.5" fill="#171721" />
+
+              <!-- chair -->
+              <g>
+                <path d="M-116 88 v44" stroke="#a7aab5" stroke-width="4.5" />
+                <path d="M-116 132 L-164 150 M-116 132 L-66 150 M-116 132 L-142 141 M-116 132 L-92 141 M-116 132 V156" stroke="#bfc2cc" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                <g fill="#16151a">
+                  <circle cx="-164" cy="153" r="3.4" /><circle cx="-66" cy="153" r="3.4" /><circle cx="-116" cy="159" r="3.4" />
+                </g>
+                <rect x="-156" y="66" width="80" height="20" rx="9" fill="#3a2a22" />
+                <rect x="-156" y="66" width="80" height="7" rx="3.5" fill="#6a5142" opacity="0.6" />
+                <rect x="-152" y="-30" width="58" height="96" rx="11" fill="url(#m-leather)" />
+                <g stroke="#000" stroke-opacity="0.28" stroke-width="0.8">
+                  <path d="M-150 -16 h54 M-151 -4 h56 M-151 8 h56 M-151 20 h56 M-151 32 h56 M-151 44 h56 M-150 56 h54" />
+                </g>
+                <path d="M-152 -18 V58 M-94 -18 V58" stroke="#c4c7d1" stroke-width="1.5" fill="none" />
+                <path d="M-94 34 C-78 34 -74 38 -74 48 V68" stroke="#c4c7d1" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                <rect x="-96" y="31" width="24" height="4.4" rx="2.2" fill="#2a1e19" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="veil" data-veil aria-hidden="true"></div>
+
+          <div class="layer" data-depth="1" aria-hidden="true">
+            <div class="screen">
+              <div class="dash">
+                <div class="dash-in">
+                  <aside class="dash-side">
+                    <p class="dash-org"><i></i>Igor Amidzic</p>
+                    <ul>
+                      <li class="on">Home</li>
+                      <li>Work</li>
+                      <li>Why Mercury</li>
+                      <li>Stack</li>
+                      <li>Role</li>
+                      <li>Cover letter</li>
+                    </ul>
+                  </aside>
+                  <div class="dash-main">
+                    <div class="dash-top">
+                      <span class="dash-search">Search for anything</span>
+                      <span class="dash-chip">Applied Nov 29, 2026</span>
+                    </div>
+                    <p class="dash-hi">Welcome, Mercury team</p>
+                    <div class="dash-actions">
+                      <b>Email Igor</b>
+                      <span>Resume</span>
+                      <span>Cover letter</span>
+                      <span>Posting</span>
+                    </div>
+                    <div class="dash-grid">
+                      <div class="dash-card dash-wide">
+                        <small>Business account opening time, KeyBank</small>
+                        <strong>60+ min <em>to</em> about 10</strong>
+                        <div class="dash-bars">
+                          <span>Before</span>
+                          <i style="--v:100%"></i>
+                          <span>After</span>
+                          <i class="on" style="--v:17%"></i>
+                        </div>
+                      </div>
+                      <div class="dash-card">
+                        <small>Experience</small>
+                        <p><span>KeyBank</span><b>2022 to now</b></p>
+                        <p><span>Kualia, Inc.</span><b>2023 to now</b></p>
+                        <p><span>Foundations IT</span><b>2018 to 2022</b></p>
+                        <p class="dash-more"><i>7+</i>years building product</p>
+                      </div>
+                      <div class="dash-card">
+                        <small>Bankers on the platform</small>
+                        <strong>1,500+</strong>
+                        <em>18, then 160, then nationwide</em>
+                      </div>
+                      <div class="dash-card">
+                        <small>Finnear MCP tools</small>
+                        <strong>50+</strong>
+                        <em>Behind OAuth scopes</em>
+                      </div>
+                      <div class="dash-card">
+                        <small>Products founded</small>
+                        <strong>2</strong>
+                        <em>Finnear and Kualia</em>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-copy" data-copy>
+            <h1>A full-stack engineer who knows banking</h1>
+            <p class="hero-sub">
+              I'm Igor. Seven years building product, four of them inside a bank.
+              I'm applying for Senior Full-Stack Engineer at Mercury.
+            </p>
+            <div class="hero-actions">
+              <a class="field" href={mailto} data-llm-text={`Email Igor at ${email}`}>
+                <span class="field-text">{email}</span>
+                <span class="btn btn-primary">Email Igor</span>
+              </a>
+              <a class="btn btn-glass" href="#letter" data-llm-skip>Read the letter</a>
+            </div>
+          </div>
+          <p class="hero-note" data-note data-llm-skip>
+            A personal page by Igor Amidzic, made for the Mercury hiring team. Not affiliated with or
+            endorsed by Mercury.
+          </p>
         </div>
-        <p class="hero-note" data-llm-skip>
-          A personal page by Igor Amidzic, made for the Mercury hiring team. Not affiliated with or
-          endorsed by Mercury.
-        </p>
       </section>
 
       <!-- Accordion + panel -->
@@ -495,6 +700,86 @@ const notes = [
         reveals.forEach((el) => io.observe(el));
       } else {
         reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Hero: scrolling zooms the scene into the laptop until its screen fills
+      // the page. Every layer scales about one fixed point, the far ones less.
+      const hero = document.querySelector<HTMLElement>('[data-hero]');
+      const stage = hero?.querySelector<HTMLElement>('.stage');
+      if (hero && stage) {
+        const layers = [...stage.querySelectorAll<HTMLElement>('.layer')].map((el) => ({
+          el,
+          depth: Number(el.dataset.depth || 1),
+        }));
+        const copy = stage.querySelector<HTMLElement>('[data-copy]');
+        const note = stage.querySelector<HTMLElement>('[data-note]');
+        const veil = stage.querySelector<HTMLElement>('[data-veil]');
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const clamp = (v: number) => Math.min(1, Math.max(0, v));
+        const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+        let zoom = 1;
+        let queued = false;
+
+        const measure = () => {
+          const vw = stage.clientWidth;
+          const vh = stage.clientHeight;
+          const narrow = vw < 640;
+          const nav = 72;
+          // The laptop screen at rest.
+          const sw = narrow ? 96 : Math.min(150, Math.max(96, vw * 0.09));
+          const cx = vw / 2;
+          const cy = vh * (narrow ? 0.72 : 0.64);
+          // The dashboard once the zoom is done.
+          const room = vh - nav - 40;
+          const w1 = narrow ? vw * 0.92 : Math.min(vw * 0.92, 1180, room * 1.6);
+          const h1 = narrow ? Math.min(room, w1 * 1.75) : w1 / 1.6;
+          zoom = Math.max(w1 / sw, h1 / (sw * 0.625));
+          const endY = nav + (vh - nav) / 2;
+          // The point that stays put while the laptop's centre travels to endY.
+          const fy = (endY - zoom * cy) / (1 - zoom);
+          const set = (k: string, v: string) => hero.style.setProperty(k, v);
+          set('--sw', `${sw}px`);
+          set('--cx', `${cx}px`);
+          set('--cy', `${cy}px`);
+          set('--fx', `${cx}px`);
+          set('--fy', `${fy}px`);
+          set('--w1', `${w1}px`);
+          set('--h1', `${h1}px`);
+          set('--inv', String(1 / zoom));
+          stage.classList.add('is-ready');
+        };
+
+        const paint = () => {
+          queued = false;
+          const range = hero.offsetHeight - stage.clientHeight;
+          const p = still.matches || range <= 0 ? 0 : clamp(-hero.getBoundingClientRect().top / range);
+          const e = ease(clamp(p / 0.86));
+          for (const { el, depth } of layers) {
+            el.style.transform = `scale(${Math.pow(zoom, e * depth).toFixed(4)})`;
+          }
+          const fade = clamp(p / 0.16);
+          if (copy) {
+            copy.style.opacity = String(1 - fade);
+            copy.style.transform = `translateY(${(-40 * fade).toFixed(1)}px)`;
+            copy.classList.toggle('is-gone', fade >= 1);
+          }
+          if (note) note.style.opacity = String(1 - fade);
+          if (veil) veil.style.opacity = String(clamp((p - 0.6) / 0.24));
+        };
+        const queue = () => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(paint);
+        };
+
+        measure();
+        paint();
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', () => {
+          measure();
+          queue();
+        });
+        still.addEventListener('change', queue);
       }
 
       // The nav takes the theme of the section under it, as Mercury's does.
@@ -855,30 +1140,319 @@ const notes = [
       }
 
       /* ---- hero ---- */
+      /* A tall section with a pinned stage. --sw is the laptop screen's width at
+         rest, --cx/--cy its centre, --fx/--fy the point the zoom holds still, and
+         --w1/--h1/--inv the dashboard's final size and the scale that shrinks it
+         into the laptop. The script sets them; these are the no-script values. */
       .hero {
         position: relative;
-        display: grid;
-        align-content: center;
-        justify-items: center;
-        min-height: min(768px, 100svh);
-        padding: calc(var(--nav-h) + 40px) var(--pad) 96px;
-        text-align: center;
-        overflow: hidden;
+        height: calc(100svh + 190vh);
+        --sw: clamp(96px, 9vw, 150px);
+        --cx: 50vw;
+        --cy: 64svh;
+        --fx: 50vw;
+        --fy: 66svh;
       }
-      .hero-glow {
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .layer {
         position: absolute;
         inset: 0;
-        background:
-          radial-gradient(60% 55% at 18% 30%, rgba(196, 164, 148, 0.34), transparent 70%),
-          radial-gradient(55% 60% at 82% 42%, rgba(126, 134, 190, 0.36), transparent 72%),
-          radial-gradient(70% 50% at 50% 100%, rgba(23, 23, 33, 0.95), transparent 70%),
-          linear-gradient(180deg, #55525c 0%, #3d3c4a 45%, #1c1c27 100%);
-        filter: saturate(0.9);
+        transform-origin: var(--fx) var(--fy);
+        pointer-events: none;
       }
-      .hero-inner {
-        position: relative;
+      .layer:not([data-depth='1']) {
+        will-change: transform;
+      }
+      .sky {
+        background:
+          radial-gradient(34% 9% at 22% 30%, rgba(255, 190, 170, 0.55), transparent 72%),
+          radial-gradient(40% 8% at 70% 22%, rgba(190, 180, 220, 0.4), transparent 72%),
+          radial-gradient(28% 6% at 46% 38%, rgba(255, 214, 190, 0.6), transparent 72%),
+          radial-gradient(46% 34% at 50% 50%, rgba(255, 218, 190, 0.95), transparent 72%),
+          radial-gradient(70% 46% at 24% 40%, rgba(244, 150, 126, 0.6), transparent 72%),
+          radial-gradient(70% 60% at 88% 16%, rgba(74, 90, 150, 0.7), transparent 72%),
+          linear-gradient(180deg, #3d4268 0%, #6e7099 24%, #b7949f 40%, #eab9a0 52%, #c7a79a 100%);
+      }
+      .land {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .rig {
+        position: absolute;
+        left: calc(var(--cx) - 3 * var(--sw));
+        top: calc(var(--cy) - 1.5 * var(--sw));
+        width: calc(6 * var(--sw));
+        height: calc(5.2 * var(--sw));
+        overflow: visible;
+      }
+      .veil {
+        position: absolute;
+        inset: 0;
+        background: var(--bg);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .screen {
+        position: absolute;
+        left: calc(var(--cx) - 0.5 * var(--sw));
+        top: calc(var(--cy) - 0.3125 * var(--sw));
+        width: var(--sw);
+        height: calc(0.625 * var(--sw));
+        background:
+          radial-gradient(80% 90% at 70% 10%, rgba(82, 102, 235, 0.22), transparent 70%),
+          var(--bg);
+      }
+      .dash {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: var(--w1, 1000px);
+        height: var(--h1, 625px);
+        transform: translate(-50%, -50%) scale(var(--inv, 0.1));
+        container-type: size;
+        visibility: hidden;
+      }
+      .stage.is-ready .dash {
+        visibility: visible;
+      }
+      .stage.is-ready .screen {
+        background: var(--bg);
+      }
+      .dash-in {
+        display: grid;
+        grid-template-columns: 17% minmax(0, 1fr);
+        height: 100%;
+        border: 1px solid var(--line-soft);
+        border-radius: 1.1cqw;
+        background: var(--bg);
+        font-size: 1.22cqw;
+        line-height: 1.35;
+        color: var(--text);
+        overflow: hidden;
+      }
+      .dash-in p,
+      .dash-in ul {
+        margin: 0;
+        padding: 0;
+      }
+      .dash-side {
+        padding: 2em 1.2em;
+        border-right: 1px solid var(--line-soft);
+      }
+      .dash-org {
+        display: flex;
+        align-items: center;
+        gap: 0.7em;
+        margin-bottom: 1.8em !important;
+        font-weight: 480;
+        white-space: nowrap;
+      }
+      .dash-org i {
+        width: 1.5em;
+        height: 1.5em;
+        border-radius: 0.4em;
+        background: linear-gradient(135deg, #e9b9a3, var(--primary));
+        flex: none;
+      }
+      .dash-side li {
+        padding: 0.55em 0.8em;
+        border-radius: 0.6em;
+        color: var(--subdued);
+        white-space: nowrap;
+      }
+      .dash-side li.on {
+        background: var(--raised);
+        color: var(--text);
+        font-weight: 480;
+      }
+      .dash-main {
+        display: grid;
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+        gap: 1.5em;
+        padding: 1.6em 2.2em 2.2em;
+        min-height: 0;
+      }
+      .dash-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.4em;
+      }
+      .dash-search {
+        flex: 1;
+        max-width: 28em;
+        padding: 0.7em 1.2em;
+        border-radius: 0.7em;
+        background: var(--surface);
+        border: 1px solid var(--line-soft);
+        color: var(--subdued);
+      }
+      .dash-chip {
+        padding: 0.6em 1.2em;
+        border-radius: 3em;
+        background: var(--surface);
+        border: 1px solid var(--line-soft);
+        white-space: nowrap;
+      }
+      .dash-hi {
+        font-size: 2em;
+        font-weight: 480;
+        letter-spacing: 0.01em;
+      }
+      .dash-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6em;
+      }
+      .dash-actions > * {
+        padding: 0.5em 1.1em;
+        border-radius: 3em;
+        font-weight: 420;
+        white-space: nowrap;
+      }
+      .dash-actions b {
+        background: var(--primary);
+        color: #fff;
+      }
+      .dash-actions span {
+        background: var(--glass);
+      }
+      .dash-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 1.3em;
+        min-height: 0;
+      }
+      .dash-card {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+        padding: 1.4em 1.5em;
+        border-radius: 0.9em;
+        background: var(--surface);
+        border: 1px solid var(--line-soft);
+        min-height: 0;
+        overflow: hidden;
+      }
+      .dash-card.dash-wide {
+        grid-column: span 4;
+      }
+      .dash-card:nth-child(2) {
+        grid-column: span 2;
+      }
+      .dash-card small {
+        font-size: 1em;
+        color: var(--subdued);
+      }
+      .dash-card strong {
+        font-size: 2em;
+        font-weight: 480;
+        letter-spacing: 0.01em;
+        font-variant-numeric: tabular-nums;
+      }
+      .dash-card em {
+        font-style: normal;
+        color: var(--subdued);
+      }
+      .dash-card strong em {
+        font-weight: 360;
+      }
+      .dash-card p {
+        display: flex;
+        justify-content: space-between;
+        gap: 1em;
+        padding: 0.42em 0;
+        white-space: nowrap;
+      }
+      .dash-card p b {
+        font-weight: 420;
+        color: var(--subdued);
+      }
+      .dash-card .dash-more {
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0.7em;
+        margin-top: auto;
+        padding-top: 0.8em;
+        border-top: 1px solid var(--line-soft);
+        color: var(--subdued);
+      }
+      .dash-more i {
+        padding: 0.2em 0.6em;
+        border-radius: 3em;
+        background: var(--raised);
+        font-style: normal;
+        color: var(--text);
+      }
+      .dash-bars {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 0.8em 1.2em;
+        margin-top: auto;
+        color: var(--subdued);
+      }
+      .dash-bars i {
+        width: var(--v);
+        height: 1.3em;
+        border-radius: 0.4em;
+        background: #3a3a4d;
+      }
+      .dash-bars i.on {
+        background: var(--primary);
+      }
+      /* On a tall, narrow screen the dashboard ends as one column. */
+      @container (max-width: 620px) {
+        .dash-in {
+          grid-template-columns: minmax(0, 1fr);
+          font-size: 3.5cqw;
+          border-radius: 3cqw;
+        }
+        .dash-side,
+        .dash-chip,
+        .dash-more,
+        .dash-card:nth-child(n + 4) {
+          display: none;
+        }
+        .dash-main {
+          padding: 1.4em;
+          gap: 1.1em;
+        }
+        .dash-grid {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: none;
+          grid-auto-rows: minmax(0, auto);
+          gap: 0.9em;
+        }
+        .dash-card,
+        .dash-card.dash-wide,
+        .dash-card:nth-child(2) {
+          grid-column: auto;
+          padding: 1.1em 1.2em;
+        }
+      }
+
+      .hero-copy {
+        position: absolute;
+        inset: calc(var(--nav-h) + clamp(16px, 6svh, 56px)) 0 auto 0;
         display: grid;
         justify-items: center;
+        padding-inline: var(--pad);
+        text-align: center;
+        text-shadow: 0 1px 24px rgba(23, 23, 33, 0.35);
+      }
+      .hero-copy.is-gone {
+        visibility: hidden;
       }
       .hero h1 {
         max-width: 14em;
@@ -893,10 +1467,11 @@ const notes = [
         font-size: clamp(18px, 2vw, 21px);
         font-weight: 360;
         line-height: 1.35;
-        color: var(--subdued);
+        color: #e6e4ee;
         text-wrap: pretty;
       }
       .hero-actions {
+        width: 100%;
         margin-top: 32px;
         display: flex;
         flex-wrap: wrap;
@@ -924,7 +1499,8 @@ const notes = [
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        color: var(--subdued);
+        color: #e6e4ee;
+        text-shadow: none;
       }
       .hero-note {
         position: absolute;
@@ -1650,7 +2226,9 @@ const notes = [
           letter-spacing: 0.14em;
         }
         .hero {
-          padding-bottom: 120px;
+          --sw: 96px;
+          --cy: 72svh;
+          --fy: 74svh;
         }
         .tiles,
         .pair {
@@ -1697,6 +2275,9 @@ const notes = [
         }
         .mock.is-on {
           animation: none;
+        }
+        .hero {
+          height: 100svh;
         }
       }
     </style>
