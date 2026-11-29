@@ -1,0 +1,14 @@
+Dear Linear team,
+
+I am applying for the Senior / Staff Product Engineer role. The posting asks for people who can pick up an idea, shape the problem, and carry it to something shipped without much process around them. For the last three years that has been how I work on my own product.
+
+I founded Kualia, an envelope-budgeting app for web and iOS, and owned it end to end: product direction, UX, the Angular and SwiftUI/Flutter clients, and the PostgreSQL data models underneath. Real-time sync across envelopes, accounts, transactions, and credit-card workflows was central to it, and so was keeping that state correct and fast as it changed on both clients. I made roadmap and UX calls from user feedback, analytics, and A/B tests, and shipped it as a paid product. When the hosted product wound down, I open-sourced the full app under MIT at github.com/igoramidzic/kualia-oss.
+
+I am now building Finnear (finnear.app), a full-picture finance app in React, TypeScript, and Convex. It links checking, credit, loan, and investment accounts through Plaid and adds pay, savings, loan, and retirement planning on top, and every merge to main deploys it.
+
+The AI work in the posting is close to what I have built. Finnear has a remote MCP server with 50+ OAuth-scoped tools so Claude, ChatGPT, and other assistants can read and update a user's finances, and a categorization pipeline that tries the user's rules, then rules learned from their corrections, before falling back to a model. Kualia's in-app assistant shares one tool registry with a 35-tool remote MCP server, uses OAuth scopes so an agent can read freely but only write budgets and transactions when allowed, and tracks model usage and cost per step. At KeyBank I work full stack on an internal AI agent chat platform, owning the React application and a TypeScript/Express backend for chat sessions and feedback on agent responses. Getting agents to behave well inside a real product has mostly been a product and interface problem, and that is the part I enjoy.
+
+Before that I helped build a greenfield account-opening platform at KeyBank that cut opening time from 60+ minutes to about 10 and rolled out to 1,500+ bankers, and I led 5+ developers at Foundations IT. I have worked fully remote and async since 2022. I would like to bring that ownership and product sense to Linear.
+
+Best,
+Igor Amidzic

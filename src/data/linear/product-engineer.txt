@@ -1,0 +1,12 @@
+Dear Linear team,
+
+I am applying for the Product Engineer role. Building AI-powered functionality into a core product, working directly with founders and design, and caring about speed and polish describe the work I have been doing on my own product, and I would like to do it on a team with Linear's bar.
+
+I founded Kualia, an envelope-budgeting app for web and iOS, and built it from idea to paid product. I shipped complex end-to-end features from PostgreSQL data models through the UI: real-time sync across envelopes, accounts, and transactions, Plaid bank connections, split transactions, transfers, category targets, and recurring reminders. I also owned UX, the roadmap, analytics, and A/B testing, so I am used to deciding what to build as well as how. When the hosted product wound down, I open-sourced it under MIT at github.com/igoramidzic/kualia-oss.
+
+My current project, Finnear (finnear.app), is a full-picture finance app in React, TypeScript, and Convex that links every account through Plaid and adds pay, savings, loan, and retirement planning. AI is part of the core product there: a categorization pipeline tries the user's rules, then rules learned from their corrections, before asking a model, and a remote MCP server with 50+ OAuth-scoped tools lets Claude, ChatGPT, and other assistants work with a user's finances. Kualia had the same idea earlier, with an in-app assistant sharing one tool registry with its MCP server. At KeyBank I work full stack on an internal AI agent chat platform, owning the React application and a TypeScript/Express backend for chat sessions and feedback on agent responses.
+
+Earlier at KeyBank I built most of the core flows of a greenfield account-opening platform, reviewing mockups with design and pushing back when requirements did not make sense; it cut opening time from 60+ minutes to about 10 for 1,500+ bankers. I have worked fully remote and async since 2022, and I would welcome the chance to ship product at Linear.
+
+Best,
+Igor Amidzic
