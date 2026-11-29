@@ -115,16 +115,19 @@ needed. Unknown URLs return 404 instead of falling back to the homepage.
 
 ### Automatic deploys
 
-Every push to `main` (including a merged pull request) builds the site and
-deploys it, through `.github/workflows/deploy.yml`. It can also be run by hand
-from the repository's Actions tab. The workflow needs two repository secrets
-(GitHub: Settings → Secrets and variables → Actions):
+Cloudflare Workers Builds connects the `igor-profile` Worker to this GitHub
+repository, the same way Finnear's Workers are set up. Every push to `main`
+(including a merged pull request) builds and deploys the site; other branches
+do not deploy. Nothing is stored in GitHub: no workflow file and no secrets.
+Build status shows on each commit as "Workers Builds: igor-profile" and under
+the Worker's **Settings → Builds** in Cloudflare.
 
-- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token made from the "Edit Cloudflare
-  Workers" template.
-- `CLOUDFLARE_ACCOUNT_ID`: the account ID shown on the Workers & Pages overview.
+The Workers Builds settings, if the connection ever has to be made again:
 
-Without the secrets the deploy step fails and the live site stays as it was.
+- Worker name: `igor-profile` (must match `name` in `wrangler.jsonc`)
+- Production branch: `main`, root directory: repository root
+- Build command: `pnpm build`
+- Deploy command: `pnpm exec wrangler deploy`
 
 ### Deploying by hand
 
