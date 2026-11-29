@@ -51,6 +51,11 @@ export default {
     }
 
     const response = await env.ASSETS.fetch(request);
+    // A page that doesn't exist, like amidzic.me/<company-without-a-page>,
+    // goes to the home page. 302 so a page added later for that slug takes over.
+    if (isPage && response.status === 404 && url.pathname !== '/') {
+      return Response.redirect(new URL('/', url), 302);
+    }
     if (!response.ok) return response;
 
     if (isPage) {
