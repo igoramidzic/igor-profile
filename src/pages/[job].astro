@@ -1,0 +1,86 @@
+---
+// A landing page per company I apply to, e.g. amidzic.me/linear.
+// Content lives in src/content/jobs/<slug>.md (see _template.md there).
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Bio from '../components/Bio.astro';
+import Socials from '../components/Socials.astro';
+import { orgs } from '../data/profile';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs');
+  // These slugs are already taken by other pages.
+  const reserved = new Set([...Object.keys(orgs), 'index', '404']);
+  for (const job of jobs) {
+    if (reserved.has(job.id)) {
+      throw new Error(`src/content/jobs/${job.id}.md clashes with an existing page; rename it.`);
+    }
+  }
+  return jobs.map((job) => ({ params: { job: job.id }, props: { job } }));
+}
+
+const { job } = Astro.props;
+const { Content } = await render(job);
+const { company, roles } = job.data;
+const title = `Igor Amidzic for ${company}`;
+---
+
+<Base title={title} description={`A note to the ${company} team from Igor Amidzic.`} noindex>
+  <main id="main" class="wrap">
+    <header class="head">
+      <p class="eyebrow">Hi, {company} team</p>
+      <h1 class="name">Igor Amidzic</h1>
+      <p class="role">
+        Applying for {roles.length === 1 ? roles[0] : roles.join(' · ')}
+      </p>
+    </header>
+
+    <article class="prose note">
+      <Content />
+    </article>
+
+    <h2 class="section">About me</h2>
+    <Bio />
+
+    <footer class="foot">
+      <Socials />
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .head {
+    margin-bottom: 2rem;
+  }
+  .eyebrow {
+    margin-bottom: 0.5rem;
+    color: var(--accent-dim);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .name {
+    font-size: clamp(2.2rem, 7vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .role {
+    margin-top: 0.55rem;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .section {
+    margin: 2.75rem 0 1.15rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .foot {
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+</style>

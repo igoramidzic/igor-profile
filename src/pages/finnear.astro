@@ -1,0 +1,63 @@
+---
+import Experience from '../layouts/Experience.astro';
+import { orgs } from '../data/profile';
+---
+
+<Experience org={orgs.finnear}>
+  <p>
+    Finnear puts all your money in one place. You link your checking, savings,
+    credit cards, loans, and investments through <strong>Plaid</strong>, and the
+    balances stay up to date on their own.
+  </p>
+
+  <p>
+    It does the tedious parts for you. It turns messy bank descriptions into real
+    merchant names, sorts spending into categories, and learns when you fix one.
+    It shows when each loan will be paid off and how much sooner extra payments
+    would get you there. It projects when you could retire, and checks each month
+    whether you're saving the share of your paycheck you planned to.
+  </p>
+
+  <p>
+    The goal is to see where you stand without having to budget every day. I
+    built it after shutting down <a href="/kualia">Kualia</a>, my envelope
+    budgeting app, and I'm designing and building all of it myself.
+  </p>
+
+  <h2 class="section">Works with your AI assistant</h2>
+
+  <p>
+    Finnear has an <strong>MCP server</strong>, so Claude, ChatGPT, Cursor, and
+    other assistants can connect to it. You sign in with your Finnear account,
+    with no keys to copy, and choose whether the assistant can only read or can
+    also make changes. Then you just ask, in plain English, things like
+    <em>"How much did I spend eating out last month?"</em>
+  </p>
+
+  <p>
+    You can try it at <a
+      href="https://finnear.app"
+      target="_blank"
+      rel="noopener noreferrer">finnear.app<span class="ext" aria-hidden="true"
+        >↗</span
+      ></a
+    >.
+  </p>
+</Experience>
+
+<style>
+  .section {
+    margin: 2.5rem 0 1.15rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .ext {
+    display: inline-block;
+    margin-left: 0.12em;
+    font-size: 0.78em;
+    color: var(--muted);
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,218 @@
+---
+// The "about me" copy, shared by the home page and the per-job landing pages.
+// With `collapsible` (the home page), everything after the intro is tucked
+// behind a "Read More" button. Job pages show it all.
+import ChipLink from './ChipLink.astro';
+import { orgs } from '../data/profile';
+
+interface Props {
+  collapsible?: boolean;
+}
+const { collapsible = false } = Astro.props;
+const { keybank, finnear, kualia } = orgs;
+---
+
+<div class="prose" data-read-more={collapsible ? '' : undefined}>
+  <p>
+    I'm a senior software engineer with nearly a decade of experience across the
+    full stack. I'm strongest on the frontend, with <strong>TypeScript</strong>,
+    <strong>Angular</strong>, and <strong>React</strong>. By day I work at <ChipLink
+      href={`/${keybank.slug}`}
+      label={keybank.label}
+      logo={keybank.logo}
+    />. On my own time I'm building <ChipLink
+      href={`/${finnear.slug}`}
+      label={finnear.label}
+      logo={finnear.logo}
+    />, a personal finance app.
+  </p>
+
+  <p>
+    These days, AI agents write all of my code. I decide what should exist, give
+    the agents the right context, review their work, and steer when they go off
+    course. I've shipped production apps in <strong>React</strong> and
+    <strong>SwiftUI</strong> without writing either one by hand.
+  </p>
+
+  <div id="about-more" class="read-more-content" data-read-more-content>
+    <p>
+      At KeyBank I'm building an internal AI platform where employees hand off
+      work to specialized agents. I built the <strong>React</strong> app, and I'm
+      building the backend with <strong>TypeScript</strong>,
+      <strong>Express</strong>, <strong>Postgres</strong>, and
+      <strong>Google ADK</strong>.
+    </p>
+
+    <p>
+      Finnear puts all your money in one place: bank accounts, cards, loans, and
+      investments. It sorts your spending automatically, tracks loans, retirement,
+      and savings goals, and lets AI assistants like Claude and ChatGPT answer
+      questions about your money. Before Finnear I built <ChipLink
+        href={`/${kualia.slug}`}
+        label={kualia.label}
+        logo={kualia.logo}
+      />, an envelope budgeting app for iPhone and web, which I've since shut
+      down.
+    </p>
+
+    <p>
+      The move to agents happened gradually, starting in early 2025. I used
+      <strong>Claude Code</strong> for about a year, then switched to
+      <strong>Codex</strong>, which I talk to through <strong>Wispr Flow</strong>.
+      I think less about syntax and more about features, systems, and
+      architecture, and I'm roughly 10x faster for it. What matters now is
+      understanding the ideas underneath: programming fundamentals, how frontend
+      frameworks work, and backend system design.
+    </p>
+
+    <p>
+      On the <a href="https://yegge.ai/essays/welcome-to-gas-town/"
+        >Yegge Scale for AI-assisted development</a
+      >, I'm around level 6 or 7: several agents running in parallel, still
+      managed by hand.
+    </p>
+
+    <p>Let's chat.</p>
+  </div>
+
+  {
+    collapsible && (
+      <button
+        class="read-more-toggle"
+        type="button"
+        aria-controls="about-more"
+        aria-expanded="false"
+        data-read-more-toggle
+        hidden
+      >
+        Read More
+      </button>
+    )
+  }
+</div>
+
+<script>
+  const readMoreSections = document.querySelectorAll<HTMLElement>('[data-read-more]');
+
+  for (const section of readMoreSections) {
+    const content = section.querySelector<HTMLElement>('[data-read-more-content]');
+    const toggle = section.querySelector<HTMLButtonElement>('[data-read-more-toggle]');
+
+    if (!content || !toggle) continue;
+
+    content.classList.add('is-collapsed');
+    content.inert = true;
+    content.setAttribute('aria-hidden', 'true');
+    toggle.hidden = false;
+    const collapsedHeight = content.getBoundingClientRect().height;
+    let activeAnimation: Animation | undefined;
+
+    const finishToggle = (expanded: boolean) => {
+      content.classList.remove('is-animating', 'is-collapsing');
+      content.classList.toggle('is-collapsed', !expanded);
+      content.inert = !expanded;
+      content.setAttribute('aria-hidden', String(!expanded));
+      activeAnimation?.cancel();
+      activeAnimation = undefined;
+    };
+
+    toggle.addEventListener('click', () => {
+      const shouldExpand = toggle.getAttribute('aria-expanded') === 'false';
+      const startHeight = content.getBoundingClientRect().height;
+
+      toggle.setAttribute('aria-expanded', String(shouldExpand));
+      toggle.textContent = shouldExpand ? 'Show Less' : 'Read More';
+      activeAnimation?.cancel();
+      content.classList.remove('is-collapsed', 'is-collapsing');
+
+      if (shouldExpand) {
+        content.inert = false;
+        content.setAttribute('aria-hidden', 'false');
+      } else {
+        content.classList.add('is-collapsing');
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        finishToggle(shouldExpand);
+        return;
+      }
+
+      content.classList.add('is-animating');
+      const endHeight = shouldExpand ? content.scrollHeight : collapsedHeight;
+      const animation = content.animate(
+        [
+          { height: `${startHeight}px` },
+          { height: `${endHeight}px` },
+        ],
+        {
+          duration: 420,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'both',
+        },
+      );
+
+      activeAnimation = animation;
+      animation.addEventListener('finish', () => {
+        if (activeAnimation === animation) finishToggle(shouldExpand);
+      });
+    });
+  }
+</script>
+
+<style>
+  .read-more-content.is-collapsed,
+  .read-more-content.is-collapsing {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 22%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 22%,
+      transparent 100%
+    );
+  }
+  .read-more-content.is-collapsed {
+    max-height: clamp(7rem, 18vw, 8.5rem);
+  }
+  .read-more-content.is-animating {
+    overflow: hidden;
+    will-change: height;
+  }
+  .read-more-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.35rem auto 0;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.18s ease,
+      background 0.18s ease,
+      color 0.18s ease;
+  }
+  .read-more-toggle:hover {
+    border-color: var(--accent-soft);
+    background: var(--panel);
+    color: var(--accent-dim);
+  }
+  .read-more-toggle[aria-expanded='true'] {
+    margin-top: 1.25rem;
+  }
+  .read-more-toggle[hidden] {
+    display: none;
+  }
+</style>

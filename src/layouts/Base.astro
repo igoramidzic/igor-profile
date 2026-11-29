@@ -4,11 +4,14 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** keep the page out of search results (used by the per-job pages) */
+  noindex?: boolean;
 }
 
 const {
   title = 'Igor Amidzic | Software Engineer & Founder',
-  description = 'Igor Amidzic is a software engineer and founder of Kualia. Frontend engineering at KeyBank, full-stack product building, based in Tampa, FL.',
+  description = 'Igor Amidzic is a senior software engineer at KeyBank and the founder of Finnear, a personal finance app. Based in Tampa, FL.',
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
@@ -25,6 +28,7 @@ const ogImage = new URL('/og.png', Astro.site ?? Astro.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="author" content="Igor Amidzic" />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#ffffff" />
 
     <!-- Open Graph / Twitter -->
