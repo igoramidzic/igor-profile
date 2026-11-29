@@ -28,11 +28,11 @@ const arrow =
 // The row of tall cards under the hero, where Owner shows owners and their
 // sales numbers. Here each card is one result of mine.
 const results = [
-  { tag: 'KeyBank', stat: '60+ to 10 min', label: 'Business account opening', who: 'Greenfield platform', where: 'Built from the first version', tone: 'ink' },
-  { tag: 'KeyBank', stat: '1,500+', label: 'Bankers nationwide', who: 'Rollout', where: '18, then 160, then 1,500+', tone: 'green' },
-  { tag: 'Kualia, Inc.', stat: '2', label: 'Products from zero', who: 'Kualia and Finnear', where: 'Founder and engineer', tone: 'forest' },
-  { tag: 'Finnear', stat: '50+', label: 'Tools for AI assistants', who: 'Remote MCP server', where: 'OAuth sign-in for agents', tone: 'ink' },
-  { tag: 'Foundations IT', stat: '5+', label: 'Developers led', who: 'Team lead', where: 'Planning, code review, onboarding', tone: 'green' },
+  { logos: ['/logos/keybank.jpg'], tag: 'KeyBank', stat: '60+ to 10 min', label: 'Business account opening', who: 'Greenfield platform', where: 'Built from the first version', tone: 'ink' },
+  { logos: ['/logos/keybank.jpg'], tag: 'KeyBank', stat: '1,500+', label: 'Bankers nationwide', who: 'Rollout', where: '18, then 160, then 1,500+', tone: 'green' },
+  { logos: ['/logos/kualia.jpg', '/logos/finnear.svg'], tag: 'Kualia, Inc.', stat: '2', label: 'Products from zero', who: 'Kualia and Finnear', where: 'Founder and engineer', tone: 'forest' },
+  { logos: ['/logos/finnear.svg'], tag: 'Finnear', stat: '50+', label: 'Tools for AI assistants', who: 'Remote MCP server', where: 'OAuth sign-in for agents', tone: 'ink' },
+  { logos: ['/logos/foundations-it.svg'], tag: 'Foundations IT', stat: '5+', label: 'Developers led', who: 'Team lead', where: 'Planning, code review, onboarding', tone: 'green' },
 ];
 
 const work = [
@@ -209,6 +209,11 @@ const stack = [
             results.map((r) => (
               <li class={`result tone-${r.tone}`} data-llm-text={`${r.stat}: ${r.label} (${r.tag}, ${r.where}). `}>
                 <span class="result-tag">{r.tag}</span>
+                <span class="result-logos" aria-hidden="true">
+                  {r.logos.map((src) => (
+                    <img src={src} alt="" width="88" height="88" loading="lazy" />
+                  ))}
+                </span>
                 <div>
                   <b>{r.stat}</b>
                   <strong>{r.label}</strong>
@@ -953,16 +958,18 @@ const stack = [
       }
       .hero-panel {
         position: relative;
-        height: clamp(420px, 44vw, 620px);
-        margin-top: clamp(48px, 5vw, 72px);
-        border-radius: 32px 32px 0 0;
+        height: clamp(440px, 44vw, 620px);
+        margin-top: clamp(96px, 8vw, 120px);
+        border-radius: 32px;
         background: var(--grad);
-        overflow: hidden;
+        /* Let the phone stand above the panel, but cut it off at the bottom. */
+        clip-path: inset(-200px 0 0 0 round 0 0 32px 32px);
       }
       .hero-panel::after {
         content: '';
         position: absolute;
         inset: 0;
+        border-radius: inherit;
         background: linear-gradient(to right, transparent 55%, rgba(255, 255, 255, 0.55));
         pointer-events: none;
       }
@@ -970,7 +977,8 @@ const stack = [
         position: relative;
         z-index: 1;
         width: min(86%, 400px);
-        margin: clamp(-28px, -2vw, -16px) auto 0;
+        top: -48px;
+        margin: 0 auto;
         padding: 12px 12px 0;
         border-radius: 56px 56px 0 0;
         background: #111;
@@ -995,7 +1003,7 @@ const stack = [
         background: #111;
       }
       .phone-body {
-        padding: 14px 20px 40px;
+        padding: 14px 20px 200px;
         background: var(--cream);
       }
       .phone-title {
@@ -1141,6 +1149,24 @@ const stack = [
         font-size: 12px;
         font-weight: 600;
         letter-spacing: -0.02em;
+      }
+      .result-logos {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        gap: 14px;
+        translate: -50% -85%;
+      }
+      .result-logos img {
+        width: clamp(72px, 7vw, 96px);
+        height: clamp(72px, 7vw, 96px);
+        border-radius: 24px;
+        object-fit: cover;
+        background: #fff;
+        box-shadow:
+          0 0 0 6px rgba(255, 255, 255, 0.14),
+          0 24px 40px -18px rgba(0, 0, 0, 0.55);
       }
       .result b {
         display: block;
