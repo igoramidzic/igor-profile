@@ -12,10 +12,10 @@ const title = `${org.label} – ${org.role} | Igor Amidzic`;
 
 <Base title={title} description={org.summary}>
   <main class="wrap">
-    <a class="back" href="/">← Igor Amidzic</a>
+    <a class="back" href="/" data-llm-skip>← Igor Amidzic</a>
 
     <header class="head">
-      <img class="head-logo" src={org.logo} alt={`${org.label} logo`} />
+      <img class="head-logo" data-llm-skip src={org.logo} alt={`${org.label} logo`} />
       <div>
         <h1 class="head-org">
           {

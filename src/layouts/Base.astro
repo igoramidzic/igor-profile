@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { site } from '../data/profile';
 
 interface Props {
   title?: string;
@@ -8,14 +9,12 @@ interface Props {
   noindex?: boolean;
 }
 
-const {
-  title = 'Igor Amidzic | Software Engineer & Founder',
-  description = 'Igor Amidzic is a senior software engineer at KeyBank and the founder of Finnear, a personal finance app. Based in Tampa, FL.',
-  noindex = false,
-} = Astro.props;
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const ogImage = new URL('/og.png', Astro.site ?? Astro.url).href;
+// Every page has a Markdown twin for AI tools (see integrations/llms.mjs).
+const markdown = `${Astro.url.pathname.replace(/\/+$/, '') || '/index'}.md`;
 ---
 
 <!doctype html>
@@ -30,6 +29,8 @@ const ogImage = new URL('/og.png', Astro.site ?? Astro.url).href;
     <meta name="author" content="Igor Amidzic" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="text/markdown" href={markdown} title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
@@ -40,6 +41,7 @@ const ogImage = new URL('/og.png', Astro.site ?? Astro.url).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <slot name="head" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

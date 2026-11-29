@@ -3,9 +3,27 @@ import Base from '../layouts/Base.astro';
 import Bio from '../components/Bio.astro';
 import Socials from '../components/Socials.astro';
 import FeaturedThreads from '../components/FeaturedThreads.astro';
+import { orgs, site, socials } from '../data/profile';
+
+// Structured data that search engines and AI tools read (schema.org Person).
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  description: site.description,
+  jobTitle: orgs.keybank.role,
+  worksFor: { '@type': 'Organization', name: orgs.keybank.label },
+  founder: { '@type': 'Organization', name: orgs.finnear.label, url: orgs.finnear.website },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of South Florida' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Tampa', addressRegion: 'FL', addressCountry: 'US' },
+  knowsAbout: ['TypeScript', 'React', 'Angular', 'SwiftUI', 'Node.js', 'AI agents', 'Model Context Protocol'],
+  sameAs: socials.map((s) => s.url),
+};
 ---
 
 <Base>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <main id="main" class="wrap">
     <header class="head">
       <h1 class="name">Igor Amidzic</h1>

@@ -13,7 +13,7 @@ import { threadsPosts } from '../data/profile';
 const posts = threadsPosts.filter((url) => url.trim().length > 0);
 ---
 
-<section class="threads" aria-label="Featured Threads posts">
+<section class="threads" aria-label="Featured Threads posts" data-llm-skip>
   <h2 class="threads-heading">On Threads</h2>
   <div class="threads-grid">
     {

@@ -39,6 +39,30 @@ Each company I apply to can get its own page, like `amidzic.me/linear`.
 Job pages are marked `noindex`, so they stay out of search results. A slug that
 matches an existing page (e.g. `keybank`) fails the build.
 
+## AI-readable pages
+
+The site is set up for AI tools and agents to read cleanly:
+
+- **`/llms.txt`**: a short Markdown index of the site ([llmstxt.org](https://llmstxt.org)),
+  built from `src/data/profile.ts` by `src/pages/llms.txt.ts`.
+- **A Markdown twin of every page**, generated from the built HTML by
+  `integrations/llms.mjs`: `/finnear` → `/finnear.md`, `/` → `/index.md`. Job
+  pages also get `/<slug>/llms.txt`. `/llms-full.txt` has every indexable page
+  in one file (job pages are left out, like they are from search).
+- **Content negotiation**: `worker/index.js` serves the Markdown twin at the
+  normal URL when a request prefers `text/markdown`, so an agent fetching
+  `amidzic.me/linear` gets clean text. Browsers always get HTML.
+- **Discovery**: every page links its twin with
+  `<link rel="alternate" type="text/markdown">` (in `Base.astro`) and a `Link`
+  header. The home page carries schema.org `Person` JSON-LD.
+
+New pages need nothing extra if they use the `Base` layout. A custom page that
+skips it (like `linear.astro`) should copy the two `rel="alternate"` links into
+its `<head>`. To steer how a page reads as Markdown, use these attributes:
+`data-llm-skip` (leave the element out), `data-llm-text="..."` (replace its
+contents), and `data-llm-heading="..."` (add a heading before it).
+Anything `aria-hidden="true"` is left out automatically.
+
 ## Where things live
 
 | What               | Where                                                  |
@@ -51,9 +75,10 @@ matches an existing page (e.g. `keybank`) fails the build.
 
 ## Deploy (Cloudflare Workers)
 
-This is a fully static Astro site. Cloudflare Workers serves `dist/` directly
-using `wrangler.jsonc`; no Worker script or Astro Cloudflare adapter is needed.
-Unknown URLs return 404 instead of falling back to the homepage.
+This is a fully static Astro site. Cloudflare Workers serves `dist/` using
+`wrangler.jsonc`, with a small Worker (`worker/index.js`) in front that only
+adds Markdown for AI tools and a few headers; no Astro Cloudflare adapter is
+needed. Unknown URLs return 404 instead of falling back to the homepage.
 
 ```bash
 pnpm install --frozen-lockfile

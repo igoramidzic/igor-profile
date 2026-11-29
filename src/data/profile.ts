@@ -2,6 +2,15 @@
 // Each "org" has its own text page at /<slug>; the logo + label render as an
 // inline chip wherever it's referenced in prose.
 
+/** Site-wide defaults: page metadata, /llms.txt, and the home page's JSON-LD. */
+export const site = {
+  name: 'Igor Amidzic',
+  title: 'Igor Amidzic | Software Engineer & Founder',
+  description:
+    'Igor Amidzic is a senior software engineer at KeyBank and the founder of Finnear, a personal finance app. Based in Tampa, FL.',
+  location: 'Tampa, Florida',
+};
+
 export interface Org {
   slug: string;
   /** label shown inside the chip */

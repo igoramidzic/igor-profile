@@ -173,6 +173,8 @@ const stack = [
     <meta name="robots" content="noindex" />
     <meta name="author" content="Igor Amidzic" />
     <meta name="theme-color" content="#08090a" />
+    <link rel="alternate" type="text/markdown" href="/linear.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/linear/llms.txt" title="llms.txt" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -221,7 +223,7 @@ const stack = [
               Purpose-built for owning product end to end.<br />
               Applying to Linear, for the AI era.
             </p>
-            <a class="hero-new enter" style="--d: 0.6s" href="#finnear">
+            <a class="hero-new enter" data-llm-skip style="--d: 0.6s" href="#finnear">
               <span class="hero-new-tag">New</span>
               <span>Finnear</span>
               <span aria-hidden="true">→</span>
@@ -328,7 +330,7 @@ const stack = [
 
       <!-- Shipped at -->
       <section class="shipped" aria-label="Where I have shipped">
-        <div class="marquee">
+        <div class="marquee" data-llm-text={`Where I have shipped product: ${shipped.map((s) => s.name).join(', ')}.`}>
           <ul class="marquee-track">
             {[...shipped, ...shipped, ...shipped, ...shipped].map((s) => (
               <li>
@@ -339,7 +341,7 @@ const stack = [
           </ul>
         </div>
         <div class="container">
-          <p class="eyebrow">Where I have shipped product</p>
+          <p class="eyebrow" data-llm-skip>Where I have shipped product</p>
         </div>
       </section>
 
@@ -358,7 +360,7 @@ const stack = [
               principles.map((p, i) => (
                 <article class="card reveal" style={`--d:${i * 0.08}s`}>
                   <div class="fig">
-                    <span class="fig-label">{p.fig}</span>
+                    <span class="fig-label" data-llm-skip>{p.fig}</span>
                     <svg viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1">
                       {i === 0 && (
                         <g>
@@ -527,7 +529,7 @@ const stack = [
             {
               reasons.map((r, i) => (
                 <article class="reason reveal" style={`--d:${i * 0.06}s`}>
-                  <span class="reason-num">{`4.${i + 1}`}</span>
+                  <span class="reason-num" data-llm-skip>{`4.${i + 1}`}</span>
                   <h3>{r.title}</h3>
                   <p>{r.body}</p>
                 </article>
@@ -591,7 +593,7 @@ const stack = [
           <ul class="stack reveal">
             {
               stack.map((s) => (
-                <li>
+                <li data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
                   <span class="stack-name">{s.name}</span>
                   <span class="stack-note">{s.note}</span>
                   <span class={`stack-state ${s.state === 'New to me' ? 'is-new' : ''}`}>
@@ -632,6 +634,7 @@ const stack = [
             roles.map((r, i) => (
               <article
                 class="letter reveal"
+                data-llm-heading={`Cover letter for ${r.name}`}
                 role="tabpanel"
                 id={`letter-${r.id}`}
                 aria-labelledby={`tab-${r.id}`}
@@ -656,7 +659,7 @@ const stack = [
           </h2>
           <div class="cta-actions reveal" style="--d:.08s">
             <a class="btn btn-primary" href={`mailto:${email}?subject=Linear%20%2B%20Igor`}>Email Igor</a>
-            <a class="btn btn-secondary" href="#roles">Get the resume</a>
+            <a class="btn btn-secondary" href="#roles" data-llm-skip>Get the resume</a>
           </div>
         </div>
       </section>
@@ -667,13 +670,13 @@ const stack = [
         <a class="brand" href="/linear" data-top aria-label="Igor Amidzic, back to top">
           <span class="brand-mark" aria-hidden="true">IA</span>
         </a>
-        <div>
+        <div data-llm-skip>
           <h3>Work</h3>
           <a href="#finnear">Finnear</a>
           <a href="#kualia">Kualia</a>
           <a href="#keybank">KeyBank</a>
         </div>
-        <div>
+        <div data-llm-skip>
           <h3>Application</h3>
           <a href="#why">Why Linear</a>
           <a href="#roles">Roles</a>
