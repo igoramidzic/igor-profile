@@ -1,0 +1,14 @@
+Dear Gamma team,
+
+I am applying for the Software Engineer, Frontend role. The posting asks for someone to work on the editor itself: real-time collaboration that feels effortless, AI built into the interface, and a product that stays fast whether it is someone's first gamma or their thousandth. That is the kind of frontend work I want to do, on a product where the interface is the whole point.
+
+At KeyBank I own the complete React application for an internal AI agent chat platform, and I work full stack on the TypeScript/Express backend behind it, which retrieves chat sessions and collects feedback on agent responses. Before that I built the core surfaces of a business account opening platform from the start: navigation, progress tracking, product selection, cart review, and long applicant and business forms. It grew from an 18-banker first version to 1,500+ bankers nationwide and cut account opening from 60+ minutes to about 10. On that platform I reviewed mockups and interaction patterns with design and defined API contracts with backend engineers.
+
+Outside KeyBank I founded Kualia, Inc. and built two consumer products from zero. Kualia was a paid budgeting app on web and iOS with real-time, offline-capable sync, and I open-sourced it under MIT with a contributor guide and CI. Finnear (finnear.app) is what I am building now in React 19 and TypeScript: customizable dashboards with chart cards, and a categorization pipeline where a model suggests and the person's correction becomes a rule. The closest I have come to a content editor was earlier, at Foundations IT, where I designed and built the interface for a customizable website builder.
+
+To be direct about the gap: I have not built on CRDTs or operational transformation, and I have not worked with ProseMirror, Tiptap, or Yjs in production. Next.js and Chakra UI would also be new; my React work has been on Vite with TanStack Router and Tailwind. What I have is the problem those tools solve, from the product side: keeping the same data correct on several devices at once, including one that was offline. I would expect to spend my first weeks deep in the editor's internals, and I would enjoy that.
+
+I am based in Tampa and would relocate to San Francisco to work in the office with the team. Thank you for reading, and I would be glad to talk.
+
+Best,
+Igor Amidzic

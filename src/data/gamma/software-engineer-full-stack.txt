@@ -1,0 +1,14 @@
+Dear Gamma team,
+
+I am applying for the Software Engineer, Full Stack role. The posting describes building AI features end to end, from the prompt to the interface, and then tuning them for quality, cost, and reliability across millions of requests a day. I have done that work at a much smaller scale, on an agent platform at a bank and in two products of my own, and I would like to do it where the scale makes every tradeoff matter.
+
+At KeyBank I work full stack on an internal AI agent chat platform. I own the complete React application and a TypeScript/Express backend that retrieves users' chat sessions and collects their feedback on agent responses. Employees use the agents to find related client information when they solve cases, and external developers use them to get documentation on KeyBank's internal APIs. Before that I helped take a business account opening platform from an 18-banker first version to 1,500+ bankers nationwide, cutting the time to open an account from 60+ minutes to about 10.
+
+Outside KeyBank I founded Kualia, Inc. and shipped AI features in two consumer finance products. In Finnear (finnear.app), every transaction gets a category from a pipeline that applies the user's own rules first, then rules learned from their corrections, then an OpenAI model, with Plaid's category as the fallback. The model only decides what the rules did not, and the person's correction always wins. In Kualia, the paid budgeting app I built and ran before it, I built an in-app assistant on the AI SDK with OpenRouter. It shared one tool registry with a 35-tool MCP server, and I recorded model usage and cost for every step in PostHog so I could see what each conversation cost.
+
+Your stack is TypeScript end to end, which is how I work: React in the browser, Node on the server, and PostgreSQL data models I designed for Kualia. To be direct about the gaps, I have not shipped image generation, I have not run evaluations at the scale a tool like Braintrust is for, and a JSX-based prompting framework would be new to me, as would Next.js, Prisma, Kafka, and ClickHouse. I would expect to learn those quickly on the job.
+
+I am based in Tampa and would relocate to San Francisco to work in the office with the team. Thank you for reading, and I would be glad to talk.
+
+Best,
+Igor Amidzic
