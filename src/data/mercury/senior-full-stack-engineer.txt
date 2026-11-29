@@ -1,0 +1,14 @@
+Dear Mercury team,
+
+I am applying for the Senior Full-Stack Engineer role. Most of my career has been spent on the kind of software your posting says you want to rescue people from. At KeyBank I joined a greenfield platform for business account opening and helped take it from an 18-banker first version to 1,500+ bankers nationwide, cutting the time to open a business account from 60+ minutes to about 10. I know how much friction sits inside legacy banking tools, and how much better the work feels on both sides of the desk when it is removed.
+
+The posting asks for product ownership and close work with designers. On the account opening platform I built the navigation, progress tracking, product selection, cart review, and the applicant and business forms. I reviewed mockups and interaction patterns with design, defined API contracts with backend engineers, and pushed back on requirements that did not make sense. Today I work full stack on KeyBank's internal AI agent chat platform, where I own the React application and a TypeScript/Express backend.
+
+Outside of KeyBank I founded Kualia, Inc. and shipped two finance products on my own. Kualia was a paid envelope budgeting app on web and iOS, with Plaid connections in the US and Canada and reconciliation for manual, automatic, split, and transfer transactions. Finnear (finnear.app), which I am building now in React, TypeScript, and Convex, links bank, card, loan, and investment accounts and lets AI assistants read and update a user's finances through an MCP server. I own the product decisions, the design, and the code for both, and Claude Code is part of how I build every day.
+
+To be plain about your stack: React and TypeScript are what I work in daily. I have not used Haskell or Redux in production. I have moved between Angular, React, Flutter, .NET, and several backends, and learning Haskell on a team that uses it in production is part of what draws me to this role.
+
+Thank you for reading. I would be glad to talk about what your product teams are building next.
+
+Best,
+Igor Amidzic
