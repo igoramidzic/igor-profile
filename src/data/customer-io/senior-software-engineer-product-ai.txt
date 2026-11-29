@@ -1,0 +1,14 @@
+Hi Paul,
+
+I am applying for the Senior Software Engineer, Product/AI role. Your posting asks for engineers who own problems end to end and have product taste. That is how I have worked for years, as a full-stack engineer at KeyBank and as a founder who took two products of his own from zero to shipped.
+
+At KeyBank I work full stack on an internal AI agent chat platform. I own the complete React application and a TypeScript/Express backend for chat sessions and feedback on agent responses. Before that I joined a greenfield business account opening platform at the start and built its core flows. It grew from an 18-banker first version to 1,500+ bankers nationwide and cut the time to open a business account from 60+ minutes to about 10. I recorded the sprint demos for stakeholders along the way, so sharing progress in short videos is already a habit.
+
+Outside KeyBank I founded Kualia, Inc. Kualia was a paid envelope budgeting app on web and iOS that I designed, built, and ran, using user feedback, analytics, and A/B testing to improve activation, engagement, and retention. Those are the outcomes your customers come to Customer.io for, and I worked on them from the customer's side, down to the bill reminders and push notifications the app sent. Finnear (finnear.app), which I am building now in React, TypeScript, and Convex, has a remote MCP server with 50+ tools so that Claude, ChatGPT, and other assistants can read and update a user's finances. Kualia had one too. Your site says Customer.io is built for agents, not just humans, and I have built that side of a product twice.
+
+The posting also asks for engineers who use AI agents to make multi-file changes. Claude Code is my primary development workflow: I scope the change, write the prompt, and check the result against lint, type checks, and tests in CI before it ships. To be direct about the stack, my daily language is TypeScript and I have not shipped Go or Ember in production. My statically typed backend work is in C# and .NET, and I spent years in Angular, which like Ember is a full, convention-driven framework. I expect to pick both up quickly.
+
+Thank you for reading. I would be glad to talk about the role and what your team is building.
+
+Best,
+Igor Amidzic
