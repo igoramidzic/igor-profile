@@ -8,5 +8,7 @@ At KeyBank I helped build a business account opening platform from the start. It
 
 One thing I would rather say up front: my backend work has been in TypeScript, Node.js, and .NET, not Python and Django. My depth is on the frontend and in data modeling, and I expect to pick up Django quickly. I use AI coding tools every day and have built agent tooling for two products, so building on Ember is the part of this role I am most curious about.
 
+I am based in Tampa, Florida, and I would relocate to San Francisco or New York for this role.
+
 Best,
 Igor Amidzic
