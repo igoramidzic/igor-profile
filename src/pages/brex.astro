@@ -1,0 +1,2489 @@
+---
+// A standalone page for the Brex hiring team. Like linear.astro, campfire.astro,
+// and owner.astro, it skips the Base layout and borrows the company's own
+// landing-page language: Brex's white page with pale gray bands and a
+// near-black footer, the thin announcement bar over a white sticky header, the
+// tight 600-weight headlines, the single orange for buttons, links, and big
+// numbers, the row of five product cards, the three "solutions" columns, the
+// alternating feature rows with a gray product panel, the three orange stats,
+// the serif customer quote, and the dark call to action.
+// Brex sets its site in Inter (open source), so this page uses Inter too. The
+// customer quote on their site is set in Flecha, which is licensed, so the
+// quote here uses Source Serif 4 in its place.
+// The hero art and every product mock-up are drawn in CSS with my own content.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import letterRaw from '../data/brex/senior-software-engineer-frontend.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Brex';
+const description =
+  'Igor Amidzic is applying to Brex as a Senior Software Engineer, Frontend. He has 7+ years of React, TypeScript, and Angular across business banking at KeyBank and two finance products of his own, Finnear and Kualia.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=Brex%20%2B%20Igor`;
+const resume = '/brex/igor-amidzic-senior-software-engineer-frontend.pdf';
+const postings = [
+  {
+    city: 'San Francisco',
+    href: 'https://www.brex.com/careers/8815462002?department=Engineering',
+  },
+  {
+    city: 'New York',
+    href: 'https://www.brex.com/careers/8815463002?department=Engineering',
+  },
+];
+const github = socials.find((s) => s.name === 'GitHub')?.url ?? 'https://github.com/igoramidzic';
+const linkedin =
+  socials.find((s) => s.name === 'LinkedIn')?.url ?? 'https://www.linkedin.com/in/igor-amidzic';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const arrow =
+  '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const down =
+  '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"/><path d="M10 6v7M7 10.5l3 3 3-3"/></svg>';
+const check =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6"/></svg>';
+
+const isOut = (href: string) => href.startsWith('http');
+
+// Where Brex lists the companies that use it.
+const places = ['KeyBank', 'Kualia, Inc.', 'Finnear', 'Foundations IT', 'Vanguard'];
+
+// Where Brex shows its five products.
+const strengths = [
+  {
+    art: 'code',
+    title: 'React and TypeScript',
+    body: 'What I work in every day, at KeyBank and on Finnear.',
+  },
+  {
+    art: 'accounts',
+    title: 'Banking and fintech',
+    body: 'Business account opening, Plaid, and transaction reconciliation.',
+  },
+  {
+    art: 'phone',
+    title: 'Mobile',
+    body: 'An iOS app in Flutter and SwiftUI with widgets and push.',
+  },
+  {
+    art: 'ab',
+    title: 'Experiments',
+    body: 'A/B tests and analytics on a paid product I ran.',
+  },
+  {
+    art: 'checks',
+    title: 'Testing',
+    body: 'Vitest, Jasmine/Karma, and CI in GitHub Actions.',
+  },
+];
+
+// Where Brex shows its three customer sizes.
+const jobs = [
+  {
+    art: 'key',
+    name: 'KeyBank',
+    role: 'Senior Frontend Software Engineer, 2022 to now',
+    body: 'Business account opening for 1,500+ bankers, and now the React application for an internal AI agent platform.',
+    href: '/keybank',
+  },
+  {
+    art: 'kualia',
+    name: 'Kualia, Inc.',
+    role: 'Founder, 2023 to now',
+    body: 'Two finance products built end to end: Finnear, which I am building now, and Kualia, a paid budgeting app that ran on web and iOS.',
+    href: '/finnear',
+  },
+  {
+    art: 'found',
+    name: 'Foundations IT',
+    role: 'Software Developer and Team Lead, 2018 to 2022',
+    body: 'A website builder, shopping cart, and onboarding flow for an e-commerce platform in Angular and .NET, leading 5+ developers.',
+    href: '/foundations-it',
+  },
+];
+
+// Where Brex walks through its feature set, one row at a time.
+const features = [
+  {
+    art: 'tracker',
+    title: 'Open a business account in about 10 minutes.',
+    body: 'At KeyBank I built the main surfaces of a greenfield account opening platform: navigation, progress tracking, product selection, cart review, and the applicant and business forms. It helped cut opening a business account from 60+ minutes to about 10.',
+    cta: 'More on KeyBank',
+    href: '/keybank',
+  },
+  {
+    art: 'chat',
+    title: 'An AI agent platform people use at work.',
+    body: "I own the complete React application for KeyBank's internal AI agent chat platform, plus a TypeScript/Express backend for chat sessions and feedback on agent responses. Its agents help employees find client information for cases and give developers documentation for KeyBank's internal APIs.",
+    cta: 'Read the resume',
+    href: resume,
+  },
+  {
+    art: 'finnear',
+    title: 'Every account in one place.',
+    body: 'Finnear is the personal finance app I am building in React 19, TypeScript, and Convex. It links checking, credit, loan, and investment accounts through Plaid, with customizable dashboards and pay, savings, loan payoff, and retirement planning.',
+    cta: 'Visit finnear.app',
+    href: 'https://finnear.app',
+  },
+  {
+    art: 'categorize',
+    title: 'Clean data before anyone has to fix it.',
+    body: "Finnear categorizes each transaction with the user's own rules, then rules learned from their corrections, then an OpenAI model, with Plaid's category as the fallback. It resolves raw bank descriptions to real merchants, and an MCP server with 50+ tools lets AI assistants read and update the same data.",
+    cta: 'More on Finnear',
+    href: '/finnear',
+  },
+  {
+    art: 'kualia',
+    title: 'A paid budgeting app on web and iOS.',
+    body: 'I built and ran Kualia, an envelope budgeting app on Angular web and Flutter/SwiftUI iOS with real-time sync and Plaid bank connections. I owned its product design, analytics, and A/B tests, and open-sourced it under MIT when I sunset the hosted product.',
+    cta: 'View the source',
+    href: 'https://github.com/igoramidzic/kualia-oss',
+  },
+];
+
+// Where Brex shows three numbers.
+const stats = [
+  {
+    label: 'Faster account opening',
+    value: '60+ to 10 min',
+    body: 'Time to open a business account at KeyBank, before and after the platform I helped build.',
+  },
+  {
+    label: 'Nationwide rollout',
+    value: '1,500+ bankers',
+    body: 'From an 18-banker first version, to a 160-banker pilot, to bankers across the country.',
+  },
+  {
+    label: 'Production experience',
+    value: '7+ years',
+    body: 'Web and mobile software across banking, personal finance, and e-commerce.',
+  },
+];
+
+const reasons = [
+  {
+    title: 'Business finance is familiar ground.',
+    body: 'I spent years on business account opening at KeyBank and built two finance products of my own.',
+  },
+  {
+    title: 'Brex takes manual work away.',
+    body: 'Your posting describes automation that removes expense and accounting tasks. Turning a 60-minute process into a 10-minute one is the work I have liked most.',
+  },
+  {
+    title: 'The role owns problems end to end.',
+    body: 'User experience, data models, operability, and metrics. As a founder I have had to own all four.',
+  },
+];
+
+const stack = [
+  {
+    title: 'Every day',
+    note: 'What I am working in this week.',
+    rows: [
+      { k: 'React', v: 'KeyBank and Finnear' },
+      { k: 'TypeScript, ES6+', v: 'Frontend and backend' },
+      { k: 'Vite, Tailwind CSS', v: 'Finnear' },
+      { k: 'TanStack Router', v: 'Finnear' },
+      { k: 'Node.js, Express', v: 'KeyBank' },
+      { k: 'Vitest, CI', v: 'GitHub Actions' },
+    ],
+  },
+  {
+    title: 'Shipped in production',
+    note: 'Used for real work, not daily now.',
+    rows: [
+      { k: 'Angular', v: 'KeyBank, Kualia, Foundations IT' },
+      { k: 'Flutter, SwiftUI', v: 'Kualia on iOS' },
+      { k: 'Jasmine, Karma', v: 'KeyBank' },
+      { k: 'PostgreSQL, Supabase', v: 'Kualia' },
+      { k: 'Plaid', v: 'Kualia and Finnear' },
+      { k: '.NET, C#', v: 'Foundations IT' },
+    ],
+  },
+  {
+    title: 'New to me',
+    note: 'From your posting, stated plainly.',
+    rows: [
+      { k: 'Webpack', v: 'My current builds run on Vite' },
+      { k: 'React Native', v: 'My mobile work is Flutter and SwiftUI' },
+      { k: "Brex's codebase", v: 'I would learn it the way I learned the others' },
+    ],
+  },
+];
+
+const footer = [
+  {
+    head: 'Work',
+    links: [
+      { name: 'Finnear', href: '/finnear' },
+      { name: 'Kualia', href: '/kualia' },
+      { name: 'KeyBank', href: '/keybank' },
+      { name: 'Foundations IT', href: '/foundations-it' },
+    ],
+  },
+  {
+    head: 'Application',
+    links: [
+      { name: 'Resume, PDF', href: resume },
+      { name: 'Cover letter', href: '#letter' },
+      ...postings.map((p) => ({ name: `Posting, ${p.city}`, href: p.href })),
+    ],
+  },
+  {
+    head: 'Elsewhere',
+    links: [
+      { name: 'GitHub', href: github },
+      { name: 'LinkedIn', href: linkedin },
+      { name: 'amidzic.me', href: '/' },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#000710" />
+    <link rel="alternate" type="text/markdown" href="/brex.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/brex/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+
+    <p class="banner">
+      <a href="#role">
+        Applying for Senior Software Engineer, Frontend, in San Francisco or New York. See the role
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </p>
+
+    <header class="bar">
+      <nav class="bar-in" aria-label="Sections">
+        <a class="wordmark" href="/brex" aria-label="Igor Amidzic, back to top">Igor Amidzic</a>
+        <div class="bar-links">
+          <a href="#work">Work</a>
+          <a href="#why">Why Brex</a>
+          <a href="#stack">Stack</a>
+          <a href="#role">Role</a>
+        </div>
+        <div class="bar-end">
+          <a class="bar-text" href="#letter">Cover letter</a>
+          <a class="bar-text" href={resume} target="_blank" rel="noopener">Resume</a>
+          <a class="btn" href={mailto}>Email Igor</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-copy">
+            <h1>A frontend engineer raised on finance.</h1>
+            <p class="lede">
+              I'm Igor Amidzic. 7+ years of React, TypeScript, and Angular across business banking
+              and personal finance. I am applying for Senior Software Engineer, Frontend at Brex.
+            </p>
+            <div class="field" data-llm-skip>
+              <span class="field-text">{email}</span>
+              <a class="btn" href={mailto}>Email Igor</a>
+            </div>
+            <a class="play" href={resume} target="_blank" rel="noopener">
+              <span aria-hidden="true" set:html={down} />
+              Get the resume
+            </a>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="plinth"></div>
+            <div class="pcard">
+              <span class="pcard-mark">Igor Amidzic</span>
+              <span class="pcard-chip"></span>
+              <span class="pcard-line">Senior Frontend Engineer</span>
+              <span class="pcard-dots"><i></i><i></i></span>
+            </div>
+            <div class="phone">
+              <div class="phone-screen">
+                <p class="phone-time">9:41</p>
+                <p class="phone-title">Experience</p>
+                <ul class="phone-list">
+                  <li>
+                    <span class="tile tile-a">K</span>
+                    <span class="phone-row">
+                      <b>KeyBank</b>
+                      <small>Senior frontend</small>
+                    </span>
+                    <span class="phone-when">2022 -</span>
+                  </li>
+                  <li>
+                    <span class="tile tile-b">F</span>
+                    <span class="phone-row">
+                      <b>Finnear</b>
+                      <small>Founder, building now</small>
+                    </span>
+                    <span class="phone-when">2026 -</span>
+                  </li>
+                  <li>
+                    <span class="tile tile-c">K</span>
+                    <span class="phone-row">
+                      <b>Kualia</b>
+                      <small>Founder, web and iOS</small>
+                    </span>
+                    <span class="phone-when">2023 -</span>
+                  </li>
+                  <li>
+                    <span class="tile tile-d">F</span>
+                    <span class="phone-row">
+                      <b>Foundations IT</b>
+                      <small>Team lead</small>
+                    </span>
+                    <span class="phone-when">2018 -</span>
+                  </li>
+                </ul>
+                <div class="phone-tags">
+                  <span class="tag tag-ok">React</span>
+                  <span class="tag tag-ok">TypeScript</span>
+                  <span class="tag">Angular</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Where I have worked -->
+      <section class="band trust">
+        <div class="wrap">
+          <h2 class="h2">7+ years across banking, fintech, and e-commerce.</h2>
+          <ul class="names">
+            {places.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Strengths, as the five product cards -->
+      <section class="block" id="work">
+        <div class="wrap">
+          <header class="head">
+            <h2 class="h2">React is where it starts.</h2>
+            <p class="sub">
+              What I would bring to a frontend team that owns its problems from the interface down
+              to the data.
+            </p>
+          </header>
+          <ul class="cards">
+            {
+              strengths.map((s, i) => (
+                <li class="card reveal" style={`--d:${i * 0.05}s`}>
+                  <h3 class="h4">{s.title}</h3>
+                  <p class="body">{s.body}</p>
+                  <div class={`mini mini-${s.art}`} aria-hidden="true">
+                    {s.art === 'code' && (
+                      <div class="ui code">
+                        <span>
+                          <i class="c-tag">&lt;Dashboard</i>
+                        </span>
+                        <span class="in">
+                          <i class="c-attr">cards</i>=<i class="c-val">&#123;cards&#125;</i>
+                        </span>
+                        <span>
+                          <i class="c-tag">/&gt;</i>
+                        </span>
+                      </div>
+                    )}
+                    {s.art === 'accounts' && (
+                      <div class="ui">
+                        {['Checking', 'Credit card', 'Loan'].map((a) => (
+                          <span class="line-row">
+                            <i class="dot" />
+                            {a}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {s.art === 'phone' && (
+                      <div class="ui widget">
+                        <span class="widget-a" />
+                        <span class="widget-b" />
+                        <span class="widget-c" />
+                      </div>
+                    )}
+                    {s.art === 'ab' && (
+                      <div class="ui bars">
+                        <span class="bar-a">A</span>
+                        <span class="bar-b">B</span>
+                      </div>
+                    )}
+                    {s.art === 'checks' && (
+                      <div class="ui">
+                        {['Lint', 'Typecheck', 'Tests'].map((c) => (
+                          <span class="line-row">
+                            <i class="tick" set:html={check} />
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Where I have built, as the three solutions columns -->
+      <section class="band block">
+        <div class="wrap">
+          <header class="head">
+            <h2 class="h2">Three places I have built.</h2>
+          </header>
+          <ul class="cols">
+            {
+              jobs.map((j, i) => (
+                <li class="col reveal" style={`--d:${i * 0.06}s`}>
+                  <div class={`shot shot-${j.art}`} aria-hidden="true">
+                    <span class="shot-name">{j.name}</span>
+                  </div>
+                  <h3 class="h4">{j.name}</h3>
+                  <p class="role-line">{j.role}</p>
+                  <p class="body">{j.body}</p>
+                  <a class="more" href={j.href}>
+                    Learn more <span aria-hidden="true" set:html={arrow} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- The work, as alternating feature rows -->
+      <section class="block">
+        <div class="wrap">
+          <header class="head">
+            <h2 class="h2">Work I would bring with me.</h2>
+            <p class="sub">Five pieces of work, closest to what your posting asks for.</p>
+          </header>
+          <div class="rows">
+            {
+              features.map((f) => (
+                <article class="feat reveal">
+                  <div class="panel" aria-hidden="true">
+                    {f.art === 'tracker' && (
+                      <div class="ui ui-wide">
+                        <p class="ui-title">Business account</p>
+                        <div class="meter">
+                          <span style="width:62%" />
+                        </div>
+                        <ul class="steps">
+                          <li class="done">
+                            <i set:html={check} />
+                            Product selection
+                          </li>
+                          <li class="done">
+                            <i set:html={check} />
+                            Business details
+                          </li>
+                          <li class="now">
+                            <i />
+                            Applicant details
+                          </li>
+                          <li>
+                            <i />
+                            Cart review
+                          </li>
+                        </ul>
+                      </div>
+                    )}
+                    {f.art === 'chat' && (
+                      <div class="ui ui-wide chat">
+                        <p class="bubble bubble-me">Find the client information for this case.</p>
+                        <div class="bubble bubble-agent">
+                          <span class="skel" style="width:92%" />
+                          <span class="skel" style="width:76%" />
+                          <span class="skel" style="width:54%" />
+                        </div>
+                        <div class="tags">
+                          <span class="tag tag-ok">Helpful</span>
+                          <span class="tag">Not helpful</span>
+                        </div>
+                      </div>
+                    )}
+                    {f.art === 'finnear' && (
+                      <div class="stack-ui">
+                        <div class="ui ui-wide">
+                          <p class="ui-title">Accounts</p>
+                          {['Checking', 'Credit card', 'Loan', 'Investments'].map((a) => (
+                            <span class="line-row line-row-wide">
+                              <i class="dot" />
+                              {a}
+                              <em class="tag tag-ok">Linked</em>
+                            </span>
+                          ))}
+                        </div>
+                        <div class="ui chart">
+                          <svg viewBox="0 0 120 48" preserveAspectRatio="none">
+                            <path
+                              d="M0 40 C18 38 22 30 38 31 S60 22 74 20 S98 10 120 6 V48 H0Z"
+                              fill="rgba(255,61,0,.14)"
+                            />
+                            <path
+                              d="M0 40 C18 38 22 30 38 31 S60 22 74 20 S98 10 120 6"
+                              fill="none"
+                              stroke="#ff3d00"
+                              stroke-width="1.6"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    )}
+                    {f.art === 'categorize' && (
+                      <div class="ui ui-wide">
+                        <p class="raw">SQ *TAKE 5 #0423</p>
+                        <p class="resolved">
+                          <span class="tile tile-b">T</span>
+                          Take 5
+                          <em class="tag tag-violet">Merchant</em>
+                        </p>
+                        <ol class="pipe">
+                          <li class="hit">Your rules</li>
+                          <li>Learned rules</li>
+                          <li>Model</li>
+                          <li>Plaid</li>
+                        </ol>
+                      </div>
+                    )}
+                    {f.art === 'kualia' && (
+                      <div class="ui ui-wide">
+                        <p class="ui-title">Kualia</p>
+                        {['Envelopes', 'Targets', 'Recurring bills', 'Split transactions'].map(
+                          (a) => (
+                            <span class="line-row line-row-wide">
+                              <i class="dot dot-ink" />
+                              {a}
+                            </span>
+                          ),
+                        )}
+                        <div class="tags">
+                          <span class="tag tag-ok">Web</span>
+                          <span class="tag tag-ok">iOS</span>
+                          <span class="tag tag-violet">Real-time sync</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div class="feat-copy">
+                    <h3 class="h3">{f.title}</h3>
+                    <p class="body">{f.body}</p>
+                    <a
+                      class="more"
+                      href={f.href}
+                      target={isOut(f.href) || f.href.endsWith('.pdf') ? '_blank' : undefined}
+                      rel={isOut(f.href) ? 'noopener noreferrer' : undefined}
+                    >
+                      {f.cta} <span aria-hidden="true" set:html={arrow} />
+                    </a>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Numbers -->
+      <section class="block block-tight">
+        <div class="wrap">
+          <header class="head">
+            <h2 class="h2">The numbers behind the work.</h2>
+          </header>
+          <ul class="stats">
+            {
+              stats.map((s, i) => (
+                <li class="reveal" style={`--d:${i * 0.06}s`}>
+                  <h3 class="h4">{s.label}</h3>
+                  <p class="stat">{s.value}</p>
+                  <p class="body">{s.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="fine">
+            The KeyBank figures come from the business account opening platform and its rollout.
+          </p>
+        </div>
+      </section>
+
+      <!-- Why Brex, as the customer quote -->
+      <section class="band block" id="why">
+        <div class="wrap">
+          <p class="tab" data-llm-skip><span>Why Brex</span></p>
+          <div class="quote-grid">
+            <div class="why reveal" data-llm-heading="Why Brex">
+              <ol>
+                {
+                  reasons.map((r, i) => (
+                    <li>
+                      <span class="why-n" aria-hidden="true">
+                        {`0${i + 1}`}
+                      </span>
+                      <div>
+                        <h3>{r.title}</h3>
+                        <p>{r.body}</p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+            <blockquote class="quote reveal" style="--d:.08s">
+              <p class="quote-mark" data-llm-skip>Igor Amidzic</p>
+              <p class="quote-text">
+                &ldquo;Most of my career has gone into financial software for people who would
+                rather be doing something else.&rdquo;
+              </p>
+              <footer>&mdash; Igor Amidzic, Senior Frontend Software Engineer, KeyBank</footer>
+              <a class="more" href="#letter" data-llm-skip>
+                Read the cover letter <span aria-hidden="true" set:html={arrow} />
+              </a>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section class="block" id="stack">
+        <div class="wrap">
+          <header class="head">
+            <h2 class="h2">The stack, honestly.</h2>
+            <p class="sub">
+              What I use every day, what I have shipped, and what would be new to me at Brex.
+            </p>
+          </header>
+          <div class="stack">
+            {
+              stack.map((c, i) => (
+                <article class="card stack-card reveal" style={`--d:${i * 0.06}s`}>
+                  <h3 class="h4">{c.title}</h3>
+                  <p class="body" data-llm-skip>
+                    {c.note}
+                  </p>
+                  <dl>
+                    {c.rows.map((r) => (
+                      <div data-llm-text={`${r.k}: ${r.v}. `}>
+                        <dt>{r.k}</dt>
+                        <dd>{r.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Role and letter -->
+      <section class="band block" id="role">
+        <div class="wrap">
+          <header class="head">
+            <h2 class="h2">The role.</h2>
+            <p class="sub">
+              Senior Software Engineer, Frontend. Applied November 29, 2026. The role is hybrid, and
+              I would relocate from Tampa for either office.
+            </p>
+          </header>
+          <ul class="cols">
+            {
+              postings.map((p, i) => (
+                <li class="col tile-card reveal" style={`--d:${i * 0.06}s`}>
+                  <div class={`shot shot-city shot-city-${i}`} aria-hidden="true">
+                    <span class="shot-name">{p.city}</span>
+                  </div>
+                  <h3 class="h4">{p.city}</h3>
+                  <p class="body">Senior Software Engineer, Frontend, based in the {p.city} office.</p>
+                  <a class="more" href={p.href} target="_blank" rel="noopener noreferrer">
+                    View the posting <span aria-hidden="true" set:html={arrow} />
+                  </a>
+                </li>
+              ))
+            }
+            <li class="col tile-card reveal" style="--d:.12s">
+              <div class="shot shot-resume" aria-hidden="true">
+                <div class="sheet">
+                  <b></b>
+                  <i style="width:70%"></i>
+                  <i style="width:92%"></i>
+                  <i style="width:84%"></i>
+                  <i style="width:60%"></i>
+                  <i style="width:88%"></i>
+                </div>
+              </div>
+              <h3 class="h4">Resume</h3>
+              <p class="body">One page, written for this role.</p>
+              <a class="more" href={resume} target="_blank" rel="noopener">
+                Resume, PDF <span aria-hidden="true" set:html={arrow} />
+              </a>
+            </li>
+          </ul>
+
+          <article class="letter reveal" id="letter" data-llm-heading="Cover letter">
+            <p class="letter-kicker" data-llm-skip>Cover letter</p>
+            {letter.map((p) => (
+              <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      <!-- Call to action -->
+      <section class="cta">
+        <div class="wrap">
+          <h2>Let's talk about what your team builds next.</h2>
+          <p>I would be glad to walk through any of this work, or the code behind it.</p>
+          <a class="btn btn-lg" href={mailto}>Email Igor</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-grid" data-llm-skip>
+          <p class="wordmark wordmark-light" data-llm-skip>Igor Amidzic</p>
+          {
+            footer.map((col) => (
+              <nav aria-label={col.head}>
+                <h2>{col.head}</h2>
+                <ul>
+                  {col.links.map((l) => (
+                    <li>
+                      <a
+                        href={l.href}
+                        target={isOut(l.href) || l.href.endsWith('.pdf') ? '_blank' : undefined}
+                        rel={isOut(l.href) ? 'noopener noreferrer' : undefined}
+                      >
+                        {l.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))
+          }
+        </div>
+        <div class="foot-fine">
+          <p>
+            A personal page by Igor Amidzic, made for the Brex hiring team. It is not affiliated
+            with or endorsed by Brex. The interface sketches on this page are drawn in CSS and show
+            my own work, not Brex products.
+          </p>
+          <p>
+            &copy; 2026 Igor Amidzic &middot; <a href={`mailto:${email}`}>{email}</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Reveal on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        /* Values read from brex.com's computed styles. */
+        --ink: #15191e;
+        --muted: #60646c;
+        --soft: #6f737b;
+        --orange: #ff3d00;
+        --orange-deep: #e03600;
+        --paper: #ffffff;
+        --band: #f3f3f7;
+        --card: #f7f7fa;
+        --night: #000710;
+        --snow: #fcfcfd;
+        --line: rgba(66, 87, 138, 0.15);
+        --foot-link: #8b8d98;
+        --foot-fine: #b9bbc6;
+        --ok-bg: #e6f6ea;
+        --ok-ink: #1d6b36;
+        --violet-bg: #ece9fb;
+        --violet-ink: #4a3bb0;
+        --r: 12px;
+        --r-btn: 10px;
+        --pad: 72px;
+        --sans: 'Inter Variable', Inter, -apple-system, Helvetica, Arial, sans-serif;
+        --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 24px;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd,
+      blockquote {
+        margin: 0;
+        padding: 0;
+      }
+
+      ul,
+      ol {
+        list-style: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        z-index: 100;
+        padding: 8px 12px;
+        border-radius: var(--r-btn);
+        background: var(--ink);
+        color: var(--snow);
+      }
+
+      .skip:focus {
+        left: 8px;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 1296px;
+        margin: 0 auto;
+        padding: 0 var(--pad);
+      }
+
+      /* Announcement bar */
+      .banner {
+        padding: 16px 24px;
+        background: var(--night);
+        color: var(--snow);
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: -0.24px;
+        text-align: center;
+      }
+
+      .banner a:hover {
+        text-decoration: underline;
+      }
+
+      /* Header */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: saturate(160%) blur(12px);
+        -webkit-backdrop-filter: saturate(160%) blur(12px);
+      }
+
+      .bar-in {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        height: 60px;
+        max-width: 1296px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .wordmark {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        white-space: nowrap;
+      }
+
+      .wordmark-light {
+        color: var(--snow);
+      }
+
+      .bar-links,
+      .bar-end {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .bar-end {
+        margin-left: auto;
+      }
+
+      .bar-links a,
+      .bar-text {
+        padding: 4px 8px;
+        border-radius: var(--r-btn);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: -0.14px;
+        white-space: nowrap;
+        transition: background-color 0.15s ease;
+      }
+
+      .bar-links a:hover,
+      .bar-text:hover {
+        background: var(--band);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        padding: 0 16px;
+        border: 1px solid var(--orange);
+        border-radius: var(--r-btn);
+        background: var(--orange);
+        color: var(--snow);
+        font-size: 14px;
+        line-height: 22px;
+        white-space: nowrap;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .btn:hover {
+        background: var(--orange-deep);
+        border-color: var(--orange-deep);
+      }
+
+      .bar .btn {
+        min-width: 132px;
+      }
+
+      .btn-lg {
+        height: 48px;
+        min-width: 160px;
+        padding: 0 20px;
+      }
+
+      .more {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--orange);
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .more span {
+        display: inline-flex;
+        transition: transform 0.18s ease;
+      }
+
+      .more:hover span {
+        transform: translateX(3px);
+      }
+
+      /* Type */
+      .h2 {
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 48px;
+        letter-spacing: -0.96px;
+        text-wrap: balance;
+      }
+
+      .h3 {
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 36px;
+        letter-spacing: -0.72px;
+        text-wrap: balance;
+      }
+
+      .h4 {
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 29px;
+        letter-spacing: -0.48px;
+      }
+
+      .sub {
+        max-width: 640px;
+        margin: 24px auto 0;
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 24px;
+        letter-spacing: -0.4px;
+        text-wrap: pretty;
+      }
+
+      .body {
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: -0.32px;
+        text-wrap: pretty;
+      }
+
+      /* Sections */
+      .block {
+        padding: 96px 0;
+      }
+
+      .block-tight {
+        padding-top: 32px;
+      }
+
+      .band {
+        background: var(--band);
+      }
+
+      .head {
+        max-width: 760px;
+        margin: 0 auto 56px;
+        text-align: center;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(60% 55% at 8% 100%, rgba(255, 126, 80, 0.2), transparent 70%),
+          radial-gradient(50% 60% at 100% 40%, rgba(243, 243, 247, 0.9), transparent 75%),
+          var(--paper);
+      }
+
+      .hero-in {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+        gap: 48px;
+        min-height: 700px;
+        padding-top: 64px;
+        padding-bottom: 64px;
+      }
+
+      .hero h1 {
+        max-width: 640px;
+        font-size: 72px;
+        font-weight: 600;
+        line-height: 72px;
+        letter-spacing: -1.44px;
+        text-wrap: balance;
+      }
+
+      .lede {
+        max-width: 470px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 24px;
+        letter-spacing: -0.4px;
+        text-wrap: pretty;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        max-width: 384px;
+        height: 58px;
+        margin-top: 40px;
+        padding: 0 10px 0 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        background: var(--paper);
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+      }
+
+      .field-text {
+        overflow: hidden;
+        color: var(--soft);
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: -0.35px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .play {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 32px;
+        color: var(--orange);
+      }
+
+      .play span {
+        display: inline-flex;
+      }
+
+      .play:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Hero art: a card and a phone on a white plinth, drawn in CSS. */
+      .hero-art {
+        position: relative;
+        height: 560px;
+        perspective: 1400px;
+      }
+
+      .plinth {
+        position: absolute;
+        inset: 60px -160px -200px 20px;
+        border-radius: 56px;
+        background: linear-gradient(160deg, #ffffff 0%, #f4f4f7 55%, #e9e9ee 100%);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.9) inset,
+          0 40px 80px rgba(21, 25, 30, 0.1);
+        transform: rotateX(8deg) rotateZ(-2deg);
+      }
+
+      .pcard {
+        position: absolute;
+        top: 96px;
+        left: 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-content: space-between;
+        width: 312px;
+        height: 196px;
+        padding: 22px 24px;
+        border-radius: 16px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent 40%),
+          linear-gradient(160deg, #23272e, #0b0e12);
+        box-shadow:
+          0 30px 50px rgba(21, 25, 30, 0.28),
+          0 2px 0 rgba(255, 61, 0, 0.9);
+        color: var(--snow);
+        transform: rotateZ(-14deg) rotateX(18deg);
+        transform-origin: 30% 50%;
+      }
+
+      .pcard-mark {
+        grid-column: 1 / -1;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+      }
+
+      .pcard-chip {
+        width: 38px;
+        height: 28px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #d9dbe2, #9a9ead);
+      }
+
+      .pcard-line {
+        grid-column: 1;
+        align-self: end;
+        color: rgba(252, 252, 253, 0.72);
+        font-size: 12px;
+        letter-spacing: 0.02em;
+      }
+
+      .pcard-dots {
+        display: flex;
+        align-self: end;
+      }
+
+      .pcard-dots i {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(252, 252, 253, 0.55);
+      }
+
+      .pcard-dots i + i {
+        margin-left: -9px;
+        background: rgba(252, 252, 253, 0.28);
+      }
+
+      .phone {
+        position: absolute;
+        top: 150px;
+        right: -8px;
+        width: 276px;
+        height: 520px;
+        padding: 9px;
+        border-radius: 42px;
+        background: #0e1116;
+        box-shadow:
+          0 40px 70px rgba(21, 25, 30, 0.3),
+          0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+      }
+
+      .phone-screen {
+        height: 100%;
+        padding: 14px 16px;
+        border-radius: 34px;
+        background: var(--paper);
+      }
+
+      .phone-time {
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .phone-title {
+        margin-top: 18px;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+
+      .phone-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .phone-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      .tile {
+        display: inline-grid;
+        flex: none;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      .tile-a {
+        background: #15191e;
+      }
+
+      .tile-b {
+        background: var(--orange);
+      }
+
+      .tile-c {
+        background: #5b4bd6;
+      }
+
+      .tile-d {
+        background: #2f8f57;
+      }
+
+      .phone-row {
+        display: grid;
+        min-width: 0;
+        line-height: 15px;
+      }
+
+      .phone-row b {
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      .phone-row small {
+        overflow: hidden;
+        color: var(--soft);
+        font-size: 10.5px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .phone-when {
+        margin-left: auto;
+        color: var(--soft);
+        font-size: 10.5px;
+        white-space: nowrap;
+      }
+
+      .phone-tags,
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: 6px;
+        background: var(--band);
+        color: var(--muted);
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .tag-ok {
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+      }
+
+      .tag-violet {
+        background: var(--violet-bg);
+        color: var(--violet-ink);
+      }
+
+      /* Names strip */
+      .trust {
+        padding: 56px 0 64px;
+        text-align: center;
+      }
+
+      .names {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 20px 56px;
+        margin-top: 44px;
+      }
+
+      .names li {
+        color: var(--soft);
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        line-height: 1;
+      }
+
+      /* Five cards */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 32px 32px 0;
+        border-radius: var(--r);
+        background: var(--card);
+      }
+
+      .cards .card {
+        padding: 28px 24px 0;
+      }
+
+      .card .body {
+        margin-top: 8px;
+      }
+
+      .mini {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        height: 132px;
+        margin-top: auto;
+        padding-top: 24px;
+      }
+
+      .ui {
+        display: grid;
+        gap: 8px;
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px 12px 0 0;
+        background: var(--paper);
+        box-shadow:
+          0 0 0 1px var(--line),
+          0 8px 24px rgba(21, 25, 30, 0.06);
+        color: var(--ink);
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .code {
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .code .in {
+        padding-left: 12px;
+      }
+
+      .code i {
+        font-style: normal;
+      }
+
+      .c-tag {
+        color: var(--violet-ink);
+      }
+
+      .c-attr {
+        color: var(--orange);
+      }
+
+      .c-val {
+        color: var(--ok-ink);
+      }
+
+      .line-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .line-row-wide {
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+      }
+
+      .line-row-wide .tag {
+        margin-left: auto;
+      }
+
+      .dot {
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--orange);
+      }
+
+      .dot-ink {
+        background: var(--ink);
+      }
+
+      .tick {
+        display: inline-grid;
+        flex: none;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+      }
+
+      .widget {
+        grid-template-columns: 1fr 1fr;
+        height: 96px;
+      }
+
+      .widget span {
+        border-radius: 8px;
+        background: var(--band);
+      }
+
+      .widget-a {
+        grid-row: span 2;
+        background: linear-gradient(160deg, #23272e, #0b0e12) !important;
+      }
+
+      .widget-c {
+        background: rgba(255, 61, 0, 0.16) !important;
+      }
+
+      .bars {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        height: 96px;
+      }
+
+      .bars span {
+        display: grid;
+        place-items: end center;
+        padding-bottom: 6px;
+        border-radius: 8px 8px 0 0;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .bar-a {
+        height: 46%;
+        background: var(--band);
+        color: var(--muted);
+      }
+
+      .bar-b {
+        height: 88%;
+        background: var(--orange);
+        color: #fff;
+      }
+
+      /* Three columns */
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .col {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .col .h4 {
+        margin-top: 24px;
+      }
+
+      .role-line {
+        margin-top: 4px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.14px;
+      }
+
+      .col .body {
+        margin-top: 8px;
+      }
+
+      .col .more {
+        margin-top: 20px;
+      }
+
+      .shot {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 358 / 224;
+        overflow: hidden;
+        border-radius: var(--r);
+        background: var(--night);
+      }
+
+      .shot::before,
+      .shot::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(36px);
+      }
+
+      .shot::before {
+        inset: -30% 40% 30% -20%;
+        background: rgba(255, 61, 0, 0.55);
+      }
+
+      .shot::after {
+        inset: 40% -20% -40% 40%;
+        background: rgba(91, 75, 214, 0.5);
+      }
+
+      .shot-kualia {
+        background: linear-gradient(140deg, #ff5a1f, #ff9a4d);
+      }
+
+      .shot-kualia::before {
+        background: rgba(255, 220, 160, 0.7);
+      }
+
+      .shot-kualia::after {
+        background: rgba(200, 30, 0, 0.5);
+      }
+
+      .shot-found {
+        background: #d9dae3;
+      }
+
+      .shot-found::before {
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .shot-found::after {
+        background: rgba(120, 130, 160, 0.5);
+      }
+
+      .shot-name {
+        position: relative;
+        z-index: 1;
+        padding: 10px 16px;
+        border-radius: var(--r-btn);
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 10px 30px rgba(0, 7, 16, 0.2);
+        color: var(--ink);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+      }
+
+      .shot-city-1::before {
+        background: rgba(91, 75, 214, 0.6);
+      }
+
+      .shot-city-1::after {
+        background: rgba(255, 61, 0, 0.5);
+      }
+
+      .shot-resume {
+        background: #e4e5ec;
+      }
+
+      .shot-resume::before,
+      .shot-resume::after {
+        display: none;
+      }
+
+      .sheet {
+        display: grid;
+        align-content: start;
+        gap: 9px;
+        width: 46%;
+        height: 86%;
+        margin-top: 14%;
+        padding: 18px 16px;
+        border-radius: 6px 6px 0 0;
+        background: var(--paper);
+        box-shadow: 0 16px 40px rgba(21, 25, 30, 0.16);
+      }
+
+      .sheet b {
+        width: 52%;
+        height: 9px;
+        margin-bottom: 4px;
+        border-radius: 3px;
+        background: var(--ink);
+      }
+
+      .sheet i {
+        height: 5px;
+        border-radius: 3px;
+        background: #d5d7df;
+      }
+
+      /* Feature rows */
+      .rows {
+        display: grid;
+        gap: 96px;
+        max-width: 934px;
+        margin: 0 auto;
+      }
+
+      .feat {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 94px;
+      }
+
+      .feat:nth-child(even) .panel {
+        order: 2;
+      }
+
+      .panel {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 420 / 309;
+        padding: 36px;
+        border-radius: var(--r);
+        background: var(--band);
+      }
+
+      .feat-copy .body {
+        margin-top: 16px;
+      }
+
+      .feat-copy .more {
+        margin-top: 24px;
+      }
+
+      .ui-wide {
+        max-width: 280px;
+        padding: 18px;
+        border-radius: 12px;
+        gap: 0;
+        font-size: 13px;
+      }
+
+      .ui-title {
+        margin-bottom: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+      }
+
+      .meter {
+        height: 6px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: var(--band);
+      }
+
+      .meter span {
+        display: block;
+        height: 100%;
+        border-radius: 3px;
+        background: var(--orange);
+      }
+
+      .steps {
+        display: grid;
+        gap: 9px;
+        margin-top: 14px;
+      }
+
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--soft);
+        font-weight: 500;
+      }
+
+      .steps i {
+        display: inline-grid;
+        flex: none;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid #c9ccd6;
+        border-radius: 50%;
+      }
+
+      .steps .done {
+        color: var(--ink);
+      }
+
+      .steps .done i {
+        border-color: var(--ok-bg);
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+      }
+
+      .steps .now {
+        color: var(--ink);
+      }
+
+      .steps .now i {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(255, 61, 0, 0.16);
+      }
+
+      .chat {
+        gap: 10px;
+      }
+
+      .bubble {
+        max-width: 88%;
+        padding: 9px 12px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        line-height: 17px;
+      }
+
+      .bubble-me {
+        justify-self: end;
+        background: var(--ink);
+        color: var(--snow);
+      }
+
+      .bubble-agent {
+        display: grid;
+        gap: 6px;
+        width: 88%;
+        background: var(--band);
+      }
+
+      .skel {
+        height: 6px;
+        border-radius: 3px;
+        background: #cfd2dc;
+      }
+
+      .chat .tags {
+        margin-top: 2px;
+      }
+
+      .stack-ui {
+        display: grid;
+        gap: 10px;
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .stack-ui .ui-wide .line-row-wide:first-of-type {
+        border-top: 0;
+      }
+
+      .chart {
+        padding: 10px 12px 0;
+        border-radius: 12px;
+      }
+
+      .chart svg {
+        display: block;
+        width: 100%;
+        height: 44px;
+      }
+
+      .raw {
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--band);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .resolved {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .resolved .tag {
+        margin-left: auto;
+      }
+
+      .pipe {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .pipe li {
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--soft);
+        font-size: 11.5px;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .pipe .hit {
+        border-color: var(--orange);
+        color: var(--orange);
+      }
+
+      /* Stats */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 48px;
+      }
+
+      .stat {
+        margin: 8px 0 12px;
+        color: var(--orange);
+        font-size: 48px;
+        font-weight: 500;
+        line-height: 48px;
+        letter-spacing: -1.44px;
+        white-space: nowrap;
+      }
+
+      .stats .body {
+        max-width: 300px;
+      }
+
+      .fine {
+        margin-top: 48px;
+        color: var(--soft);
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: -0.24px;
+        text-align: center;
+      }
+
+      /* Why Brex, as the quote */
+      .tab {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 48px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tab span {
+        margin-bottom: -1px;
+        padding: 16px 24px;
+        border-bottom: 2px solid var(--ink);
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .quote-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 72px;
+      }
+
+      .why {
+        padding: 40px;
+        border-radius: var(--r);
+        background: var(--night);
+        color: var(--snow);
+      }
+
+      .why ol {
+        display: grid;
+        gap: 28px;
+      }
+
+      .why li {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 12px;
+      }
+
+      .why-n {
+        color: var(--orange);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 26px;
+      }
+
+      .why h3 {
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 26px;
+        letter-spacing: -0.4px;
+      }
+
+      .why p {
+        margin-top: 6px;
+        color: var(--foot-fine);
+        letter-spacing: -0.32px;
+      }
+
+      .quote-mark {
+        margin-bottom: 24px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .quote-text {
+        font-family: var(--serif);
+        font-size: 36px;
+        font-weight: 500;
+        line-height: 40px;
+        text-wrap: pretty;
+      }
+
+      .quote footer {
+        margin: 24px 0;
+        color: var(--muted);
+        letter-spacing: -0.32px;
+      }
+
+      /* Stack */
+      .stack {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .stack-card {
+        padding-bottom: 20px;
+      }
+
+      .stack-card dl {
+        margin-top: 20px;
+      }
+
+      .stack-card dl div {
+        display: grid;
+        gap: 2px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .stack-card dt {
+        font-weight: 600;
+        letter-spacing: -0.32px;
+      }
+
+      .stack-card dd {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: -0.14px;
+      }
+
+      /* Letter */
+      .letter {
+        max-width: 760px;
+        margin: 72px auto 0;
+        padding: 48px 56px;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        background: var(--paper);
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+      }
+
+      .letter p {
+        letter-spacing: -0.2px;
+        line-height: 26px;
+        text-wrap: pretty;
+      }
+
+      .letter p + p {
+        margin-top: 18px;
+      }
+
+      .letter .letter-kicker {
+        margin-bottom: 24px;
+        color: var(--orange);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.14px;
+      }
+
+      /* Call to action */
+      .cta {
+        padding: 160px 0 120px;
+        background: var(--night);
+        color: var(--snow);
+        text-align: center;
+      }
+
+      .cta h2 {
+        font-size: 48px;
+        font-weight: 500;
+        line-height: 48px;
+        letter-spacing: -1.44px;
+        text-wrap: balance;
+      }
+
+      .cta p {
+        max-width: 420px;
+        margin: 24px auto 32px;
+        font-size: 20px;
+        line-height: 24px;
+        letter-spacing: -0.4px;
+      }
+
+      /* Footer */
+      .foot {
+        padding: 96px 0 72px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: var(--night);
+        color: var(--snow);
+      }
+
+      .foot-grid {
+        display: grid;
+        grid-template-columns: 1.3fr repeat(3, 1fr);
+        gap: 32px;
+      }
+
+      .foot h2 {
+        margin-bottom: 12px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 21px;
+        letter-spacing: -0.28px;
+      }
+
+      .foot li {
+        line-height: 24px;
+      }
+
+      .foot li + li {
+        margin-top: 4px;
+      }
+
+      .foot li a {
+        color: var(--foot-link);
+        transition: color 0.15s ease;
+      }
+
+      .foot li a:hover {
+        color: var(--snow);
+      }
+
+      .foot-fine {
+        display: grid;
+        gap: 12px;
+        margin-top: 96px;
+        max-width: 760px;
+        color: var(--foot-fine);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 16px;
+        letter-spacing: -0.24px;
+      }
+
+      .foot-fine a {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      /* Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.6s ease var(--d, 0s),
+          transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+      }
+
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Narrower desktops and tablets */
+      @media (max-width: 1180px) {
+        :root {
+          --pad: 40px;
+        }
+
+        .cards {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .hero h1 {
+          font-size: 60px;
+          line-height: 62px;
+        }
+
+        .feat {
+          gap: 56px;
+        }
+
+        .quote-grid {
+          gap: 48px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .bar-links {
+          display: none;
+        }
+
+        .hero-in {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          padding-top: 56px;
+          padding-bottom: 0;
+        }
+
+        .hero-art {
+          height: 420px;
+          max-width: 520px;
+        }
+
+        .plinth {
+          inset: 40px -80px -200px 0;
+        }
+
+        .pcard {
+          top: 56px;
+        }
+
+        .phone {
+          top: 90px;
+          right: 0;
+        }
+
+        .h2,
+        .cta h2 {
+          font-size: 40px;
+          line-height: 42px;
+        }
+
+        .h3 {
+          font-size: 30px;
+          line-height: 32px;
+        }
+
+        .block {
+          padding: 72px 0;
+        }
+
+        .block-tight {
+          padding-top: 16px;
+        }
+
+        .cols,
+        .stack,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .cols {
+          gap: 48px;
+          max-width: 520px;
+          margin: 0 auto;
+        }
+
+        .cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .feat {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .feat:nth-child(even) .panel {
+          order: 0;
+        }
+
+        .rows {
+          gap: 72px;
+          max-width: 520px;
+        }
+
+        .quote-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .quote {
+          order: -1;
+        }
+
+        .foot-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .foot-grid .wordmark {
+          grid-column: 1 / -1;
+        }
+
+        .cta {
+          padding: 112px 0 88px;
+        }
+      }
+
+      /* Phones */
+      @media (max-width: 600px) {
+        :root {
+          --pad: 20px;
+        }
+
+        .banner {
+          padding: 12px 20px;
+        }
+
+        .bar-in {
+          gap: 12px;
+          padding: 0 20px;
+        }
+
+        .bar-text {
+          display: none;
+        }
+
+        .bar .btn {
+          min-width: 0;
+        }
+
+        .hero h1 {
+          font-size: 44px;
+          line-height: 46px;
+          letter-spacing: -1px;
+        }
+
+        .lede,
+        .sub,
+        .cta p {
+          font-size: 18px;
+        }
+
+        .field {
+          max-width: none;
+        }
+
+        .hero-art {
+          height: 380px;
+        }
+
+        .pcard {
+          left: -8px;
+          width: 250px;
+          height: 158px;
+          padding: 18px 20px;
+        }
+
+        .phone {
+          top: 96px;
+          right: -6px;
+          width: 232px;
+          height: 440px;
+        }
+
+        .h2,
+        .cta h2 {
+          font-size: 34px;
+          line-height: 36px;
+          letter-spacing: -0.8px;
+        }
+
+        .h3 {
+          font-size: 28px;
+          line-height: 30px;
+        }
+
+        .head {
+          margin-bottom: 40px;
+        }
+
+        .names {
+          gap: 16px 28px;
+        }
+
+        .names li {
+          font-size: 19px;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .mini {
+          height: 116px;
+        }
+
+        .panel {
+          padding: 24px;
+        }
+
+        .stat {
+          font-size: 40px;
+          line-height: 42px;
+        }
+
+        .why {
+          padding: 28px 24px;
+        }
+
+        .why li {
+          grid-template-columns: 28px 1fr;
+        }
+
+        .quote-text {
+          font-size: 28px;
+          line-height: 33px;
+        }
+
+        .letter {
+          margin-top: 56px;
+          padding: 32px 24px;
+        }
+
+        .foot {
+          padding: 72px 0 56px;
+        }
+
+        .foot-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .foot-fine {
+          margin-top: 64px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+
+        .more span {
+          transition: none;
+        }
+      }
+    </style>
+  </body>
+</html>

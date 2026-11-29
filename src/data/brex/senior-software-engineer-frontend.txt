@@ -1,0 +1,14 @@
+Dear Brex team,
+
+I am applying for the Senior Software Engineer, Frontend role. Most of my career has gone into financial software for people who would rather be doing something else: bankers opening business accounts, and people trying to see where their money went. Brex removes that kind of manual work for finance teams, and that is the problem I most like working on.
+
+At KeyBank I joined a greenfield business account opening platform at the start and built its main surfaces: navigation, progress tracking, product selection, cart review, and the applicant and business forms. It went from an 18-banker first version to a 160-banker pilot and then to 1,500+ bankers nationwide, and it helped cut the time to open a business account from 60+ minutes to about 10. I worked with design on mockups and interaction patterns, defined API contracts with backend engineers, wrote the unit tests, and gave technical input on acceptance criteria. Today I own the complete React application for KeyBank's internal AI agent chat platform, along with a TypeScript/Express backend.
+
+Your posting asks for someone who owns problems end to end, from user experience and data models to ongoing metrics, and who runs experiments. That is how I have worked as a founder. I built and ran Kualia, a paid envelope budgeting app on web and iOS, where I owned the product design, the analytics, and the A/B tests I used to improve activation, engagement, and retention. I am now building Finnear (finnear.app) in React, TypeScript, and Convex. It links bank, card, loan, and investment accounts through Plaid, and it has dashboards, a categorization pipeline, and an MCP server that lets AI assistants read and update a user's finances.
+
+To be plain about the requirements: React and TypeScript are what I work in every day, and my current build tool is Vite rather than Webpack. I have not shipped React Native. My mobile work is a Flutter and SwiftUI iOS app with real-time sync, widgets, and push notifications. The role is hybrid, and I would relocate from Tampa to San Francisco or New York for it.
+
+Thank you for reading. I would be glad to talk about what your team is building next.
+
+Best,
+Igor Amidzic
