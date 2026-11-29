@@ -1,0 +1,16 @@
+Dear OpenAI team,
+
+I am applying for the Software Engineer, Full Stack role on Dots. Your posting talks about how people delegate work to an agent, understand what it is doing, and stay in control. I have built the other side of that: the tools an agent uses to act on someone's data, and the controls the person keeps.
+
+Both of my own products ship a remote MCP server. Finnear (finnear.app), the personal finance app I am building now in React, TypeScript, and Convex, exposes 50+ tools so ChatGPT and other assistants can read and update a user's finances. Agents sign in over OAuth with read-only or read-write access, and a Connected agents page lets the user see and disconnect them. Kualia, the paid budgeting app I built and ran before it, had a 35-tool MCP server with OAuth scopes that separated reads from budget and transaction writes, and an in-app assistant on the same tool registry with per-step model usage and cost recorded in PostHog.
+
+The posting also asks for someone who can reason about state, consistency, and failure across system boundaries. Personal finance is that problem. Bank data arrives asynchronously through Plaid webhooks, Kualia kept web and iOS in real-time sync with offline-capable clients, and a wrong balance is not acceptable in either product. I model the data, write the tests, and run CI for lint, types, tests, and builds on every change.
+
+At KeyBank I work full stack on an internal AI agent chat platform, owning the complete React application and a TypeScript/Express backend for chat sessions and feedback on agent responses. Earlier there I helped take a greenfield account opening platform from 18 bankers to 1,500+ nationwide. Before KeyBank I led a team of 5+ developers at Foundations IT.
+
+One honest note: I have not built long-running agents that carry out tasks on cloud computers. My agent work so far is tools, permissions, and chat. The rest is what I want to learn on Dots. I am based in Tampa, Florida and would relocate to New York for this role.
+
+Thank you for reading. I would be glad to talk.
+
+Best,
+Igor Amidzic

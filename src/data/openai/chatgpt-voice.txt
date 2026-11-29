@@ -1,0 +1,16 @@
+Dear OpenAI team,
+
+I am applying for the Software Engineer, Full Stack role on ChatGPT Voice. The posting asks for someone who owns a feature from the interface through the API and backend, and keeps improving it after launch. That is how I have worked for seven years.
+
+At KeyBank I own the complete React application for an internal AI agent chat platform, along with a TypeScript/Express backend for chat sessions and feedback on agent responses. Employees use it for day-to-day work such as finding related client information to solve a case. Before that I helped build a business account opening platform from the start and release it in stages: 18 bankers, then a 160-banker pilot, then 1,500+ bankers nationwide. Account opening went from 60+ minutes to about 10. I wrote the unit tests, owned the framework upgrades, and defined API contracts with the backend engineers.
+
+You want ChatGPT to feel consistent across platforms while using what each one does well. I did that with Kualia, a paid budgeting app I built and ran on Angular web and an iOS app in Flutter and SwiftUI. The two stayed in real-time sync, and the iOS app added what a phone is good at: home-screen widgets and push notifications for upcoming bills. I used user feedback, analytics, and A/B tests to improve activation, engagement, and retention.
+
+I also build on your platform already. Finnear (finnear.app), which I am building now in React and TypeScript, uses an OpenAI model to categorize transactions, and its MCP server lets ChatGPT read and update a user's finances.
+
+Two honest notes. My native work is on iOS, not desktop, so desktop clients would be new to me. I also have not built voice or real-time audio features. I would bring the web, API, and backend experience and learn the rest. I am based in Tampa, Florida and would relocate to San Francisco for this role.
+
+Thank you for reading. I would be glad to talk.
+
+Best,
+Igor Amidzic

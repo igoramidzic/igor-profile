@@ -1,0 +1,1785 @@
+---
+// A standalone page for the OpenAI hiring teams. Like linear.astro and
+// reddit.astro, it skips the Base layout and borrows the company's own look:
+// the openai.com home page. A fixed bar with pill buttons, a centred question
+// with a prompt box and a row of outline chips, a lead story beside a stack of
+// smaller cards, card sections with a title on the left and a link on the
+// right, one soft panel with a closing call to action, and a footer of link
+// columns. Black on white in light mode and white on black in dark mode, as
+// on their site.
+//
+// Each piece is part of my application: the three roles, the work behind
+// them, why OpenAI, and an honest stack table. The prompt box does not call a
+// model. It matches a question against a few answers written here.
+//
+// The values (sizes, radii, fills) were read from the live page's computed
+// styles. Nothing here is OpenAI's: no logo, no images, no icons (the SVGs and
+// gradient tiles below are made for this page), no sentences from their site.
+//
+// Fonts: their typeface, OpenAI Sans, is proprietary. This page uses DM Sans
+// (open source, SIL OFL) through @fontsource in its place.
+import '@fontsource-variable/dm-sans';
+import peopleRaw from '../data/openai/people-innovation-labs.txt?raw';
+import dotsRaw from '../data/openai/dots.txt?raw';
+import voiceRaw from '../data/openai/chatgpt-voice.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for OpenAI';
+const description =
+  'Igor Amidzic is applying to OpenAI for three full-stack software engineer roles: People Innovation Labs, Dots, and ChatGPT Voice. Full-stack engineer at KeyBank and founder of Finnear and Kualia.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=OpenAI%20%2B%20Igor`;
+const applied = 'Nov 29, 2026';
+
+const paragraphs = (raw: string) =>
+  raw
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+const roles = [
+  {
+    id: 'people',
+    short: 'People Innovation Labs',
+    tile: 'People',
+    title: 'Software Engineer, Full Stack (People Innovation Labs)',
+    where: 'Remote (US), New York City, or San Francisco',
+    fit: 'Internal products and agents for recruiting, HR, and culture, built next to the people who use them. I bring an internal AI agent chat platform I work on at KeyBank, an internal banking tool taken from 18 users to 1,500+, and two products of my own built from zero.',
+    resume: '/openai/igor-amidzic-software-engineer-full-stack-people-innovation-labs.pdf',
+    posting: 'https://openai.com/careers/software-engineer-full-stack-(people-innovation-labs)-us-remote/',
+    letter: paragraphs(peopleRaw),
+  },
+  {
+    id: 'dots',
+    short: 'Dots',
+    tile: 'Dots',
+    title: 'Software Engineer, Full Stack - Dots',
+    where: 'New York City',
+    fit: 'Personal agents that keep working while you are away, and the product that lets you hand work over, follow it, and stay in control. I bring two MCP servers with OAuth scopes, a page where users disconnect their agents, and consumer apps kept in sync across web and iOS.',
+    resume: '/openai/igor-amidzic-software-engineer-full-stack-dots.pdf',
+    posting: 'https://openai.com/careers/software-engineer-full-stack-dots-new-york-city/',
+    letter: paragraphs(dotsRaw),
+  },
+  {
+    id: 'voice',
+    short: 'ChatGPT Voice',
+    tile: 'Voice',
+    title: 'Software Engineer, Full Stack - ChatGPT Voice',
+    where: 'San Francisco',
+    fit: 'Features for ChatGPT on web and desktop, from the client through the API and backend. I bring a React chat app I own with its TypeScript backend, a staged release from 18 users to 1,500+, and a product I kept consistent across web and iOS.',
+    resume: '/openai/igor-amidzic-software-engineer-full-stack-chatgpt-voice.pdf',
+    posting: 'https://openai.com/careers/software-engineer-full-stack-chatgpt-voice-san-francisco/',
+    letter: paragraphs(voiceRaw),
+  },
+];
+
+const reasons = [
+  {
+    n: '01',
+    title: 'I already build on your platform',
+    body: 'Finnear uses an OpenAI model to categorize transactions, and its MCP server lets ChatGPT read and update a user’s finances. I would like to work on the products themselves.',
+  },
+  {
+    n: '02',
+    title: 'Agents people can control',
+    body: 'The Dots posting is about how people hand work to an agent, see what it is doing, and stay in control. I have built that from the tool side: OAuth scopes that separate reads from writes, and a page to disconnect an agent.',
+  },
+  {
+    n: '03',
+    title: 'One engineer, the whole feature',
+    body: 'All three postings ask for ownership from the interface through the backend, and for changes after launch. That is how I work as a founder and at KeyBank.',
+  },
+];
+
+const stack = [
+  { name: 'TypeScript and JavaScript', note: 'Every project since 2018', state: 'Daily' },
+  { name: 'React', note: 'Finnear, KeyBank AI agent chat platform', state: 'Daily' },
+  { name: 'Node.js and Express', note: 'TypeScript backend at KeyBank', state: 'Daily' },
+  { name: 'Agentic coding tools', note: 'Claude Code is how I write code every day', state: 'Daily' },
+  { name: 'MCP servers and OAuth', note: '50+ tools in Finnear, 35 in Kualia', state: 'Shipped' },
+  { name: 'OpenAI models', note: 'Transaction categorization in Finnear', state: 'Shipped' },
+  { name: 'PostgreSQL', note: 'Kualia data models and queries', state: 'Shipped' },
+  { name: 'Web and iOS clients in sync', note: 'Kualia: Angular web, Flutter and SwiftUI on iOS', state: 'Shipped' },
+  { name: 'Testing and staged releases', note: 'Vitest, Jasmine and Karma; 18 to 160 to 1,500+ bankers', state: 'Shipped' },
+  { name: 'Analytics and A/B tests', note: 'PostHog on Kualia and Finnear', state: 'Shipped' },
+  { name: 'Python in production', note: 'Coursework only so far', state: 'New to me' },
+  { name: 'Desktop clients', note: 'Web and iOS so far', state: 'New to me' },
+  { name: 'Voice and real-time audio', note: 'Chat interfaces so far', state: 'New to me' },
+  { name: 'Long-running agents on cloud computers', note: 'Tools, permissions, and chat so far', state: 'New to me' },
+  { name: 'HR and recruiting software', note: 'Banking, personal finance, and e-commerce so far', state: 'New to me' },
+];
+
+// The prompt box matches a question against these. No model is called.
+const topics = [
+  {
+    id: 'roles',
+    chip: 'The three roles',
+    question: 'Which roles did Igor apply for?',
+    keys: ['role', 'roles', 'apply', 'applied', 'applying', 'position', 'job', 'jobs', 'which', 'team', 'teams'],
+    answer:
+      'Three full-stack roles: People Innovation Labs, Dots, and ChatGPT Voice. Each one has its own resume and cover letter.',
+    href: '#roles',
+    link: 'See the roles',
+  },
+  {
+    id: 'agents',
+    chip: 'Agents and MCP',
+    question: 'Has he built agent products?',
+    keys: ['agent', 'agents', 'mcp', 'tool', 'tools', 'dots', 'delegate', 'assistant', 'oauth', 'ai', 'llm', 'model'],
+    answer:
+      'Yes. Both of his own products ship a remote MCP server, with 50+ tools in Finnear and 35 in Kualia, and OAuth scopes that separate reads from writes. At KeyBank he owns the React app for an internal AI agent chat platform.',
+    href: '#finnear',
+    link: 'See Finnear',
+  },
+  {
+    id: 'clients',
+    chip: 'Web and native clients',
+    question: 'Has he shipped across platforms?',
+    keys: ['web', 'desktop', 'ios', 'iphone', 'native', 'client', 'clients', 'voice', 'chatgpt', 'mobile', 'platform', 'platforms', 'audio'],
+    answer:
+      'Kualia ran on Angular web and a Flutter and SwiftUI iOS app, kept in real-time sync. Desktop clients and voice would be new to him.',
+    href: '#kualia',
+    link: 'See Kualia',
+  },
+  {
+    id: 'internal',
+    chip: 'Internal products',
+    question: 'Has he built internal products?',
+    keys: ['internal', 'people', 'hr', 'recruiting', 'culture', 'keybank', 'bank', 'banker', 'bankers', 'employees', 'stakeholder', 'stakeholders'],
+    answer:
+      'Yes. At KeyBank he works on an internal AI agent chat platform for employees, and before that he helped build an account opening tool that went from 18 bankers to 1,500+ and cut the job from 60+ minutes to about 10.',
+    href: '#keybank',
+    link: 'See KeyBank',
+  },
+  {
+    id: 'stack',
+    chip: 'Stack',
+    question: 'What is new to him in your stack?',
+    keys: ['stack', 'python', 'postgres', 'postgresql', 'javascript', 'typescript', 'react', 'node', 'new', 'learn', 'learning', 'gap', 'gaps', 'weakness', 'skills', 'tech'],
+    answer:
+      'TypeScript, React, and Node.js are daily work, and he has shipped on PostgreSQL. Python in production, desktop clients, and voice would be new.',
+    href: '#stack',
+    link: 'See the stack table',
+  },
+  {
+    id: 'why',
+    chip: '',
+    question: 'Why OpenAI?',
+    keys: ['why', 'openai', 'motivation', 'interested', 'interest'],
+    answer:
+      'He already builds on the platform: Finnear uses an OpenAI model and its MCP server works with ChatGPT. He would like to work on the products themselves.',
+    href: '#why',
+    link: 'Read why',
+  },
+  {
+    id: 'contact',
+    chip: '',
+    question: 'How do I reach him?',
+    keys: ['email', 'contact', 'reach', 'talk', 'hire', 'interview', 'call', 'resume', 'cv', 'location', 'relocate', 'where'],
+    answer:
+      'Email igor@amidzic.me. He is based in Tampa, Florida and would relocate for the New York and San Francisco roles.',
+    href: '#contact',
+    link: 'Contact',
+  },
+];
+
+const chips = topics.filter((t) => t.chip);
+
+// Icons drawn for this page.
+const svg = (d: string, size = 16) =>
+  `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const icon = {
+  up: svg('<path d="M8 13V3M3.5 7.500 8 3l4.500 4.500"/>', 18),
+  out: svg('<path d="M4.500 11.500l7-7M5.500 4.500h6v6"/>', 12),
+  next: svg('<path d="M6 3.500 10.500 8 6 12.500"/>', 12),
+  down: svg('<path d="M3.500 6 8 10.500 12.500 6"/>', 12),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="text/markdown" href="/openai.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/openai/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+
+    <header class="bar">
+      <a class="wordmark" href="/openai" data-top aria-label="Igor Amidzic, back to top">Igor Amidzic</a>
+      <nav class="bar-actions" aria-label="Page">
+        <a class="text-link" href="#work" data-llm-skip>Work</a>
+        <a class="text-link" href="#stack" data-llm-skip>Stack</a>
+        <a class="btn btn-soft" href="#roles" data-llm-skip>Resumes</a>
+        <a class="btn btn-solid" href={mailto}>Email Igor<span set:html={icon.out} /></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <h1 class="sr-only" data-llm-skip>Igor Amidzic for OpenAI</h1>
+
+      <!-- Hero: a question, a prompt box, a row of chips -->
+      <section class="hero" aria-label="Ask about Igor" data-llm-skip>
+        <p class="hero-title">What would you like to know about Igor?</p>
+        <form class="ask" data-ask>
+          <label class="ask-box">
+            <span class="sr-only">Ask a question about Igor</span>
+            <textarea
+              rows="2"
+              placeholder={topics[0].question}
+              autocomplete="off"
+              data-ask-input></textarea>
+            <button type="submit" class="ask-send" aria-label="Ask" set:html={icon.up} />
+          </label>
+        </form>
+        <div class="chips">
+          {
+            chips.map((t) => (
+              <button type="button" class="chip" data-topic={t.id}>
+                {t.chip}
+              </button>
+            ))
+          }
+        </div>
+        <div class="reply" hidden data-reply aria-live="polite">
+          <p class="reply-q" data-reply-q></p>
+          <p class="reply-a" data-reply-a></p>
+          <p class="reply-foot">
+            <a class="arrow-link" href="#roles" data-reply-link>
+              <span data-reply-label>See the roles</span><span set:html={icon.next} />
+            </a>
+            <span class="reply-note">Written by Igor. No model is called.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Lead story beside a stack of cards -->
+      <section class="wrap lead-grid" aria-label="Introduction">
+        <article class="lead">
+          <div class="lead-art" aria-hidden="true">
+            <div class="lead-art-words">
+              <span>Interface</span>
+              <i>to</i>
+              <span>Backend</span>
+            </div>
+            <p>Three full-stack roles, one engineer</p>
+          </div>
+          <h2 class="h2">Hi OpenAI, I'm Igor. I applied for three of your full-stack roles.</h2>
+          <p class="meta" data-llm-text={`Application, ${applied}. Based in Tampa, Florida.`}>
+            <b>Application</b><span>{applied}</span><span>Tampa, Florida</span>
+          </p>
+          <p class="lead-copy">
+            I'm a full-stack engineer with 7+ years in TypeScript, React, and
+            Node.js. At KeyBank I own the React app and a TypeScript backend for
+            the bank's internal AI agent chat platform. On my own I have built
+            two personal finance products, each with an MCP server so ChatGPT
+            and other assistants can work with a user's data. This page is for
+            the teams reading those applications: the roles, the work behind
+            them, and an honest note on what I would be learning.
+          </p>
+        </article>
+
+        <aside class="side" aria-label="The three roles" data-llm-skip>
+          {
+            roles.map((r) => (
+              <a class="side-card" href={`#${r.id}`}>
+                <span class={`tile tile-${r.id}`} aria-hidden="true">
+                  <b>{r.tile}</b>
+                </span>
+                <span class="h5">{r.short}</span>
+                <span class="meta">
+                  <b>Role</b>
+                  <span>{r.where}</span>
+                </span>
+                <span class="arrow-link">
+                  Resume and cover letter
+                  <span set:html={icon.next} />
+                </span>
+              </a>
+            ))
+          }
+        </aside>
+      </section>
+
+      <!-- The roles -->
+      <section class="wrap section" id="roles">
+        <header class="section-head">
+          <h2 class="h4">The three roles</h2>
+          <a class="head-link" href={mailto} data-llm-skip>Email Igor</a>
+        </header>
+        <div class="role-list">
+          {
+            roles.map((r) => (
+              <article class="role" id={r.id}>
+                <span class={`tile tile-${r.id}`} aria-hidden="true">
+                  <b>{r.tile}</b>
+                </span>
+                <div class="role-body">
+                  <h3 class="h5">{r.title}</h3>
+                  <p class="meta" data-llm-text={`Applied ${applied}. Location: ${r.where}.`}>
+                    <b>Role</b>
+                    <span>Applied {applied}</span>
+                    <span>{r.where}</span>
+                  </p>
+                  <p class="role-fit">{r.fit}</p>
+                  <p class="role-actions">
+                    <a class="btn btn-solid" href={r.resume} target="_blank" rel="noopener">
+                      Resume, PDF
+                    </a>
+                    <a class="btn btn-soft" href={r.posting} target="_blank" rel="noopener noreferrer">
+                      View posting
+                      <span set:html={icon.out} />
+                    </a>
+                  </p>
+                  <details class="letter" data-llm-heading={`Cover letter: ${r.short}`}>
+                    <summary>
+                      <span class="chip" data-llm-skip>
+                        Cover letter
+                        <span class="letter-caret" set:html={icon.down} />
+                      </span>
+                    </summary>
+                    <div class="letter-body">
+                      {r.letter.map((p) => (
+                        <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+                      ))}
+                    </div>
+                  </details>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section class="wrap section" id="work">
+        <header class="section-head">
+          <h2 class="h4">Work</h2>
+          <a class="head-link" href="/" data-llm-skip>View all</a>
+        </header>
+        <div class="cards">
+          <article class="card" id="finnear">
+            <div class="tile tile-art tile-finnear" aria-hidden="true">
+              <div class="mock">
+                <p class="mock-title">Connected agents</p>
+                <div class="mock-row">
+                  <span>ChatGPT</span>
+                  <em>Read and write</em>
+                </div>
+                <div class="mock-row">
+                  <span>Claude</span>
+                  <em>Read-only</em>
+                </div>
+                <p class="mock-foot">50+ tools · OAuth · Disconnect any time</p>
+              </div>
+            </div>
+            <h3 class="h5">Finnear: tools an assistant can use, and a way to switch it off</h3>
+            <p class="card-copy">
+              The personal finance app I am building now in React, TypeScript,
+              and Convex. It links bank, card, loan, and investment accounts
+              through Plaid. An MCP server with 50+ tools lets ChatGPT and other
+              assistants read and update a user's finances over OAuth, with
+              read-only or read-write access, and a Connected agents page lets
+              the user disconnect any of them. Each transaction is categorized
+              by the user's own rules first and an OpenAI model after.
+            </p>
+            <p class="meta" data-llm-text="Founder, 2026 to present"><b>Founder</b><span>2026 to present</span></p>
+            <p class="card-links">
+              <a class="arrow-link" href="https://finnear.app" target="_blank" rel="noopener noreferrer">
+                finnear.app<span set:html={icon.out} />
+              </a>
+              <a class="arrow-link" href="/finnear">More about Finnear<span set:html={icon.next} /></a>
+            </p>
+          </article>
+
+          <article class="card" id="keybank">
+            <div class="tile tile-art tile-keybank" aria-hidden="true">
+              <div class="bars">
+                <span><b>18</b><i style="--h:12%"></i></span>
+                <span><b>160</b><i style="--h:36%"></i></span>
+                <span><b>1,500+</b><i style="--h:100%"></i></span>
+              </div>
+              <p>Bankers, release by release</p>
+            </div>
+            <h3 class="h5">KeyBank: an internal agent platform, and a tool 1,500+ bankers use</h3>
+            <p class="card-copy">
+              I work full stack on KeyBank's internal AI agent chat platform:
+              the complete React application and a TypeScript and Express
+              backend for chat sessions and feedback on agent responses. Before
+              that I helped build a business account opening platform from the
+              start. It went to 18 bankers, then 160, then 1,500+ nationwide,
+              and took account opening from 60+ minutes to about 10.
+            </p>
+            <p class="meta" data-llm-text="Senior Software Developer, 2022 to present">
+              <b>Senior Software Developer</b><span>2022 to present</span>
+            </p>
+            <p class="card-links">
+              <a class="arrow-link" href="/keybank">More about KeyBank<span set:html={icon.next} /></a>
+            </p>
+          </article>
+
+          <article class="card" id="kualia">
+            <div class="tile tile-art tile-kualia" aria-hidden="true">
+              <div class="devices">
+                <div class="device device-web">
+                  <p>Web</p>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="sync"><i></i><i></i><i></i></div>
+                <div class="device device-phone">
+                  <p>iOS</p>
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <p>Two clients, one budget, in sync</p>
+            </div>
+            <h3 class="h5">Kualia: one paid product, two clients in sync</h3>
+            <p class="card-copy">
+              Kualia was a paid budgeting app on Angular web and a Flutter and
+              SwiftUI iOS app, with real-time sync, home-screen widgets, and
+              push notifications for upcoming bills. It had a 35-tool MCP server
+              and an in-app assistant on the same tool registry. I built and ran
+              it on my own, and I open-sourced it under MIT when I sunset the
+              hosted product.
+            </p>
+            <p class="meta" data-llm-text="Founder, 2023 to 2026"><b>Founder</b><span>2023 to 2026</span></p>
+            <p class="card-links">
+              <a class="arrow-link" href="https://github.com/igoramidzic/kualia-oss" target="_blank" rel="noopener noreferrer">
+                kualia-oss on GitHub<span set:html={icon.out} />
+              </a>
+              <a class="arrow-link" href="/kualia">The Kualia story<span set:html={icon.next} /></a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Why OpenAI -->
+      <section class="wrap section" id="why">
+        <header class="section-head">
+          <h2 class="h4">Why OpenAI</h2>
+        </header>
+        <div class="cards">
+          {
+            reasons.map((r) => (
+              <article class="card card-text">
+                <span class="card-n" aria-hidden="true">{r.n}</span>
+                <h3 class="h5">{r.title}</h3>
+                <p class="card-copy">{r.body}</p>
+              </article>
+            ))
+          }
+        </div>
+        <blockquote class="statement">
+          <p class="h2">
+            Both of my products ship an MCP server, so an assistant can do real
+            work with a person's data, and the person decides what it may touch.
+          </p>
+          <footer class="meta" data-llm-text="Igor Amidzic, founder of Finnear and Kualia">
+            <b>Igor Amidzic</b><span>Founder, Finnear and Kualia</span>
+          </footer>
+        </blockquote>
+      </section>
+
+      <!-- Stack -->
+      <section class="wrap section" id="stack">
+        <header class="section-head">
+          <h2 class="h4">Your stack, honestly</h2>
+        </header>
+        <p class="section-copy">
+          What I work in every day, what I have shipped before, and what I would
+          be learning in my first weeks.
+        </p>
+        <ul class="stack">
+          {
+            stack.map((s) => (
+              <li data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
+                <span class="stack-name">{s.name}</span>
+                <span class="stack-note">{s.note}</span>
+                <span class={`stack-state ${s.state === 'New to me' ? 'is-new' : s.state === 'Daily' ? 'is-daily' : ''}`}>
+                  {s.state}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Closing panel -->
+      <section class="wrap" id="contact">
+        <div class="panel">
+          <h2 class="h2">Talk to Igor</h2>
+          <p class="panel-copy">
+            I would be glad to work on any of the three teams. Email is the
+            fastest way to reach me.
+          </p>
+          <p class="panel-actions">
+            <a class="btn btn-solid btn-lg" href={mailto}>{email}</a>
+            <a class="btn btn-soft btn-lg" href="#roles" data-llm-skip>Resumes</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <nav class="foot-cols" aria-label="Footer" data-llm-skip>
+        <div>
+          <p class="foot-head">Roles</p>
+          {roles.map((r) => <a href={`#${r.id}`}>{r.short}</a>)}
+        </div>
+        <div>
+          <p class="foot-head">Work</p>
+          <a href="#finnear">Finnear</a>
+          <a href="#keybank">KeyBank</a>
+          <a href="#kualia">Kualia</a>
+        </div>
+        <div>
+          <p class="foot-head">About</p>
+          <a href="#why">Why OpenAI</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <p class="foot-head">Elsewhere</p>
+          {
+            socials.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.name}
+                <span set:html={icon.out} />
+              </a>
+            ))
+          }
+        </div>
+        <div>
+          <p class="foot-head">More</p>
+          <a href="/">amidzic.me</a>
+          <a href="https://finnear.app" target="_blank" rel="noopener noreferrer">
+            finnear.app
+            <span set:html={icon.out} />
+          </a>
+          <a href={mailto}>Email</a>
+        </div>
+      </nav>
+      <p class="foot-fine">
+        A personal page by Igor Amidzic, made for the OpenAI hiring teams. Not
+        affiliated with or endorsed by OpenAI.
+      </p>
+    </footer>
+
+    <script is:inline define:vars={{ topics }}>
+      // Wordmark: scroll to the top without leaving the page or adding a hash.
+      for (const link of document.querySelectorAll('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+
+      // The prompt box: match the question against a few written answers.
+      const form = document.querySelector('[data-ask]');
+      const input = document.querySelector('[data-ask-input]');
+      const reply = document.querySelector('[data-reply]');
+      const replyQ = document.querySelector('[data-reply-q]');
+      const replyA = document.querySelector('[data-reply-a]');
+      const replyLink = document.querySelector('[data-reply-link]');
+      const replyLabel = document.querySelector('[data-reply-label]');
+
+      const show = (question, topic) => {
+        replyQ.textContent = question;
+        replyA.textContent = topic
+          ? topic.answer
+          : 'There is no written answer for that here. The sections below cover the roles, the work, and the stack, and email is the fastest way to ask Igor directly.';
+        replyLink.setAttribute('href', topic ? topic.href : '#contact');
+        replyLabel.textContent = topic ? topic.link : 'Contact';
+        reply.hidden = false;
+      };
+
+      const match = (text) => {
+        const words = text.toLowerCase().match(/[a-z0-9+#.]+/g) ?? [];
+        let best = null;
+        let bestScore = 0;
+        for (const topic of topics) {
+          const score = words.filter((w) => topic.keys.includes(w)).length;
+          if (score > bestScore) {
+            best = topic;
+            bestScore = score;
+          }
+        }
+        return best;
+      };
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = input.value.trim() || input.placeholder;
+        show(text, match(text));
+      });
+
+      input?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          form.requestSubmit();
+        }
+      });
+
+      for (const chip of document.querySelectorAll('[data-topic]')) {
+        chip.addEventListener('click', () => {
+          const topic = topics.find((t) => t.id === chip.dataset.topic);
+          if (!topic) return;
+          input.value = topic.question;
+          show(topic.question, topic);
+        });
+      }
+
+      // Rotate the example question while the box is empty and unfocused.
+      if (input && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let i = 0;
+        setInterval(() => {
+          if (document.activeElement === input || input.value) return;
+          i = (i + 1) % topics.length;
+          input.placeholder = topics[i].question;
+        }, 3200);
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #fff;
+        --fg: #000;
+        --fg-60: rgb(0 0 0 / 60%);
+        --fg-44: rgb(0 0 0 / 44%);
+        --fill: rgb(0 0 0 / 4%);
+        --fill-hover: rgb(0 0 0 / 8%);
+        --line: rgb(0 0 0 / 12%);
+        --solid: #000;
+        --on-solid: #fff;
+        --solid-hover: rgb(0 0 0 / 80%);
+        --box: #fff;
+        --box-shadow: 0 0 0 1px rgb(0 0 0 / 6%), 0 8px 32px rgb(0 0 0 / 8%);
+        --font: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --bar: 64px;
+        --gutter: 32px;
+        --gap: 24px;
+        --radius: 6px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #000;
+          --fg: #fff;
+          --fg-60: rgb(255 255 255 / 60%);
+          --fg-44: rgb(255 255 255 / 44%);
+          --fill: rgb(255 255 255 / 12%);
+          --fill-hover: rgb(255 255 255 / 20%);
+          --line: rgb(255 255 255 / 20%);
+          --solid: #fff;
+          --on-solid: #000;
+          --solid-hover: rgb(255 255 255 / 80%);
+          --box: rgb(255 255 255 / 12%);
+          --box-shadow: none;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--bar) + 24px);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font);
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 28px;
+        letter-spacing: -0.01em;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      blockquote {
+        margin: 0;
+      }
+
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      textarea {
+        font: inherit;
+        color: inherit;
+        letter-spacing: inherit;
+      }
+
+      button {
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+
+      svg {
+        display: block;
+        flex: none;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .skip:focus {
+        left: 16px;
+        top: 12px;
+        z-index: 100;
+        padding: 6px 16px;
+        border-radius: 40px;
+        background: var(--solid);
+        color: var(--on-solid);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* ---- type ---- */
+      .h2 {
+        font-size: clamp(30px, 2.2vw + 19px, 44px);
+        font-weight: 500;
+        line-height: 1.154;
+        letter-spacing: -0.027em;
+        text-wrap: balance;
+      }
+
+      .h4 {
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 26px;
+        letter-spacing: -0.01em;
+      }
+
+      .h5 {
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 22px;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 12px;
+        color: var(--fg-60);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0;
+      }
+
+      .meta b {
+        color: var(--fg);
+        font-weight: 500;
+      }
+
+      /* ---- buttons ---- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3em;
+        min-height: 36px;
+        padding: 0 20px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0;
+        white-space: nowrap;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-lg {
+        min-height: 40px;
+      }
+
+      .btn-solid {
+        background: var(--solid);
+        color: var(--on-solid);
+      }
+
+      .btn-solid:hover {
+        background: var(--solid-hover);
+      }
+
+      .btn-soft {
+        background: var(--fill);
+      }
+
+      .btn-soft:hover {
+        background: var(--fill-hover);
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0;
+        white-space: nowrap;
+        transition: background-color 0.25s ease;
+      }
+
+      .chip:hover {
+        background: var(--fill);
+      }
+
+      .chip-quiet {
+        border-color: transparent;
+        color: var(--fg-60);
+      }
+
+      .arrow-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0;
+      }
+
+      .arrow-link:hover {
+        color: var(--fg-60);
+      }
+
+      /* ---- top bar ---- */
+      .bar {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: var(--bar);
+        padding: 0 var(--gutter);
+        background: var(--bg);
+      }
+
+      .wordmark {
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+
+      .bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0 14px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .text-link:hover {
+        color: var(--fg-60);
+      }
+
+      /* ---- layout ---- */
+      .wrap {
+        padding-inline: var(--gutter);
+      }
+
+      .section {
+        margin-top: 120px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 40px;
+        margin-bottom: 32px;
+      }
+
+      .head-link {
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .head-link:hover {
+        color: var(--fg-60);
+      }
+
+      .section-copy {
+        max-width: 640px;
+        margin: -16px 0 32px;
+        color: var(--fg-60);
+      }
+
+      /* ---- hero ---- */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: calc(var(--bar) + 138px) var(--gutter) 140px;
+      }
+
+      .hero-title {
+        margin-bottom: 24px;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 34px;
+        letter-spacing: 0.01em;
+        text-align: center;
+        text-wrap: balance;
+      }
+
+      .ask {
+        width: 100%;
+        max-width: 768px;
+      }
+
+      .ask-box {
+        position: relative;
+        display: block;
+        padding: 16px 52px 16px 16px;
+        border-radius: 24px;
+        background: var(--box);
+        box-shadow: var(--box-shadow);
+        cursor: text;
+      }
+
+      .ask-box textarea {
+        display: block;
+        width: 100%;
+        height: 72px;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        resize: none;
+        background: transparent;
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .ask-box textarea::placeholder {
+        color: var(--fg-60);
+        opacity: 1;
+      }
+
+      .ask-send {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--fill);
+        color: var(--fg-44);
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .ask-box:focus-within .ask-send,
+      .ask-send:hover {
+        background: var(--solid);
+        color: var(--on-solid);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        max-width: 768px;
+        margin-top: 20px;
+      }
+
+      .reply {
+        width: 100%;
+        max-width: 768px;
+        margin-top: 32px;
+      }
+
+      .reply-q {
+        width: fit-content;
+        max-width: 80%;
+        margin-left: auto;
+        padding: 10px 20px;
+        border-radius: 24px;
+        background: var(--fill);
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .reply-a {
+        margin-top: 20px;
+        font-size: 16px;
+        line-height: 26px;
+      }
+
+      .reply-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-top: 12px;
+      }
+
+      .reply-note {
+        color: var(--fg-60);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      /* ---- lead story and side cards ---- */
+      .lead-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--gap);
+        align-items: start;
+      }
+
+      .lead {
+        grid-column: span 3;
+        position: sticky;
+        top: var(--bar);
+      }
+
+      .lead-art {
+        position: relative;
+        display: grid;
+        place-content: center;
+        gap: 20px;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: var(--radius);
+        background:
+          radial-gradient(60% 80% at 82% 18%, rgb(255 176 92 / 85%), transparent 60%),
+          radial-gradient(70% 90% at 12% 88%, rgb(92 132 255 / 80%), transparent 62%),
+          radial-gradient(50% 60% at 55% 60%, rgb(190 92 255 / 45%), transparent 70%), #0b1030;
+        color: #fff;
+        text-align: center;
+      }
+
+      .lead-art-words {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(12px, 2.4vw, 36px);
+        font-size: clamp(34px, 7.4vw, 120px);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .lead-art-words i {
+        font-size: 0.24em;
+        font-style: normal;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .lead-art p {
+        font-size: clamp(12px, 1.3vw, 17px);
+        font-weight: 500;
+        letter-spacing: 0;
+        opacity: 0.86;
+      }
+
+      .lead .h2 {
+        max-width: 22em;
+        margin-top: 24px;
+        padding-right: 40px;
+      }
+
+      .lead .meta {
+        margin-top: 16px;
+      }
+
+      .lead-copy {
+        max-width: 720px;
+        margin-top: 24px;
+        color: var(--fg-60);
+      }
+
+      .side {
+        display: grid;
+        gap: 48px;
+      }
+
+      .side-card {
+        display: grid;
+        gap: 8px;
+      }
+
+      .side-card .tile {
+        margin-bottom: 8px;
+      }
+
+      .side-card:hover .h5 {
+        color: var(--fg-60);
+      }
+
+      /* ---- tiles (hand-made gradients, no images) ---- */
+      .tile {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: var(--radius);
+        color: #fff;
+      }
+
+      .tile b {
+        font-size: clamp(22px, 2.4vw, 34px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+
+      .tile-people {
+        background:
+          radial-gradient(80% 80% at 20% 15%, #ffb48a, transparent 65%),
+          radial-gradient(90% 90% at 85% 90%, #7a8f3c, transparent 60%), #e86f6f;
+      }
+
+      .tile-dots {
+        background:
+          radial-gradient(90% 70% at 15% 90%, #d9b8ff, transparent 60%),
+          radial-gradient(80% 80% at 90% 10%, #4a54e8, transparent 65%), #7a5cf0;
+      }
+
+      .tile-voice {
+        background:
+          radial-gradient(90% 60% at 50% 55%, #2f9bd6, transparent 70%),
+          radial-gradient(80% 60% at 80% 100%, #8ff0d8, transparent 65%), #8fd4f2;
+      }
+
+      /* ---- roles ---- */
+      .role-list {
+        display: grid;
+        gap: 64px;
+      }
+
+      .role {
+        display: grid;
+        grid-template-columns: 185px minmax(0, 1fr);
+        gap: var(--gap);
+        align-items: start;
+      }
+
+      .role-body {
+        max-width: 760px;
+      }
+
+      .role .meta {
+        margin-top: 8px;
+      }
+
+      .role-fit {
+        margin-top: 16px;
+        color: var(--fg-60);
+      }
+
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .letter {
+        margin-top: 8px;
+      }
+
+      .letter summary {
+        display: inline-block;
+        border-radius: 999px;
+        list-style: none;
+        cursor: pointer;
+      }
+
+      .letter summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .letter-caret {
+        transition: transform 0.2s ease;
+      }
+
+      .letter[open] .letter-caret {
+        transform: rotate(180deg);
+      }
+
+      .letter-body {
+        margin-top: 16px;
+        padding: 28px 32px;
+        border-radius: var(--radius);
+        background: var(--fill);
+        font-size: 16px;
+        line-height: 26px;
+      }
+
+      .letter-body p + p {
+        margin-top: 16px;
+      }
+
+      /* ---- cards ---- */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 48px var(--gap);
+      }
+
+      .card .tile {
+        margin-bottom: 20px;
+      }
+
+      .card-copy {
+        margin-top: 12px;
+        color: var(--fg-60);
+        font-size: 16px;
+        line-height: 26px;
+      }
+
+      .card .meta {
+        margin-top: 16px;
+      }
+
+      .card-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        margin-top: 12px;
+      }
+
+      .card-text {
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      .card-n {
+        display: block;
+        margin-bottom: 40px;
+        color: var(--fg-60);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      /* ---- tile mock-ups ---- */
+      .tile-art {
+        align-content: center;
+        gap: 14px;
+        padding: 8%;
+        text-align: center;
+      }
+
+      .tile-art > p {
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+        opacity: 0.9;
+      }
+
+      .tile-finnear {
+        background:
+          radial-gradient(90% 70% at 85% 10%, #ffcf9a, transparent 60%),
+          radial-gradient(90% 80% at 10% 95%, #ef5f8f, transparent 62%), #f08a4b;
+      }
+
+      .mock {
+        width: min(100%, 300px);
+        padding: 16px;
+        border-radius: 16px;
+        background: #fff;
+        color: #000;
+        text-align: left;
+        box-shadow: 0 12px 40px rgb(0 0 0 / 18%);
+      }
+
+      .mock-title {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0;
+      }
+
+      .mock-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: rgb(0 0 0 / 4%);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0;
+      }
+
+      .mock-row em {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #000;
+        color: #fff;
+        font-size: 11px;
+        font-style: normal;
+        white-space: nowrap;
+      }
+
+      .mock-row + .mock-row em {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 24%);
+        color: #000;
+      }
+
+      .mock-foot {
+        margin-top: 12px;
+        color: rgb(0 0 0 / 60%);
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 16px;
+        letter-spacing: 0;
+      }
+
+      .tile-keybank {
+        background:
+          radial-gradient(90% 70% at 10% 10%, #9ae6ff, transparent 60%),
+          radial-gradient(90% 80% at 95% 95%, #2a52d8, transparent 62%), #3d8fe8;
+      }
+
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 6%;
+        width: 100%;
+        height: clamp(96px, 13vw, 170px);
+      }
+
+      .bars span {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 6px;
+        width: 24%;
+        height: 100%;
+      }
+
+      .bars i {
+        width: 100%;
+        height: calc(var(--h) * 0.8);
+        min-height: 8px;
+        border-radius: 8px 8px 3px 3px;
+        background: #fff;
+      }
+
+      .bars b {
+        font-size: 17px;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .tile-kualia {
+        background:
+          radial-gradient(90% 70% at 90% 15%, #c7b3ff, transparent 60%),
+          radial-gradient(90% 80% at 5% 95%, #1f8f7a, transparent 62%), #5a6fe0;
+      }
+
+      .devices {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .device {
+        display: grid;
+        gap: 6px;
+        padding: 12px;
+        border-radius: 12px;
+        background: #fff;
+        color: #000;
+        text-align: left;
+        box-shadow: 0 12px 40px rgb(0 0 0 / 18%);
+      }
+
+      .device p {
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 14px;
+        letter-spacing: 0;
+      }
+
+      .device span {
+        height: 8px;
+        border-radius: 4px;
+        background: rgb(0 0 0 / 12%);
+      }
+
+      .device span:nth-of-type(2) {
+        width: 72%;
+      }
+
+      .device span:nth-of-type(3) {
+        width: 86%;
+      }
+
+      .device-web {
+        width: 50%;
+      }
+
+      .device-phone {
+        width: 26%;
+        padding: 14px 10px 18px;
+        border-radius: 16px;
+      }
+
+      .sync {
+        display: flex;
+        gap: 4px;
+      }
+
+      .sync i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #fff;
+      }
+
+      /* ---- statement ---- */
+      .statement {
+        max-width: 1000px;
+        margin-top: 120px;
+      }
+
+      .statement footer {
+        margin-top: 24px;
+      }
+
+      /* ---- stack ---- */
+      .stack {
+        border-top: 1px solid var(--line);
+      }
+
+      .stack li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 96px;
+        align-items: center;
+        gap: var(--gap);
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stack-name {
+        font-weight: 500;
+        line-height: 24px;
+      }
+
+      .stack-note {
+        color: var(--fg-60);
+        font-size: 15px;
+        line-height: 22px;
+      }
+
+      .stack-state {
+        justify-self: end;
+        min-width: 88px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: var(--fill);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 26px;
+        letter-spacing: 0;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .stack-state.is-daily {
+        background: var(--solid);
+        color: var(--on-solid);
+      }
+
+      .stack-state.is-new {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px var(--line);
+        color: var(--fg-60);
+      }
+
+      /* ---- closing panel ---- */
+      .panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 120px;
+        padding: 120px var(--gutter);
+        border-radius: var(--radius);
+        background: var(--fill);
+        text-align: center;
+      }
+
+      .panel-copy {
+        max-width: 460px;
+        margin-top: 16px;
+        color: var(--fg-60);
+      }
+
+      .panel-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 32px;
+      }
+
+      /* ---- footer ---- */
+      .foot {
+        margin-top: 120px;
+        padding-bottom: 40px;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0;
+      }
+
+      .foot-cols {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 40px var(--gap);
+      }
+
+      .foot-cols div {
+        display: grid;
+        align-content: start;
+        justify-items: start;
+        gap: 16px;
+      }
+
+      .foot-head {
+        color: var(--fg-60);
+      }
+
+      .foot-cols a {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .foot-cols a:hover {
+        color: var(--fg-60);
+      }
+
+      .foot-fine {
+        margin-top: 80px;
+        color: var(--fg-60);
+        text-align: center;
+      }
+
+      /* ---- smaller screens ---- */
+      @media (max-width: 1023px) {
+        .lead-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 64px;
+        }
+
+        .lead {
+          grid-column: auto;
+          position: static;
+        }
+
+        .side {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+        }
+
+        .cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .foot-cols {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        :root {
+          --gutter: 20px;
+          --gap: 16px;
+        }
+
+        .text-link,
+        .bar .btn-soft {
+          display: none;
+        }
+
+        .hero {
+          padding-top: calc(var(--bar) + 72px);
+          padding-bottom: 88px;
+        }
+
+        .hero-title {
+          font-size: 24px;
+          line-height: 30px;
+        }
+
+        .section,
+        .statement,
+        .panel,
+        .foot {
+          margin-top: 88px;
+        }
+
+        .lead .h2 {
+          padding-right: 0;
+        }
+
+        .side {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+        }
+
+        .side-card {
+          grid-template-columns: 96px minmax(0, 1fr);
+          column-gap: 16px;
+          align-content: center;
+        }
+
+        .side-card .tile {
+          grid-row: span 3;
+          margin: 0;
+        }
+
+        .side-card .tile b {
+          font-size: 17px;
+        }
+
+        .role {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .role > .tile {
+          aspect-ratio: 16 / 7;
+        }
+
+        .letter-body {
+          padding: 20px;
+        }
+
+        .cards {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .card-n {
+          margin-bottom: 20px;
+        }
+
+        .stack li {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 2px 12px;
+        }
+
+        .stack-note {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+
+        .panel {
+          padding-block: 72px;
+        }
+
+        .foot-cols {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>
