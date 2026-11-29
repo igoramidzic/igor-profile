@@ -6,6 +6,7 @@ import '@fontsource-variable/inter';
 import seniorLetter from '../data/linear/senior-staff.txt?raw';
 import productLetter from '../data/linear/product-engineer.txt?raw';
 import { socials } from '../data/profile';
+import { siLinear } from 'simple-icons';
 
 const title = 'Igor Amidzic for Linear';
 const description =
@@ -42,12 +43,20 @@ const roles = [
   },
 ];
 
+const logos: Record<string, string> = {
+  finnear: '/logos/finnear.svg',
+  kualia: '/logos/kualia.jpg',
+  keybank: '/logos/keybank.jpg',
+  'foundations-it': '/logos/foundations-it.svg',
+  vanguard: '/logos/vanguard.jpg',
+};
+
 const shipped = [
-  'Finnear',
-  'Kualia',
-  'KeyBank',
-  'Foundations IT',
-  'Vanguard',
+  { name: 'Finnear', logo: logos.finnear },
+  { name: 'Kualia', logo: logos.kualia },
+  { name: 'KeyBank', logo: logos.keybank },
+  { name: 'Foundations IT', logo: logos['foundations-it'] },
+  { name: 'Vanguard', logo: logos.vanguard },
 ];
 
 const principles = [
@@ -182,7 +191,7 @@ const stack = [
 
     <header class="header">
       <div class="header-inner">
-        <a class="brand" href="#main" aria-label="Igor Amidzic, back to top">
+        <a class="brand" href="/linear" data-top aria-label="Igor Amidzic, back to top">
           <span class="brand-mark" aria-hidden="true">IA</span>
           <span class="brand-name">Igor</span>
         </a>
@@ -225,8 +234,8 @@ const stack = [
             <div class="window">
               <aside class="side">
                 <div class="side-team">
-                  <span class="dot-avatar">L</span>
-                  <span>Hiring</span>
+                  <svg class="linear-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siLinear.path} /></svg>
+                  <span>Linear</span>
                 </div>
                 <ul class="side-list">
                   <li>Inbox</li>
@@ -298,13 +307,13 @@ const stack = [
                 <ul>
                   <li><span class="status-ring is-review"></span>In Review</li>
                   <li><span class="prio"><i></i><i></i><i></i></span>High</li>
-                  <li><span class="dot-avatar sm">L</span>Linear hiring</li>
+                  <li><svg class="linear-mark sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siLinear.path} /></svg>Linear hiring</li>
                 </ul>
                 <p class="props-label">Labels</p>
                 <div class="labels">
                   <span><i style="background:#5e6ad2"></i>React</span>
                   <span><i style="background:#4ea7fc"></i>TypeScript</span>
-                  <span><i style="background:#27a644"></i>AI</span>
+                  <span><i style="background:#27a644"></i>Agents</span>
                   <span><i style="background:#f0bf00"></i>Remote</span>
                 </div>
                 <p class="props-label">Project</p>
@@ -321,7 +330,12 @@ const stack = [
       <section class="shipped" aria-label="Where I have shipped">
         <div class="marquee">
           <ul class="marquee-track">
-            {[...shipped, ...shipped, ...shipped, ...shipped].map((s) => <li>{s}</li>)}
+            {[...shipped, ...shipped, ...shipped, ...shipped].map((s) => (
+              <li>
+                <img src={s.logo} alt="" width="28" height="28" loading="lazy" />
+                {s.name}
+              </li>
+            ))}
           </ul>
         </div>
         <div class="container">
@@ -388,7 +402,9 @@ const stack = [
             <section class="feature" id={w.id}>
               <div class="container">
                 <p class="feature-num reveal">
-                  <span>{w.num}</span> {w.label} <span aria-hidden="true">→</span>
+                  <span>{w.num}</span>
+                  <img class="num-logo" src={logos[w.id]} alt="" width="18" height="18" />
+                  {w.label} <span aria-hidden="true">→</span>
                 </p>
                 <div class="feature-head">
                   <h2 class="reveal">
@@ -488,7 +504,9 @@ const stack = [
       <section class="feature" id="why">
         <div class="container">
           <p class="feature-num reveal">
-            <span>4.0</span> Why Linear <span aria-hidden="true">→</span>
+            <span>4.0</span>
+            <svg class="linear-mark num-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siLinear.path} /></svg>
+            Why Linear <span aria-hidden="true">→</span>
           </p>
           <div class="feature-head">
             <h2 class="reveal">
@@ -523,7 +541,7 @@ const stack = [
       <section class="feature" id="roles">
         <div class="container">
           <div class="section-head reveal">
-            <h2 class="h-40">Roles</h2>
+            <h2 class="h-40 with-mark"><svg class="linear-mark lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={siLinear.path} /></svg>Roles at Linear</h2>
             <a class="more" href="https://linear.app/careers" target="_blank" rel="noopener noreferrer">
               linear.app/careers <span aria-hidden="true">→</span>
             </a>
@@ -646,7 +664,7 @@ const stack = [
 
     <footer class="footer">
       <div class="container footer-grid">
-        <a class="brand" href="#main" aria-label="Igor Amidzic, back to top">
+        <a class="brand" href="/linear" data-top aria-label="Igor Amidzic, back to top">
           <span class="brand-mark" aria-hidden="true">IA</span>
         </a>
         <div>
@@ -731,6 +749,15 @@ const stack = [
       const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Logo: scroll to the top of this page without leaving it or adding a hash.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
 
       // Cover letter tabs.
       const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab')];
@@ -1375,12 +1402,55 @@ const stack = [
         animation: scroll 36s linear infinite;
       }
       .marquee-track li {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
         padding: 0 44px;
         font-size: 22px;
         font-weight: 590;
         letter-spacing: -0.02em;
         color: var(--text);
         white-space: nowrap;
+      }
+      .marquee-track img {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      .linear-mark {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        color: var(--text);
+      }
+      .linear-mark.sm {
+        width: 14px;
+        height: 14px;
+      }
+      .linear-mark.lg {
+        width: 0.8em;
+        height: 0.8em;
+      }
+      .with-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+      }
+      .feature-num {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .feature-num .num-logo {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        object-fit: cover;
+      }
+      .feature-num .linear-mark.num-logo {
+        border-radius: 0;
       }
       .marquee:hover .marquee-track {
         animation-play-state: paused;
@@ -1493,7 +1563,7 @@ const stack = [
         color: var(--text-3);
       }
       .feature-num span:first-child {
-        margin-right: 8px;
+        margin-right: 4px;
         font-family: var(--mono);
         font-size: 12px;
         color: var(--text-4);
