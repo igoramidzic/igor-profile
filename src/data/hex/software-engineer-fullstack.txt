@@ -1,0 +1,14 @@
+Dear Hex team,
+
+I am applying for the Software Engineer, Fullstack role. The posting describes the tools a data team uses to monitor and govern AI agents: audit trails of conversations, context the agent has to follow, and workflows for debugging and correcting what it said. I work on a smaller version of that problem every day, and I would like to work on it at the scale Hex does.
+
+At KeyBank I work full stack on an internal AI agent chat platform. I own the complete React application and a TypeScript/Express backend that retrieves users' chat sessions and collects their feedback on agent responses. Employees use the agents to find related client information when they solve cases, and external developers use them to get documentation on KeyBank's internal APIs. Before that I joined a greenfield business account opening platform from the start and helped take it from an 18-banker first version to 1,500+ bankers nationwide, cutting the time to open a business account from 60+ minutes to about 10.
+
+Outside KeyBank I founded Kualia, Inc. and built two finance products from zero. The part of Finnear (finnear.app) closest to your AI context work is its categorization pipeline: the user's own rules apply first, then rules learned from their corrections, then a model, with Plaid's category as the fallback, so the model only decides what the rules did not. Finnear also has a remote MCP server with 50+ OAuth-scoped tools and a settings page where users review and disconnect the agents they have connected. Kualia, the paid budgeting app I built and ran before it, had a 35-tool MCP server with scopes separating reads from writes, and an in-app assistant whose per-step model usage and cost I recorded in PostHog.
+
+Your stack is TypeScript and React in the browser and TypeScript with Express on the server, which is what I use at KeyBank. I designed PostgreSQL data models and performance-sensitive queries for Kualia, and much of what I build is turning a large amount of financial data into views a person can act on: dashboards with chart cards in Finnear, reconciliation views in Kualia, and earlier, Splunk dashboards at Vanguard. To be direct about the gaps, I have not used GraphQL with Apollo or Redux in production, and I have not worked on a SQL compiler or a semantic layer. I would expect to learn those quickly on the job.
+
+I am open to relocating to New York or San Francisco for the hybrid schedule. Thank you for reading, and I would be glad to talk.
+
+Best,
+Igor Amidzic
