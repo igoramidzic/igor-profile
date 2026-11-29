@@ -1,0 +1,14 @@
+Dear Owner team,
+
+I am applying for the Senior Software Engineer, Full-Stack role. I have spent the last three years building and running my own software products, so I know how much work an owner carries besides the thing they are actually good at. Software that does that work for a restaurant owner, not software that hands them more of it, is something I would like to build.
+
+The posting asks for someone who builds products 0 to 1 and owns them through shipping. I founded Kualia, Inc. and did that twice. Kualia was a paid envelope budgeting app on web and iOS where I owned the product decisions, the UX, the data models, and the subscription flows, and used user feedback, analytics, and A/B tests to decide what to build next. My current product, Finnear (finnear.app), is built in React, TypeScript, and Convex. Its remote MCP server gives Claude and ChatGPT 50+ tools to read and update a user's finances, which is the closest thing I have built to a system that does the work for the user.
+
+Two earlier jobs are relevant too. At Foundations IT I built a customizable website builder, shopping cart, and onboarding flow for an e-commerce platform, and led a team of 5+ developers through code review and planning. At KeyBank I helped build a business account opening platform that cut opening time from 60+ minutes to about 10 and rolled out to 1,500+ bankers. Today I work full stack there on an internal AI agent chat platform, owning the React application and a TypeScript/Express backend.
+
+To be plain about your stack: TypeScript, React, and Node.js are what I work in every day. I have used MongoDB only on an older project, and Next.js and Vue would be new to me in production. I have moved between Angular, React, Flutter, and several backends, and I expect to pick those up quickly.
+
+Thank you for reading. I would be glad to talk about what your team is building next.
+
+Best,
+Igor Amidzic

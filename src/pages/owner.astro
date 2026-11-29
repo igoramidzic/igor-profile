@@ -1,0 +1,1955 @@
+---
+// A standalone page for the Owner hiring team. Like linear.astro and
+// campfire.astro, it skips the Base layout and borrows the company's own
+// landing-page language: Owner's white and cream sections with large rounded
+// top corners, the deep green buttons, green gradient panels, beige and mint
+// cards, and its tight, heavy type scale. Owner sets its site in STK Bureau
+// Sans, a licensed typeface, so this page uses Inter as the closest open one.
+import '@fontsource-variable/inter';
+import letterRaw from '../data/owner/senior-software-engineer-full-stack.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Owner';
+const description =
+  'Igor Amidzic is applying to Owner as a Senior Software Engineer, Full-Stack. Founder of Finnear and Kualia, and a full-stack engineer on banking and AI agent platforms at KeyBank.';
+const email = 'igor@amidzic.me';
+const posting = 'https://jobs.ashbyhq.com/owner/e4940721-89fd-4859-9f50-f245f04086f8';
+const resume = '/owner/igor-amidzic-senior-software-engineer-full-stack.pdf';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const arrow =
+  '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+// The row of tall cards under the hero, where Owner shows owners and their
+// sales numbers. Here each card is one result of mine.
+const results = [
+  { tag: 'KeyBank', stat: '60+ to 10 min', label: 'Business account opening', who: 'Greenfield platform', where: 'Built from the first version', tone: 'ink' },
+  { tag: 'KeyBank', stat: '1,500+', label: 'Bankers nationwide', who: 'Rollout', where: '18, then 160, then 1,500+', tone: 'green' },
+  { tag: 'Kualia, Inc.', stat: '2', label: 'Products from zero', who: 'Kualia and Finnear', where: 'Founder and engineer', tone: 'forest' },
+  { tag: 'Finnear', stat: '50+', label: 'Tools for AI assistants', who: 'Remote MCP server', where: 'OAuth sign-in for agents', tone: 'ink' },
+  { tag: 'Foundations IT', stat: '5+', label: 'Developers led', who: 'Team lead', where: 'Planning, code review, onboarding', tone: 'green' },
+];
+
+const work = [
+  {
+    id: 'finnear',
+    tab: 'Finnear',
+    kicker: 'My current product',
+    heading: 'Software that does the work for the user',
+    body: 'Finnear puts every account in one place through Plaid and adds pay, savings, loan, and retirement planning. Its remote MCP server lets Claude and ChatGPT read and update a user\'s finances. Built in React, TypeScript, Tailwind, and Convex.',
+    link: { href: 'https://finnear.app', text: 'finnear.app' },
+  },
+  {
+    id: 'kualia',
+    tab: 'Kualia',
+    kicker: 'Shipped and open-sourced',
+    heading: 'A paid product I ran end to end',
+    body: 'Kualia was an envelope budgeting app for web and iPhone. I owned the product decisions, the UX, the data models, and the subscription flows, and used user feedback, analytics, and A/B tests to decide what came next. It is now open source under MIT.',
+    link: { href: 'https://github.com/igoramidzic/kualia-oss', text: 'kualia-oss on GitHub' },
+  },
+  {
+    id: 'keybank',
+    tab: 'KeyBank',
+    kicker: 'My day job',
+    heading: 'From 60 minutes to 10, for 1,500+ bankers',
+    body: 'I helped build the business account opening platform from the start. Today I work full stack on the internal AI agent chat platform, where I own the React application and a TypeScript and Express backend.',
+    link: { href: '/keybank', text: 'More about KeyBank' },
+  },
+];
+
+const reasons = [
+  {
+    title: 'I have been the owner.',
+    body: 'I ran my own software company for three years. I know how much of an owner\'s week goes to work that is not the thing they are good at.',
+  },
+  {
+    title: 'Software that does the work.',
+    body: 'Your posting says Owner does the work for owners instead of handing them more. Finnear\'s agent tools are my version of that idea.',
+  },
+  {
+    title: '0 to 1 is what I like most.',
+    body: 'The role is new products and features from nothing. I have taken two products of my own from an empty repo to shipped.',
+  },
+  {
+    title: 'I have built this shape before.',
+    body: 'At Foundations IT I built a website builder, shopping cart, and onboarding flow for an e-commerce platform.',
+  },
+  {
+    title: 'TypeScript everywhere.',
+    body: 'Your stack is TypeScript end to end. So is mine: React on the front, Node.js and Convex behind it.',
+  },
+  {
+    title: 'Talking to users.',
+    body: 'The posting asks engineers to shape the product with users. On Kualia, user feedback and analytics set the roadmap.',
+  },
+];
+
+const stack = [
+  { name: 'TypeScript', note: 'Finnear, Kualia, and KeyBank, front and back', state: 'Daily' },
+  { name: 'React', note: 'Finnear and the KeyBank AI agent platform', state: 'Daily' },
+  { name: 'Node.js', note: 'Express backend at KeyBank', state: 'Daily' },
+  { name: 'AI agents', note: 'MCP servers for two products, an agent platform at KeyBank', state: 'Shipped' },
+  { name: 'E-commerce', note: 'Website builder, shopping cart, and onboarding at Foundations IT', state: 'Shipped' },
+  { name: 'MongoDB', note: 'One older project. PostgreSQL and Convex since', state: 'Light' },
+  { name: 'Next.js', note: 'React with Vite and TanStack Router so far', state: 'New to me' },
+  { name: 'Vue', note: 'Angular and React so far', state: 'New to me' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="text/markdown" href="/owner.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/owner/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .tab-panel {
+          display: grid !important;
+          margin-top: 16px;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/owner" data-top aria-label="Igor Amidzic, back to top">
+          <span class="brand-mark" aria-hidden="true">IA</span>
+          <span>Igor Amidzic</span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#why">Why Owner</a>
+          <a href="#stack">Stack</a>
+          <a href="#role">Role</a>
+          <a href="#letter">Letter</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-login" href={resume} target="_blank" rel="noopener">Resume</a>
+          <a class="btn btn-black btn-nav" href={`mailto:${email}?subject=Owner%20%2B%20Igor`}>Email me</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <p class="hero-meta">
+            <b>7+ years</b>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>building product, front to back</span>
+          </p>
+          <h1>A full-stack engineer who builds products from zero to one.</h1>
+          <p class="hero-sub">
+            I'm Igor. I founded two products of my own and build banking and AI
+            agent platforms at KeyBank. I'm applying for Senior Software
+            Engineer, Full-Stack at Owner.
+          </p>
+          <a class="field" href={`mailto:${email}?subject=Owner%20%2B%20Igor`} data-llm-text={`Email Igor at ${email}`}>
+            <span class="field-text">{email}</span>
+            <span class="btn btn-green">
+              Email Igor
+              <span aria-hidden="true" set:html={arrow} />
+            </span>
+          </a>
+
+          <div class="hero-panel" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-top"><span>9:41</span><i></i><span>5G</span></div>
+              <div class="phone-body">
+                <p class="phone-title">How Igor matches the role</p>
+                <div class="phone-rows">
+                  <div><span class="chip">1st</span><p>TypeScript<small>Every project, front and back</small></p><b>Daily</b></div>
+                  <div><span class="chip">2nd</span><p>React<small>Finnear, KeyBank AI platform</small></p><b>Daily</b></div>
+                  <div><span class="chip">3rd</span><p>Node.js<small>Express backend at KeyBank</small></p><b>Daily</b></div>
+                </div>
+                <p class="phone-title phone-title-2">What you get in the first weeks</p>
+                <div class="phone-list">
+                  <div><i>✓</i><p>Products built 0 to 1<small>Kualia and Finnear, from an empty repo</small></p></div>
+                  <div><i>✓</i><p>Agents that do the work<small>50+ tools on Finnear's MCP server</small></p></div>
+                  <div><i>✓</i><p>Code review and guidance<small>Led a team of 5+ developers</small></p></div>
+                </div>
+                <span class="phone-btn">Read the cover letter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="results">
+        <div class="container">
+          <h2 class="h3 reveal">Results from the last seven years</h2>
+        </div>
+        <ul class="results-track reveal">
+          {
+            results.map((r) => (
+              <li class={`result tone-${r.tone}`} data-llm-text={`${r.stat}: ${r.label} (${r.tag}, ${r.where}). `}>
+                <span class="result-tag">{r.tag}</span>
+                <div>
+                  <b>{r.stat}</b>
+                  <strong>{r.label}</strong>
+                  <small>
+                    {r.who}
+                    <br />
+                    {r.where}
+                  </small>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Work, as tabs -->
+      <section class="work" id="work">
+        <div class="container">
+          <h2 class="h2 reveal">With Igor, you get product sense, full-stack range, and shipped work</h2>
+
+          <div class="tabs reveal" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="Work" data-llm-skip>
+              {
+                work.map((w, i) => (
+                  <button
+                    class={`tab ${i === 0 ? 'is-active' : ''}`}
+                    role="tab"
+                    id={`tab-${w.id}`}
+                    aria-controls={w.id}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    tabindex={i === 0 ? 0 : -1}
+                    type="button"
+                  >
+                    {w.tab}
+                  </button>
+                ))
+              }
+            </div>
+
+            {
+              work.map((w, i) => (
+                <article class={`tab-panel ${i === 0 ? 'is-active' : ''}`} id={w.id} role="tabpanel" aria-labelledby={`tab-${w.id}`}>
+                  <div class="tab-copy">
+                    <p class="kicker">{w.kicker}</p>
+                    <h3>{w.heading}</h3>
+                    <p class="tab-body">{w.body}</p>
+                    <a
+                      class="btn btn-green"
+                      href={w.link.href}
+                      target={w.link.href.startsWith('http') ? '_blank' : undefined}
+                      rel={w.link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    >
+                      {w.link.text}
+                      <span aria-hidden="true" set:html={arrow} />
+                    </a>
+                  </div>
+
+                  <div class="tab-visual">
+                    {w.id === 'finnear' && (
+                      <div class="mock chat">
+                        <p class="mock-head">Assistant, connected to Finnear</p>
+                        <p class="bubble you">How much did I spend on groceries last month, and am I on pace for my 401(k)?</p>
+                        <p class="tool"><span />summarize_transactions</p>
+                        <p class="tool"><span />get_401k_pace</p>
+                        <p class="bubble">Groceries came to a little under your usual month. Your 401(k) is on pace to hit the limit in December.</p>
+                        <ul class="chips" data-llm-text="MCP tools include get_accounts, search_transactions, get_recurring, get_paychecks, and set_savings_goal.">
+                          {['get_accounts', 'search_transactions', 'get_recurring', 'get_paychecks', 'set_savings_goal'].map((t) => (
+                            <li>{t}</li>
+                          ))}
+                          <li class="chips-more">50+ tools</li>
+                        </ul>
+                      </div>
+                    )}
+                    {w.id === 'kualia' && (
+                      <img
+                        class="shot"
+                        src="/images/kualia-main.png"
+                        alt="The Kualia budget on web and iPhone, showing envelopes with assigned, activity, and available amounts."
+                        width="3118"
+                        height="2166"
+                        loading="lazy"
+                      />
+                    )}
+                    {w.id === 'keybank' && (
+                      <div class="mock metrics">
+                        <div data-llm-text="Business account opening time: 60+ minutes to about 10. ">
+                          <small>Business account opening time</small>
+                          <b>60+ → 10 <i>min</i></b>
+                        </div>
+                        <div data-llm-text="Bankers, first version to nationwide rollout: 18 to 1,500+. ">
+                          <small>Bankers, first version to nationwide rollout</small>
+                          <b>18 → 1,500+</b>
+                        </div>
+                        <div data-llm-text="AI agent platform: I own the React app and the TypeScript backend. ">
+                          <small>AI agent platform</small>
+                          <b>React app <i>and TypeScript backend</i></b>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Owner, on green -->
+      <section class="why" id="why">
+        <div class="container">
+          <h2 class="h1 reveal">Why I want to build at Owner</h2>
+          <ul class="badges reveal" data-llm-skip>
+            <li><span aria-hidden="true">●</span>Senior Software Engineer, Full-Stack</li>
+            <li><span aria-hidden="true">●</span>Remote, United States</li>
+          </ul>
+          <ul class="reasons">
+            {
+              reasons.map((r, i) => (
+                <li class="reason reveal" style={`--d:${(i % 3) * 0.06}s`}>
+                  <span class="stars" aria-hidden="true">★★★★★</span>
+                  <h3>{r.title}</h3>
+                  <p>{r.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Same things, built before -->
+      <section class="sheet cream" id="built">
+        <div class="container">
+          <h2 class="h3 reveal">Parts of your product I have built before</h2>
+          <div class="boxes">
+            <article class="box box-big reveal">
+              <div class="box-visual" aria-hidden="true">
+                <div class="site">
+                  <div class="site-bar"><i></i><i></i><i></i><span>Website builder</span></div>
+                  <div class="site-body">
+                    <div class="site-side"><b>Sections</b><span class="on">Header</span><span>Products</span><span>Shopping cart</span><span>Onboarding</span></div>
+                    <div class="site-main"><div class="site-hero"></div><div class="site-grid"><i></i><i></i><i></i></div></div>
+                  </div>
+                </div>
+              </div>
+              <p>
+                At Foundations IT I built a customizable website builder, a
+                shopping cart, and an onboarding flow for an e-commerce
+                platform, and led the team of 5+ developers behind it.
+              </p>
+            </article>
+            <article class="box box-green reveal">
+              <div class="box-visual" aria-hidden="true">
+                <div class="search"><span></span>get_accounts<em></em></div>
+              </div>
+              <p>
+                Agents that act for the user: MCP servers with 50+ tools on
+                Finnear and 35 on Kualia, with OAuth scopes.
+              </p>
+            </article>
+            <article class="box reveal" style="--d:.06s">
+              <div class="box-visual" aria-hidden="true">
+                <div class="steps">
+                  <div><span class="new">Step 3</span><p>Cart review<small>Product selection done</small></p></div>
+                  <div class="meter"><i></i></div>
+                </div>
+              </div>
+              <p>
+                Multi-step flows with a cart: product selection, cart review,
+                and long forms on KeyBank's account opening platform.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statement -->
+      <section class="sheet white">
+        <div class="container">
+          <h2 class="h3 reveal">In my own words</h2>
+          <figure class="quote reveal">
+            <div class="quote-main">
+              <blockquote>
+                "I like software that does the work for people, not software
+                that gives them more to do."
+              </blockquote>
+              <figcaption>Igor Amidzic, founder of Kualia, Inc.</figcaption>
+              <a class="btn btn-green" href="#letter" data-llm-skip>
+                Read the cover letter
+                <span aria-hidden="true" set:html={arrow} />
+              </a>
+              <dl class="quote-stats">
+                <div data-llm-text="7+ years building product. "><dt>7+</dt><dd>Years building product</dd></div>
+                <div data-llm-text="2 products founded. "><dt>2</dt><dd>Products founded</dd></div>
+              </dl>
+            </div>
+            <div class="quote-side" aria-hidden="true">
+              <span class="quote-mark">IA</span>
+              <p>Tampa, Florida</p>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Stack, in the beliefs layout -->
+      <section class="sheet cream" id="stack">
+        <div class="container split">
+          <div class="split-head reveal">
+            <h2 class="h2">Your stack, honestly</h2>
+            <p>
+              The posting lists React, Next.js, Vue, Node.js, and Mongo, with
+              TypeScript everywhere. Here is what I work in every day and what
+              would be new.
+            </p>
+          </div>
+          <ul class="rows reveal" style="--d:.06s">
+            {
+              stack.map((s) => (
+                <li data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
+                  <div>
+                    <b>{s.name}</b>
+                    <span>{s.note}</span>
+                  </div>
+                  <em class={s.state === 'Daily' || s.state === 'Shipped' ? '' : 'is-new'}>{s.state}</em>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Role and letter -->
+      <section class="sheet white fade" id="role">
+        <div class="container apply">
+          <article class="role reveal">
+            <p class="kicker">Applied Nov 29, 2026 · Remote</p>
+            <h2 class="h3">Senior Software Engineer, Full-Stack</h2>
+            <p>
+              Seven-plus years building product in TypeScript, React, and
+              Node.js. Two products of my own taken from nothing to shipped, a
+              banking platform used by 1,500+ bankers, and a team I led.
+            </p>
+            <div class="role-actions">
+              <a class="btn btn-green" href={resume} target="_blank" rel="noopener">
+                Resume, PDF
+                <span aria-hidden="true" set:html={arrow} />
+              </a>
+              <a class="btn btn-soft" href={posting} target="_blank" rel="noopener noreferrer">View posting</a>
+            </div>
+          </article>
+
+          <article class="letter reveal" id="letter" style="--d:.06s" data-llm-heading="Cover letter">
+            <h3 data-llm-skip>Cover letter</h3>
+            {letter.map((p) => (
+              <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <div class="container">
+          <h2 class="h3 reveal">Let's talk about what your team is building next.</h2>
+          <div class="cta-actions reveal" style="--d:.06s">
+            <a class="btn btn-white" href={`mailto:${email}?subject=Owner%20%2B%20Igor`}>Email Igor</a>
+            <a class="btn btn-glass" href={resume} target="_blank" rel="noopener" data-llm-skip>See the resume</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top" data-llm-skip>
+          <a class="brand brand-lg" href="/owner" data-top aria-label="Igor Amidzic, back to top">
+            <span class="brand-mark" aria-hidden="true">IA</span>
+            <span>Igor Amidzic</span>
+          </a>
+          <div class="footer-actions">
+            <a class="btn btn-green" href={`mailto:${email}`}>Email Igor</a>
+            <a class="btn btn-soft" href={resume} target="_blank" rel="noopener">Resume</a>
+          </div>
+        </div>
+
+        <div class="footer-grid footer-big" data-llm-skip>
+          <div>
+            <h3>Work</h3>
+            <a href="#finnear" data-tab="finnear">Finnear</a>
+            <a href="#kualia" data-tab="kualia">Kualia</a>
+            <a href="#keybank" data-tab="keybank">KeyBank</a>
+          </div>
+          <div>
+            <h3>Application</h3>
+            <a href="#why">Why Owner</a>
+            <a href="#stack">Stack</a>
+            <a href="#role">Role</a>
+          </div>
+          <div>
+            <h3>Read</h3>
+            <a href="#letter">Cover letter</a>
+            <a href={resume} target="_blank" rel="noopener">Resume</a>
+            <a href={posting} target="_blank" rel="noopener noreferrer">The posting</a>
+          </div>
+        </div>
+
+        <div class="footer-grid footer-small">
+          <div>
+            <h3>More</h3>
+            <a href="/">About me</a>
+            <a href="/kualia">Kualia story</a>
+            <a href="https://finnear.app" target="_blank" rel="noopener noreferrer">finnear.app</a>
+          </div>
+          <div>
+            <h3>Connect</h3>
+            {
+              socials.map((s) => (
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.name}
+                </a>
+              ))
+            }
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <a href={`mailto:${email}`}>{email}</a>
+          </div>
+        </div>
+
+        <p class="footer-note">
+          A personal page by Igor Amidzic, made for the Owner hiring team. Not
+          affiliated with or endorsed by Owner.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Reveal on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Logo: scroll to the top of this page without leaving it or adding a hash.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+
+      // Work tabs.
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tabs] .tab')];
+      const panels = [...document.querySelectorAll<HTMLElement>('[data-tabs] .tab-panel')];
+      const select = (id: string, focus = false) => {
+        tabs.forEach((t) => {
+          const on = t.getAttribute('aria-controls') === id;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          if (on && focus) t.focus();
+        });
+        panels.forEach((p) => p.classList.toggle('is-active', p.id === id));
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t.getAttribute('aria-controls')!));
+        t.addEventListener('keydown', (e) => {
+          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          select(next.getAttribute('aria-controls')!, true);
+        });
+      });
+      // Footer links and direct #finnear style links open the matching tab.
+      const openFromHash = () => {
+        const id = location.hash.slice(1);
+        if (panels.some((p) => p.id === id)) {
+          select(id);
+          document.getElementById('work')?.scrollIntoView();
+        }
+      };
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-tab]')) {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          select(a.dataset.tab!);
+          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      openFromHash();
+    </script>
+
+    <style is:global>
+      :root {
+        --ink: #2c2c2c;
+        --ink-50: rgba(44, 44, 44, 0.5);
+        --ink-05: rgba(44, 44, 44, 0.05);
+        --white: #fff;
+        --cream: #fbf8f5;
+        --beige: #f6eee5;
+        --paper: #f9f3ed;
+        --forest: #094413;
+        --green: #088924;
+        --mint: #c2edce;
+        --line: rgba(44, 44, 44, 0.12);
+        --grad: radial-gradient(120% 90% at 18% 12%, #86d68f 0%, #4fae58 38%, #2f8f3c 70%, #23762f 100%);
+        --nav-h: 70px;
+        --pad: clamp(20px, 7.2vw, 104px);
+        --sheet: clamp(32px, 4.44vw, 64px);
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--nav-h) + 24px);
+        -webkit-text-size-adjust: 100%;
+        background: var(--white);
+      }
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family: 'Inter Variable', Inter, Arial, system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.3;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl,
+      dd,
+      figure,
+      blockquote {
+        margin: 0;
+        padding: 0;
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      svg {
+        display: block;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      ::selection {
+        background: var(--mint);
+        color: var(--ink);
+      }
+      :focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: var(--forest);
+        color: var(--paper);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .skip:focus {
+        top: 16px;
+      }
+      .container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding-inline: max(env(safe-area-inset-left), var(--pad)) max(env(safe-area-inset-right), var(--pad));
+      }
+
+      /* ---- type ---- */
+      h1,
+      .h1 {
+        font-size: clamp(42px, 5.56vw, 80px);
+        font-weight: 600;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+      .h2 {
+        font-size: clamp(34px, 4.44vw, 64px);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .h3 {
+        font-size: clamp(30px, 3.33vw, 48px);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .kicker {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink-50);
+      }
+      .stars {
+        letter-spacing: 1px;
+        font-size: 13px;
+      }
+
+      /* ---- buttons ---- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 24px;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        transition:
+          background 0.2s var(--ease),
+          transform 0.15s var(--ease);
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn span {
+        transition: transform 0.2s var(--ease);
+      }
+      .btn:hover span,
+      .field:hover .btn span {
+        transform: translateX(3px);
+      }
+      .btn-green {
+        background: var(--forest);
+        color: var(--paper);
+      }
+      .btn-green:hover,
+      .field:hover .btn-green {
+        background: #0c5a1a;
+      }
+      .btn-black {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .btn-black:hover {
+        background: #000;
+      }
+      .btn-nav {
+        padding: 14px 21px;
+        border-radius: 14px;
+        font-size: 14px;
+      }
+      .btn-soft {
+        background: var(--ink-05);
+        color: rgba(44, 44, 44, 0.9);
+      }
+      .btn-soft:hover {
+        background: rgba(44, 44, 44, 0.1);
+      }
+      .btn-white {
+        background: #fff;
+        color: var(--ink);
+      }
+      .btn-white:hover {
+        background: var(--paper);
+      }
+      .btn-glass {
+        background: rgba(255, 255, 255, 0.25);
+        color: #fff;
+      }
+      .btn-glass:hover {
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      /* ---- nav ---- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .nav-inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+        height: var(--nav-h);
+        padding-inline: clamp(20px, 6.3vw, 91px);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 8px 8px 8px 2px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 10px;
+        letter-spacing: 0;
+      }
+      .brand-lg {
+        font-size: 28px;
+      }
+      .brand-lg .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px 10px 10px 3px;
+        font-size: 13px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+      }
+      .nav-links a,
+      .nav-login {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        transition: opacity 0.15s var(--ease);
+      }
+      .nav-links a:hover,
+      .nav-login:hover {
+        opacity: 0.6;
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 22px;
+      }
+
+      /* ---- hero ---- */
+      .hero {
+        padding-top: clamp(48px, 5.56vw, 80px);
+        text-align: center;
+      }
+      .hero-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 14px;
+        letter-spacing: -0.02em;
+        color: var(--ink-50);
+      }
+      .hero-meta b {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .hero-meta .stars {
+        color: var(--ink);
+      }
+      .hero h1 {
+        max-width: 14em;
+        margin: 24px auto 0;
+      }
+      .hero-sub {
+        max-width: 34em;
+        margin: 24px auto 0;
+        font-size: clamp(17px, 1.39vw, 20px);
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: -0.03em;
+        color: rgba(44, 44, 44, 0.7);
+        text-wrap: pretty;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: min(100%, 440px);
+        margin: 40px auto 0;
+        padding: 8px 8px 8px 20px;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow:
+          0 0 0 1px rgba(44, 44, 44, 0.06),
+          0 10px 16px -3px rgba(20, 21, 26, 0.08),
+          0 3px 6px -2px rgba(20, 21, 26, 0.05);
+      }
+      .field-text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+        color: var(--ink-50);
+      }
+      .hero-panel {
+        position: relative;
+        height: clamp(420px, 44vw, 620px);
+        margin-top: clamp(48px, 5vw, 72px);
+        border-radius: 32px 32px 0 0;
+        background: var(--grad);
+        overflow: hidden;
+      }
+      .hero-panel::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, transparent 55%, rgba(255, 255, 255, 0.55));
+        pointer-events: none;
+      }
+      .phone {
+        position: relative;
+        z-index: 1;
+        width: min(86%, 400px);
+        margin: clamp(-28px, -2vw, -16px) auto 0;
+        padding: 12px 12px 0;
+        border-radius: 56px 56px 0 0;
+        background: #111;
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+        text-align: left;
+      }
+      .phone-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 54px;
+        padding: 0 30px;
+        border-radius: 44px 44px 0 0;
+        background: var(--cream);
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .phone-top i {
+        width: 96px;
+        height: 28px;
+        border-radius: 999px;
+        background: #111;
+      }
+      .phone-body {
+        padding: 14px 20px 40px;
+        background: var(--cream);
+      }
+      .phone-title {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .phone-title-2 {
+        margin-top: 22px;
+      }
+      .phone-rows,
+      .phone-list {
+        margin-top: 12px;
+        display: grid;
+        gap: 6px;
+      }
+      .phone-rows > div,
+      .phone-list > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(44, 44, 44, 0.05);
+      }
+      .phone-rows p,
+      .phone-list p {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .phone small {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        color: var(--ink-50);
+      }
+      .phone-rows b {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--green);
+      }
+      .chip {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink-50);
+      }
+      .phone-list i {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--green);
+        color: #fff;
+        font-size: 12px;
+        font-style: normal;
+        flex: none;
+      }
+      .phone-btn {
+        display: block;
+        margin-top: 18px;
+        padding: 15px;
+        border-radius: 14px;
+        background: #111;
+        color: #fff;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      /* ---- reveal ---- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.7s var(--ease) var(--d, 0s),
+          transform 0.7s var(--ease) var(--d, 0s);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---- results ---- */
+      .results {
+        padding: clamp(56px, 5.56vw, 80px) 0;
+      }
+      .results-track {
+        display: flex;
+        gap: 12px;
+        margin-top: 40px;
+        padding-inline: max(env(safe-area-inset-left), var(--pad));
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--pad);
+        scrollbar-width: none;
+      }
+      .results-track::-webkit-scrollbar {
+        display: none;
+      }
+      .result {
+        position: relative;
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: clamp(260px, 26vw, 340px);
+        height: clamp(380px, 37vw, 500px);
+        padding: 28px;
+        border-radius: 32px;
+        color: #fff;
+        scroll-snap-align: start;
+        overflow: hidden;
+      }
+      .tone-ink {
+        background: linear-gradient(160deg, #5a5a58 0%, #2c2c2c 70%);
+      }
+      .tone-green {
+        background: var(--grad);
+      }
+      .tone-forest {
+        background: linear-gradient(160deg, #1c6b2a 0%, #094413 70%);
+      }
+      .result-tag {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .result b {
+        display: block;
+        font-size: clamp(24px, 2.2vw, 32px);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .result strong {
+        display: block;
+        font-size: clamp(22px, 2.2vw, 32px);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .result small {
+        display: block;
+        margin-top: 18px;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+
+      /* ---- work tabs ---- */
+      .work {
+        padding: 64px 0 clamp(96px, 11.4vw, 164px);
+      }
+      .work .h2 {
+        max-width: 15.6em;
+      }
+      .tabs {
+        margin-top: clamp(40px, 5vw, 72px);
+      }
+      .tab-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .tab {
+        padding: 0 0 16px;
+        border-bottom: 2px solid var(--line);
+        text-align: left;
+        font-size: clamp(16px, 1.39vw, 20px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: rgba(44, 44, 44, 0.3);
+        transition:
+          color 0.2s var(--ease),
+          border-color 0.2s var(--ease);
+      }
+      .tab:hover {
+        color: rgba(44, 44, 44, 0.6);
+      }
+      .tab.is-active {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+      .tab-panel {
+        display: none;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        align-items: center;
+        gap: clamp(28px, 5vw, 72px);
+        min-height: clamp(0px, 50vw, 620px);
+        margin-top: 24px;
+        padding: clamp(24px, 5.5vw, 80px) clamp(24px, 8.4vw, 121px);
+        border-radius: 32px;
+        background: var(--beige);
+      }
+      .tab-panel.is-active {
+        display: grid;
+        animation: fade 0.4s var(--ease);
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      .tab-copy h3 {
+        margin-top: 16px;
+        font-size: clamp(24px, 2.22vw, 32px);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .tab-body {
+        margin: 16px 0 28px;
+        color: rgba(44, 44, 44, 0.75);
+        text-wrap: pretty;
+      }
+      .mock,
+      .shot {
+        border-radius: 20px;
+        background: #fff;
+        box-shadow:
+          0 10px 16px -3px rgba(20, 21, 26, 0.08),
+          0 3px 6px -2px rgba(20, 21, 26, 0.05);
+      }
+      .shot {
+        width: 100%;
+        height: auto;
+      }
+      .chat {
+        display: grid;
+        gap: 12px;
+        padding: clamp(18px, 2.2vw, 28px);
+      }
+      .mock-head {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-50);
+      }
+      .bubble {
+        max-width: 30em;
+        padding: 12px 16px;
+        border-radius: 16px;
+        background: var(--cream);
+        font-size: 15px;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+      .bubble.you {
+        justify-self: end;
+        background: var(--forest);
+        color: var(--paper);
+      }
+      .tool {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .tool span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .chips li {
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: var(--ink-05);
+        font-family: var(--mono);
+        font-size: 11.5px;
+      }
+      .chips .chips-more {
+        background: var(--mint);
+        font-family: inherit;
+        font-weight: 600;
+      }
+      .metrics {
+        display: grid;
+        padding: 8px clamp(18px, 2.2vw, 28px);
+      }
+      .metrics > div {
+        display: grid;
+        gap: 6px;
+        padding: 20px 0;
+      }
+      .metrics > div + div {
+        border-top: 1px solid var(--line);
+      }
+      .metrics small {
+        font-size: 13px;
+        color: var(--ink-50);
+      }
+      .metrics b {
+        font-size: clamp(24px, 2.5vw, 36px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      .metrics b i {
+        font-style: normal;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--ink-50);
+      }
+
+      /* ---- why, on green ---- */
+      .why {
+        padding: clamp(80px, 8.9vw, 128px) 0 calc(clamp(96px, 11.4vw, 164px) + var(--sheet));
+        border-radius: var(--sheet) var(--sheet) 0 0;
+        background: var(--grad);
+        color: #fff;
+        text-align: center;
+      }
+      .why .h1 {
+        max-width: 9.6em;
+        margin: 0 auto;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .badges li {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 24px 16px 18px;
+        border-radius: 16px;
+        background: rgba(44, 44, 44, 0.1);
+      }
+      .badges span {
+        font-size: 10px;
+      }
+      .reasons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: clamp(40px, 5vw, 72px);
+        text-align: left;
+      }
+      .reason {
+        display: flex;
+        flex-direction: column;
+        min-height: 229px;
+        padding: 20px;
+        border-radius: 24px;
+        background: var(--mint);
+        color: var(--ink);
+      }
+      .reason h3 {
+        margin-top: 14px;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+      }
+      .reason p {
+        margin-top: 10px;
+        color: rgba(44, 44, 44, 0.8);
+        text-wrap: pretty;
+      }
+
+      /* ---- sheets: sections that overlap the one above ---- */
+      .sheet {
+        position: relative;
+        margin-top: calc(var(--sheet) * -1);
+        padding: clamp(80px, 8.9vw, 128px) 0 calc(clamp(72px, 9vw, 130px) + var(--sheet));
+        border-radius: var(--sheet) var(--sheet) 0 0;
+      }
+      .sheet.white {
+        background: var(--white);
+      }
+      .sheet.cream {
+        background: var(--cream);
+      }
+      .sheet.fade {
+        background: linear-gradient(to bottom, #fff 40%, var(--paper));
+      }
+
+      /* ---- boxes ---- */
+      .boxes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: clamp(40px, 4.4vw, 64px);
+      }
+      .box {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 48px;
+        min-height: clamp(380px, 40vw, 560px);
+        padding: clamp(24px, 2.8vw, 40px);
+        border-radius: 32px;
+        background: var(--beige);
+        overflow: hidden;
+      }
+      .box > p {
+        max-width: 19em;
+        font-size: clamp(18px, 1.39vw, 20px);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        text-wrap: pretty;
+      }
+      .box-big {
+        grid-column: 1 / -1;
+        flex-direction: row-reverse;
+        align-items: flex-end;
+        background: linear-gradient(150deg, #4a4a48, #2c2c2c 65%);
+        color: #fff;
+      }
+      .box-big .box-visual {
+        flex: 1.3;
+        align-self: stretch;
+        display: grid;
+        align-items: center;
+      }
+      .box-big > p {
+        flex: 1;
+      }
+      .box-green {
+        background: var(--grad);
+        color: #fff;
+      }
+      .box-visual {
+        flex: 1;
+        display: grid;
+        place-items: center;
+      }
+      .site {
+        width: 100%;
+        border-radius: 16px;
+        background: #fff;
+        color: var(--ink);
+        overflow: hidden;
+        box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+      }
+      .site-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-50);
+      }
+      .site-bar i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #dedede;
+      }
+      .site-bar span {
+        margin-left: 8px;
+      }
+      .site-body {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+      }
+      .site-side {
+        display: grid;
+        align-content: start;
+        gap: 4px;
+        padding: 14px;
+        border-right: 1px solid var(--line);
+        font-size: 12.5px;
+      }
+      .site-side b {
+        margin-bottom: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--ink-50);
+      }
+      .site-side span {
+        padding: 7px 9px;
+        border-radius: 8px;
+        font-weight: 500;
+      }
+      .site-side .on {
+        background: var(--mint);
+        font-weight: 600;
+      }
+      .site-main {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        background: var(--cream);
+      }
+      .site-hero {
+        height: clamp(70px, 9vw, 120px);
+        border-radius: 10px;
+        background: var(--grad);
+      }
+      .site-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .site-grid i {
+        height: clamp(44px, 5vw, 70px);
+        border-radius: 10px;
+        background: var(--beige);
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: min(100%, 400px);
+        padding: 20px 22px;
+        border-radius: 18px;
+        background: #fff;
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 15px;
+        box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.4);
+      }
+      .search span {
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+      }
+      .search em {
+        width: 2px;
+        height: 18px;
+        margin-left: -8px;
+        background: var(--ink);
+        animation: blink 1.1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .steps {
+        display: grid;
+        gap: 14px;
+        width: min(100%, 360px);
+        padding: 18px;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow:
+          0 10px 16px -3px rgba(20, 21, 26, 0.08),
+          0 3px 6px -2px rgba(20, 21, 26, 0.05);
+      }
+      .steps > div:first-child {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .steps p {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      .steps small {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--ink-50);
+      }
+      .new {
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: #b7f36b;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .meter {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--ink-05);
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        width: 60%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--green);
+      }
+
+      /* ---- quote ---- */
+      .quote {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 16px;
+        margin-top: clamp(32px, 3.6vw, 52px);
+        padding: 16px;
+        border-radius: 32px;
+        background:
+          repeating-radial-gradient(circle at 78% 120%, transparent 0 46px, rgba(44, 44, 44, 0.035) 46px 47px),
+          var(--cream);
+      }
+      .quote-main {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: clamp(20px, 3.6vw, 52px);
+      }
+      .quote blockquote {
+        max-width: 16em;
+        font-size: clamp(24px, 2.22vw, 32px);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        text-wrap: pretty;
+      }
+      .quote figcaption {
+        margin: 18px 0 28px;
+        font-size: clamp(16px, 1.39vw, 20px);
+        letter-spacing: -0.02em;
+        color: rgba(44, 44, 44, 0.75);
+      }
+      .quote-stats {
+        display: flex;
+        gap: 36px;
+        margin-top: auto;
+        padding-top: clamp(48px, 8vw, 120px);
+      }
+      .quote-stats dt {
+        font-size: clamp(26px, 2.22vw, 32px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      .quote-stats dd {
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .quote-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 320px;
+        padding: 28px;
+        border-radius: 20px;
+        background: var(--grad);
+        color: #fff;
+        font-weight: 600;
+      }
+      .quote-mark {
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        border-radius: 24px 24px 24px 6px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+      }
+
+      /* ---- stack ---- */
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: start;
+      }
+      .split-head p {
+        max-width: 26em;
+        margin-top: 24px;
+        font-size: clamp(16px, 1.25vw, 18px);
+        color: rgba(44, 44, 44, 0.75);
+        text-wrap: pretty;
+      }
+      .rows li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+      }
+      .rows li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .rows b {
+        display: block;
+        font-size: clamp(18px, 1.39vw, 20px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      .rows span {
+        display: block;
+        margin-top: 4px;
+        font-size: 15px;
+        color: rgba(44, 44, 44, 0.7);
+      }
+      .rows em {
+        flex: none;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: var(--mint);
+        font-size: 13px;
+        font-style: normal;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .rows em.is-new {
+        background: var(--ink-05);
+        color: rgba(44, 44, 44, 0.7);
+      }
+
+      /* ---- role + letter ---- */
+      .apply {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+      .role {
+        position: sticky;
+        top: calc(var(--nav-h) + 24px);
+        padding: clamp(24px, 2.8vw, 40px);
+        border-radius: 32px;
+        background: var(--mint);
+      }
+      .role .h3 {
+        margin-top: 14px;
+        font-size: clamp(28px, 2.78vw, 40px);
+      }
+      .role > p:not(.kicker) {
+        margin-top: 16px;
+        color: rgba(44, 44, 44, 0.8);
+        text-wrap: pretty;
+      }
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+      }
+      .role .btn-soft {
+        background: rgba(255, 255, 255, 0.6);
+      }
+      .role .btn-soft:hover {
+        background: #fff;
+      }
+      .letter {
+        display: grid;
+        gap: 20px;
+        font-size: 18px;
+        line-height: 1.5;
+        letter-spacing: -0.01em;
+        color: rgba(44, 44, 44, 0.8);
+      }
+      .letter h3 {
+        font-size: clamp(24px, 2.22vw, 32px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      /* ---- cta + footer ---- */
+      .cta {
+        position: relative;
+        margin-top: calc(var(--sheet) * -1);
+        padding: clamp(72px, 8vw, 116px) 0 calc(clamp(72px, 8vw, 116px) + var(--sheet));
+        border-radius: var(--sheet) var(--sheet) 0 0;
+        background: var(--grad);
+        color: #fff;
+      }
+      .cta .h3 {
+        max-width: 12em;
+      }
+      .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 32px;
+      }
+      .footer {
+        position: relative;
+        margin-top: calc(var(--sheet) * -1);
+        padding: clamp(48px, 5.56vw, 80px) 0 24px;
+        border-radius: var(--sheet) var(--sheet) 0 0;
+        background: #fff;
+      }
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .footer-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px 24px;
+        margin-top: clamp(48px, 5.56vw, 80px);
+      }
+      .footer h3 {
+        margin-bottom: 18px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--ink-50);
+      }
+      .footer-grid a {
+        display: block;
+        width: fit-content;
+        transition: opacity 0.15s var(--ease);
+      }
+      .footer-grid a:hover {
+        opacity: 0.6;
+      }
+      .footer-big a {
+        padding: 5px 0;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 26px;
+        letter-spacing: -0.03em;
+      }
+      .footer-small a {
+        padding: 6px 0;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .footer-note {
+        margin-top: clamp(48px, 5.56vw, 80px);
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--ink-50);
+      }
+
+      /* ---- responsive ---- */
+      @media (max-width: 960px) {
+        .nav-links,
+        .nav-login {
+          display: none;
+        }
+        .nav-inner {
+          grid-template-columns: 1fr auto;
+        }
+        .tab-panel,
+        .split,
+        .apply,
+        .quote {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .tab-panel {
+          min-height: 0;
+        }
+        .reasons {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .role {
+          position: static;
+        }
+        .box-big {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .quote-side {
+          min-height: 180px;
+        }
+      }
+      @media (max-width: 640px) {
+        .reasons,
+        .boxes {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .reason {
+          min-height: 0;
+        }
+        .box {
+          min-height: 340px;
+        }
+        .tab-list {
+          gap: 12px;
+        }
+        .field {
+          padding-left: 16px;
+          border-radius: 20px;
+        }
+        .field .btn {
+          padding: 14px 16px;
+        }
+        .phone {
+          border-radius: 44px 44px 0 0;
+        }
+        .phone-top {
+          border-radius: 32px 32px 0 0;
+        }
+        .site-body {
+          grid-template-columns: 110px minmax(0, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .letter {
+          font-size: 17px;
+        }
+        .rows li {
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        .tab-panel.is-active,
+        .search em {
+          animation: none;
+        }
+      }
+    </style>
+  </body>
+</html>

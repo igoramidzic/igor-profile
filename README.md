@@ -41,10 +41,12 @@ matches an existing page (e.g. `keybank`) fails the build.
 
 ### Company-styled pages
 
-For a company I especially want, the page can borrow that company's own
-landing-page look instead of the plain template. `src/pages/linear.astro` (dark,
-Linear's language) and `src/pages/campfire.astro` (Campfire's green and lime)
-are the two examples; read one before starting another.
+This is the default for every application: the page borrows that company's own
+landing-page look (design, styles, formatting) and is filled with information
+about me. The plain template above is only a fallback. `src/pages/linear.astro`
+(dark, Linear's language), `src/pages/campfire.astro` (Campfire's green and
+lime), and `src/pages/owner.astro` (Owner's cream sheets and deep green) are
+the examples; read one before starting another.
 
 - **One self-contained file**: `src/pages/<company-slug>.astro`. It skips the
   `Base` layout, so it carries its own `<head>` (title, description, `noindex`,
@@ -102,7 +104,7 @@ Anything `aria-hidden="true"` is left out automatically.
 | About-me copy      | `src/components/Bio.astro` (home + job pages)          |
 | Org pages          | `src/pages/<slug>.astro`, data in `src/data/profile.ts` |
 | Job pages          | `src/content/jobs/*.md`, route `src/pages/[job].astro` |
-| Company-styled job pages | `src/pages/linear.astro`, `src/pages/campfire.astro` |
+| Company-styled job pages | `src/pages/linear.astro`, `src/pages/campfire.astro`, `src/pages/owner.astro` |
 | Brand logos        | `public/logos/*`                                       |
 | Colors / theme     | `src/styles/global.css` (`:root` tokens)               |
 
