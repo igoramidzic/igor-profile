@@ -108,6 +108,118 @@ const spotlight = [
   },
 ];
 
+// ---- hero scene ----
+// The hills are drawn at build time: a smooth profile with a saw-tooth of
+// tree tops along it, so the ridges read as forest and not as blobs.
+const rng = (seed: number) => () => {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+};
+const bump = (x: number, c: number, w: number) => Math.exp(-(((x - c) / w) ** 2));
+const ridge = (f: (x: number) => number, from: number, to: number, tree: number, seed: number) => {
+  const r = rng(seed);
+  let d = `M${from} 900L${from} ${f(from).toFixed(1)}`;
+  for (let x = from; x < to; ) {
+    const step = tree ? 5 + r() * 6 : 16;
+    if (tree) {
+      const tip = Math.min(x + step / 2, to);
+      d += `L${tip.toFixed(1)} ${(f(tip) - tree * (0.35 + r() * 0.65)).toFixed(1)}`;
+    }
+    x = Math.min(x + step, to);
+    d += `L${x.toFixed(1)} ${f(x).toFixed(1)}`;
+  }
+  return `${d}L${to} 900Z`;
+};
+const hills = {
+  far: ridge((x) => 432 + 20 * Math.sin(x / 210 + 1) + 10 * Math.sin(x / 83) - 62 * bump(x, 1150, 260) - 38 * bump(x, 250, 240), 0, 1440, 0, 1),
+  mid: ridge((x) => 486 + 16 * Math.sin(x / 160 + 2) + 7 * Math.sin(x / 57) - 48 * bump(x, 1250, 230) - 44 * bump(x, 160, 220) + 26 * bump(x, 720, 170), 0, 1440, 2.4, 2),
+  left: ridge((x) => 512 + 200 * Math.pow(x / 660, 1.7) + 5 * Math.sin(x / 31), 0, 940, 7, 3),
+  right: ridge((x) => 486 + 220 * Math.pow((1440 - x) / 660, 1.7) + 5 * Math.sin(x / 37), 500, 1440, 7, 4),
+};
+
+// The desk, laptop and chair are real planes in 3D. Units are hundredths of the
+// laptop screen's width; 0,0,0 is the middle of the screen, y runs down and z
+// towards the viewer. They are listed back to front, which is the paint order.
+const flat = 'rotateX(90deg)';
+const side = 'rotateY(90deg)';
+type Piece = { c: string; x: number; y: number; z: number; w: number; h: number; k?: number; r?: string; html?: string };
+// The chair is built around its own centre and turned to face the laptop.
+const yaw = -24;
+const chairAt = { x: -205, z: 250 };
+const turn = (lx: number, lz: number) => {
+  const t = (yaw * Math.PI) / 180;
+  return { x: chairAt.x + lx * Math.cos(t) + lz * Math.sin(t), z: chairAt.z - lx * Math.sin(t) + lz * Math.cos(t) };
+};
+// kind: 'front' faces the chair's back, 'side' runs front to back, 'flat' lies level.
+const chair = (c: string, kind: 'front' | 'side' | 'flat', lx: number, y: number, lz: number, w: number, h: number, html = ''): Piece => ({
+  c,
+  ...turn(lx, lz),
+  y,
+  w,
+  h,
+  r: kind === 'front' ? `rotateY(${yaw}deg)` : kind === 'side' ? `rotateY(${yaw + 90}deg)` : `rotateY(${yaw}deg) rotateX(90deg)`,
+  html,
+});
+const spokes = [90, 162, 234, 306, 18].map((a) => ({ x: 80 * Math.cos((a * Math.PI) / 180), z: 80 * Math.sin((a * Math.PI) / 180) }));
+const casters: Piece[] = spokes
+  .map((sp) => turn(sp.x, sp.z))
+  .sort((p, q) => p.z - q.z)
+  .map((p) => ({ c: 'caster', x: p.x - 6, y: 256, z: p.z, w: 12, h: 14 }));
+const chairStar = `<svg viewBox="-85 -85 170 170" preserveAspectRatio="none"><g stroke="#8d909b" stroke-width="9" stroke-linecap="round">${spokes.map((sp) => `<path d="M0 0L${sp.x.toFixed(1)} ${sp.z.toFixed(1)}"/>`).join('')}</g><g stroke="#e3e5ec" stroke-width="4" stroke-linecap="round">${spokes.map((sp) => `<path d="M0 0L${sp.x.toFixed(1)} ${sp.z.toFixed(1)}"/>`).join('')}</g><circle r="10" fill="#b4b7c1"/></svg>`;
+const chairBack = `<svg viewBox="0 0 152 180" preserveAspectRatio="none"><defs><linearGradient id="m-lea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1310"/><stop offset=".28" stop-color="#4d392d"/><stop offset=".7" stop-color="#3a2a22"/><stop offset="1" stop-color="#150f0d"/></linearGradient><linearGradient id="m-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7b8" stop-opacity=".7"/><stop offset=".06" stop-color="#ffd7b8" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs><rect x="4" y="2" width="144" height="176" rx="20" fill="url(#m-lea)"/><rect x="4" y="2" width="144" height="176" rx="20" fill="url(#m-rim)"/><path d="M8 26h136M5 46h142M5 66h142M5 86h142M5 106h142M5 126h142M6 146h140M9 164h134" stroke="#000" stroke-opacity=".42" stroke-width="1.4"/><path d="M8 27.8h136M5 47.8h142M5 67.8h142M5 87.8h142M5 107.8h142M5 127.8h142M6 147.8h140" stroke="#fff" stroke-opacity=".07" stroke-width="1.1"/><path d="M4.6 24V160M147.4 24V160" stroke="#d2d5de" stroke-width="2.6"/></svg>`;
+const chairArm = `<svg viewBox="0 0 110 52" preserveAspectRatio="none"><path d="M10 52V18Q10 7 21 7H89Q100 7 100 18V52" stroke="#cfd2db" stroke-width="3.4" fill="none"/><rect x="16" y="1" width="78" height="8" rx="4" fill="#241a16"/></svg>`;
+const column = `<svg viewBox="0 0 16 132" preserveAspectRatio="none"><rect x="3" y="30" width="10" height="102" fill="#b9bcc7"/><rect x="4.5" y="30" width="2.5" height="102" fill="#fff" opacity=".4"/><rect x="0" y="0" width="16" height="48" rx="3" fill="#232228"/></svg>`;
+const tuft = `<svg viewBox="0 0 120 50" preserveAspectRatio="none"><g stroke="#5f7442" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M10 50Q8 30 2 16M14 50Q15 28 12 8M19 50Q22 32 30 18M44 50Q42 32 36 20M49 50Q50 30 48 12M54 50Q58 34 66 24M82 50Q80 34 74 22M87 50Q88 30 86 10M92 50Q96 34 104 20M108 50Q108 36 114 26"/></g><g stroke="#8c9a5c" stroke-width="1" stroke-linecap="round" fill="none"><path d="M24 50Q24 36 20 26M62 50Q62 36 58 28M98 50Q99 38 96 30"/></g><g fill="#f6f1e6"><circle cx="12" cy="8" r="2.4"/><circle cx="48" cy="12" r="2.6"/><circle cx="86" cy="10" r="2.4"/><circle cx="30" cy="18" r="1.8"/><circle cx="104" cy="20" r="2"/><circle cx="66" cy="24" r="1.7"/></g></svg>`;
+// The laptop's deck: a key well with five rows of keys, and a trackpad.
+const keys = (() => {
+  let out = '';
+  const gap = 0.75;
+  const rowH = (32 - gap * 6) / 5;
+  for (let r = 0; r < 5; r++) {
+    const y = 7 + gap + r * (rowH + gap);
+    const widths = r === 4 ? [6, 6, 6, 7.5, 31.5, 7.5, 6, 6, 6] : Array(14).fill(1);
+    const total = 94.8 - gap * (widths.length + 1);
+    const sum = widths.reduce((p: number, q: number) => p + q, 0);
+    let x = 6 + gap;
+    for (const w of widths) {
+      const kw = (w / sum) * total;
+      out += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${kw.toFixed(2)}" height="${rowH.toFixed(2)}" rx=".7"/>`;
+      x += kw + gap;
+    }
+  }
+  return out;
+})();
+const deck = `<svg viewBox="0 0 106.8 70" preserveAspectRatio="none"><rect x="20" y="0" width="66.8" height="2.4" fill="#5b5e69"/><rect x="6" y="7" width="94.8" height="32" rx="1.4" fill="#0e0e13"/><g fill="#24242c">${keys}</g><rect x="34.4" y="43.5" width="38" height="22.5" rx="1.6" fill="#c6c9d2" stroke="#000" stroke-opacity=".14" stroke-width=".3"/></svg>`;
+const scene: Piece[] = [
+  { c: 'ground', x: -1300, y: 270, z: -420, w: 2600, h: 1670, k: 24, r: flat, html: '<svg preserveAspectRatio="none"><filter id="m-grass"><feTurbulence type="fractalNoise" baseFrequency="0.55 0.15" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -0.52"/></filter><rect width="100%" height="100%" filter="url(#m-grass)"/></svg>' },
+  { c: 'shade', x: -340, y: 269.4, z: -140, w: 680, h: 840, k: 24, r: flat },
+  { c: 'tuft', x: -430, y: 232, z: -80, w: 110, h: 40, html: tuft },
+  { c: 'tuft', x: 300, y: 238, z: -160, w: 90, h: 34, html: tuft },
+  { c: 'leg', x: -214, y: 41, z: -84, w: 5, h: 229 },
+  { c: 'leg', x: 209, y: 41, z: -84, w: 5, h: 229 },
+  { c: 'ped-side', x: 118, y: 41, z: 96, w: 166, h: 119, r: side },
+  { c: 'ped', x: 118, y: 41, z: 96, w: 80, h: 119, html: '<i></i><i></i>' },
+  { c: 'leg', x: -214, y: 41, z: 106, w: 5, h: 229 },
+  { c: 'leg', x: 209, y: 41, z: 106, w: 5, h: 229 },
+  { c: 'top', x: -220, y: 35, z: -92, w: 440, h: 204, r: flat },
+  { c: 'apron', x: -220, y: 35, z: 112, w: 440, h: 6.5 },
+  { c: 'lap-shade', x: -70, y: 34.8, z: -8, w: 140, h: 96, r: flat },
+  { c: 'base', x: -53.4, y: 33.6, z: 0, w: 106.8, h: 70, k: 4, r: flat, html: deck },
+  { c: 'lip', x: -53.4, y: 33.6, z: 70, w: 106.8, h: 1.4, k: 4 },
+  { c: 'lid', x: -53.4, y: -34.6, z: 0, w: 106.8, h: 68.2, k: 4, html: '<i></i>' },
+  ...casters,
+  chair('svg', 'flat', -85, 257, -85, 170, 170, chairStar),
+  { c: 'svg', x: chairAt.x - 8, y: 126, z: chairAt.z, w: 16, h: 132, html: column },
+  chair('seat', 'flat', -78, 112, -80, 156, 156),
+  chair('seat-edge', 'side', 78, 112, 76, 156, 17),
+  chair('seat-edge', 'front', -78, 112, 76, 156, 17),
+  chair('svg', 'side', -84, 62, 62, 110, 52, chairArm),
+  chair('svg', 'side', 84, 62, 62, 110, 52, chairArm),
+  chair('svg', 'front', -76, -72, 78, 152, 180, chairBack),
+  { c: 'tuft', x: 260, y: 226, z: 420, w: 130, h: 46, html: tuft },
+  { c: 'tuft', x: -520, y: 232, z: 300, w: 110, h: 40, html: tuft },
+];
+
 const notes = [
   'Finnear is deployed at finnear.app and is pre-launch. It has no users yet.',
   'Kualia ran as a paid product on web and iOS. The hosted app is sunset, and the code is open source under MIT.',
@@ -172,142 +284,113 @@ const notes = [
       <!-- Hero -->
       <section class="hero dark" data-theme="dark" data-hero>
         <div class="stage">
-          <!-- The scene: sky, three ranges of hills, then a desk on a hilltop.
-               Scrolling zooms into the laptop until its screen is the page. -->
-          <div class="layer sky" data-depth="0.1" aria-hidden="true"></div>
-          <div class="layer" data-depth="0.2" aria-hidden="true">
+          <!-- The scene. Behind: sky and three ranges of hills, as flat layers
+               that grow slowly. In front: a hilltop, desk, laptop and chair in
+               real 3D, which the camera flies into as the page scrolls. -->
+          <div class="layer sky" data-depth="0.035" aria-hidden="true">
             <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <filter id="m-cloud" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.012" numOctaves="5" seed="11" />
+                  <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.78  0 0 0 0 0.68  2.5 0 0 0 -1.22" />
+                </filter>
+                <filter id="m-cloud2" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.0026 0.009" numOctaves="4" seed="4" />
+                  <feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.38  0 0 0 0 0.58  2.4 0 0 0 -1.25" />
+                </filter>
+                <linearGradient id="m-cfade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.2" />
+                  <stop offset="0.45" stop-color="#fff" />
+                  <stop offset="0.85" stop-color="#fff" stop-opacity="0.75" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+                <mask id="m-cmask"><rect width="1440" height="470" fill="url(#m-cfade)" /></mask>
+              </defs>
+              <g mask="url(#m-cmask)">
+                <rect width="1440" height="470" filter="url(#m-cloud2)" opacity="0.55" />
+                <rect width="1440" height="470" filter="url(#m-cloud)" opacity="0.8" />
+              </g>
+            </svg>
+          </div>
+          <div class="layer" data-depth="0.07" aria-hidden="true">
+            <svg class="land soft-2" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="m-far" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0.38" stop-color="#a995a8" />
-                  <stop offset="0.6" stop-color="#7f809b" />
-                </linearGradient>
-              </defs>
-              <path fill="#c2a3ad" opacity="0.7" d="M0 418 C160 396 300 372 430 402 C540 426 640 420 740 412 C860 402 980 356 1120 348 C1260 340 1360 356 1440 346 L1440 900 L0 900Z" />
-              <path fill="url(#m-far)" d="M0 452 C110 410 220 392 330 418 C430 442 520 470 610 452 C670 440 715 424 790 440 C880 460 960 404 1075 384 C1200 362 1320 392 1440 372 L1440 900 L0 900Z" />
-            </svg>
-          </div>
-          <div class="layer" data-depth="0.34" aria-hidden="true">
-            <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="m-mid" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0.46" stop-color="#7d8576" />
-                  <stop offset="0.62" stop-color="#55685a" />
-                  <stop offset="0.85" stop-color="#34463c" />
+                  <stop offset="0.38" stop-color="#b79bab" />
+                  <stop offset="0.62" stop-color="#8587a2" />
                 </linearGradient>
                 <radialGradient id="m-mist">
-                  <stop offset="0" stop-color="#fff5ee" stop-opacity="0.5" />
-                  <stop offset="0.5" stop-color="#fff5ee" stop-opacity="0.22" />
-                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                  <stop offset="0" stop-color="#fff3ea" stop-opacity="0.55" />
+                  <stop offset="0.5" stop-color="#fff3ea" stop-opacity="0.22" />
+                  <stop offset="1" stop-color="#fff3ea" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="m-sun">
+                  <stop offset="0" stop-color="#ffe9d2" stop-opacity="0.95" />
+                  <stop offset="0.35" stop-color="#ffcfae" stop-opacity="0.5" />
+                  <stop offset="1" stop-color="#ffcfae" stop-opacity="0" />
                 </radialGradient>
               </defs>
-              <path fill="url(#m-mid)" d="M0 505 C140 452 255 436 375 474 C465 502 540 536 640 516 C700 504 742 492 800 506 C900 530 1000 466 1120 446 C1240 428 1340 456 1440 436 L1440 900 L0 900Z" />
-              <ellipse fill="url(#m-mist)" cx="210" cy="492" rx="300" ry="52" />
-              <ellipse fill="url(#m-mist)" cx="1170" cy="470" rx="320" ry="56" />
-              <ellipse fill="url(#m-mist)" cx="700" cy="540" rx="260" ry="46" />
+              <path fill="url(#m-far)" d={hills.far} />
+              <ellipse fill="url(#m-sun)" cx="700" cy="440" rx="420" ry="150" />
             </svg>
           </div>
-          <div class="layer" data-depth="0.52" aria-hidden="true">
+          <div class="layer" data-depth="0.12" aria-hidden="true">
+            <svg class="land soft-1" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="m-mid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0.46" stop-color="#8a8c7d" />
+                  <stop offset="0.6" stop-color="#5b6d5e" />
+                  <stop offset="0.85" stop-color="#34463c" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#m-mid)" d={hills.mid} />
+              <ellipse fill="url(#m-mist)" cx="210" cy="496" rx="320" ry="54" />
+              <ellipse fill="url(#m-mist)" cx="1180" cy="474" rx="340" ry="58" />
+              <ellipse fill="url(#m-mist)" cx="710" cy="548" rx="300" ry="60" />
+            </svg>
+          </div>
+          <div class="layer" data-depth="0.19" aria-hidden="true">
             <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="m-near" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0.5" stop-color="#3b4e3d" />
-                  <stop offset="0.85" stop-color="#1c2a22" />
+                  <stop offset="0.5" stop-color="#3f5340" />
+                  <stop offset="0.62" stop-color="#2b3d30" />
+                  <stop offset="0.85" stop-color="#18251f" />
                 </linearGradient>
               </defs>
-              <path fill="url(#m-near)" d="M0 548 C120 506 262 498 382 548 C462 582 524 628 606 668 L606 900 L0 900Z" />
-              <path fill="url(#m-near)" d="M1440 500 C1320 470 1180 490 1060 550 C980 590 902 640 840 680 L840 900 L1440 900Z" />
-              <ellipse fill="url(#m-mist)" cx="120" cy="566" rx="260" ry="44" opacity="0.7" />
-              <ellipse fill="url(#m-mist)" cx="722" cy="640" rx="330" ry="120" opacity="0.5" />
-              <ellipse fill="url(#m-mist)" cx="1330" cy="528" rx="270" ry="46" opacity="0.7" />
+              <path fill="url(#m-near)" d={hills.left} />
+              <path fill="url(#m-near)" d={hills.right} />
+              <ellipse fill="url(#m-mist)" cx="110" cy="574" rx="280" ry="46" opacity="0.7" />
+              <ellipse fill="url(#m-mist)" cx="1340" cy="536" rx="290" ry="48" opacity="0.7" />
+              <ellipse fill="url(#m-mist)" cx="722" cy="660" rx="360" ry="130" opacity="0.6" />
             </svg>
           </div>
 
-          <div class="layer" data-depth="1" aria-hidden="true">
-            <!-- Units are hundredths of the laptop screen's width; 0,0 is its centre. -->
-            <svg class="rig" viewBox="-300 -150 600 520">
-              <defs>
-                <linearGradient id="m-hill" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="520">
-                  <stop offset="0" stop-color="#87915a" />
-                  <stop offset="0.12" stop-color="#55693f" />
-                  <stop offset="0.45" stop-color="#27352a" />
-                  <stop offset="1" stop-color="#12181a" />
-                </linearGradient>
-                <linearGradient id="m-wood" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#b58d68" />
-                  <stop offset="0.5" stop-color="#d0ab85" />
-                  <stop offset="1" stop-color="#ad8560" />
-                </linearGradient>
-                <linearGradient id="m-leather" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#5a4236" />
-                  <stop offset="1" stop-color="#2a1d18" />
-                </linearGradient>
-                <linearGradient id="m-alu" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#e2e4ea" />
-                  <stop offset="1" stop-color="#a5a8b4" />
-                </linearGradient>
-              </defs>
-
-              <!-- hilltop -->
-              <ellipse cx="0" cy="560" rx="1100" ry="420" fill="url(#m-hill)" />
-              <g fill="#f4f1ea">
-                <circle cx="212" cy="176" r="1.6" /><circle cx="226" cy="186" r="1.3" /><circle cx="240" cy="172" r="1.5" />
-                <circle cx="251" cy="192" r="1.2" /><circle cx="268" cy="180" r="1.6" /><circle cx="233" cy="204" r="1.3" />
-                <circle cx="-236" cy="198" r="1.2" /><circle cx="-258" cy="184" r="1.4" />
-              </g>
-              <g stroke="#6f8050" stroke-width="0.9" stroke-linecap="round" opacity="0.8">
-                <path d="M-205 196 l-3 -14 M-200 196 l1 -17 M-195 196 l5 -12 M190 214 l-4 -15 M196 214 l1 -18 M202 214 l5 -13 M-60 232 l-3 -13 M-55 232 l1 -16 M-50 232 l4 -12 M96 240 l-3 -12 M101 240 l1 -15 M106 240 l4 -11" />
-              </g>
-              <ellipse cx="0" cy="197" rx="210" ry="9" fill="#0d120f" opacity="0.35" />
-
-              <!-- desk -->
-              <rect x="-154" y="50" width="3.4" height="142" fill="#141316" />
-              <rect x="150" y="50" width="3.4" height="142" fill="#141316" />
-              <rect x="64" y="60" width="78" height="66" rx="1.5" fill="#c7a47c" />
-              <rect x="64" y="60" width="78" height="66" rx="1.5" fill="#000" opacity="0.12" />
-              <rect x="67" y="64" width="72" height="27" rx="1" fill="#d3b28c" />
-              <rect x="67" y="95" width="72" height="27" rx="1" fill="#cfad86" />
-              <rect x="96" y="76" width="14" height="1.6" rx="0.8" fill="#6b5340" />
-              <rect x="96" y="107" width="14" height="1.6" rx="0.8" fill="#6b5340" />
-              <polygon points="-160,26 160,26 176,54 -176,54" fill="url(#m-wood)" />
-              <polygon points="-160,26 160,26 163,31 -163,31" fill="#fff" opacity="0.14" />
-              <rect x="-176" y="54" width="352" height="6.5" fill="#7c5a3f" />
-              <rect x="-171" y="60.5" width="4.6" height="136" fill="#1b1a1e" />
-              <rect x="166.4" y="60.5" width="4.6" height="136" fill="#1b1a1e" />
-
-              <!-- laptop -->
-              <ellipse cx="0" cy="45" rx="66" ry="4" fill="#000" opacity="0.28" />
-              <polygon points="-53,34 53,34 61,43.5 -61,43.5" fill="url(#m-alu)" />
-              <polygon points="-48.5,35.2 48.5,35.2 52.5,39.6 -52.5,39.6" fill="#24242c" />
-              <polygon points="-11,40.4 11,40.4 12,42.7 -12,42.7" fill="#c9cbd4" />
-              <rect x="-61" y="43.5" width="122" height="1.4" rx="0.7" fill="#8b8e9a" />
-              <rect x="-53.4" y="-34.6" width="106.8" height="69" rx="3.2" fill="#0d0d12" stroke="#4a4a57" stroke-width="0.5" />
-              <rect x="-50" y="-31.25" width="100" height="62.5" fill="#171721" />
-
-              <!-- chair -->
-              <g>
-                <path d="M-116 88 v44" stroke="#a7aab5" stroke-width="4.5" />
-                <path d="M-116 132 L-164 150 M-116 132 L-66 150 M-116 132 L-142 141 M-116 132 L-92 141 M-116 132 V156" stroke="#bfc2cc" stroke-width="2.6" stroke-linecap="round" fill="none" />
-                <g fill="#16151a">
-                  <circle cx="-164" cy="153" r="3.4" /><circle cx="-66" cy="153" r="3.4" /><circle cx="-116" cy="159" r="3.4" />
-                </g>
-                <rect x="-156" y="66" width="80" height="20" rx="9" fill="#3a2a22" />
-                <rect x="-156" y="66" width="80" height="7" rx="3.5" fill="#6a5142" opacity="0.6" />
-                <rect x="-152" y="-30" width="58" height="96" rx="11" fill="url(#m-leather)" />
-                <g stroke="#000" stroke-opacity="0.28" stroke-width="0.8">
-                  <path d="M-150 -16 h54 M-151 -4 h56 M-151 8 h56 M-151 20 h56 M-151 32 h56 M-151 44 h56 M-150 56 h54" />
-                </g>
-                <path d="M-152 -18 V58 M-94 -18 V58" stroke="#c4c7d1" stroke-width="1.5" fill="none" />
-                <path d="M-94 34 C-78 34 -74 38 -74 48 V68" stroke="#c4c7d1" stroke-width="2.4" stroke-linecap="round" fill="none" />
-                <rect x="-96" y="31" width="24" height="4.4" rx="2.2" fill="#2a1e19" />
-              </g>
-            </svg>
+          <div class="world" aria-hidden="true">
+            {
+              scene.map((o) => (
+                <div
+                  class={`o ${o.c}`}
+                  style={`--x:${o.x.toFixed(2)};--y:${o.y};--z:${o.z.toFixed(2)};--w:${o.w};--h:${o.h};${o.k ? `--k:${o.k};` : ''}${o.r ? `--r:${o.r};` : ''}`}
+                  set:html={o.html ?? ''}
+                />
+              ))
+            }
           </div>
 
+          <div class="bloom" aria-hidden="true"></div>
+          <div class="grain" aria-hidden="true">
+            <svg preserveAspectRatio="none">
+              <filter id="m-grain">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" />
+                <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0.9 0 0 0 -0.2" />
+              </filter>
+              <rect width="100%" height="100%" filter="url(#m-grain)" />
+            </svg>
+          </div>
           <div class="veil" data-veil aria-hidden="true"></div>
 
-          <div class="layer" data-depth="1" aria-hidden="true">
-            <div class="screen">
+          <div class="screen" data-screen aria-hidden="true">
               <div class="dash">
                 <div class="dash-in">
                   <aside class="dash-side">
@@ -370,7 +453,6 @@ const notes = [
                   </div>
                 </div>
               </div>
-            </div>
           </div>
 
           <div class="hero-copy" data-copy>
@@ -702,22 +784,31 @@ const notes = [
         reveals.forEach((el) => el.classList.add('is-in'));
       }
 
-      // Hero: scrolling zooms the scene into the laptop until its screen fills
-      // the page. Every layer scales about one fixed point, the far ones less.
+      // Hero: scrolling flies a camera through the scene to the laptop, until
+      // its screen fills the page. The desk, chair and ground are real 3D, so
+      // near things pass by faster than far ones.
       const hero = document.querySelector<HTMLElement>('[data-hero]');
       const stage = hero?.querySelector<HTMLElement>('.stage');
       if (hero && stage) {
         const layers = [...stage.querySelectorAll<HTMLElement>('.layer')].map((el) => ({
           el,
-          depth: Number(el.dataset.depth || 1),
+          depth: Number(el.dataset.depth || 0.1),
         }));
+        const screen = stage.querySelector<HTMLElement>('[data-screen]');
         const copy = stage.querySelector<HTMLElement>('[data-copy]');
         const note = stage.querySelector<HTMLElement>('[data-note]');
         const veil = stage.querySelector<HTMLElement>('[data-veil]');
         const still = window.matchMedia('(prefers-reduced-motion: reduce)');
         const clamp = (v: number) => Math.min(1, Math.max(0, v));
         const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-        let zoom = 1;
+        const set = (k: string, v: string) => hero.style.setProperty(k, v);
+        // zoom: how much the laptop grows. focal: the camera's focal length.
+        // eye: how far above the screen the camera starts. tilt: the vertical
+        // slide that puts the laptop low in the frame at first.
+        let zoom = 14;
+        let focal = 640;
+        let eye = 0;
+        let tilt = 0;
         let queued = false;
 
         const measure = () => {
@@ -725,28 +816,32 @@ const notes = [
           const vh = stage.clientHeight;
           const narrow = vw < 640;
           const nav = 72;
-          // The laptop screen at rest.
-          const sw = narrow ? 96 : Math.min(150, Math.max(96, vw * 0.09));
-          const cx = vw / 2;
-          const cy = vh * (narrow ? 0.72 : 0.64);
+          const sw = Math.min(110, Math.max(64, vw * 0.062));
+          const restY = Math.round(vh * (narrow ? 0.68 : 0.64));
           // The dashboard once the zoom is done.
           const room = vh - nav - 40;
-          const w1 = narrow ? vw * 0.92 : Math.min(vw * 0.92, 1180, room * 1.6);
-          const h1 = narrow ? Math.min(room, w1 * 1.75) : w1 / 1.6;
+          const w1 = 2 * Math.round((narrow ? vw * 0.92 : Math.min(vw * 0.92, 1180, room * 1.6)) / 2);
+          const h1 = 2 * Math.round((narrow ? Math.min(room, w1 * 1.75) : w1 / 1.6) / 2);
           zoom = Math.max(w1 / sw, h1 / (sw * 0.625));
-          const endY = nav + (vh - nav) / 2;
-          // The point that stays put while the laptop's centre travels to endY.
-          const fy = (endY - zoom * cy) / (1 - zoom);
-          const set = (k: string, v: string) => hero.style.setProperty(k, v);
+          const unit = (zoom * sw) / 100;
+          const ax = Math.round(vw / 2);
+          const ay = Math.round(nav + (vh - nav) / 2);
+          focal = sw * 20;
+          eye = 200 * unit;
+          tilt = restY - ay - eye / zoom;
           set('--sw', `${sw}px`);
-          set('--cx', `${cx}px`);
-          set('--cy', `${cy}px`);
-          set('--fx', `${cx}px`);
-          set('--fy', `${fy}px`);
+          set('--u', `${unit}px`);
+          set('--P', `${focal}px`);
+          set('--ax', `${ax}px`);
+          set('--ay', `${ay}px`);
+          set('--hx', `${ax}px`);
+          const horizon = restY - eye / zoom;
+          set('--hy', `${horizon}px`);
+          // Slide the hills so their ridges sit just under the horizon.
+          const fit = Math.max(vw / 1440, vh / 900);
+          set('--lift', `${Math.round(horizon + vh * 0.02 - (vh / 2 + 20 * fit))}px`);
           set('--w1', `${w1}px`);
           set('--h1', `${h1}px`);
-          set('--inv', String(1 / zoom));
-          stage.classList.add('is-ready');
         };
 
         const paint = () => {
@@ -754,17 +849,30 @@ const notes = [
           const range = hero.offsetHeight - stage.clientHeight;
           const p = still.matches || range <= 0 ? 0 : clamp(-hero.getBoundingClientRect().top / range);
           const e = ease(clamp(p / 0.86));
-          for (const { el, depth } of layers) {
-            el.style.transform = `scale(${Math.pow(zoom, e * depth).toFixed(4)})`;
+          // The laptop's size against its final size, and how far out the
+          // camera still is (1 at the start, 0 when it has arrived).
+          const scale = Math.pow(zoom, e - 1);
+          const out = (1 / scale - 1) / (zoom - 1);
+          const camY = eye * out;
+          const camZ = focal * (1 - 1 / scale);
+          const shift = tilt * (1 - e);
+          set('--cam', `translate3d(0px, ${camY.toFixed(2)}px, ${camZ.toFixed(2)}px)`);
+          set('--shift', `${shift.toFixed(2)}px`);
+          if (screen) {
+            screen.style.transform = `translateY(${(shift + camY * scale).toFixed(2)}px) scale(${scale.toFixed(5)})`;
           }
-          const fade = clamp(p / 0.16);
+          for (const { el, depth } of layers) {
+            const slide = el.classList.contains('sky') ? 0 : shift - tilt;
+            el.style.transform = `translateY(${slide.toFixed(2)}px) scale(${Math.pow(zoom, e * depth).toFixed(4)})`;
+          }
+          const fade = clamp(p / 0.14);
           if (copy) {
             copy.style.opacity = String(1 - fade);
             copy.style.transform = `translateY(${(-40 * fade).toFixed(1)}px)`;
             copy.classList.toggle('is-gone', fade >= 1);
           }
           if (note) note.style.opacity = String(1 - fade);
-          if (veil) veil.style.opacity = String(clamp((p - 0.6) / 0.24));
+          if (veil) veil.style.opacity = String(clamp((p - 0.66) / 0.2));
         };
         const queue = () => {
           if (queued) return;
@@ -1140,91 +1248,258 @@ const notes = [
       }
 
       /* ---- hero ---- */
-      /* A tall section with a pinned stage. --sw is the laptop screen's width at
-         rest, --cx/--cy its centre, --fx/--fy the point the zoom holds still, and
-         --w1/--h1/--inv the dashboard's final size and the scale that shrinks it
-         into the laptop. The script sets them; these are the no-script values. */
+      /* A tall section with a pinned stage. Units: --sw is the laptop screen's
+         width before any scrolling, --u one hundredth of its width once the
+         zoom is done, --P the camera's focal length. --ax/--ay is where the
+         middle of the screen ends up, and --cam is the camera's position. The
+         script sets all of these; the values here are for no script, and
+         assume a 14x zoom. */
       .hero {
         position: relative;
-        height: calc(100svh + 190vh);
-        --sw: clamp(96px, 9vw, 150px);
-        --cx: 50vw;
-        --cy: 64svh;
-        --fx: 50vw;
-        --fy: 66svh;
+        height: calc(100svh + 230vh);
+        --sw: clamp(64px, 6.2vw, 110px);
+        --u: calc(var(--sw) * 0.14);
+        --P: calc(var(--sw) * 20);
+        --ax: 50vw;
+        --ay: calc(64svh - var(--sw) * 2);
+        --hx: 50vw;
+        --hy: var(--ay);
+        --lift: 0px;
+        --shift: 0px;
+        --cam: translate3d(0, calc(var(--u) * 200), calc(var(--P) * -13));
       }
       .stage {
         position: sticky;
         top: 0;
         height: 100svh;
         overflow: hidden;
-        background: var(--bg);
+        background: #2c3260;
       }
       .layer {
         position: absolute;
         inset: 0;
-        transform-origin: var(--fx) var(--fy);
+        transform-origin: var(--hx) var(--hy);
+        will-change: transform;
         pointer-events: none;
       }
-      .layer:not([data-depth='1']) {
-        will-change: transform;
-      }
+      /* The sky's light sits on the horizon, which is the camera's eye level. */
       .sky {
         background:
-          radial-gradient(34% 9% at 22% 30%, rgba(255, 190, 170, 0.55), transparent 72%),
-          radial-gradient(40% 8% at 70% 22%, rgba(190, 180, 220, 0.4), transparent 72%),
-          radial-gradient(28% 6% at 46% 38%, rgba(255, 214, 190, 0.6), transparent 72%),
-          radial-gradient(46% 34% at 50% 50%, rgba(255, 218, 190, 0.95), transparent 72%),
-          radial-gradient(70% 46% at 24% 40%, rgba(244, 150, 126, 0.6), transparent 72%),
-          radial-gradient(70% 60% at 88% 16%, rgba(74, 90, 150, 0.7), transparent 72%),
-          linear-gradient(180deg, #3d4268 0%, #6e7099 24%, #b7949f 40%, #eab9a0 52%, #c7a79a 100%);
+          radial-gradient(60% 34% at 50% var(--hy), rgba(255, 224, 198, 0.95), transparent 72%),
+          radial-gradient(70% 40% at 20% calc(var(--hy) * 0.8), rgba(240, 150, 128, 0.55), transparent 72%),
+          radial-gradient(70% 60% at 90% 10%, rgba(58, 74, 136, 0.75), transparent 72%),
+          linear-gradient(
+            180deg,
+            #2c3260 0,
+            #5a5f8f calc(var(--hy) * 0.42),
+            #a58ea4 calc(var(--hy) * 0.76),
+            #f0c2a6 var(--hy),
+            #d9b3a0 100%
+          );
       }
       .land {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
+        transform: translateY(var(--lift));
       }
-      .rig {
+      .bloom {
         position: absolute;
-        left: calc(var(--cx) - 3 * var(--sw));
-        top: calc(var(--cy) - 1.5 * var(--sw));
-        width: calc(6 * var(--sw));
-        height: calc(5.2 * var(--sw));
+        inset: 0;
+        background: radial-gradient(46% 30% at var(--hx) var(--hy), rgba(255, 214, 180, 0.5), transparent 75%);
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+      .soft-2 {
+        filter: blur(1.6px);
+      }
+      .soft-1 {
+        filter: blur(0.7px);
+      }
+
+      /* The 3D part. Each piece is placed by its own --x/--y/--z and drawn at
+         1/--k of its size, then scaled up, so no layer is larger than it needs
+         to be. The world is not preserve-3d: pieces paint in source order. */
+      .world {
+        position: absolute;
+        left: var(--ax);
+        top: var(--ay);
+        width: 0;
+        height: 0;
+        perspective: var(--P);
+        perspective-origin: 0 0;
+        transform: translateY(var(--shift));
+        pointer-events: none;
+      }
+      .o {
+        --k: 8;
+        --r: rotate(0deg);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(var(--u) * var(--w) / var(--k));
+        height: calc(var(--u) * var(--h) / var(--k));
+        transform-origin: 0 0;
+        transform: var(--cam)
+          translate3d(calc(var(--u) * var(--x)), calc(var(--u) * var(--y)), calc(var(--u) * var(--z)))
+          var(--r) scale(var(--k));
+      }
+      .o > svg {
+        display: block;
+        width: 100%;
+        height: 100%;
         overflow: visible;
+      }
+      .ground {
+        border-radius: 50%;
+        overflow: hidden;
+        will-change: transform;
+        background:
+          linear-gradient(180deg, transparent 0 30%, rgba(9, 13, 11, 0.6) 100%),
+          radial-gradient(closest-side, #2b3b27 0%, #34482d 52%, #4d6537 80%, #8d9657 95%, #c2b272 100%);
+      }
+      .ground > svg {
+        mix-blend-mode: multiply;
+        opacity: 0.55;
+      }
+      .shade {
+        will-change: transform;
+        background:
+          radial-gradient(37% 13% at 50% 20%, rgba(6, 10, 9, 0.66), transparent 100%),
+          radial-gradient(31% 26% at 50% 40%, rgba(6, 10, 9, 0.3), transparent 100%),
+          radial-gradient(15% 11% at 20% 46%, rgba(6, 10, 9, 0.66), transparent 100%),
+          radial-gradient(13% 20% at 20% 62%, rgba(6, 10, 9, 0.3), transparent 100%);
+      }
+      .leg {
+        background: linear-gradient(90deg, #08080a, #2a2930 45%, #0d0d10);
+      }
+      .ped {
+        display: grid;
+        gap: 4%;
+        padding: 5% 6%;
+        background: linear-gradient(180deg, #a98561, #8e6c4b);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+      }
+      .ped i {
+        position: relative;
+        background: linear-gradient(180deg, #b99570, #a27f5b);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 226, 196, 0.35),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      }
+      .ped i::after {
+        content: '';
+        position: absolute;
+        left: 38%;
+        top: 44%;
+        width: 24%;
+        height: 9%;
+        border-radius: 99px;
+        background: #4a392b;
+      }
+      .ped-side {
+        background: linear-gradient(90deg, #6f553c, #8a6a4a);
+      }
+      .top {
+        background:
+          radial-gradient(60% 70% at 50% 0%, rgba(255, 232, 208, 0.75), transparent 75%),
+          repeating-linear-gradient(180deg, rgba(60, 36, 18, 0.04) 0 2px, transparent 2px 7px),
+          repeating-linear-gradient(180deg, rgba(255, 240, 220, 0.05) 0 3px, transparent 3px 11px),
+          linear-gradient(180deg, #d9b48d 0%, #bf966d 45%, #a67d57 100%);
+      }
+      .apron {
+        background: linear-gradient(180deg, #8c6846, #6b4e35);
+        box-shadow: inset 0 1px 0 rgba(255, 226, 196, 0.5);
+      }
+      .lap-shade {
+        background: radial-gradient(closest-side, rgba(30, 16, 6, 0.5), rgba(30, 16, 6, 0.28) 55%, transparent);
+      }
+      .base {
+        border-radius: 0 0 2% 2% / 0 0 3% 3%;
+        background: linear-gradient(180deg, #9396a2 0%, #c6c9d2 14%, #dcdee5 100%);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      }
+      .lip {
+        border-radius: 0 0 4px 4px;
+        background: linear-gradient(180deg, #b3b6c0, #6d707b);
+      }
+      .lid {
+        border-radius: 2.1% / 3.2%;
+        background: #0a0a0f;
+        box-shadow:
+          inset 0 0 0 1px #4b4b58,
+          inset 0 1.5px 0 rgba(255, 220, 196, 0.4);
+      }
+      .lid i {
+        position: absolute;
+        inset: 4.91% 3.18% 3.45% 3.18%;
+        background: var(--bg);
+      }
+      .caster {
+        border-radius: 40% 40% 46% 46%;
+        background: linear-gradient(180deg, #2b2a31, #09090b);
+      }
+      .seat {
+        border-radius: 20%;
+        background:
+          radial-gradient(70% 70% at 50% 40%, rgba(255, 220, 196, 0.16), transparent 70%),
+          linear-gradient(180deg, #4a372c, #2a1e19);
+      }
+      .seat-edge {
+        border-radius: 12% / 50%;
+        background: linear-gradient(180deg, #3a2a22, #17100e);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.16;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+      }
+      .grain svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .stage::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(16, 14, 26, 0.5) 100%),
+          linear-gradient(180deg, rgba(23, 23, 33, 0.55) 0%, rgba(23, 23, 33, 0.2) 30%, transparent 46%);
+        pointer-events: none;
       }
       .veil {
         position: absolute;
         inset: 0;
+        z-index: 1;
         background: var(--bg);
         opacity: 0;
         pointer-events: none;
       }
+      /* The dashboard is the laptop's screen. It is a plain 2D element kept on
+         top of the 3D lid, so its text is drawn sharp at every size. */
       .screen {
         position: absolute;
-        left: calc(var(--cx) - 0.5 * var(--sw));
-        top: calc(var(--cy) - 0.3125 * var(--sw));
-        width: var(--sw);
-        height: calc(0.625 * var(--sw));
-        background:
-          radial-gradient(80% 90% at 70% 10%, rgba(82, 102, 235, 0.22), transparent 70%),
-          var(--bg);
+        z-index: 2;
+        left: calc(var(--ax) - var(--u) * 50);
+        top: calc(var(--ay) - var(--u) * 31.25);
+        width: calc(var(--u) * 100);
+        height: calc(var(--u) * 62.5);
+        transform: translateY(calc(var(--sw) * 2)) scale(0.0714);
+        pointer-events: none;
       }
       .dash {
         position: absolute;
         left: 50%;
         top: 50%;
-        width: var(--w1, 1000px);
-        height: var(--h1, 625px);
-        transform: translate(-50%, -50%) scale(var(--inv, 0.1));
+        width: var(--w1, calc(var(--u) * 92));
+        height: var(--h1, calc(var(--u) * 57.5));
+        transform: translate(-50%, -50%);
         container-type: size;
-        visibility: hidden;
-      }
-      .stage.is-ready .dash {
-        visibility: visible;
-      }
-      .stage.is-ready .screen {
-        background: var(--bg);
       }
       .dash-in {
         display: grid;
@@ -1444,12 +1719,15 @@ const notes = [
 
       .hero-copy {
         position: absolute;
-        inset: calc(var(--nav-h) + clamp(16px, 6svh, 56px)) 0 auto 0;
+        z-index: 3;
+        inset: calc(var(--nav-h) + clamp(12px, 5svh, 48px)) 0 auto 0;
         display: grid;
         justify-items: center;
         padding-inline: var(--pad);
         text-align: center;
-        text-shadow: 0 1px 24px rgba(23, 23, 33, 0.35);
+        text-shadow:
+          0 1px 2px rgba(23, 23, 33, 0.35),
+          0 2px 28px rgba(23, 23, 33, 0.5);
       }
       .hero-copy.is-gone {
         visibility: hidden;
@@ -1462,9 +1740,9 @@ const notes = [
         text-wrap: balance;
       }
       .hero-sub {
-        max-width: 26em;
-        margin-top: 16px;
-        font-size: clamp(18px, 2vw, 21px);
+        max-width: 34em;
+        margin-top: 14px;
+        font-size: clamp(17px, 1.8vw, 20px);
         font-weight: 360;
         line-height: 1.35;
         color: #e6e4ee;
@@ -1472,7 +1750,7 @@ const notes = [
       }
       .hero-actions {
         width: 100%;
-        margin-top: 32px;
+        margin-top: 26px;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -1504,6 +1782,7 @@ const notes = [
       }
       .hero-note {
         position: absolute;
+        z-index: 3;
         left: 50%;
         bottom: 16px;
         translate: -50% 0;
@@ -2226,9 +2505,7 @@ const notes = [
           letter-spacing: 0.14em;
         }
         .hero {
-          --sw: 96px;
-          --cy: 72svh;
-          --fy: 74svh;
+          --ay: calc(68svh - var(--sw) * 2);
         }
         .tiles,
         .pair {
