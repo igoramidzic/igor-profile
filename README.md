@@ -34,7 +34,7 @@ Each company I apply to can get its own page, like `amidzic.me/linear`.
 1. Copy `src/content/jobs/_template.md` to `src/content/jobs/<company-slug>.md`
    (lowercase, dashes: `linear.md`, `rocket-money.md`).
 2. Fill in `company`, `roles` (one or more), `applied`, and a short note.
-3. Build and deploy. The page shows the note, then the regular "about me" copy.
+3. Commit and push to `main` (see [Deploy](#deploy-cloudflare-workers)). The page shows the note, then the regular "about me" copy.
 
 Job pages are marked `noindex`, so they stay out of search results. A slug that
 matches an existing page (e.g. `keybank`) fails the build.
@@ -113,9 +113,13 @@ Anything `aria-hidden="true"` is left out automatically.
 This is a fully static Astro site. Cloudflare Workers serves `dist/` using
 `wrangler.jsonc`, with a small Worker (`worker/index.js`) in front that only
 adds Markdown for AI tools and a few headers; no Astro Cloudflare adapter is
-needed. Unknown URLs return 404 instead of falling back to the homepage.
+needed. An unknown page URL (e.g. `/<company>` with no landing page) redirects
+to the home page with a 302; missing files like images still return 404.
 
-### Automatic deploys
+### Deploying: push to `main`
+
+The only way the site goes live is pushing to `main`. There is no deploy script
+to run by hand.
 
 Cloudflare Workers Builds connects the `igor-profile` Worker to this GitHub
 repository, the same way Finnear's Workers are set up. Every push to `main`
@@ -131,13 +135,13 @@ The Workers Builds settings, if the connection ever has to be made again:
 - Build command: `pnpm build`
 - Deploy command: `pnpm exec wrangler deploy`
 
-### Deploying by hand
+### Previewing the Worker locally
+
+`pnpm dev` does not run `worker/index.js`. To check Worker behavior (Markdown
+for AI tools, the unknown-page redirect) before pushing:
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm preview:cloudflare # build and preview using Cloudflare's local runtime
-pnpm exec wrangler login # authenticate once for local deployments
-pnpm run deploy         # build and deploy to Cloudflare Workers
+pnpm preview:cloudflare # build and serve with Cloudflare's local runtime
 ```
 
 After checking the deployed `workers.dev` URL, attach `igoramidzic.com` under the

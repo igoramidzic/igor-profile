@@ -9,7 +9,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "preview:cloudflare": "pnpm build && wrangler dev",
-    "deploy": "pnpm build && wrangler deploy",
     "astro": "astro"
   },
   "dependencies": {
