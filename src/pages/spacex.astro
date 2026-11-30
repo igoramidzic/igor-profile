@@ -192,7 +192,7 @@ const stack = [
         <div class="stars" aria-hidden="true" data-llm-skip></div>
         <div class="limb" aria-hidden="true" data-llm-skip></div>
         <div class="hero-text">
-          <p class="eyebrow">Applying to SpaceX <i>-</i> November 29, 2026</p>
+          <p class="eyebrow">Applying to SpaceX <span class="sep">-</span> November 29, 2026</p>
           <h1>Igor Amidzic</h1>
           <p class="desc">
             Senior full stack engineer. Seven years building software people rely on to do their jobs: internal
@@ -233,7 +233,7 @@ const stack = [
       <div id="work">
         <section class="feature">
           <div class="feature-text">
-            <p class="eyebrow">KeyBank <i>-</i> 2022 to present</p>
+            <p class="eyebrow">KeyBank <span class="sep">-</span> 2022 to present</p>
             <h2>Account opening in 10 minutes, not 60</h2>
             <p class="desc">
               I joined a greenfield platform for opening business accounts at the start and built its navigation,
@@ -260,7 +260,7 @@ const stack = [
 
         <section class="feature flip">
           <div class="feature-text">
-            <p class="eyebrow">KeyBank <i>-</i> Now</p>
+            <p class="eyebrow">KeyBank <span class="sep">-</span> Now</p>
             <h2>AI agents for day-to-day work</h2>
             <p class="desc">
               I own the complete React application of KeyBank's internal AI agent chat platform, and a
@@ -280,7 +280,7 @@ const stack = [
 
         <section class="feature">
           <div class="feature-text">
-            <p class="eyebrow">Kualia, Inc. <i>-</i> 2026 to present</p>
+            <p class="eyebrow">Kualia, Inc. <span class="sep">-</span> 2026 to present</p>
             <h2>Every account in one place</h2>
             <p class="desc">
               Finnear is a personal finance app I am building alone in React, TypeScript, and Convex. It links bank,
@@ -307,7 +307,7 @@ const stack = [
 
         <section class="feature flip">
           <div class="feature-text">
-            <p class="eyebrow">Kualia, Inc. <i>-</i> 2023 to 2026</p>
+            <p class="eyebrow">Kualia, Inc. <span class="sep">-</span> 2023 to 2026</p>
             <h2>A paid product, built alone</h2>
             <p class="desc">
               Kualia was an envelope budgeting app on web and iOS, with real-time sync and bank connections in the US
@@ -333,14 +333,14 @@ const stack = [
       </div>
 
       <section class="block" id="roles">
-        <p class="eyebrow">Three roles <i>-</i> Three resumes</p>
+        <p class="eyebrow">Three roles <span class="sep">-</span> Three resumes</p>
         <h2>The roles</h2>
         <div class="roles">
           {
             roles.map((r) => (
               <article class="role" id={r.id}>
                 <p class="eyebrow">
-                  {r.team} <i>-</i> {r.where}
+                  {r.team} <span class="sep">-</span> {r.where}
                 </p>
                 <h3>{r.title}</h3>
                 <p class="role-pitch">{r.pitch}</p>
@@ -473,7 +473,7 @@ const stack = [
           <a href="https://github.com/igoramidzic">GitHub</a>
           <a href={mailto}>Email</a>
         </nav>
-        <p class="foot-small">Igor Amidzic <i>-</i> Prepared November 29, 2026</p>
+        <p class="foot-small">Igor Amidzic <span class="sep">-</span> Prepared November 29, 2026</p>
       </div>
     </footer>
 
@@ -590,7 +590,7 @@ const stack = [
         color: var(--text);
         margin-bottom: 8px;
       }
-      .eyebrow i {
+      .eyebrow .sep {
         font-style: normal;
         color: var(--text-3);
         margin: 0 4px;
@@ -1336,7 +1336,7 @@ const stack = [
       .foot-small {
         color: var(--text-2);
       }
-      .foot-small i {
+      .foot-small .sep {
         font-style: normal;
         color: var(--text-3);
         margin: 0 4px;
