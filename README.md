@@ -116,6 +116,18 @@ To keep your own visits out of the stats, open `amidzic.me/?internal=1` once in
 each browser you use. It tags that browser as internal ("Internal / Test users"
 cohort) until its cookies are cleared.
 
+## Font loading
+
+Pages import their fonts from `@fontsource` like normal; nothing else is
+needed. After the build, `integrations/fonts.mjs` reads each page's
+`@font-face` rules, preloads the Latin font files that page uses (so they
+download alongside the CSS rather than after it), and adds a tiny inline gate
+that keeps the page hidden, with its CSS entrance animations paused, until those
+fonts are ready, then fades it in. The gate waits at most 1s; after that the
+page shows in the fallback font and swaps as before. Without JavaScript nothing
+is hidden. The Worker caches `/_astro/*` (fingerprinted CSS, fonts, JS) for a
+year, so repeat visits read fonts from the browser cache.
+
 ## Where things live
 
 | What               | Where                                                  |
