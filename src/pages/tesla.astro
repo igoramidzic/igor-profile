@@ -433,21 +433,40 @@ const stack = [
       (() => {
         const row = document.querySelector('.cards');
         if (!row) return;
-        let down = false, moved = false, startX = 0, startLeft = 0;
+        let down = false, moved = false, startX = 0, startLeft = 0, lastX = 0, lastT = 0, speed = 0, settle = null;
         row.addEventListener('pointerdown', (e) => {
           if (e.pointerType !== 'mouse' || e.button !== 0) return;
-          down = true; moved = false; startX = e.clientX; startLeft = row.scrollLeft;
+          down = true; moved = false; startX = lastX = e.clientX; startLeft = row.scrollLeft; lastT = e.timeStamp; speed = 0;
         });
         window.addEventListener('pointermove', (e) => {
           if (!down) return;
           const dx = e.clientX - startX;
-          if (!moved && Math.abs(dx) > 5) { moved = true; row.classList.add('dragging'); }
-          if (moved) row.scrollLeft = startLeft - dx;
+          if (!moved && Math.abs(dx) > 5) { moved = true; clearTimeout(settle); row.classList.add('dragging', 'free'); }
+          if (!moved) return;
+          row.scrollLeft = startLeft - dx;
+          const dt = e.timeStamp - lastT;
+          if (dt > 0) speed = 0.7 * speed + 0.3 * ((lastX - e.clientX) / dt);
+          lastX = e.clientX; lastT = e.timeStamp;
         });
+        // On release, glide to the nearest card (carrying a little of the
+        // throw) and only then turn scroll snapping back on, so nothing jumps.
         const release = () => {
           if (!down) return;
           down = false;
-          if (moved) setTimeout(() => row.classList.remove('dragging'), 0);
+          if (!moved) return;
+          const pad = parseFloat(getComputedStyle(row).paddingLeft);
+          const max = row.scrollWidth - row.clientWidth;
+          const aim = row.scrollLeft + speed * 220;
+          let target = 0, best = Infinity;
+          for (const card of row.querySelectorAll('.card')) {
+            const left = Math.min(card.offsetLeft - pad, max);
+            if (Math.abs(left - aim) < best) { best = Math.abs(left - aim); target = left; }
+          }
+          setTimeout(() => row.classList.remove('dragging'), 0);
+          row.scrollTo({ left: target, behavior: 'smooth' });
+          const done = () => { clearTimeout(settle); row.removeEventListener('scrollend', done); row.classList.remove('free'); };
+          row.addEventListener('scrollend', done, { once: true });
+          settle = setTimeout(done, 900);
         };
         window.addEventListener('pointerup', release);
         window.addEventListener('pointercancel', release);
@@ -601,7 +620,8 @@ const stack = [
         cursor: grab; outline-offset: 4px;
       }
       .cards::-webkit-scrollbar { display: none; }
-      .cards.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+      .cards.free { scroll-snap-type: none; }
+      .cards.dragging { cursor: grabbing; user-select: none; }
       .cards.dragging a { pointer-events: none; }
       .card { position: relative; scroll-snap-align: start; height: 520px; border-radius: var(--radius-panel); overflow: hidden; background: var(--panel); color: var(--text); }
       .card-art { position: absolute; inset: 0; display: grid; place-items: center; }
