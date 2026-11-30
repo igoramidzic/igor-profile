@@ -1,0 +1,14 @@
+Dear Vehicle Test Data Platforms team,
+
+I am applying for the Frontend Software Engineer, Vehicle Test Data Platforms role. Your posting describes a small team building the shared UI layer and the data-dense screens that vehicle engineers use every day. Complex forms, tables, and charts for people who work in them all day are what I have spent most of my seven years building.
+
+At KeyBank I joined a greenfield Angular/TypeScript platform for opening business accounts at the start. I built its navigation, progress tracking, product selection, cart review, and the long applicant and business forms, worked through mockups with design, and defined API contracts with backend engineers. It grew from 18 bankers to a 160-banker pilot to 1,500+ nationwide, and opening a business account went from 60+ minutes to about 10. Today I own the complete React application of KeyBank's internal AI agent platform.
+
+At Kualia, Inc., the company I founded, I am building Finnear alone in React 19, TypeScript, TanStack Router, and TanStack Virtual. It has virtualized transaction lists, merchant cleanup and merge tools, and dashboards of chart cards that users arrange themselves. Building it alone has taught me to compose new screens from the components and hooks I already have instead of copying the last feature. At KeyBank I also learned to improve code I inherited rather than rewrite it.
+
+To be plain about the gaps: I have not shipped Next.js App Router or TanStack Query in production, and I have not worked with SAE J211 data. I know the React and data-fetching patterns underneath them and expect to pick them up quickly. I am based in Tampa and would relocate to Fremont.
+
+Thank you for reading. I would be glad to talk about the tool your engineers use.
+
+Best,
+Igor Amidzic

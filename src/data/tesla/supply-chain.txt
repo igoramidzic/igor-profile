@@ -1,0 +1,14 @@
+Dear Supply Chain Applications team,
+
+I am applying for the Sr. Full Stack Engineer, Supply Chain Applications role. Your posting asks for engineers who learn the business behind an application as well as its code, and who look for waste to remove. Most of my career has been business applications in Angular, TypeScript, and .NET, built for the people who use them all day, and Warp sounds like that kind of work at a much larger scale.
+
+At KeyBank I joined a greenfield Angular/TypeScript platform for opening business accounts at the start. I built its navigation, progress tracking, product selection, cart review, and the applicant and business forms, defined API contracts with backend engineers, refined acceptance criteria with the product owner, and owned Angular upgrades. It grew from 18 bankers to a 160-banker pilot to 1,500+ nationwide, and opening a business account went from 60+ minutes to about 10. Today I work full stack on KeyBank's internal AI agent platform in React and TypeScript/Express.
+
+Before KeyBank, at Foundations IT, I architected and built a customizable e-commerce platform with Angular, .NET, and Node.js, including its website builder, cart, onboarding flow, and internal operations tools. I led a team of 5+ developers, reviewed their code, and wrote our development standards. Since 2023 I have also built two personal finance products alone under my company, Kualia, Inc., on relational data models for accounts, transactions, and balances.
+
+My database work has been in PostgreSQL and Entity Framework rather than MySQL, and I would expect that to be a short adjustment. I am based in Tampa and would relocate to Fremont.
+
+Thank you for reading. I would be glad to talk about where Warp is headed.
+
+Best,
+Igor Amidzic

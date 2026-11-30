@@ -1,0 +1,654 @@
+---
+// A standalone page for the Tesla hiring teams. Like spacex.astro and
+// linear.astro, it skips the Base layout and borrows the company's own look:
+// the tesla.com home page. A white page with a slim top bar (spaced-out
+// wordmark on the left, a small grey "Menu"-style button on the right), a
+// full-height dark hero with a centred title, subtitle, and two buttons, a
+// light grey rounded panel with big numbers and small labels, a row of large
+// picture cards with white text set over them, a pair of grey tiles, a sticky
+// bar of two outlined buttons at the bottom of the screen, and a centred row
+// of small grey footer links.
+//
+// Values read from tesla.com on 2026-11-29: page #fff, body text
+// rgb(57,60,65) 14px; headings rgb(23,26,32) weight 500, normal
+// letter-spacing; hero h1 28px/36px, hero subtitle 20px/28px; section h2
+// 40px/48px; tile h2 28px/36px; stat numbers 34px/44px; supporting text
+// 17px/24px in rgb(92,94,98); card eyebrow 14px/20px weight 500; buttons
+// 40px tall, radius 4px, 14px weight 500, primary rgb(62,106,225) with white
+// text, secondary white with rgb(57,60,65) text, dark rgb(23,26,32) with
+// rgb(238,238,238) text; grey panels rgb(244,244,244), radius 8px; nav button
+// rgba(0,0,0,.05), 32px tall, padding 4px 16px; sticky bar buttons
+// rgba(0,0,0,.05) with a 1px rgb(208,209,210) border; footer links 12px
+// rgb(92,94,98).
+//
+// Fonts: the site uses Universal Sans Display and Text, which are licensed,
+// so this page uses Inter (open source, via @fontsource-variable), the closest
+// neutral grotesque available.
+//
+// Nothing here is theirs: no logo, no photos, no video, no copy. The
+// "pictures" are HTML and CSS drawn for this page with my own facts.
+import '@fontsource-variable/inter';
+import energyRaw from '../data/tesla/energy-products.txt?raw';
+import supplyRaw from '../data/tesla/supply-chain.txt?raw';
+import testDataRaw from '../data/tesla/vehicle-test-data.txt?raw';
+import powerwallRaw from '../data/tesla/powerwall.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Tesla';
+const description =
+  'Igor Amidzic is applying for four roles at Tesla: Sr. Fullstack Software Engineer, Energy Products Software; Sr. Full Stack Engineer, Supply Chain Applications; Frontend Software Engineer, Vehicle Test Data Platforms; and Staff Fullstack Software Engineer, Powerwall Sales Tools. Senior engineer at KeyBank and founder of two finance products.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=Tesla%20%2B%20Igor`;
+
+const paragraphs = (raw: string) =>
+  raw
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+const roles = [
+  {
+    id: 'energy-products',
+    team: 'Energy Engineering',
+    title: 'Sr. Fullstack Software Engineer, Energy Products Software',
+    where: 'Palo Alto, CA',
+    pitch: 'Customer-facing web apps that help people monitor, control, and get value from their energy systems.',
+    points: [
+      'I own a complete React application and its TypeScript backend at KeyBank',
+      'Finnear: Plaid-synced accounts, balance history, and chart dashboards in React 19',
+      'Mockups reviewed with design and API contracts written with backend engineers',
+      'Planning math tested in Vitest and shipped through CI',
+    ],
+    resume: '/tesla/igor-amidzic-energy-products.pdf',
+    posting: 'https://www.tesla.com/careers/search/job/sr-fullstack-software-engineer-energy-products-software-259428',
+    letter: paragraphs(energyRaw),
+  },
+  {
+    id: 'supply-chain',
+    team: 'Engineering & Information Technology',
+    title: 'Sr. Full Stack Engineer, Supply Chain Applications',
+    where: 'Fremont, CA',
+    pitch: 'New modules for Warp, the in-house ERP that plans, procures, and produces cars, in Angular and C#/.NET.',
+    points: [
+      'A greenfield Angular platform, built from the start',
+      'An Angular and .NET e-commerce platform, as team lead of 5+ developers',
+      'Account opening cut from 60+ minutes to about 10 for 1,500+ bankers',
+      'Relational data models for accounts, transactions, and balances',
+    ],
+    resume: '/tesla/igor-amidzic-supply-chain.pdf',
+    posting: 'https://www.tesla.com/careers/search/job/sr-full-stack-engineer-supply-chain-applications-266354',
+    letter: paragraphs(supplyRaw),
+  },
+  {
+    id: 'vehicle-test-data',
+    team: 'Engineering & Information Technology',
+    title: 'Frontend Software Engineer, Vehicle Test Data Platforms',
+    where: 'Fremont, CA',
+    pitch: 'The shared UI layer and data-dense screens of an internal tool that vehicle engineers use every day.',
+    points: [
+      'Long applicant and business forms used by 1,500+ bankers',
+      'Virtualized transaction lists and chart dashboards in Finnear',
+      'React 19, TanStack Router, and TanStack Virtual every day',
+      'Improve code I inherit rather than replace it',
+    ],
+    resume: '/tesla/igor-amidzic-vehicle-test-data.pdf',
+    posting: 'https://www.tesla.com/careers/search/job/frontend-software-engineer-vehicle-test-data-platforms-281249',
+    letter: paragraphs(testDataRaw),
+  },
+  {
+    id: 'powerwall',
+    team: 'Energy Engineering',
+    title: 'Staff Fullstack Software Engineer, Powerwall Sales Tools',
+    where: 'Palo Alto, CA',
+    pitch: 'A greenfield tool for savings simulations, proposals, and financing, used at a homeowner\'s kitchen table.',
+    points: [
+      'Paychecks, savings, loan payoff what-ifs, and retirement projections modeled in code',
+      'Two finance products built alone, from data model to UI',
+      'Product selection and cart review flows at KeyBank',
+      'Analytics and A/B testing on a paid product',
+    ],
+    resume: '/tesla/igor-amidzic-powerwall.pdf',
+    posting: 'https://www.tesla.com/careers/search/job/staff-fullstack-software-engineer-powerwall-sales-tools--273402',
+    letter: paragraphs(powerwallRaw),
+  },
+];
+
+const stats = [
+  { value: '7+', label: 'Years shipping software' },
+  { value: '1,500+', label: 'Bankers on one platform' },
+  { value: '60 → 10', label: 'Minutes to open an account' },
+  { value: '50+', label: 'MCP tools in Finnear' },
+];
+
+const cards = [
+  {
+    eyebrow: 'Personal finance app',
+    title: 'Finnear',
+    sub: 'Every account in one place, with pay, savings, loans, and retirement',
+    href: 'https://finnear.app',
+    link: 'finnear.app',
+    art: 'finnear',
+  },
+  {
+    eyebrow: 'KeyBank',
+    title: 'Account Opening',
+    sub: 'From 60+ minutes to about 10, for 1,500+ bankers',
+    href: '/keybank',
+    link: 'The project',
+    art: 'steps',
+  },
+  {
+    eyebrow: 'KeyBank',
+    title: 'AI Agent Platform',
+    sub: 'The full React app and its TypeScript backend',
+    href: '/keybank',
+    link: 'The project',
+    art: 'chat',
+  },
+  {
+    eyebrow: 'Open source',
+    title: 'Kualia',
+    sub: 'A paid budgeting app on web and iOS, now MIT licensed',
+    href: 'https://github.com/igoramidzic/kualia-oss',
+    link: 'The code',
+    art: 'env',
+  },
+];
+
+const log = [
+  {
+    when: '2023 - Present',
+    who: 'Kualia, Inc.',
+    what: 'Founder and software engineer. Built Kualia (sunset, open source) and now Finnear.',
+  },
+  {
+    when: '2022 - Present',
+    who: 'KeyBank',
+    what: 'Senior Software Developer. Business account opening platform, then the internal AI agent chat platform.',
+  },
+  {
+    when: '2018 - 2022',
+    who: 'Foundations IT',
+    what: 'Software Developer and Team Lead. An Angular, .NET, and Node.js e-commerce platform. Led 5+ developers.',
+  },
+  {
+    when: '2020',
+    who: 'University of South Florida',
+    what: 'Bachelor of Computer Science. GPA 3.5.',
+  },
+];
+
+const stack = [
+  {
+    label: 'Every day',
+    items: 'TypeScript, React, Node.js, Express, Convex, Vite, TanStack Router, Tailwind CSS, Recharts, Vitest, GitHub Actions, Claude Code',
+  },
+  {
+    label: 'Shipped',
+    items:
+      'Angular, C# with .NET and Entity Framework, PostgreSQL, Supabase, Flutter, SwiftUI, Plaid and its webhooks, OAuth, MCP servers, Cloudflare Workers, PostHog',
+  },
+  {
+    label: 'New to me',
+    items:
+      'GraphQL, Rust, and Module Federation; Next.js App Router and TanStack Query in production; MySQL; Docker, Kubernetes, and Argo in production; the energy industry',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="text/markdown" href="/tesla.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/tesla/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <header class="bar" data-llm-skip>
+      <a class="mark" href="/tesla" aria-label="Igor Amidzic">IGOR AMIDZIC</a>
+      <nav class="bar-nav" aria-label="Sections">
+        <a href="#roles">Roles</a>
+        <a href="#why">Why Tesla</a>
+        <a href="#stack">Stack</a>
+      </nav>
+      <a class="bar-btn" href={mailto}>Contact</a>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-art" aria-hidden="true" data-llm-skip>
+          <div class="sky"></div>
+          <div class="house">
+            <div class="roof"></div>
+            <div class="wall"><span class="win"></span><span class="win"></span><span class="unit"></span></div>
+          </div>
+          <div class="ground"></div>
+        </div>
+        <div class="hero-text">
+          <h1>Igor Amidzic</h1>
+          <p class="hero-sub">Full stack engineer for Tesla</p>
+          <p class="btns" data-llm-skip>
+            <a class="btn primary" href="#roles">See the Roles</a>
+            <a class="btn light" href={mailto}>Email Me</a>
+          </p>
+          <p class="sr-only">
+            Senior Software Developer at KeyBank and founder of Kualia, Inc. Applying for four roles across Energy
+            Engineering and Engineering &amp; Information Technology.
+          </p>
+        </div>
+        <div class="dots" aria-hidden="true" data-llm-skip><span class="on"></span><span></span><span></span></div>
+      </section>
+
+      <div class="wrap">
+        <section class="panel intro">
+          <h2>Software People <span class="accent">Rely On</span></h2>
+          <p class="lede">Seven years of tools that people use to do their jobs and manage their money</p>
+          <div class="stats">
+            {
+              stats.map((s) => (
+                <div class="stat" data-llm-text={`${s.value}: ${s.label}`}>
+                  <p class="stat-value">{s.value}</p>
+                  <p class="stat-label">{s.label}</p>
+                </div>
+              ))
+            }
+          </div>
+          <p class="btns" data-llm-skip>
+            <a class="btn dark" href="#roles">See the Roles</a>
+            <a class="btn light" href="/">About Me</a>
+          </p>
+        </section>
+
+        <section class="cards" aria-label="Work">
+          {
+            cards.map((c) => (
+              <article class={`card art-${c.art}`}>
+                <div class="card-art" aria-hidden="true" data-llm-skip>
+                  {c.art === 'finnear' && (
+                    <div class="mock dash">
+                      <div class="m-row"><span class="m-k">Net worth</span><span class="m-bar w70" /></div>
+                      <div class="m-chart"><span style="height:35%" /><span style="height:48%" /><span style="height:44%" /><span style="height:60%" /><span style="height:66%" /><span style="height:78%" /></div>
+                      <div class="m-row"><span class="m-k">Checking</span><span class="m-bar w40" /></div>
+                      <div class="m-row"><span class="m-k">401(k)</span><span class="m-bar w55" /></div>
+                    </div>
+                  )}
+                  {c.art === 'steps' && (
+                    <div class="mock steps">
+                      <span class="s done">Business</span><span class="s done">Applicants</span><span class="s on">Products</span><span class="s">Review</span>
+                    </div>
+                  )}
+                  {c.art === 'chat' && (
+                    <div class="mock chat">
+                      <span class="b me" /><span class="b agent" /><span class="b me short" /><span class="b agent long" />
+                    </div>
+                  )}
+                  {c.art === 'env' && (
+                    <div class="mock env">
+                      <div class="m-row"><span class="m-k">Groceries</span><span class="m-bar w55" /></div>
+                      <div class="m-row"><span class="m-k">Rent</span><span class="m-bar w70" /></div>
+                      <div class="m-row"><span class="m-k">Travel</span><span class="m-bar w40" /></div>
+                    </div>
+                  )}
+                </div>
+                <div class="card-text">
+                  <p class="card-eyebrow">{c.eyebrow}</p>
+                  <h2>{c.title}</h2>
+                  <p class="card-sub">{c.sub}</p>
+                  <p class="btns" data-llm-skip>
+                    <a class="btn light" href={c.href}>{c.link}</a>
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+        </section>
+
+        <section class="block" id="roles">
+          <h2>Four Roles</h2>
+          <p class="lede">A resume and a letter for each. The Powerwall role is a stretch at staff level, and I say so in the letter.</p>
+          <div class="roles">
+            {
+              roles.map((r) => (
+                <article class="panel role" id={r.id}>
+                  <p class="role-meta">
+                    {r.team} · {r.where}
+                  </p>
+                  <h3>{r.title}</h3>
+                  <p class="role-pitch">{r.pitch}</p>
+                  <ul>
+                    {r.points.map((p) => (
+                      <li>{p}</li>
+                    ))}
+                  </ul>
+                  <p class="btns">
+                    <a class="btn primary" href={r.resume}>Resume (PDF)</a>
+                    <a class="btn light" href={r.posting}>Read the Posting</a>
+                  </p>
+                  <details data-llm-heading={`Cover letter: ${r.title}`}>
+                    <summary data-llm-skip>Read the cover letter</summary>
+                    <div class="letter">
+                      {r.letter.map((p) => (
+                        <p>{p}</p>
+                      ))}
+                    </div>
+                  </details>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="tiles">
+          <article class="panel tile" id="why">
+            <h2>Why Tesla</h2>
+            <div class="prose">
+              <p>
+                Three of these roles build tools for the people who sell, install, run, and test Tesla's products:
+                channel partners pricing a Powerwall, operators watching a Megapack site, engineers reviewing test
+                data. That is the kind of software I have built for seven years, for bankers and for people managing
+                their money.
+              </p>
+              <p>
+                The Powerwall and Energy Products roles also do financial math in front of a customer. Finnear models
+                paychecks, savings, loan payoff, and retirement in a tested package, and a wrong number there is a real
+                problem. I would like to do that work for energy.
+              </p>
+              <p>
+                All four roles are on site in Palo Alto or Fremont. I am in Tampa, Florida, and would relocate.
+              </p>
+            </div>
+          </article>
+          <article class="panel tile" id="log">
+            <h2>Where I Have Worked</h2>
+            <ol class="log">
+              {
+                log.map((l) => (
+                  <li>
+                    <span class="log-when">{l.when}</span>
+                    <div>
+                      <h3>{l.who}</h3>
+                      <p>{l.what}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="btns" data-llm-skip>
+              <a class="btn light" href="/">All of It</a>
+            </p>
+          </article>
+        </section>
+
+        <section class="panel block-panel" id="stack">
+          <h2>What I Use, What I Have Shipped, What Would Be New</h2>
+          <table class="stack">
+            <tbody>
+              {
+                stack.map((s) => (
+                  <tr>
+                    <th scope="row">{s.label}</th>
+                    <td>{s.items}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <blockquote>
+            <p>I would rather tell you what is new to me than have you find out later.</p>
+            <footer>Igor Amidzic</footer>
+          </blockquote>
+        </section>
+
+        <section class="close">
+          <h2>Let's Talk</h2>
+          <p class="lede">I am in Tampa, Florida, and would relocate to Palo Alto or Fremont.</p>
+          <p class="btns">
+            <a class="btn primary" href={mailto}>{email}</a>
+            {
+              socials
+                .filter((s) => s.name === 'GitHub' || s.name === 'LinkedIn')
+                .map((s) => (
+                  <a class="btn light outline" href={s.url}>
+                    {s.name}
+                  </a>
+                ))
+            }
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <div class="sticky" data-llm-skip>
+      <a class="pill" href={mailto}>Email Igor</a>
+      <a class="pill" href="#roles">See the Roles</a>
+    </div>
+
+    <footer class="foot">
+      <p class="foot-links">
+        <span>Igor Amidzic © 2026</span>
+        <a href="/">amidzic.me</a>
+        <a href="https://github.com/igoramidzic">GitHub</a>
+        <a href="https://www.linkedin.com/in/igor-amidzic">LinkedIn</a>
+        <a href="https://finnear.app">Finnear</a>
+      </p>
+      <p class="foot-note">
+        This is a personal page made by Igor Amidzic for the Tesla hiring teams. It is not affiliated with or endorsed
+        by Tesla. Its layout is modeled on tesla.com; no logos, images, fonts, or text from that site are used.
+      </p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #ffffff;
+        --text: rgb(57, 60, 65);
+        --head: rgb(23, 26, 32);
+        --muted: rgb(92, 94, 98);
+        --panel: rgb(244, 244, 244);
+        --blue: rgb(62, 106, 225);
+        --blue-hover: rgb(53, 92, 200);
+        --dark: rgb(23, 26, 32);
+        --on-dark: rgb(238, 238, 238);
+        --line: rgb(208, 209, 210);
+        --nav: rgba(0, 0, 0, 0.05);
+        --radius-btn: 4px;
+        --radius-panel: 8px;
+        --font: 'Inter Variable', -apple-system, Arial, sans-serif;
+        --wrap: 1200px;
+        --gutter: 24px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 14px;
+        line-height: 20px;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { color: var(--head); font-weight: 500; letter-spacing: normal; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; z-index: 50; }
+      .skip:focus { left: 8px; }
+
+      /* Top bar */
+      .bar {
+        position: fixed; inset: 0 0 auto 0; z-index: 20; height: 56px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 0 var(--gutter); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
+      }
+      .mark { font-size: 13px; font-weight: 600; letter-spacing: 0.5em; text-decoration: none; color: var(--head); white-space: nowrap; }
+      .bar-nav { display: flex; gap: 4px; }
+      .bar-nav a, .bar-btn {
+        display: inline-flex; align-items: center; height: 32px; padding: 4px 16px; border-radius: var(--radius-btn);
+        font-size: 14px; font-weight: 500; color: var(--head); text-decoration: none; transition: background 0.2s;
+      }
+      .bar-nav a:hover { background: var(--nav); }
+      .bar-btn { background: var(--nav); }
+      .bar-btn:hover { background: rgba(0, 0, 0, 0.1); }
+
+      /* Buttons */
+      .btns { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; min-width: 200px; height: 40px;
+        padding: 4px 24px; border-radius: var(--radius-btn); font-size: 14px; font-weight: 500;
+        text-decoration: none; transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      }
+      .btn.primary { background: var(--blue); color: #fff; }
+      .btn.primary:hover { background: var(--blue-hover); }
+      .btn.light { background: #fff; color: var(--text); }
+      .btn.light:hover { background: #eee; }
+      .btn.light.outline { box-shadow: inset 0 0 0 1px var(--line); }
+      .btn.dark { background: var(--dark); color: var(--on-dark); }
+      .btn.dark:hover { background: #000; }
+      .btn:focus-visible, .pill:focus-visible, .bar a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+      /* Hero */
+      .hero { position: relative; height: 100vh; min-height: 560px; max-height: 900px; overflow: hidden; color: #fff; }
+      .hero-art { position: absolute; inset: 0; }
+      .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #1c2533 0%, #3a4a63 45%, #c98a5b 78%, #e9b27a 100%); }
+      .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(180deg, #2a2f36, #15181d); }
+      .house { position: absolute; left: 50%; bottom: 22%; width: min(520px, 70vw); transform: translateX(-50%); }
+      .roof { height: 70px; background: #11151b; clip-path: polygon(8% 100%, 50% 0, 92% 100%); }
+      .wall { position: relative; height: 150px; margin: 0 12%; background: #232a33; display: flex; align-items: center; gap: 12%; padding: 0 10%; }
+      .win { width: 18%; height: 46%; background: #f3c98c; box-shadow: 0 0 40px rgba(243, 201, 140, 0.6); }
+      .unit { position: absolute; right: 10%; bottom: 0; width: 14%; height: 62%; background: #f1f1f1; border-radius: 6px 6px 0 0; }
+      .hero-text { position: relative; z-index: 2; padding: 22vh var(--gutter) 0; text-align: center; }
+      .hero h1 { color: #fff; font-size: 28px; line-height: 36px; }
+      .hero-sub { font-size: 20px; line-height: 28px; margin-top: 4px; }
+      .hero .btns { justify-content: center; margin-top: 24px; }
+      .dots { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; }
+      .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
+      .dots span.on { background: #fff; }
+
+      /* Layout */
+      .wrap { max-width: var(--wrap); margin: 0 auto; padding: 32px var(--gutter) 96px; display: grid; gap: 32px; }
+      .panel { background: var(--panel); border-radius: var(--radius-panel); }
+      .lede { font-size: 17px; line-height: 24px; color: var(--muted); margin-top: 4px; }
+
+      .intro { padding: 48px; }
+      .intro h2 { font-size: 40px; line-height: 48px; }
+      .accent { color: var(--blue); }
+      .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 40px 0; }
+      .stat-value { font-size: 34px; line-height: 44px; font-weight: 500; color: var(--head); }
+      .stat-label { font-size: 17px; line-height: 24px; color: var(--muted); }
+
+      /* Picture cards */
+      .cards { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+      .card { position: relative; scroll-snap-align: start; height: 520px; border-radius: var(--radius-panel); overflow: hidden; color: #fff; }
+      .card-art { position: absolute; inset: 0; display: grid; place-items: center; }
+      .art-finnear .card-art { background: linear-gradient(160deg, #20324f, #0d1522); }
+      .art-steps .card-art { background: linear-gradient(160deg, #3d4a5c, #171c24); }
+      .art-chat .card-art { background: linear-gradient(160deg, #2c2f4a, #11121d); }
+      .art-env .card-art { background: linear-gradient(160deg, #34443a, #121814); }
+      .card-text { position: absolute; inset: auto 0 0 0; padding: 32px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.55)); }
+      .card-eyebrow { font-size: 14px; line-height: 20px; font-weight: 500; }
+      .card h2 { color: #fff; font-size: 40px; line-height: 48px; }
+      .card-sub { font-size: 17px; line-height: 24px; margin: 4px 0 20px; }
+      .mock { width: 62%; transform: translateY(-50px); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 20px; display: grid; gap: 12px; }
+      .m-row { display: flex; align-items: center; gap: 12px; }
+      .m-k { width: 80px; font-size: 12px; color: rgba(255, 255, 255, 0.75); }
+      .m-bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.7); }
+      .w40 { width: 40%; } .w55 { width: 55%; } .w70 { width: 70%; }
+      .m-chart { display: flex; align-items: flex-end; gap: 8px; height: 90px; }
+      .m-chart span { flex: 1; background: rgba(110, 150, 240, 0.85); border-radius: 3px 3px 0 0; }
+      .steps { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .steps .s { font-size: 11px; text-align: center; padding: 8px 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.7); }
+      .steps .s.done { background: rgba(255, 255, 255, 0.22); color: #fff; }
+      .steps .s.on { background: var(--blue); color: #fff; }
+      .chat .b { height: 22px; width: 60%; border-radius: 11px; background: rgba(255, 255, 255, 0.18); }
+      .chat .b.me { justify-self: end; background: var(--blue); width: 45%; }
+      .chat .short { width: 30%; } .chat .long { width: 75%; height: 40px; }
+
+      /* Roles */
+      .block h2 { font-size: 40px; line-height: 48px; }
+      .roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+      .role { padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+      .role-meta { font-size: 14px; font-weight: 500; color: var(--muted); }
+      .role h3 { font-size: 22px; line-height: 28px; }
+      .role-pitch { font-size: 17px; line-height: 24px; }
+      .role ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+      .role .btns { margin-top: auto; padding-top: 8px; gap: 12px; }
+      .role .btn { min-width: 160px; flex: 1; }
+      details summary { cursor: pointer; font-weight: 500; color: var(--head); padding: 4px 0; }
+      .letter { display: grid; gap: 12px; margin-top: 12px; font-size: 14px; line-height: 22px; }
+
+      /* Tiles */
+      .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+      .tile { padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+      .tile h2, .block-panel h2 { font-size: 28px; line-height: 36px; }
+      .prose { display: grid; gap: 12px; font-size: 17px; line-height: 24px; color: var(--muted); }
+      .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+      .log li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; }
+      .log-when { color: var(--muted); }
+      .log h3 { font-size: 17px; line-height: 24px; }
+      .tile .btns { margin-top: auto; }
+
+      /* Stack */
+      .block-panel { padding: 40px; }
+      .stack { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 15px; line-height: 22px; }
+      .stack th { text-align: left; vertical-align: top; width: 140px; padding: 14px 16px 14px 0; color: var(--head); font-weight: 500; }
+      .stack td { padding: 14px 0; }
+      .stack tr + tr th, .stack tr + tr td { border-top: 1px solid var(--line); }
+      blockquote { margin: 24px 0 0; font-size: 17px; line-height: 24px; color: var(--head); }
+      blockquote footer { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+      /* Close */
+      .close { text-align: center; padding: 48px 0 0; }
+      .close h2 { font-size: 40px; line-height: 48px; }
+      .close .btns { justify-content: center; margin-top: 24px; }
+
+      /* Sticky bar */
+      .sticky { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 15; display: flex; gap: 8px; padding: 4px; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border-radius: 6px; }
+      .pill { display: inline-flex; align-items: center; justify-content: center; height: 40px; min-width: 196px; padding: 0 16px; border-radius: var(--radius-btn); border: 1px solid var(--line); background: var(--nav); font-size: 14px; font-weight: 500; color: var(--head); text-decoration: none; }
+      .pill:hover { background: rgba(0, 0, 0, 0.1); }
+
+      /* Footer */
+      .foot { padding: 24px var(--gutter) 96px; text-align: center; font-size: 12px; line-height: 18px; color: var(--muted); }
+      .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+      .foot a { color: var(--muted); text-decoration: none; }
+      .foot a:hover { color: var(--head); }
+      .foot-note { max-width: 640px; margin: 12px auto 0; }
+
+      @media (max-width: 900px) {
+        .bar-nav { display: none; }
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cards { grid-auto-columns: 86%; }
+        .roles, .tiles { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 600px) {
+        :root { --gutter: 16px; }
+        .mark { letter-spacing: 0.3em; }
+        .intro, .tile, .block-panel, .role { padding: 24px; }
+        .intro h2, .block h2, .close h2, .card h2 { font-size: 32px; line-height: 40px; }
+        .stat-value { font-size: 28px; line-height: 36px; }
+        .btn { min-width: 0; flex: 1 1 100%; }
+        .card { height: 460px; }
+        .card-text { padding: 24px; }
+        .mock { width: 80%; }
+        .log li { grid-template-columns: 1fr; gap: 2px; }
+        .stack th { display: block; width: auto; padding-bottom: 0; }
+        .stack td { display: block; border-top: 0 !important; padding-top: 4px; }
+        .sticky { left: 16px; right: 16px; transform: none; }
+        .pill { flex: 1; min-width: 0; }
+      }
+    </style>
+  </body>
+</html>

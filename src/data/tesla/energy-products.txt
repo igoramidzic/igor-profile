@@ -1,0 +1,14 @@
+Dear Energy UI team,
+
+I am applying for the Sr. Fullstack Software Engineer, Energy Products Software role. Your posting describes customer-facing tools that help people monitor and get the most value from their energy assets. For the past seven years I have built web applications that take complicated data and make it usable, and I would like to do that work for Powerwall, Megapack, and Supercharger customers.
+
+At KeyBank I own the complete React application and a TypeScript/Express backend for an internal AI agent platform that employees use for day-to-day tasks. Before that I joined a greenfield business account opening platform at the start and built its navigation, progress tracking, product selection, cart review, and applicant and business forms. I reviewed mockups with design, defined API contracts with backend engineers, and wrote the unit tests. It grew from 18 bankers to a 160-banker pilot to 1,500+ nationwide, and opening a business account went from 60+ minutes to about 10.
+
+At Kualia, Inc., the company I founded, I am building Finnear alone in React 19, TypeScript, and Convex. It links bank, card, loan, and investment accounts through Plaid webhooks, keeps balance history, and lets users arrange dashboards of chart cards. The planning math behind savings, loan, and retirement projections lives in a shared package with Vitest tests, and every change goes through CI before it ships to Cloudflare Workers. Before Finnear I built and ran Kualia, a paid budgeting app on web and iOS with real-time sync.
+
+To be plain about the gaps: I have not used GraphQL, Rust, or Module Federation in production, and I have not run Kubernetes. I have moved between Angular, React, Flutter, SwiftUI, .NET, PostgreSQL, and Convex, and I expect to learn your stack quickly. I am based in Tampa and would relocate to Palo Alto.
+
+Thank you for reading. I would be glad to talk about the tools your team is building.
+
+Best,
+Igor Amidzic

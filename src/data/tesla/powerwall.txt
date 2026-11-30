@@ -1,0 +1,14 @@
+Dear Energy Products Software team,
+
+I am applying for the Staff Fullstack Software Engineer, Powerwall Sales Tools role. Your posting describes a greenfield tool that does utility bill analysis, savings simulations, proposals, and financing in front of a homeowner. Most of what I have built in the past few years is software that does financial math for real people and has to be both correct and easy to follow.
+
+At Kualia, Inc., the company I founded, I am building Finnear alone in React 19, TypeScript, and Convex. It links bank, card, loan, and investment accounts through Plaid webhooks and models paychecks down to deductions, taxes, and employer contributions to drive savings goals, loan payoff what-ifs, and retirement projections. That math lives in a shared package used by both backend and web and covered by Vitest. Before Finnear I built and ran Kualia, a paid budgeting app on web and iOS, and used analytics and A/B testing to improve activation and retention.
+
+At KeyBank I built the product selection, cart review, progress tracking, and applicant forms of a greenfield account opening platform. It grew from 18 bankers to a 160-banker pilot to 1,500+ nationwide, and opening a business account went from 60+ minutes to about 10. Today I own the React application and TypeScript/Express backend of KeyBank's internal AI agent platform. Earlier, at Foundations IT, I led a team of 5+ developers.
+
+To be plain about the gaps: I have not used GraphQL or Rust in production, I have not run Kubernetes or Argo, and I have not worked in solar or energy storage. I would also understand if you see my experience as closer to senior than staff; I would be glad to be considered for the Sr. Fullstack role on the same team as well. I am based in Tampa and would relocate to Palo Alto.
+
+Thank you for reading. I would be glad to talk about the sales tool you are building.
+
+Best,
+Igor Amidzic
