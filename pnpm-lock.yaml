@@ -169,6 +169,9 @@ importers:
       '@fontsource-variable/google-sans-flex':
         specifier: ^5.3.2
         version: 5.3.2
+      '@fontsource-variable/unbounded':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@fontsource/barlow':
         specifier: ^5.3.0
         version: 5.3.0
@@ -812,6 +815,9 @@ packages:
 
   '@fontsource-variable/source-serif-4@5.3.1':
     resolution: {integrity: sha512-4Rtay22SC4lMvw11r/+9kxANB6P3M0X8s1NudBC2v0J1KU2y3DcMoNcT3lBoZ/CqLirzf+StlO6UlJilyrvaUg==}
+
+  '@fontsource-variable/unbounded@5.3.0':
+    resolution: {integrity: sha512-ea565Ncn4r7gPdBEHcmaF31V11hDfkL7b/JCklLobQbMfbu2ZZQrVWNgdeEFWFLqNh36yhieZWOgxdAnMTzrLg==}
 
   '@fontsource/barlow@5.3.0':
     resolution: {integrity: sha512-tGR0y6QObRtKv71MOth44222+mdNFM/ZWFWDV1VLzNbG4oK9PNRlyJzmkck4vHAi9ibHBXgt4SlY51amFP55CA==}
@@ -3014,6 +3020,8 @@ snapshots:
   '@fontsource-variable/sora@5.3.0': {}
 
   '@fontsource-variable/source-serif-4@5.3.1': {}
+
+  '@fontsource-variable/unbounded@5.3.0': {}
 
   '@fontsource/barlow@5.3.0': {}
 

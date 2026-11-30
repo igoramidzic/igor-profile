@@ -1,0 +1,14 @@
+Dear Discord Consumer Revenue team,
+
+I am applying for the Senior Software Engineer role on Consumer Revenue. The posting asks for someone who can own a premium feature end to end, from data model and API to a polished interface, while keeping the free experience whole. I have done that on a small scale with my own subscription product, and I would like to do it at Discord's scale.
+
+I founded Kualia, Inc. and built and ran Kualia, a paid budgeting app on web and iOS. I built its subscription-management flows and subscription state tracking, modeled accounts, transactions, and balances in PostgreSQL, and kept everything in real-time sync between web and iOS. With no team to hand problems to, I used user feedback, analytics, and A/B tests to improve activation, engagement, and retention, and it grew to about 60 paying subscribers before I sunset it to focus on Finnear (finnear.app), which I am building now in React 19 and TypeScript.
+
+At KeyBank I own the complete React application for an internal AI agent chat platform, along with its TypeScript/Express backend. Before that I helped build a greenfield account-opening platform from its first version for 18 bankers to a rollout to 1,500+ bankers nationwide, cutting account opening from over an hour to about 10 minutes. That work was mostly partnership: reviewing mockups with design, refining requirements with product, defining API contracts, and saying so when a requirement did not hold up. Before KeyBank I led a team of 5+ developers.
+
+To be plain about your stack: React and TypeScript are what I work in every day, and I have shipped native iOS work in Flutter and SwiftUI. I have not shipped React Native or a Python backend in production; my backends have been TypeScript, Convex, and .NET. I have moved between Angular, React, Flutter, and several backends over the years and expect to be productive in yours quickly.
+
+Gaming is one of the things I make time for outside of work, which is a large part of why a team that funds Discord's mission appeals to me. Thank you for reading. I would be glad to talk about where I could help on Nitro, shop, boosting, or identity.
+
+Best,
+Igor Amidzic
