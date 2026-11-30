@@ -1,0 +1,14 @@
+Dear Perplexity Monetization team,
+
+I am applying for the Member of Technical Staff (Software Engineer, Monetization) role. The posting describes billing as the layer every agent action passes through: metered in real time, held to a credit budget, and settled, behind abstractions simple enough that a product team can ship a new SKU without learning billing internals. I have built small versions of several of those pieces on my own products, and I would like to build the real thing with your team.
+
+I founded Kualia, Inc. and built and ran Kualia, a paid budgeting app on web and iOS that grew to about 60 paying subscribers and $250 MRR before I sunset it. I built its subscription-management flows and subscription state tracking, and designed the PostgreSQL data models and queries behind transactions, balances, and subscription state. When I added an in-app AI assistant, I recorded each step's model usage and cost in PostHog. Now I am building Finnear (finnear.app), where Plaid webhooks keep accounts in sync, a categorization pipeline resolves raw bank descriptions to real merchants, and a remote MCP server gives Claude, ChatGPT, and other assistants 50+ OAuth-scoped tools.
+
+Much of my work has been with financial data that has to be right. At KeyBank I helped build a greenfield business account opening platform, a regulated banking workflow, from a first version for 18 bankers to 1,500+ bankers nationwide, cutting account opening from over an hour to about 10 minutes. That meant defining API contracts with backend engineers, flagging missing endpoints, and working with operations and banker stakeholders until the flows met business and compliance requirements. Today I own the React application and TypeScript/Express backend for KeyBank's internal AI agent platform.
+
+To be plain about your stack: my production backends have been TypeScript and Express, Convex, and .NET, and Python and Go would be new to me beyond coursework. I have moved between Angular, React, Flutter, and several backends over the years, I use Claude Code every day, and I expect to ramp quickly. What I would bring is end-to-end ownership and experience running a paid product from data model to UX.
+
+Thank you for reading. I am open to relocating to San Francisco or New York and would be glad to talk.
+
+Best,
+Igor Amidzic
