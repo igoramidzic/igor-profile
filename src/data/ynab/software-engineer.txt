@@ -1,0 +1,16 @@
+Dear YNAB team,
+
+Your careers page says you are not hiring right now, so I am registering my interest in Engineering and leaving this note for whenever that changes.
+
+I have spent the last three years building in the same corner of personal finance that you work in. I founded Kualia, Inc. and built Kualia, an envelope budgeting app for web and iPhone: you assigned money to envelopes, spent from them, and moved money around when life happened. I built the budget view, category targets, recurring bills, credit-card handling, Plaid connections in the US and Canada, and reconciliation for manual, automatic, split, and transfer transactions. It grew to about 60 paying subscribers before I sunset the hosted product and open-sourced the code. Building it taught me how hard it is to make giving every dollar a job feel simple, and how much care sits behind a budget that people trust every day.
+
+Now I am building Finnear (finnear.app) in React, TypeScript, and Convex. It links bank, card, loan, and investment accounts through Plaid, cleans up merchants and categories, and adds pay, savings, loan, and retirement planning. Both products have MCP servers so AI assistants can read and update a user's finances with their permission.
+
+My day job is at KeyBank, where I have worked fully remote since 2022. I helped build a business account opening platform from its first version to 1,500+ bankers nationwide, cutting the time to open an account from 60+ minutes to about 10. Today I work full stack on an internal AI agent chat platform, where I own the React application and a TypeScript/Express backend. Before that I led a team of 5+ developers at Foundations IT.
+
+I do not know what your next engineering opening will ask for. I can say that I have built web, iOS, backend, and data work for a budgeting product by myself, that I care about this problem enough to have spent my nights on it for years, and that I would rather do that work with a team than alone. More about me, with my resume, is at amidzic.me/ynab.
+
+Thank you for reading.
+
+Best,
+Igor Amidzic
