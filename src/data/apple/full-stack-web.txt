@@ -1,0 +1,14 @@
+Dear Retail and Marcom Engineering team,
+
+I am applying for the Senior Full Stack Web Engineer role in Austin. The posting asks for someone who can turn requirements and wireframes into fast, polished web applications and also build the services behind them. That has been my job for more than seven years.
+
+At KeyBank I joined a greenfield Angular and TypeScript platform for business account opening at the start and built its navigation, progress tracking, product selection, cart review, and applicant and business forms. It went from 18 bankers to a 160-banker pilot to more than 1,500 bankers nationwide, and cut account opening from over an hour to about ten minutes. I reviewed mockups with design, defined API contracts with backend engineers, wrote the unit tests, and owned the framework upgrades. Today I work full stack on an internal AI agent chat platform, where I own the React application and a TypeScript/Express backend.
+
+Before KeyBank I led a team of five-plus developers at Foundations IT building e-commerce software: a customizable website builder, a shopping cart, and an onboarding flow in Angular, .NET, and Node.js. Since 2023 I have also built two products of my own. Kualia was a paid budgeting app on web and iOS, where I designed the PostgreSQL data models and tuned the queries behind transactions and balances. Finnear, my current project, is a React, TypeScript, and Convex app that runs on Cloudflare Workers with lint, typecheck, tests, and builds in CI on every change. I use Claude Code daily on both.
+
+I have not shipped Next.js or worked with Kafka or Kubernetes in production, so those would be new. What I would bring is care for interface detail, comfort on both sides of an API, and a habit of finishing what I start.
+
+More about my work, including my resume, is at amidzic.me/apple.
+
+Thank you for your time,
+Igor Amidzic

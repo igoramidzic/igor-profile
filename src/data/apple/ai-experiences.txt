@@ -1,0 +1,14 @@
+Dear AI Experiences team,
+
+I am applying for the Frontend Engineer roles on Marcom Engineering's AI Experiences team. The posting describes interfaces that stream, structure, and explain AI-generated content, and tooling that helps coding agents build correctly. That is close to what I do now, at work and on my own products.
+
+At KeyBank I own the complete React and TypeScript application for an internal AI agent chat platform. Employees use it to work with agents on everyday tasks, such as finding related client information to solve a case, and external developers use it to get documentation about the bank's internal APIs. I also built the TypeScript/Express backend that retrieves chat sessions and collects feedback on agent responses. Before that I spent several years on a greenfield account opening platform that grew from 18 bankers to more than 1,500 nationwide and cut account opening from over an hour to about ten minutes.
+
+Outside of work I am building Finnear, a personal finance app in React, TypeScript, Vite, and Convex. It has a remote MCP server with more than 50 OAuth-scoped tools, so Claude, ChatGPT, and other assistants can read and update a user's finances, and a categorization pipeline where people review and correct what the model chose. My earlier product, Kualia, had an in-app assistant that shared one tool registry with its MCP server. I build with Claude Code every day, so I have also done the less visible work: written instructions for coding agents, tests and CI that catch what they get wrong, and an advisory AI review on pull requests.
+
+Two things in the posting I should be plain about. My schema work has been with typed API contracts, JSON-RPC, and OAuth scopes rather than GraphQL, and I have not built a design system for a team the size of yours. I learn quickly and I care about getting interface details right, which is a large part of why Apple's marketing and creative tools appeal to me.
+
+I would be glad to work from Sunnyvale or Austin. More about my work, including this letter and my resume, is at amidzic.me/apple.
+
+Thank you for your time,
+Igor Amidzic

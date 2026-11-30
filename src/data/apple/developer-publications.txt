@@ -1,0 +1,14 @@
+Dear Developer Publications team,
+
+I am applying for the Full Stack Software Engineer role on the Content Engineering team. I relied on Apple's developer documentation while building an iOS app in SwiftUI, and I would like to help build the tools behind it.
+
+I have more than seven years of full-stack experience across JavaScript frameworks, REST APIs, and relational databases. At KeyBank I work on an internal AI agent chat platform, where I own the React application and a TypeScript/Express backend. One of its agents gives external developers documentation about the bank's internal APIs, so I have spent time on the problem of getting the right technical content to a developer at the moment they need it. Before that I built much of a greenfield account opening platform that grew from 18 bankers to more than 1,500 nationwide.
+
+I have also built and published developer-facing software of my own. Kualia, a budgeting app I ran on web and iOS, had a 35-tool MCP server with spec tests and an in-app assistant that pulled product documentation from a docs server. I open-sourced it with a one-command local setup, a contributor guide, and CI. Finnear, my current project, has an MCP server with more than 50 tools and a shared math package tested with Vitest. On the data side I designed PostgreSQL models and tuned queries for Kualia's transactions and balances.
+
+The posting mentions mentoring, code review, and a small distributed team. I led five-plus developers at Foundations IT, where I ran code review, wrote the development standards, and onboarded new engineers, and I have worked remotely with distributed teams since 2022. I have used React and Angular in production but not Vue, and I am happy to relocate to San Diego.
+
+More about my work, including my resume, is at amidzic.me/apple.
+
+Thank you for your time,
+Igor Amidzic
