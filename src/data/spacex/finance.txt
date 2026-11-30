@@ -1,0 +1,14 @@
+Dear Application Software team,
+
+I am applying for the Sr. Full Stack Engineer, Finance role. Most of the software I have built in the past seven years handles money, and a good part of it is internal software that people rely on to do their jobs. Your posting asks for engineers who own a problem end to end and dig into what their users actually need. That is how I have worked at a bank and as a founder.
+
+At KeyBank I joined a greenfield business account opening platform at the start. I built its navigation, progress tracking, product selection, cart review, and the applicant and business forms, and worked with backend engineers on the API contracts behind them. The first version went to 18 bankers, the pilot to 160, and the rollout to 1,500+ nationwide, and opening a business account went from 60+ minutes to about 10. Today I work full stack on KeyBank's internal AI agent chat platform, where I own the React application and a TypeScript/Express backend.
+
+At Kualia, Inc., the company I founded, I built two personal finance products alone. Kualia was a paid envelope budgeting app on web and iOS. I designed its PostgreSQL data models and queries for transactions, balances, and subscription state, and built reconciliation for manual, automatic, split, and transfer transactions. Finnear, which I am building now, links bank, card, loan, and investment accounts, and models paychecks down to deductions, taxes, and employer contributions to drive savings, loan, and retirement planning. In both, a wrong number is a real problem for someone, so I test the math and prototype before I commit to a design.
+
+To be plain about the gaps: my backend work is in TypeScript, Node.js, and .NET, and I have used Python, Java, and C++ only in university coursework. I have not run Kubernetes or Kafka in production. I have changed stacks many times, across Angular, React, Flutter, SwiftUI, .NET, PostgreSQL, and Convex, and I expect to pick up yours quickly. I am based in Tampa and would relocate to Hawthorne.
+
+Thank you for reading. I would be glad to talk about the finance systems your team is building.
+
+Best,
+Igor Amidzic

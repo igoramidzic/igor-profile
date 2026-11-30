@@ -1,0 +1,14 @@
+Dear Starlink software team,
+
+I am applying for the Sr. Full Stack Software Engineer role on Starlink. Your posting describes a React and Angular frontend on .NET Core services, built by engineers who write expert TypeScript, HTML, and CSS and care how the result looks and behaves. I have shipped production work in React, Angular, and .NET, and TypeScript has been my main language for seven years.
+
+At KeyBank I own the complete React application of an internal AI agent chat platform, along with a TypeScript/Express backend for chat sessions and feedback on agent responses. Before that I joined a greenfield Angular platform for business account opening at the start and built its navigation, progress tracking, product selection, cart review, and complex forms. It went from 18 bankers to 1,500+ nationwide and cut account opening from 60+ minutes to about 10. Earlier, at Foundations IT, I architected an e-commerce platform in Angular and .NET and led a team of 5+ developers.
+
+As founder of Kualia, Inc., I designed and built two data-heavy products alone. Finnear, which I am building now in React and TypeScript, shows a person's accounts, transactions, and plans in customizable dashboards over data that stays in sync through webhooks. Kualia, a paid budgeting app on web and iOS, ran on PostgreSQL data models and queries I designed, with real-time sync between clients. The posting talks about bringing observability to millions of assets and giving customers tools to manage what they have deployed. My work at that kind of problem has been at a smaller size, in finance, plus a short stretch at Vanguard building Splunk dashboards and Honeycomb instrumentation. The interface problem is the one I like most: a lot of live data, shown clearly enough that someone can act on it.
+
+To be plain about the gaps: I have not run Docker and Kubernetes in production, and I have not worked at Starlink's scale. My .NET work was at Foundations IT, and my recent backend work is in TypeScript and Node.js. I have changed stacks many times and expect to get current quickly. I am based in Tampa and would relocate to Palo Alto.
+
+Thank you for reading. I would be glad to talk about what your team is building.
+
+Best,
+Igor Amidzic
