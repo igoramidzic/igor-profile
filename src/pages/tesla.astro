@@ -3,9 +3,8 @@
 // linear.astro, it skips the Base layout and borrows the company's own look:
 // the tesla.com home page. A white page with a slim top bar (spaced-out
 // wordmark on the left, a small grey "Menu"-style button on the right), a
-// full-height dark hero with a centred statement and two buttons over a row
-// of key figures (their hero is a full-bleed photo or video; this page does
-// not imitate a picture and uses type, a glow, and numbers instead), a row of large
+// full-height photo hero with the headline in the sky and two buttons at the
+// bottom, a row of key figures, a row of large
 // picture cards with white text set over them, a pair of grey tiles, a sticky
 // bar of two outlined buttons at the bottom of the screen, and a centred row
 // of small grey footer links.
@@ -26,8 +25,13 @@
 // so this page uses Inter (open source, via @fontsource-variable), the closest
 // neutral grotesque available.
 //
-// Nothing here is theirs: no logo, no photos, no video, no copy. The
-// "pictures" are HTML and CSS drawn for this page with my own facts.
+// Hero photo: a white Model 3 on an empty road at sunset, by Taun Stewart on
+// Unsplash (https://unsplash.com/photos/AptKyEIayGc), used under the Unsplash
+// License. Saved as public/tesla/hero-2400.jpg and hero-1400.jpg.
+//
+// Nothing here is Tesla's: no logo files, no photos, no video, no copy from
+// their site. The card "pictures" are HTML and CSS drawn for this page with
+// my own facts.
 import '@fontsource-variable/inter';
 import energyRaw from '../data/tesla/energy-products.txt?raw';
 import supplyRaw from '../data/tesla/supply-chain.txt?raw';
@@ -230,31 +234,41 @@ const stack = [
 
     <main id="main">
       <section class="hero">
+        <img
+          class="hero-photo"
+          src="/tesla/hero-2400.jpg"
+          srcset="/tesla/hero-1400.jpg 1400w, /tesla/hero-2400.jpg 2400w"
+          sizes="(max-width: 600px) 160vw, 100vw"
+          width="2400"
+          height="1600"
+          alt=""
+          fetchpriority="high"
+          data-llm-skip
+        />
         <div class="hero-text">
-          <p class="hero-eyebrow">Igor Amidzic <span aria-hidden="true">/</span> for Tesla</p>
           <h1>Software people rely on to do their jobs</h1>
-          <p class="hero-sub">
-            Senior full stack engineer. Seven years of tools for bankers, employees, and people managing their money.
-          </p>
-          <p class="btns" data-llm-skip>
-            <a class="btn primary" href="#roles">See the Roles</a>
-            <a class="btn glass" href={mailto}>Email Me</a>
-          </p>
+          <p class="hero-sub">Igor Amidzic, full stack engineer, for Tesla</p>
           <p class="sr-only">
-            Senior Software Developer at KeyBank and founder of Kualia, Inc. Applying for four roles across Energy
-            Engineering and Engineering &amp; Information Technology.
+            Senior Software Developer at KeyBank and founder of Kualia, Inc. Seven years of tools for bankers,
+            employees, and people managing their money. Applying for four roles across Energy Engineering and
+            Engineering &amp; Information Technology.
           </p>
         </div>
-        <div class="specs">
-          {
-            stats.map((s) => (
-              <div class="spec" data-llm-text={`${s.value}: ${s.label}`}>
-                <p class="spec-value">{s.value}</p>
-                <p class="spec-label">{s.label}</p>
-              </div>
-            ))
-          }
-        </div>
+        <p class="btns hero-btns" data-llm-skip>
+          <a class="btn primary" href="#roles">See the Roles</a>
+          <a class="btn light" href={mailto}>Email Me</a>
+        </p>
+      </section>
+
+      <section class="specs" aria-label="Numbers">
+        {
+          stats.map((s) => (
+            <div class="spec" data-llm-text={`${s.value}: ${s.label}`}>
+              <p class="spec-value">{s.value}</p>
+              <p class="spec-label">{s.label}</p>
+            </div>
+          ))
+        }
       </section>
 
       <div class="wrap">
@@ -446,7 +460,7 @@ const stack = [
       </p>
       <p class="foot-note">
         This is a personal page made by Igor Amidzic for the Tesla hiring teams. It is not affiliated with or endorsed
-        by Tesla. Its layout is modeled on tesla.com; no logos, images, fonts, or text from that site are used.
+        by Tesla. Its layout is modeled on tesla.com; no logos, images, fonts, or text from that site are used. Hero photo by Taun Stewart on Unsplash.
       </p>
     </footer>
 
@@ -505,9 +519,7 @@ const stack = [
       .bar-btn:hover { background: rgba(0, 0, 0, 0.1); }
       .bar { transition: background 0.25s; }
       .on-hero .bar { background: transparent; backdrop-filter: none; }
-      .on-hero .mark, .on-hero .bar-nav a, .on-hero .bar-btn { color: #fff; }
-      .on-hero .bar-nav a:hover, .on-hero .bar-btn { background: rgba(255, 255, 255, 0.12); }
-      .on-hero .bar-btn:hover { background: rgba(255, 255, 255, 0.2); }
+      .on-hero .bar-btn { background: rgba(255, 255, 255, 0.5); }
       .sticky[hidden] { display: none; }
 
       /* Buttons */
@@ -526,31 +538,19 @@ const stack = [
       .btn.dark:hover { background: #000; }
       .btn:focus-visible, .pill:focus-visible, .bar a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-      /* Hero: no picture. A dark page with a soft glow rising from the bottom
-         edge, one large statement, and a row of figures along the bottom, the
-         way a product page sets its key numbers under the headline. */
-      .hero {
-        position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
-        padding: 56px var(--gutter) 0; color: #fff; overflow: hidden;
-        background:
-          radial-gradient(90% 55% at 50% 108%, rgba(62, 106, 225, 0.55) 0%, rgba(62, 106, 225, 0.12) 45%, transparent 70%),
-          linear-gradient(180deg, #0c0e12 0%, #14171d 60%, #171a20 100%);
-      }
-      .hero::after {
-        content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      }
-      .hero-text { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 0; }
-      .hero-eyebrow { font-size: 14px; line-height: 20px; font-weight: 500; color: rgba(255, 255, 255, 0.7); }
-      .hero-eyebrow span { margin: 0 6px; color: rgba(255, 255, 255, 0.35); }
-      .hero h1 { color: #fff; max-width: 900px; margin-top: 16px; font-size: clamp(40px, 6.4vw, 76px); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
-      .hero-sub { max-width: 560px; margin-top: 20px; font-size: 20px; line-height: 28px; color: rgba(255, 255, 255, 0.8); text-wrap: balance; }
-      .hero .btns { justify-content: center; margin-top: 32px; }
-      .btn.glass { background: rgba(255, 255, 255, 0.12); color: #fff; backdrop-filter: blur(8px); }
-      .btn.glass:hover { background: rgba(255, 255, 255, 0.2); }
-      .specs { position: relative; z-index: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 0 0 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: center; }
-      .spec-value { font-size: 34px; line-height: 44px; font-weight: 500; }
-      .spec-label { font-size: 14px; line-height: 20px; color: rgba(255, 255, 255, 0.75); }
+      /* Hero: a stock photo (see the credit at the top of this file) with
+         the headline set in the sky, the buttons over the road, and the key
+         figures in a band under the picture. */
+      .hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; max-height: 960px; display: flex; flex-direction: column; justify-content: space-between; padding: 56px var(--gutter) 40px; overflow: hidden; background: #cfdde6; }
+      .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+      .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 32%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.35) 100%); }
+      .hero-text { position: relative; z-index: 2; text-align: center; padding-top: clamp(16px, 5vh, 56px); }
+      .hero h1 { max-width: 900px; margin: 0 auto; font-size: clamp(26px, 4.2vw, 52px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+      .hero-sub { margin-top: 8px; font-size: clamp(15px, 1.9vw, 20px); line-height: 28px; color: var(--text); }
+      .hero-btns { position: relative; z-index: 2; justify-content: center; }
+      .specs { max-width: 1008px; width: 100%; margin: 0 auto; padding: 40px var(--gutter) 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: center; }
+      .spec-value { font-size: 34px; line-height: 44px; font-weight: 500; color: var(--head); }
+      .spec-label { font-size: 14px; line-height: 20px; color: var(--muted); }
 
       /* Layout */
       .wrap { max-width: var(--wrap); margin: 0 auto; padding: 32px var(--gutter) 96px; display: grid; gap: 32px; }
@@ -638,7 +638,7 @@ const stack = [
 
       @media (max-width: 900px) {
         .bar-nav { display: none; }
-        .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding-bottom: 40px; }
+        .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding-top: 32px; }
         .cards { grid-auto-columns: 86%; }
         .roles, .tiles { grid-template-columns: 1fr; }
       }
@@ -647,7 +647,10 @@ const stack = [
         .mark { letter-spacing: 0.3em; }
         .tile, .block-panel, .role { padding: 24px; }
         .block h2, .close h2, .card h2 { font-size: 32px; line-height: 40px; }
-        .hero-sub { font-size: 17px; line-height: 24px; }
+        .hero { height: 78svh; min-height: 560px; padding-bottom: 24px; }
+        .hero-sub { line-height: 22px; }
+        .hero-btns { flex-wrap: nowrap; gap: 12px; }
+        .hero-btns .btn { flex: 1 1 0; padding: 4px 8px; }
         .spec-value { font-size: 28px; line-height: 36px; }
         .btn { min-width: 0; flex: 1 1 100%; }
         .card { height: 460px; }
