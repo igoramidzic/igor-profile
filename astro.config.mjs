@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import llms from './integrations/llms.mjs';
 import posthog from './integrations/posthog.mjs';
+import fonts from './integrations/fonts.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,7 +12,7 @@ export default defineConfig({
   redirects: {
     '/riot-games': '/riot',
   },
-  integrations: [llms(), posthog()],
+  integrations: [llms(), posthog(), fonts()],
   vite: {
     plugins: [tailwindcss()],
   },

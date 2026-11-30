@@ -96,6 +96,12 @@ export default {
         Link: `<${markdownPath(url.pathname)}>; rel="alternate"; type="text/markdown"`,
       });
     }
+    // Astro fingerprints everything in /_astro/ (CSS, fonts, JS), so a file there
+    // never changes. Caching it for a year means repeat visits read fonts from
+    // the browser cache instead of revalidating them, so nothing flashes.
+    if (url.pathname.startsWith('/_astro/')) {
+      return withHeaders(response, { 'Cache-Control': 'public, max-age=31536000, immutable' });
+    }
     if (url.pathname.endsWith('.md')) {
       // The HTML pages are what search engines should list, not their twins.
       return withHeaders(response, {
