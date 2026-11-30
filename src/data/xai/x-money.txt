@@ -1,0 +1,14 @@
+Dear X Money team,
+
+I am applying for the Sr. Software Engineer role on X Money. For the past three years I have built financial software as a founder, and for the past four I have built it inside a bank. Your posting asks for a founding engineer who prototypes quickly and designs around the user. That is the work I have been doing, on products where a wrong number is a real problem for someone.
+
+At Kualia, Inc., the company I founded, I built two personal finance products alone. Kualia was a paid envelope budgeting app on web and iOS. I designed its PostgreSQL data models and performance-sensitive queries for transactions, balances, and subscription state, integrated Plaid bank connections for the US and Canada, and built reconciliation for manual, automatic, split, and transfer transactions with real-time sync between clients. Finnear, which I am building now, links bank, card, loan, and investment accounts, categorizes transactions with a pipeline of user rules, learned rules, and an OpenAI model, and exposes 50+ OAuth-scoped tools through an MCP server so AI assistants can read and update a user's finances. I wrote the web and iOS clients too, so I know what client engineers need from a backend.
+
+At KeyBank I joined a greenfield business account opening platform at the start and helped take it from 18 bankers to 1,500+ nationwide, cutting account opening from 60+ minutes to about 10. That work taught me how compliance and operations requirements shape a financial product, and how to define API contracts with backend teams so those requirements hold. Today I work full stack on KeyBank's internal AI agent chat platform, owning the React application and a TypeScript/Express backend.
+
+To be plain about the gaps: my backend work is in TypeScript, Node.js, and .NET. I have not shipped Rust, Go, or Java in production, and I have not run streaming systems at the scale of 600 million users. I have changed stacks many times, across Angular, React, Flutter, SwiftUI, .NET, PostgreSQL, and Convex, and I would expect to pick up yours quickly. I am based in Tampa and would relocate to New York or Palo Alto.
+
+Thank you for reading. I would be glad to talk about what X Money is building.
+
+Best,
+Igor Amidzic

@@ -1,0 +1,14 @@
+Dear X engineering team,
+
+I am applying for the Sr. Web Engineer role on X. I am a full-stack engineer whose home is the frontend: seven-plus years of TypeScript, most of it spent on interfaces that have to stay clear while a lot of data moves underneath them.
+
+At KeyBank I own the complete React application for an internal AI agent chat platform, along with the TypeScript/Express backend that serves chat sessions and collects feedback on agent responses. Before that I built the core of a greenfield business account opening platform: navigation, progress tracking, product selection, cart review, and the applicant and business forms. I worked through mockups and interaction patterns with design, and the platform grew from 18 bankers to 1,500+ nationwide while cutting account opening from 60+ minutes to about 10.
+
+The posting asks for someone who owns features from inception to launch and has an eye for design. As the founder of Kualia, Inc. I have had no one else to hand those to. Kualia was a paid budgeting app on web and iOS with real-time, offline-capable sync. Finnear (finnear.app), which I am building now, is React 19, TypeScript, Vite, TanStack Router, and Tailwind CSS on a Convex backend, with virtualized lists, customizable chart dashboards, and a layout that works on a phone. I design it, build it, test it with Vitest, and ship it continuously to Cloudflare Workers, with Claude Code as my daily development tool.
+
+To be plain about the gaps: neither product has had an audience anywhere near X's, so performance at that scale is something I would be learning from your team. My backend work is in Node.js and .NET, not Rust, Go, Java, Python, or Scala. I am based in Tampa and would relocate to Palo Alto.
+
+Thank you for reading. I would be glad to talk about what the web team is building next.
+
+Best,
+Igor Amidzic
