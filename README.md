@@ -103,6 +103,8 @@ PostHog (project "Igors Profile") records pageviews, referrers, UTM tags and
 devices on every page. `integrations/posthog.mjs` injects the snippet into each
 page's `<head>`, company-styled pages included, so new pages need nothing.
 It only runs on `amidzic.me`, so local dev and previews send no events.
+Events and the SDK go through the Worker at `amidzic.me/_r/*` (see
+`worker/index.js`), which forwards them to PostHog, so ad blockers don't drop them.
 
 ## Where things live
 

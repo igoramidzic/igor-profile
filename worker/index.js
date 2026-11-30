@@ -32,9 +32,41 @@ function withHeaders(response, headers) {
   return out;
 }
 
+// PostHog analytics go through this Worker (see integrations/posthog.mjs) so
+// ad blockers, which block requests to posthog.com, don't drop the events.
+// The prefix is deliberately bland: blockers also match paths like /ingest.
+const RELAY_PREFIX = '/_r';
+const POSTHOG_API = 'us.i.posthog.com';
+const POSTHOG_ASSETS = 'us-assets.i.posthog.com';
+
+/** Forward /_r/... to PostHog: scripts from the assets host, events to the API. */
+async function relay(request, url) {
+  const path = url.pathname.slice(RELAY_PREFIX.length) || '/';
+  const host = path.startsWith('/static/') ? POSTHOG_ASSETS : POSTHOG_API;
+  const target = new URL(path + url.search, `https://${host}`);
+
+  const headers = new Headers(request.headers);
+  headers.set('Host', host);
+  headers.delete('Cookie'); // amidzic.me cookies are none of PostHog's business
+  // Without this PostHog would geolocate every visitor to a Cloudflare server.
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) headers.set('X-Forwarded-For', ip);
+
+  const hasBody = request.method !== 'GET' && request.method !== 'HEAD';
+  return fetch(target, {
+    method: request.method,
+    headers,
+    body: hasBody ? request.body : undefined,
+    redirect: 'manual',
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === RELAY_PREFIX || url.pathname.startsWith(`${RELAY_PREFIX}/`)) {
+      return relay(request, url);
+    }
     const readable = request.method === 'GET' || request.method === 'HEAD';
     // Page URLs have no file extension: /, /linear, /linear/
     const isPage = readable && !/\.[a-z0-9]+$/i.test(url.pathname);
