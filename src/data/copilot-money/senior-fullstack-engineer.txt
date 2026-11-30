@@ -1,0 +1,14 @@
+Dear Copilot Money team,
+
+I am applying for the Senior Fullstack Engineer role. For the last three years I have been building the same kind of product you build, on my own, outside my day job. I founded Kualia, Inc. and shipped Kualia, a paid envelope budgeting app on web and iOS with real-time sync, Plaid connections in the US and Canada, and reconciliation for manual, automatic, split, and transfer transactions. I have since sunset it and now build Finnear (finnear.app), which links checking, credit, loan, and investment accounts and adds pay, savings, loan, and retirement planning on top.
+
+Much of the hard work in a personal finance app is in the data. In Finnear I built a categorization pipeline that applies the user's own rules first, then rules learned from their corrections, then an OpenAI model, falling back to Plaid's category, and resolves raw bank descriptions like "SQ *TAKE 5 #0423" to the real merchant. I also built recurring-transaction detection and a model of paychecks from pay stubs that drives savings goals and 401(k) pace. I own the API, the data model, the React screens, and the deploys, which is the end-to-end ownership your posting describes.
+
+Your posting asks for someone who uses AI tools daily, not someone who is only curious about them. Claude Code is the main way I build Finnear, and AI is also inside the products I ship: Finnear has a remote MCP server with 50+ OAuth-scoped tools so Claude and ChatGPT can read and update a user's finances, and Kualia had an in-app assistant that shared one tool registry with its MCP server. At KeyBank I work full stack on an internal AI agent chat platform, owning the React application and a TypeScript/Express backend. Before that I helped take KeyBank's business account opening platform from an 18-banker first version to 1,500+ bankers, cutting account opening from 60+ minutes to about 10.
+
+To be plain about the stack: Node.js, React, and TypeScript are what I work in every day, and I deploy to Cloudflare Workers. My production backends have been Convex, Supabase/PostgreSQL, and Express rather than Firebase at scale, and I have not shipped a Progressive Web App. I am based in Tampa today and would relocate to New York for the role.
+
+Thank you for reading. I would be glad to talk about where Copilot is taking its product next.
+
+Best,
+Igor Amidzic
