@@ -589,7 +589,10 @@ const footerLinks = [
         --t-statement: clamp(25px, 19.52px + 1.461vw, 40.56px);
         --t-display: clamp(44px, 34.97px + 2.409vw, 69.65px);
 
-        --edge: clamp(32px, 15.1px + 4.507vw, 80px);
+        --edge-base: clamp(32px, 15.1px + 4.507vw, 80px);
+        --max-w: 1440px;
+        /* Side padding grows past the base gutter so content caps at --max-w on wide screens. */
+        --edge: max(var(--edge-base), calc((100vw - var(--max-w)) / 2));
         --gutter: 16px;
         --bar-h: 84px;
         --r-card: 16px;
@@ -1349,7 +1352,7 @@ const footerLinks = [
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
         gap: 80px var(--gutter);
-        padding: var(--edge);
+        padding: var(--edge-base) var(--edge);
       }
 
       .foot-title {
