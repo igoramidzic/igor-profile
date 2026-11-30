@@ -105,6 +105,9 @@ page's `<head>`, company-styled pages included, so new pages need nothing.
 It only runs on `amidzic.me`, so local dev and previews send no events.
 Events and the SDK go through the Worker at `amidzic.me/_r/*` (see
 `worker/index.js`), which forwards them to PostHog, so ad blockers don't drop them.
+To keep your own visits out of the stats, open `amidzic.me/?internal=1` once in
+each browser you use. It tags that browser as internal ("Internal / Test users"
+cohort) until its cookies are cleared.
 
 ## Where things live
 
