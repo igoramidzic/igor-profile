@@ -1,0 +1,1818 @@
+---
+// A standalone page for the Riot Games hiring teams. Like linear.astro,
+// campfire.astro, and anthropic.astro, it skips the Base layout and borrows
+// the company's own landing-page language: riotgames.com's near-black bar with
+// uppercase, tracked links and a red pill button, warm graphite sections, the
+// "What's happening?" layout (one large feature card beside a column of
+// compact cards), the row of slanted parallelogram tiles, and the light-grey
+// "We're hiring!" panel with a diagonal edge, grey stat cards, and a red
+// rounded call to action, then the black footer with a row of small caps links.
+// Riot sets body text in Inter (open source, used here) and headings in Riot
+// Sans, which is licensed, so headings use Inter Tight in its place.
+// No Riot art, logos, photos, or copy is used: every picture on this page is
+// drawn in CSS with my own content.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/inter-tight';
+import clientLetterRaw from '../data/riot-games/senior-software-engineer-riot-client.txt?raw';
+import aiLetterRaw from '../data/riot-games/staff-software-engineer-enterprise-ai.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Riot Games';
+const description =
+  'Igor Amidzic is applying to Riot Games for two roles: Senior Software Engineer, Riot Client, and Staff Software Engineer, Enterprise AI. Full-stack engineer at KeyBank building an internal AI agent platform, and founder of Finnear and Kualia.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=Riot%20Games%20%2B%20Igor`;
+const applied = 'Nov 30, 2026';
+
+const paragraphs = (raw: string) =>
+  raw
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+const roles = [
+  {
+    id: 'riot-client',
+    tag: 'Publishing Platform',
+    title: 'Senior Software Engineer, Riot Client',
+    short: 'Riot Client',
+    summary:
+      'The desktop app every player passes through on the way to a game, built with web technologies and C++. My strongest work is React and TypeScript UI in large codebases that ship to real people.',
+    rows: [
+      { k: 'Team', v: 'Riot Client, Publishing Platform' },
+      { k: 'Location', v: 'Los Angeles (open to relocating)' },
+      { k: 'Closest work', v: 'KeyBank React apps, Kualia web and iOS' },
+    ],
+    resume: '/riot-games/igor-amidzic-senior-software-engineer-riot-client.pdf',
+    posting: 'https://www.riotgames.com/en/work-with-us/job/8222064',
+    letter: paragraphs(clientLetterRaw),
+  },
+  {
+    id: 'enterprise-ai',
+    tag: 'Enterprise Technology',
+    title: 'Staff Software Engineer, Enterprise AI',
+    short: 'Enterprise AI',
+    summary:
+      'Agents, tool integrations, and the full-stack product surface for an internal intelligence platform. I already build an internal AI agent chat platform at KeyBank, and two MCP servers of my own.',
+    rows: [
+      { k: 'Team', v: 'Intelligence Platform' },
+      { k: 'Location', v: 'Los Angeles (open to relocating)' },
+      { k: 'Closest work', v: 'KeyBank agent platform, Finnear and Kualia MCP' },
+    ],
+    resume: '/riot-games/igor-amidzic-staff-software-engineer-enterprise-ai.pdf',
+    posting: 'https://www.riotgames.com/en/work-with-us/job/8174908',
+    letter: paragraphs(aiLetterRaw),
+  },
+];
+
+const arrow =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg>';
+const out =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M4 3h5v5"/></svg>';
+const down =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1.5v7M3 5.5l3 3 3-3M1.5 10.5h9"/></svg>';
+
+// Where Riot shows its news column next to the feature story.
+const side = [
+  {
+    title: 'Finnear: every account in one place',
+    body: 'The personal finance app I am building now, in React, TypeScript, and Convex, with a 50+ tool MCP server.',
+    tag: 'Current product',
+    href: 'https://finnear.app',
+    art: 'finnear',
+  },
+  {
+    title: 'Kualia: built, run, and open-sourced',
+    body: 'A paid budgeting app on Angular web and Flutter/SwiftUI iOS with real-time sync. Now MIT on GitHub.',
+    tag: 'Open source',
+    href: 'https://github.com/igoramidzic/kualia-oss',
+    art: 'kualia',
+  },
+  {
+    title: 'Account opening, 60+ minutes to about 10',
+    body: 'A greenfield Angular platform at KeyBank, from 18 bankers in its first version to 1,500+ nationwide.',
+    tag: 'KeyBank',
+    href: '/keybank',
+    art: 'keybank',
+  },
+];
+
+// Where Riot shows its row of slanted game tiles.
+const tiles = [
+  {
+    kicker: 'Riot Client',
+    title: 'The way in',
+    body: 'A desktop app built on web tech that every desktop player opens first. Fast, clear UI for people who use it every day is the work I like best.',
+    tone: 'red',
+  },
+  {
+    kicker: 'Enterprise AI',
+    title: 'Agents for Rioters',
+    body: 'An internal platform where people ask agents for answers and actions. I build that today for KeyBank employees.',
+    tone: 'blue',
+  },
+  {
+    kicker: 'Tool calling',
+    title: 'Agents that act',
+    body: 'I have built two MCP servers with OAuth scopes that separate reading from writing, and a page to disconnect agents.',
+    tone: 'gold',
+  },
+  {
+    kicker: 'Ownership',
+    title: 'Zero to shipped',
+    body: 'As a founder I took two products from an empty repo to production, owning UX, data models, and CI.',
+    tone: 'teal',
+  },
+  {
+    kicker: 'Teams',
+    title: 'Lead without authority',
+    body: 'I led 5+ developers at Foundations IT and work across design, product, and backend on API contracts at KeyBank.',
+    tone: 'violet',
+  },
+];
+
+const stack = [
+  {
+    tag: 'Daily',
+    title: 'What I work in every day',
+    rows: [
+      { k: 'TypeScript', v: 'KeyBank, Finnear' },
+      { k: 'React', v: 'KeyBank, Finnear' },
+      { k: 'Node.js and Express', v: 'KeyBank backend' },
+      { k: 'Convex', v: 'Finnear' },
+      { k: 'Claude Code', v: 'Primary workflow' },
+    ],
+  },
+  {
+    tag: 'Shipped',
+    title: 'What I have shipped with',
+    rows: [
+      { k: 'Angular', v: 'KeyBank, Kualia web' },
+      { k: 'Flutter and SwiftUI', v: 'Kualia iOS' },
+      { k: 'PostgreSQL, Supabase', v: 'Kualia' },
+      { k: 'MCP, OAuth, tool calling', v: 'Finnear, Kualia' },
+      { k: 'Model cost tracking', v: 'Kualia, PostHog' },
+    ],
+  },
+  {
+    tag: 'New to me',
+    title: 'What I would be learning',
+    rows: [
+      { k: 'C++ in production', v: 'Coursework only' },
+      { k: 'Electron, desktop apps', v: 'Not yet' },
+      { k: 'Embeddings and reranking', v: 'Not yet' },
+      { k: 'Databricks', v: 'Not yet' },
+      { k: 'Millions of users', v: 'My largest rollout: 1,500+' },
+    ],
+  },
+];
+
+const footerLinks = [
+  { name: 'About me', href: '/' },
+  { name: 'KeyBank', href: '/keybank' },
+  { name: 'Finnear', href: '/finnear' },
+  { name: 'Kualia', href: '/kualia' },
+  ...socials.map((s) => ({ name: s.name, href: s.url })),
+];
+const ext = (href: string) =>
+  href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#111111" />
+    <link rel="alternate" type="text/markdown" href="/riot-games.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/riot-games/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+
+    <header class="bar">
+      <nav class="bar-in" aria-label="Sections">
+        <a class="mark" href="/riot-games" aria-label="Igor Amidzic, back to top">
+          <span class="mark-box" aria-hidden="true">IA</span>
+          <span class="mark-name">Igor<br />Amidzic</span>
+        </a>
+        <ul class="nav">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#why">Why Riot</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#roles">Roles</a></li>
+        </ul>
+        <a class="btn-sign" href={mailto}>Email Igor</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero: big type over slanted panels -->
+      <section class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <span class="slab slab-1"></span>
+          <span class="slab slab-2"></span>
+          <span class="slab slab-3"></span>
+          <span class="slab slab-4"></span>
+        </div>
+        <div class="wrap hero-in">
+          <p class="eyebrow">Applied {applied} &middot; Two roles</p>
+          <h1 class="hero-title">
+            Igor Amidzic <span class="hero-for">for Riot Games</span>
+          </h1>
+          <p class="hero-lede">
+            Full-stack engineer with 7+ years of production software. I build an internal AI agent
+            chat platform at KeyBank, and I have taken two products of my own from zero to shipped.
+          </p>
+          <div class="hero-actions" data-llm-skip>
+            <a class="btn btn-red" href="#roles">See the two roles</a>
+            <a class="btn btn-ghost" href={mailto}>Email Igor</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- What I'm building: the "What's happening?" layout -->
+      <section class="news" id="work">
+        <div class="wrap">
+          <div class="news-head">
+            <h2 class="h2">What I'm building</h2>
+            <a class="see-more" href="/" data-llm-skip>About me</a>
+          </div>
+          <div class="news-grid">
+            <article class="feature reveal">
+              <div class="feature-media" aria-hidden="true">
+                <div class="win">
+                  <div class="win-bar">
+                    <span></span><span></span><span></span>
+                    <p>Agent chat</p>
+                  </div>
+                  <div class="win-body">
+                    <aside class="win-side">
+                      <p class="win-label">Sessions</p>
+                      <span class="sess is-on">Client case lookup</span>
+                      <span class="sess">Internal API docs</span>
+                      <span class="sess">Account question</span>
+                    </aside>
+                    <div class="win-chat">
+                      <p class="msg msg-me">Find the related client information for this case.</p>
+                      <div class="msg msg-agent">
+                        <i style="width:94%"></i>
+                        <i style="width:80%"></i>
+                        <i style="width:62%"></i>
+                      </div>
+                      <div class="fb">
+                        <span>Was this helpful?</span>
+                        <b>Yes</b>
+                        <b>No</b>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <h3 class="feature-title">KeyBank: an internal AI agent chat platform</h3>
+              <p class="feature-body">
+                I own the complete React application and a TypeScript/Express backend for chat sessions
+                and feedback on agent responses. Employees use its agents to find related client
+                information when they solve cases, and external developers use it for documentation on
+                KeyBank's internal APIs.
+              </p>
+              <p class="tag"><span class="tag-dot" aria-hidden="true">K</span>Day job, 2022 to now</p>
+            </article>
+
+            <ul class="side">
+              {
+                side.map((s, i) => (
+                  <li class="reveal" style={`--d:${(i + 1) * 0.07}s`}>
+                    <a
+                      class="side-card"
+                      href={s.href}
+                      {...ext(s.href)}
+                      data-llm-text={`${s.title}. ${s.body} (${s.tag})`}
+                    >
+                      <div class="side-copy">
+                        <h3>{s.title}</h3>
+                        <p class="side-body">{s.body}</p>
+                        <p class="tag">
+                          <span class="tag-dot" aria-hidden="true">
+                            {s.tag[0]}
+                          </span>
+                          {s.tag}
+                        </p>
+                      </div>
+                      <div class={`side-art art-${s.art}`} aria-hidden="true">
+                        {s.art === 'finnear' && (
+                          <div class="mini">
+                            <span class="mini-k">MCP tools</span>
+                            <span class="mini-v">50+</span>
+                            <span class="bars">
+                              <i style="height:40%" />
+                              <i style="height:65%" />
+                              <i style="height:52%" />
+                              <i style="height:85%" />
+                              <i style="height:72%" />
+                            </span>
+                          </div>
+                        )}
+                        {s.art === 'kualia' && (
+                          <div class="mini">
+                            <span class="mini-k">License</span>
+                            <span class="mini-v">MIT</span>
+                            <span class="mini-k">Web + iOS</span>
+                          </div>
+                        )}
+                        {s.art === 'keybank' && (
+                          <div class="mini">
+                            <span class="mini-k">Bankers</span>
+                            <span class="mini-v">1,500+</span>
+                            <span class="mini-k">60 &rarr; 10 min</span>
+                          </div>
+                        )}
+                      </div>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Riot: the slanted tile row -->
+      <section class="tiles-sec" id="why">
+        <div class="wrap">
+          <h2 class="h2">Why Riot, and why me</h2>
+        </div>
+        <ul class="tiles">
+          {
+            tiles.map((t, i) => (
+              <li class={`tile tone-${t.tone} reveal`} style={`--d:${i * 0.06}s`}>
+                <div class="tile-in">
+                  <p class="tile-kicker">{t.kicker}</p>
+                  <h3 class="tile-title">{t.title}</h3>
+                  <p class="tile-body">{t.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- My own statement -->
+      <section class="quote">
+        <div class="wrap">
+          <blockquote class="reveal">
+            <p>
+              I build the screens people open every day and the agents they ask for help. Riot is
+              hiring for both, and I would like to build either one for Riot's millions of players and the Rioters behind them.
+            </p>
+            <footer>Igor Amidzic</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Stack, as the esports-row cards -->
+      <section class="stack" id="stack">
+        <div class="wrap">
+          <h2 class="h2">Stack, honestly</h2>
+          <div class="stack-grid">
+            {
+              stack.map((c, i) => (
+                <article class="stack-card reveal" style={`--d:${i * 0.07}s`}>
+                  <p class="stack-tag">{c.tag}</p>
+                  <h3>{c.title}</h3>
+                  <dl>
+                    {c.rows.map((r) => (
+                      <div class="row" data-llm-text={`${r.k}: ${r.v}. `}>
+                        <dt>{r.k}</dt>
+                        <dd>{r.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- "We're hiring!" panel, turned around -->
+      <section class="hiring">
+        <div class="hiring-copy">
+          <h2 class="hiring-title">I'm applying!</h2>
+          <p class="hiring-sub">
+            Two roles, two tailored resumes and letters, and one engineer who would like to build for
+            players.
+          </p>
+          <div class="stats">
+            <a class="stat" href="#roles" data-llm-text="2 open roles applied for. ">
+              <b>2</b><span>Roles</span>
+            </a>
+            <a class="stat" href="#work" data-llm-text="7+ years shipping production software. ">
+              <b>7+</b><span>Years shipping</span>
+            </a>
+          </div>
+          <a class="btn btn-red btn-big" href={mailto} data-llm-skip>Email Igor</a>
+        </div>
+        <div class="hiring-art" aria-hidden="true">
+          <div class="desk">
+            <div class="desk-bar">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="desk-body">
+              <div class="desk-rail">
+                <i class="is-on"></i><i></i><i></i><i></i>
+              </div>
+              <div class="desk-main">
+                <p class="desk-kicker">Igor Amidzic</p>
+                <p class="desk-title">Ready to play</p>
+                <div class="desk-cards">
+                  <span>React</span>
+                  <span>TypeScript</span>
+                  <span>Node.js</span>
+                  <span>Agents</span>
+                </div>
+                <span class="desk-play">Interview</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Roles and letters -->
+      <section class="roles" id="roles">
+        <div class="wrap">
+          <h2 class="h2">The roles</h2>
+          <div class="role-tabs" role="tablist" aria-label="Roles" data-llm-skip>
+            {
+              roles.map((r, i) => (
+                <button
+                  class="role-tab"
+                  role="tab"
+                  id={`tab-${r.id}`}
+                  aria-controls={`panel-${r.id}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  tabindex={i === 0 ? 0 : -1}
+                >
+                  {r.short}
+                </button>
+              ))
+            }
+          </div>
+          {
+            roles.map((r, i) => (
+              <div
+                class="role-panel"
+                role="tabpanel"
+                id={`panel-${r.id}`}
+                aria-labelledby={`tab-${r.id}`}
+                hidden={i !== 0}
+                data-role-panel
+              >
+                <article class="role-card">
+                  <p class="stack-tag" data-llm-text={`${r.tag}. Applied ${applied}.`}>
+                    {r.tag} &middot; Applied {applied}
+                  </p>
+                  <h3>{r.title}</h3>
+                  <p class="role-sum">{r.summary}</p>
+                  <dl>
+                    {r.rows.map((row) => (
+                      <div class="row" data-llm-text={`${row.k}: ${row.v}. `}>
+                        <dt>{row.k}</dt>
+                        <dd>{row.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div class="role-actions">
+                    <a class="btn btn-red" href={r.resume} target="_blank" rel="noopener">
+                      Resume, PDF <span aria-hidden="true" set:html={down} />
+                    </a>
+                    <a class="btn btn-ghost" href={r.posting} target="_blank" rel="noopener noreferrer">
+                      View the posting <span aria-hidden="true" set:html={out} />
+                    </a>
+                  </div>
+                </article>
+                <article class="letter" data-llm-heading={`Cover letter: ${r.short}`}>
+                  <p class="letter-kicker" data-llm-skip>Cover letter</p>
+                  {r.letter.map((p) => (
+                    <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+                  ))}
+                </article>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-in">
+        <div class="foot-top">
+          <a class="mark" href="/" data-llm-skip>
+            <span class="mark-box" aria-hidden="true">IA</span>
+            <span class="mark-name">Igor<br />Amidzic</span>
+          </a>
+          <ul class="foot-links">
+            {
+              footerLinks.map((l) => (
+                <li>
+                  <a href={l.href} {...ext(l.href)}>
+                    {l.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="foot-mail" href={`mailto:${email}`}>{email}</a>
+        </div>
+        <p class="foot-note">
+          &copy; 2026 Igor Amidzic. A personal page made for the Riot Games hiring teams. It is not
+          affiliated with or endorsed by Riot Games.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Reveal on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Role tabs, with arrow-key support. A #riot-client or #enterprise-ai
+      // hash opens that role.
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>('.role-tab')];
+      const panels = [...document.querySelectorAll<HTMLElement>('[data-role-panel]')];
+      const select = (i: number, focus = false) => {
+        tabs.forEach((t, j) => {
+          const on = i === j;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panels[j].hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i));
+        t.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          select(n, true);
+        });
+      });
+      const fromHash = () => {
+        const i = panels.findIndex((p) => p.id === `panel-${location.hash.slice(1)}`);
+        if (i >= 0) {
+          select(i);
+          document.getElementById('roles')?.scrollIntoView();
+        }
+      };
+      fromHash();
+      window.addEventListener('hashchange', fromHash);
+    </script>
+
+    <style is:global>
+      :root {
+        /* riotgames.com, read from computed styles */
+        --ink: #111111;
+        --night: #1c1b1a;
+        --graphite: #252423;
+        --card: #2e2c2b;
+        --card-hi: #383635;
+        --line: rgba(249, 249, 249, 0.1);
+        --text: #e7e6e3;
+        --white: #f9f9f9;
+        --muted: #a9a7a3;
+        --red: #d1363a;
+        --red-hi: #e04549;
+        --paper: #ebebeb;
+        --paper-ink: #0a0a0a;
+        --paper-muted: #656462;
+        --stat: rgba(173, 172, 170, 0.2);
+        --blue: #1f3cff;
+        --gold: #c99a2e;
+        --teal: #148c8c;
+        --violet: #6a3ad1;
+
+        --sans: 'Inter Variable', Inter, Arial, sans-serif;
+        --head: 'Inter Tight Variable', 'Inter Variable', Arial, sans-serif;
+        --track: -0.03em;
+        --wrap: 1280px;
+        --gutter: 80px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--graphite);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: var(--track);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl,
+      dd,
+      blockquote {
+        margin: 0;
+      }
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 8px;
+        z-index: 100;
+        background: var(--text);
+        color: var(--ink);
+        padding: 2px 6px;
+      }
+      .skip:focus {
+        left: 8px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--red-hi);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: calc(var(--wrap) + var(--gutter) * 2);
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+      }
+
+      /* Bar */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--ink);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .bar-in {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        height: 80px;
+        padding: 0 38px;
+      }
+      .mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--white);
+      }
+      .mark-box {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        background: var(--white);
+        color: var(--ink);
+        font: 800 13px/1 var(--head);
+        letter-spacing: -0.02em;
+      }
+      .mark-name {
+        font: 800 14px/0.9 var(--head);
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+      }
+      .nav {
+        display: flex;
+        gap: 4px;
+      }
+      .nav a {
+        display: block;
+        padding: 8px 16px;
+        font: 600 13px/1.2 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--white);
+        transition: color 0.15s;
+      }
+      .nav a:hover {
+        color: var(--red-hi);
+      }
+      .btn-sign {
+        margin-left: auto;
+        padding: 10px 22px;
+        border-radius: 26px;
+        background: var(--red);
+        color: var(--ink);
+        font: 600 12px/1 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background 0.15s;
+      }
+      .btn-sign:hover {
+        background: var(--red-hi);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 26px;
+        border-radius: 32px;
+        font: 700 16px/1 var(--sans);
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .btn-red {
+        background: var(--red);
+        color: var(--white);
+      }
+      .btn-red:hover {
+        background: var(--red-hi);
+      }
+      .btn-ghost {
+        border: 2px solid rgba(249, 249, 249, 0.5);
+        color: var(--white);
+        padding: 12px 24px;
+      }
+      .btn-ghost:hover {
+        border-color: var(--white);
+      }
+      .btn-big {
+        padding: 22px 56px;
+        font-size: 20px;
+        border-radius: 24px;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(120% 90% at 80% 10%, #3a1416 0%, var(--ink) 58%);
+        padding: 120px 0 132px;
+      }
+      .hero-art {
+        position: absolute;
+        inset: 0 -10% 0 46%;
+        display: flex;
+        gap: 18px;
+        transform: skewX(-12deg);
+        opacity: 0.95;
+      }
+      .slab {
+        flex: 1;
+        border-radius: 2px;
+        background: linear-gradient(180deg, var(--c1), var(--c2));
+        transform: translateY(var(--y, 0));
+        animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: var(--dl, 0s);
+      }
+      .slab-1 {
+        --c1: #7a1c1f;
+        --c2: #2a0d0e;
+        --y: 14%;
+        --dl: 0.05s;
+      }
+      .slab-2 {
+        --c1: var(--red);
+        --c2: #4b1214;
+        --y: 4%;
+        --dl: 0.12s;
+      }
+      .slab-3 {
+        --c1: #3b3937;
+        --c2: #1c1b1a;
+        --y: -4%;
+        --dl: 0.19s;
+      }
+      .slab-4 {
+        --c1: #1f2a8a;
+        --c2: #0e1240;
+        --y: 9%;
+        --dl: 0.26s;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(calc(var(--y) + 40px));
+        }
+      }
+      .hero-in {
+        position: relative;
+      }
+      .eyebrow {
+        font: 600 13px/1.2 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .hero-title {
+        margin-top: 18px;
+        max-width: 11ch;
+        font: 800 clamp(48px, 7.4vw, 104px) / 0.94 var(--head);
+        letter-spacing: -0.04em;
+        color: var(--white);
+      }
+      .hero-for {
+        display: block;
+        color: var(--red-hi);
+      }
+      .hero-lede {
+        margin-top: 26px;
+        max-width: 34em;
+        font-size: 20px;
+        line-height: 1.5;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 36px;
+      }
+
+      /* Section heads */
+      .h2 {
+        font: 700 48px/1.2 var(--head);
+        letter-spacing: -0.03em;
+        color: var(--white);
+      }
+
+      /* News layout */
+      .news {
+        padding: 96px 0;
+        background: linear-gradient(180deg, #1f1414 0%, var(--ink) 60%);
+      }
+      .news-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      .see-more {
+        padding: 8px 12px;
+        border-radius: 6.5px;
+        background: rgba(128, 128, 128, 0.2);
+        font: 800 13px/1 var(--sans);
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        color: var(--white);
+      }
+      .see-more:hover {
+        background: rgba(128, 128, 128, 0.32);
+      }
+      .news-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 754fr) minmax(0, 502fr);
+        gap: 24px;
+      }
+      .feature-media {
+        aspect-ratio: 754 / 424;
+        border-radius: 6px;
+        overflow: hidden;
+        background:
+          radial-gradient(80% 90% at 15% 10%, rgba(209, 54, 58, 0.55), transparent 60%),
+          radial-gradient(70% 80% at 90% 90%, rgba(31, 60, 255, 0.45), transparent 60%), #1a1918;
+        display: grid;
+        place-items: center;
+        padding: 6%;
+      }
+      .win {
+        width: 100%;
+        max-width: 560px;
+        border-radius: 10px;
+        background: #121212;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .win-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 12px;
+        background: #1c1c1c;
+      }
+      .win-bar span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #3a3a3a;
+      }
+      .win-bar p {
+        margin-left: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .win-body {
+        display: grid;
+        grid-template-columns: 34% 1fr;
+        min-height: 200px;
+      }
+      .win-side {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px;
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .win-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #777;
+      }
+      .sess {
+        padding: 6px 8px;
+        border-radius: 6px;
+        font-size: 11.5px;
+        color: #bbb;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sess.is-on {
+        background: rgba(209, 54, 58, 0.18);
+        color: var(--white);
+      }
+      .win-chat {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+      }
+      .msg {
+        max-width: 88%;
+        padding: 9px 12px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        line-height: 1.4;
+      }
+      .msg-me {
+        align-self: flex-end;
+        background: var(--red);
+        color: var(--white);
+        border-bottom-right-radius: 4px;
+      }
+      .msg-agent {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 80%;
+        background: #262626;
+        border-bottom-left-radius: 4px;
+      }
+      .msg-agent i {
+        display: block;
+        height: 7px;
+        border-radius: 4px;
+        background: #4a4a4a;
+      }
+      .fb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: #8a8a8a;
+      }
+      .fb b {
+        padding: 3px 9px;
+        border-radius: 12px;
+        border: 1px solid #3a3a3a;
+        font-weight: 600;
+        color: #cfcfcf;
+      }
+      .feature-title {
+        margin-top: 24px;
+        font: 700 31px/1.2 var(--head);
+        letter-spacing: -0.03em;
+        color: var(--white);
+      }
+      .feature-body {
+        margin-top: 12px;
+        max-width: 40em;
+        color: var(--text);
+      }
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        font: 800 15px/1 var(--sans);
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: #8d8b88;
+      }
+      .tag-dot {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #2a2827;
+        color: var(--gold);
+        font: 800 12px/1 var(--head);
+      }
+      .side {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .side-card {
+        display: grid;
+        grid-template-columns: 1fr 47%;
+        min-height: 134px;
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--card);
+        text-decoration: none;
+        transition: background 0.15s;
+      }
+      .side-card:hover {
+        background: var(--card-hi);
+      }
+      .side-copy {
+        display: flex;
+        flex-direction: column;
+        padding: 20px 18px 18px 25px;
+      }
+      .side-copy h3 {
+        font: 700 18px/1.4 var(--sans);
+        letter-spacing: -0.03em;
+        color: var(--white);
+      }
+      .side-body {
+        margin-top: 6px;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .side-copy .tag {
+        margin-top: auto;
+        padding-top: 14px;
+        font-size: 13px;
+      }
+      .side-copy .tag-dot {
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+      }
+      .side-art {
+        display: grid;
+        place-items: center;
+        padding: 14px;
+      }
+      .art-finnear {
+        background: linear-gradient(135deg, #10394a, #0c6b5a);
+      }
+      .art-kualia {
+        background: linear-gradient(135deg, #5a2a8a, #c2457a);
+      }
+      .art-keybank {
+        background: linear-gradient(135deg, #7a1c1f, #d1363a 70%, #e86a3a);
+      }
+      .mini {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--white);
+        text-align: center;
+      }
+      .mini-k {
+        font: 700 11px/1.2 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+      .mini-v {
+        font: 800 38px/1 var(--head);
+        letter-spacing: -0.04em;
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 26px;
+        margin-top: 4px;
+      }
+      .bars i {
+        width: 8px;
+        border-radius: 2px 2px 0 0;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      /* Slanted tiles */
+      .tiles-sec {
+        position: relative;
+        padding: 96px 0 104px;
+        background: var(--graphite);
+        overflow: hidden;
+      }
+      .tiles {
+        display: flex;
+        gap: 14px;
+        margin-top: 40px;
+        padding: 0 48px;
+      }
+      .tile {
+        flex: 1;
+        min-width: 0;
+        transform: skewX(-8deg);
+        border-radius: 2px;
+        background: linear-gradient(170deg, var(--t1), var(--t2));
+        transition: transform 0.25s;
+      }
+      .tile:nth-child(odd) {
+        margin-top: 20px;
+      }
+      .tile:hover {
+        transform: skewX(-8deg) translateY(-6px);
+      }
+      .tile-in {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 380px;
+        padding: 36px 34px 32px;
+        transform: skewX(8deg);
+      }
+      .tone-red {
+        --t1: #d1363a;
+        --t2: #5c1517;
+      }
+      .tone-blue {
+        --t1: #2b46ff;
+        --t2: #0f1660;
+      }
+      .tone-gold {
+        --t1: #d7a43a;
+        --t2: #6a4a10;
+      }
+      .tone-teal {
+        --t1: #1aa6a0;
+        --t2: #0a3f44;
+      }
+      .tone-violet {
+        --t1: #8150e0;
+        --t2: #2e1460;
+      }
+      .tile-kicker {
+        font: 700 12px/1.2 var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .tile-title {
+        margin-top: 14px;
+        font: 800 30px/1.02 var(--head);
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        color: var(--white);
+      }
+      .tile-body {
+        margin-top: auto;
+        padding-top: 24px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      /* Quote */
+      .quote {
+        padding: 104px 0;
+        background: var(--ink);
+      }
+      .quote blockquote {
+        max-width: 980px;
+        padding-left: 32px;
+        border-left: 6px solid var(--red);
+      }
+      .quote p {
+        font: 700 clamp(26px, 3.2vw, 40px) / 1.2 var(--head);
+        letter-spacing: -0.03em;
+        color: var(--white);
+      }
+      .quote footer {
+        margin-top: 20px;
+        font: 600 13px/1 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* Stack */
+      .stack {
+        padding: 96px 0;
+        background: var(--graphite);
+      }
+      .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .stack-card,
+      .role-card {
+        padding: 28px;
+        border-radius: 6px;
+        background: var(--card);
+      }
+      .stack-tag {
+        font: 800 13px/1 var(--sans);
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: var(--red-hi);
+      }
+      .stack-card h3,
+      .role-card h3 {
+        margin-top: 12px;
+        font: 700 24px/1.2 var(--head);
+        letter-spacing: -0.03em;
+        color: var(--white);
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .stack-card dl,
+      .role-card dl {
+        margin-top: 20px;
+      }
+      .row dt {
+        font-weight: 600;
+        color: var(--white);
+      }
+      .row dd {
+        color: var(--muted);
+        text-align: right;
+      }
+
+      /* Hiring panel */
+      .hiring {
+        position: relative;
+        display: grid;
+        grid-template-columns: 52% 48%;
+        min-height: 572px;
+        background: var(--paper);
+        overflow: hidden;
+      }
+      .hiring-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 72px 48px;
+        text-align: center;
+        color: var(--paper-ink);
+      }
+      .hiring-title {
+        font: 700 48px/1 var(--head);
+        letter-spacing: -0.05em;
+      }
+      .hiring-sub {
+        margin-top: 28px;
+        max-width: 22em;
+        font-size: 20px;
+        line-height: 1.5;
+        font-weight: 600;
+        color: var(--paper-muted);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 268px));
+        gap: 24px;
+        margin: 40px 0;
+      }
+      .stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        border-radius: 8px;
+        background: var(--stat);
+        text-decoration: none;
+        color: var(--paper-muted);
+        transition: background 0.15s;
+      }
+      .stat:hover {
+        background: rgba(173, 172, 170, 0.34);
+      }
+      .stat b {
+        font: 800 56px/1.1 var(--head);
+        letter-spacing: -0.04em;
+        color: var(--paper-ink);
+      }
+      .stat span {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .hiring-art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        padding: 56px 48px 56px 96px;
+        background:
+          radial-gradient(60% 70% at 70% 30%, #3d5cff 0%, transparent 70%),
+          linear-gradient(160deg, #1a2bd9 0%, #0b1480 100%);
+        clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+      }
+      .desk {
+        width: 100%;
+        max-width: 470px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #121212;
+        box-shadow: 0 30px 80px rgba(0, 0, 20, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transform: rotate(-2deg);
+      }
+      .desk-bar {
+        display: flex;
+        gap: 6px;
+        padding: 10px 12px;
+        background: #1c1c1c;
+      }
+      .desk-bar span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #3a3a3a;
+      }
+      .desk-body {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        min-height: 240px;
+      }
+      .desk-rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+        background: #171717;
+      }
+      .desk-rail i {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: #2c2c2c;
+      }
+      .desk-rail i.is-on {
+        background: var(--red);
+      }
+      .desk-main {
+        display: flex;
+        flex-direction: column;
+        padding: 22px;
+        background: radial-gradient(90% 90% at 100% 0%, rgba(209, 54, 58, 0.35), transparent 60%), #141414;
+      }
+      .desk-kicker {
+        font: 700 11px/1 var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #8a8a8a;
+      }
+      .desk-title {
+        margin-top: 8px;
+        font: 800 30px/1 var(--head);
+        letter-spacing: -0.04em;
+        color: var(--white);
+      }
+      .desk-cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 18px;
+      }
+      .desk-cards span {
+        padding: 5px 10px;
+        border-radius: 6px;
+        background: #262626;
+        font-size: 12px;
+        font-weight: 600;
+        color: #d6d6d6;
+      }
+      .desk-play {
+        align-self: flex-start;
+        margin-top: auto;
+        padding: 11px 26px;
+        border-radius: 24px;
+        background: var(--red);
+        font: 700 14px/1 var(--sans);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--white);
+      }
+
+      /* Roles */
+      .roles {
+        padding: 96px 0 112px;
+        background: var(--graphite);
+      }
+      .role-tabs {
+        display: flex;
+        gap: 8px;
+        margin: 32px 0 24px;
+      }
+      .role-tab {
+        padding: 11px 22px;
+        border: 0;
+        border-radius: 26px;
+        background: rgba(128, 128, 128, 0.2);
+        color: var(--white);
+        font: 600 13px/1 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .role-tab:hover {
+        background: rgba(128, 128, 128, 0.32);
+      }
+      .role-tab[aria-selected='true'] {
+        background: var(--red);
+      }
+      .role-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .role-panel[hidden] {
+        display: none;
+      }
+      .role-card {
+        position: sticky;
+        top: 104px;
+      }
+      .role-sum {
+        margin-top: 12px;
+        color: var(--text);
+      }
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .role-actions .btn {
+        padding: 12px 20px;
+        font-size: 15px;
+      }
+      .role-actions .btn-ghost {
+        padding: 10px 18px;
+      }
+      .letter {
+        padding: 36px 40px;
+        border-radius: 6px;
+        background: var(--paper);
+        color: #2b2a29;
+        font-size: 16.5px;
+        line-height: 1.65;
+        letter-spacing: -0.01em;
+      }
+      .letter p + p {
+        margin-top: 16px;
+      }
+      .letter .letter-kicker {
+        margin-bottom: 18px;
+        font: 800 13px/1 var(--sans);
+        letter-spacing: 0;
+        text-transform: uppercase;
+        color: var(--red);
+      }
+
+      /* Footer */
+      .foot {
+        background: var(--ink);
+        padding: 40px 0 48px;
+      }
+      .foot-in {
+        max-width: calc(var(--wrap) + var(--gutter) * 2);
+        margin: 0 auto;
+        padding: 0 38px;
+      }
+      .foot-top {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px 36px;
+      }
+      .foot-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+      }
+      .foot-links a {
+        display: block;
+        padding: 10px;
+        font: 800 11px/1.5 var(--sans);
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #fff;
+      }
+      .foot-links a:hover,
+      .foot-mail:hover {
+        color: var(--red-hi);
+      }
+      .foot-mail {
+        margin-left: auto;
+        font-size: 14px;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .foot-note {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        line-height: 1.5;
+        color: #8d8b88;
+      }
+
+      /* Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--d, 0s);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+      .tile.reveal {
+        transform: skewX(-8deg) translateY(18px);
+      }
+      .tile.reveal.is-in {
+        transform: skewX(-8deg);
+      }
+      .tile.reveal.is-in:hover {
+        transform: skewX(-8deg) translateY(-6px);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal,
+        .tile.reveal {
+          opacity: 1;
+          transition: none;
+        }
+        .reveal {
+          transform: none;
+        }
+        .tile.reveal {
+          transform: skewX(-8deg);
+        }
+        .slab {
+          animation: none;
+        }
+      }
+
+      /* Tablet */
+      @media (max-width: 1100px) {
+        :root {
+          --gutter: 40px;
+        }
+        .tiles {
+          flex-wrap: wrap;
+          padding: 0 40px;
+        }
+        .tile {
+          flex: 1 1 30%;
+        }
+        .tile:nth-child(odd) {
+          margin-top: 0;
+        }
+        .tile-in {
+          min-height: 300px;
+        }
+        .news-grid {
+          grid-template-columns: 1fr;
+        }
+        .side-card {
+          grid-template-columns: 1fr 40%;
+        }
+        .stack-grid {
+          grid-template-columns: 1fr;
+        }
+        .hiring {
+          grid-template-columns: 1fr;
+        }
+        .hiring-art {
+          clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+          padding: 72px 40px 56px;
+        }
+        .role-panel {
+          grid-template-columns: 1fr;
+        }
+        .role-card {
+          position: static;
+        }
+      }
+
+      /* Phone */
+      @media (max-width: 720px) {
+        :root {
+          --gutter: 16px;
+        }
+        html {
+          scroll-padding-top: 72px;
+        }
+        .bar-in {
+          height: 64px;
+          gap: 12px;
+          padding: 0 16px;
+        }
+        .nav {
+          display: none;
+        }
+        .btn-sign {
+          padding: 9px 16px;
+        }
+        .hero {
+          padding: 72px 0 88px;
+        }
+        .hero-art {
+          inset: 55% -30% -10% 10%;
+          opacity: 0.55;
+        }
+        .hero-lede {
+          font-size: 18px;
+        }
+        .h2 {
+          font-size: 34px;
+        }
+        .news,
+        .tiles-sec,
+        .stack,
+        .roles {
+          padding: 64px 0;
+        }
+        .feature-title {
+          font-size: 24px;
+        }
+        .feature-media {
+          aspect-ratio: auto;
+          padding: 28px 16px;
+        }
+        .win-body {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .win-side {
+          display: none;
+        }
+        .side-card {
+          grid-template-columns: 1fr;
+        }
+        .side-art {
+          order: -1;
+          min-height: 110px;
+        }
+        .tiles {
+          padding: 0 24px;
+          gap: 16px;
+        }
+        .tile {
+          flex: 1 1 100%;
+          transform: skewX(-4deg);
+        }
+        .tile-in {
+          min-height: 0;
+          padding: 28px 26px;
+          transform: skewX(4deg);
+        }
+        .tile.reveal {
+          transform: skewX(-4deg) translateY(18px);
+        }
+        .tile.reveal.is-in,
+        .tile.reveal.is-in:hover {
+          transform: skewX(-4deg);
+        }
+        .quote {
+          padding: 72px 0;
+        }
+        .quote blockquote {
+          padding-left: 20px;
+        }
+        .hiring-copy {
+          padding: 56px 16px;
+        }
+        .hiring-title {
+          font-size: 40px;
+        }
+        .hiring-sub {
+          font-size: 18px;
+        }
+        .stats {
+          gap: 12px;
+          width: 100%;
+        }
+        .stat b {
+          font-size: 44px;
+        }
+        .stat span {
+          font-size: 17px;
+        }
+        .btn-big {
+          padding: 18px 40px;
+        }
+        .hiring-art {
+          padding: 64px 20px 44px;
+        }
+        .stack-card,
+        .role-card {
+          padding: 22px;
+        }
+        .row {
+          flex-direction: column;
+          gap: 2px;
+        }
+        .row dd {
+          text-align: left;
+        }
+        .letter {
+          padding: 26px 20px;
+          font-size: 16px;
+        }
+        .foot-in {
+          padding: 0 16px;
+        }
+        .foot-mail {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </body>
+</html>
