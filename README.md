@@ -99,7 +99,7 @@ Anything `aria-hidden="true"` is left out automatically.
 
 ## Analytics
 
-PostHog (project "Igors Profile") records pageviews, referrers, UTM tags and
+PostHog (project "amidzic.me") records pageviews, referrers, UTM tags and
 devices on every page. `integrations/posthog.mjs` injects the snippet into each
 page's `<head>`, company-styled pages included, so new pages need nothing.
 It only runs on `amidzic.me`, so local dev and previews send no events.

@@ -1,5 +1,5 @@
 // PostHog web analytics: pageviews, page leaves, referrers, UTM tags, devices
-// and locations for every page, in the "Igors Profile" project (id 777418).
+// and locations for every page, in the "amidzic.me" project (id 777425).
 //
 // It is an integration rather than a tag in src/layouts/Base.astro because the
 // company-styled pages (src/pages/<company>.astro) write their own <head>;
@@ -10,7 +10,7 @@
 // `wrangler dev` never send events. The project token is public by design
 // (PostHog's client tokens can only send events, not read them).
 
-const TOKEN = 'phc_wc6o2UWRV5LwnKzr3JCtiYLkwdbPe4WwJm9iuzkCS7cr';
+const TOKEN = 'phc_kWZSZ4una3XLZWVV2Kte9kJecP4PXAokKG3Q8JuXYta8';
 // Events and the SDK go through the site's own Worker (worker/index.js,
 // RELAY_PREFIX) instead of straight to posthog.com, so ad blockers let them by.
 const API_HOST = '/_r';
