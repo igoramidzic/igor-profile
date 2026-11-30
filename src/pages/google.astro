@@ -128,8 +128,8 @@ const icon = {
 
 const rail = [
   { href: '#top', label: 'Home', icon: icon.home },
-  { href: '#roles', label: 'Roles', icon: icon.roles },
   { href: '#work', label: 'Work', icon: icon.work },
+  { href: '#roles', label: 'Roles', icon: icon.roles },
   { href: '#why', label: 'Why Google', icon: icon.why },
   { href: '#contact', label: 'Contact', icon: icon.mail },
   { href: '#stack', label: 'Stack', icon: icon.stack },
@@ -187,11 +187,12 @@ const rail = [
           <i class="shape s-yellow"></i>
           <i class="shape s-red"></i>
           <i class="shape s-blue"></i>
-          <div class="hero-stats">
-            <p><b>7+</b><span>years shipping web apps</span></p>
-            <p><b>1,500+</b><span>bankers on a platform I helped build</span></p>
-            <p><b>2</b><span>products built from zero</span></p>
-          </div>
+        </div>
+        <div class="wrap hero-inner">
+        <div class="hero-stats">
+          <p><b>7+</b><span>years shipping web apps</span></p>
+          <p><b>1,500+</b><span>bankers on a platform I helped build</span></p>
+          <p><b>2</b><span>products built from zero</span></p>
         </div>
         <div class="hero-card">
           <h1>One engineer for three Google teams.</h1>
@@ -211,6 +212,7 @@ const rail = [
               <a class="btn btn-blue btn-lg" href={`#${roles[0].id}`} data-pick-go>See the role</a>
             </div>
           </form>
+        </div>
         </div>
       </section>
 
@@ -521,17 +523,54 @@ const rail = [
         if (letter && target.classList.contains('role')) letter.open = true;
       };
 
-      // Rail: mark the section in view.
+      // Rail: a click marks its link at once; scrolling marks the section in view.
       const links = [...document.querySelectorAll('[data-rail]')];
       const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+      const setActive = (current) => links.forEach((a, i) => a.classList.toggle('is-active', i === current));
+      let locked = false;
+      let unlock;
       const mark = () => {
+        if (locked) return;
+        // The section whose top is nearest above the line under the bar,
+        // whatever order the links are in.
         let current = 0;
+        let best = -Infinity;
         sections.forEach((s, i) => {
-          if (s && s.getBoundingClientRect().top <= 140) current = i;
+          const top = s ? s.getBoundingClientRect().top : Infinity;
+          if (top <= 140 && top > best) {
+            best = top;
+            current = i;
+          }
         });
-        links.forEach((a, i) => a.classList.toggle('is-active', i === current));
+        setActive(current);
       };
-      addEventListener('scroll', mark, { passive: true });
+      const release = () => {
+        locked = false;
+        clearTimeout(unlock);
+      };
+      // The lock ends once the page has stopped scrolling for a moment.
+      const settle = (ms) => {
+        clearTimeout(unlock);
+        unlock = setTimeout(release, ms);
+      };
+      links.forEach((a, i) =>
+        a.addEventListener('click', () => {
+          // Keep the clicked link marked while the page scrolls to it.
+          setActive(i);
+          locked = true;
+          settle(1000);
+        }),
+      );
+      addEventListener('wheel', release, { passive: true });
+      addEventListener('touchmove', release, { passive: true });
+      addEventListener(
+        'scroll',
+        () => {
+          if (locked) settle(300);
+          else mark();
+        },
+        { passive: true },
+      );
       mark();
       addEventListener('hashchange', openTarget);
       openTarget();
@@ -560,6 +599,7 @@ const rail = [
         --font: 'Google Sans Flex Variable', 'Google Sans', Roboto, Helvetica, Arial, sans-serif;
         --bar: 64px;
         --rail: 80px;
+        --content: 1304px;
         --radius: 16px;
         --notch: 24px;
       }
@@ -783,10 +823,11 @@ const rail = [
         padding-top: var(--bar);
       }
 
+      /* Content sits in a centered column that stops growing on wide screens. */
       .wrap {
-        max-width: 1128px;
+        max-width: calc(var(--content) + 144px);
         margin: 0 auto;
-        padding: 0 40px;
+        padding: 0 72px;
       }
 
       /* Notch: a pill button sitting in a corner cut out of its card */
@@ -822,7 +863,7 @@ const rail = [
       .hero {
         position: relative;
         min-height: 560px;
-        padding: 72px 72px 96px;
+        padding: 72px 0 96px;
         overflow: hidden;
         border-bottom: 1px solid var(--line);
         background: #eef3ee;
@@ -875,9 +916,13 @@ const rail = [
         background: var(--bluet-bg);
       }
 
+      .hero-inner {
+        position: relative;
+      }
+
       .hero-stats {
         position: absolute;
-        right: 7%;
+        right: 72px;
         top: 50%;
         display: grid;
         gap: 20px;
@@ -1190,7 +1235,7 @@ const rail = [
         position: relative;
         display: grid;
         grid-template-columns: 1.15fr 1fr;
-        max-width: 1048px;
+        max-width: 1064px;
         min-height: 420px;
         margin: 72px auto;
         border: 1px solid var(--outline);
@@ -1632,9 +1677,9 @@ const rail = [
       }
 
       .foot-inner {
-        max-width: 1128px;
+        max-width: calc(var(--content) + 144px);
         margin: 0 auto;
-        padding: 40px 40px 48px;
+        padding: 40px 72px 48px;
       }
 
       .foot-follow {
@@ -1684,6 +1729,12 @@ const rail = [
 
       /* Tablet */
       @media (max-width: 1100px) {
+        .wrap,
+        .foot-inner {
+          padding-left: 40px;
+          padding-right: 40px;
+        }
+
         .tiles {
           grid-template-columns: 1fr 1fr;
         }
@@ -1732,7 +1783,7 @@ const rail = [
 
         .hero {
           min-height: 0;
-          padding: 24px 16px 64px;
+          padding: 24px 0 64px;
         }
 
         .hero-card {
