@@ -534,22 +534,48 @@ const footerLinks = [
       const bar = document.querySelector<HTMLElement>('.bar');
       if (hero && bar) {
         const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let queued = false;
-        const paint = () => {
-          queued = false;
-          const range = hero.offsetTop - bar.offsetHeight;
-          const p = still.matches || range <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / range));
-          hero.style.setProperty('--p', p.toFixed(4));
+        // Eased target from scroll, then followed with a time-based lerp so the
+        // panel glides instead of tracking each wheel tick 1:1.
+        const ease = (t: number) => t * t * (3 - 2 * t);
+        const target = () => {
+          // At least ~half a screen of scroll, so a short opening on wide
+          // screens does not squeeze the whole widen into a couple of wheel ticks.
+          const range = Math.max(hero.offsetTop - bar.offsetHeight, window.innerHeight * 0.5);
+          if (still.matches || range <= 0) return 0;
+          return ease(Math.min(1, Math.max(0, window.scrollY / range)));
+        };
+        let current = target();
+        let goal = current;
+        let last = 0;
+        let running = false;
+        const set = (p: number) => hero.style.setProperty('--p', p.toFixed(4));
+        const step = (now: number) => {
+          const dt = last ? Math.min(64, now - last) : 16;
+          last = now;
+          current += (goal - current) * (1 - Math.exp(-dt / 110));
+          if (Math.abs(goal - current) < 0.0005) {
+            current = goal;
+            running = false;
+            last = 0;
+          }
+          set(current);
+          if (running) requestAnimationFrame(step);
         };
         const queue = () => {
-          if (queued) return;
-          queued = true;
-          requestAnimationFrame(paint);
+          goal = target();
+          if (still.matches) {
+            current = goal;
+            set(current);
+            return;
+          }
+          if (running) return;
+          running = true;
+          requestAnimationFrame(step);
         };
         window.addEventListener('scroll', queue, { passive: true });
         window.addEventListener('resize', queue);
         still.addEventListener('change', queue);
-        paint();
+        set(current);
       }
     </script>
 
@@ -793,6 +819,7 @@ const footerLinks = [
         color: var(--bg);
         background: var(--slate-2);
         clip-path: inset(0 calc(var(--edge) * (1 - var(--p))) round calc(var(--r-media) * (1 - var(--p))));
+        will-change: clip-path;
       }
 
       .hero-art,
@@ -802,6 +829,9 @@ const footerLinks = [
       }
 
       .hero-art {
+        /* Own layer so the blurred glows rasterize once instead of every frame of the clip. */
+        will-change: transform;
+        transform: translateZ(0);
         background: linear-gradient(180deg, #2f2e2b 0%, #453c36 52%, #7a5140 100%);
       }
 
