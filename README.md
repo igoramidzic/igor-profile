@@ -62,6 +62,12 @@ the examples; read one before starting another.
 - **Fonts**: use the company's font only if it is open (Inter for Linear). If it
   is licensed (Campfire's Denim), use the closest `@fontsource` font and name
   the swap in the comment at the top of the file.
+- **Do not redraw a detailed hero picture.** If their hero is a full-bleed
+  photo, video, or detailed illustration, do not recreate it in SVG or CSS; it
+  looks crude. Design a hero that needs no picture (large type, a soft
+  background, key numbers; see `src/pages/tesla.astro`) or use a properly
+  licensed stock photo saved under `public/<slug>/` and credited in the file's
+  top comment. The hero does not have to match theirs exactly.
 - **Do not copy their assets.** No font files, photos, illustrations, customer
   logos, or copy from their site. Product mock-ups are built in HTML and CSS
   with my own content. Keep the footer line that says the page is personal and
