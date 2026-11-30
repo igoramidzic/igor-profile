@@ -166,6 +166,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/google-sans-flex':
+        specifier: ^5.3.2
+        version: 5.3.2
       astro:
         specifier: ^5.7.0
         version: 5.18.2(jiti@2.7.0)(lightningcss@1.32.0)(rollup@4.63.4)(supports-color@10.2.2)(typescript@5.9.3)
@@ -773,6 +776,9 @@ packages:
 
   '@fontsource-variable/dm-sans@5.3.0':
     resolution: {integrity: sha512-BpUG5bqePiDFMBM4ZtLSlPdAIOM990uB1dlXzIf4aw21yQR7BmykedLXXXMqGWsR18aMLOsbWccwJNh3ztTQaA==}
+
+  '@fontsource-variable/google-sans-flex@5.3.2':
+    resolution: {integrity: sha512-y7k6vuO6ib6GdOns4Da7NungIK7W5PXblS+ObXyaHPcKNKNSmJrEFMzsMsIL2SINGjV3+knXzyGnyfcj4X44qw==}
 
   '@fontsource-variable/hanken-grotesk@5.3.0':
     resolution: {integrity: sha512-DOd0FqL+3cH2dfNy0JtSq9tUfxBz5mLmHMjTU0DOr3E9Zo6wxuatCl53DIPNrSPgCsnuKyM739BTIG5glCLirw==}
@@ -2968,6 +2974,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/dm-sans@5.3.0': {}
+
+  '@fontsource-variable/google-sans-flex@5.3.2': {}
 
   '@fontsource-variable/hanken-grotesk@5.3.0': {}
 

@@ -1,0 +1,16 @@
+Dear Google Cloud Sales Forecasting team,
+
+I am applying for the Senior Software Engineer, Full Stack role on Forecasting and Projections. You are building one platform that takes a user from a high-level summary of the business down to the detail of a single workload, quickly. I have built that kind of application in Angular for most of my career, and financial data is the domain I know best.
+
+At KeyBank I helped build a business account opening platform in Angular and TypeScript from the start. I built its navigation, progress tracking, product selection, cart review, and long applicant and business forms, defined API contracts with the backend engineers, wrote the unit tests, and owned the Angular upgrades. We released it in stages, from 18 bankers to a 160-banker pilot to 1,500+ nationwide, and account opening went from 60+ minutes to about 10. I worked closely with product and business stakeholders throughout and recorded the sprint demos for executives.
+
+As a founder I build personal finance products. Kualia was a paid budgeting app with an Angular web app, PostgreSQL data models, and performance-sensitive queries for transactions and balances. Finnear (finnear.app), which I am building now, has dashboards that go from a summary down to single transactions, and loan, savings, and retirement projections computed in one shared, tested package. Getting the numbers right and getting them on screen fast is most of that work.
+
+I have also led a team of 5+ developers through code review, development standards, and onboarding.
+
+One honest note: your stack is Java and Spanner, and my backend work is in TypeScript, Node.js, .NET, and PostgreSQL. Java for me is coursework so far, and I would expect to learn it quickly on the job. I am based in Tampa, Florida and would relocate to Sunnyvale.
+
+Thank you for reading. I would be glad to talk.
+
+Best,
+Igor Amidzic

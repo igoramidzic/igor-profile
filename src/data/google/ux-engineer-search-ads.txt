@@ -1,0 +1,16 @@
+Dear Search Ads UX team,
+
+I am applying for the Senior UX Engineer role on Search Ads. The role is about building working prototypes that help designers, researchers, product managers, and engineers test new ideas before they commit to them. I have spent 7+ years on the front end, and for the last three I have also been the designer of my own products.
+
+At KeyBank I own the React application for an internal AI agent chat platform that employees use for day-to-day work. Earlier I built the core interface of a business account opening platform: navigation, progress tracking, product selection, cart review, and long applicant and business forms. I worked closely with design on mockups and interaction patterns, and weighed visual quality against what was practical to build. The platform now serves 1,500+ bankers, and account opening went from 60+ minutes to about 10.
+
+As a founder I do the design work myself. I designed and built Kualia, a paid budgeting app on Angular web and a Flutter/SwiftUI iOS app, and I am now building Finnear (finnear.app) in React and TypeScript, with dashboards, chart cards, and screens where people correct what a model suggests. I used user feedback, analytics, and A/B tests to decide what stayed.
+
+The posting mentions Antigravity and Claude Code. Claude Code is my primary development tool, and it is how I get from an idea to something a person can click in hours instead of days. I would bring that pace to your prototypes.
+
+One honest note: I have built for consumers, bankers, and small businesses, but not for advertisers, so the ads domain would be new to me. I am based in Tampa, Florida and would relocate to New York or Seattle.
+
+Thank you for reading. I would be glad to talk.
+
+Best,
+Igor Amidzic

@@ -1,0 +1,16 @@
+Dear Gemini Enterprise team,
+
+I am applying for the Senior Software Engineer, Full Stack role on Gemini Enterprise. Your team owns the experience of describing an agent, refining it, testing it, and publishing it for the rest of a company. I build agent products for employees today, and I would like to work on that experience.
+
+At KeyBank I own the complete React application for the bank's internal AI agent chat platform, along with a TypeScript/Express backend for chat sessions and feedback on agent responses. Employees use its agents for day-to-day work, such as finding related client information to solve a case. I have seen what makes people trust an agent at work and what makes them give up on it. Before that I helped build a business account opening platform from the start and release it in stages, from 18 bankers to a 160-banker pilot to 1,500+ nationwide. Account opening went from 60+ minutes to about 10.
+
+The posting asks for high agency: small hypotheses, rough prototypes, early demos, and measured results. That is how I work as a founder. I built and ran Kualia, a paid budgeting app, and I am now building Finnear (finnear.app). Both have a remote MCP server so AI assistants can act on a user's data, with OAuth scopes that separate reads from writes and a page where the user can disconnect an agent. I used analytics and A/B tests to decide what to keep. I use AI coding tools every day.
+
+I have also led a team of 5+ developers through task planning, code review, and onboarding, and I enjoy mentoring.
+
+One honest note: my backend work is in TypeScript, Node.js, and .NET. I have not shipped production Java, Python, Go, or C++, and I would expect to learn your stack quickly. I am based in Tampa, Florida and would relocate to Kirkland, Seattle, or Sunnyvale.
+
+Thank you for reading. I would be glad to talk.
+
+Best,
+Igor Amidzic
