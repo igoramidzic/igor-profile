@@ -1,0 +1,1325 @@
+---
+// A standalone page for the Massive team, for the SWE Expert role on the
+// Anthropic AI training project. Like linear.astro, anthropic.astro, and the
+// other company pages, it skips the Base layout and borrows the company's own
+// landing-page language (experts.usemassive.com): the white page with a dotted
+// backdrop and soft lavender, peach, and pink glows, the huge uppercase wide
+// headline with one word on a lavender highlight, black 8px buttons beside an
+// outlined one, the hero card with a hard lavender offset shadow, the row of
+// numbered pastel cards, the cream "voices" band with a large quote card and
+// three smaller ones, rate-pill role cards, the hairline FAQ, and the black
+// footer.
+// Massive sets its headlines in Adieu and its text in Roobert, both licensed,
+// so this page uses Unbounded (headlines) and DM Sans (text) in their place;
+// DM Sans is already in Massive's own fallback stack. The product mock-up is
+// drawn in HTML and CSS with my own content.
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/dm-sans';
+import letterRaw from '../data/massive/swe-expert.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Massive';
+const description =
+  'Igor Amidzic is applying to Massive as a SWE Expert on the Anthropic AI training project. He has led code review for a team of 5+ developers and builds with Claude Code every day.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=SWE%20Expert%20%2B%20Igor`;
+const posting = 'https://experts.usemassive.com/prj-a1/swe-expert';
+const resume = '/massive/igor-amidzic-swe-expert.pdf';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const arrow =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg>';
+const out =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-6M4 3h5v5"/></svg>';
+const check =
+  '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6"/></svg>';
+const plus =
+  '<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 1.5v11M1.5 7h11"/></svg>';
+
+// Where Massive lists the places its experts come from.
+const places = ['KeyBank', 'Finnear', 'Kualia', 'Foundations IT', 'University of South Florida'];
+
+// Where Massive shows its four numbered steps.
+const steps = [
+  {
+    n: '01',
+    title: 'Review',
+    body: 'At Foundations IT I led 5+ developers: assigned the work, reviewed their code, and wrote the development standards the team held to.',
+  },
+  {
+    n: '02',
+    title: 'Test',
+    body: 'Finnear runs lint, typecheck, 60+ Vitest test files, and builds on every change. Kualia shipped spec tests for its MCP tools and OAuth.',
+  },
+  {
+    n: '03',
+    title: 'Build with agents',
+    body: 'Claude Code is my primary development workflow, with an advisory Claude review on pull requests and an AGENTS.md in the open-source Kualia repo.',
+  },
+  {
+    n: '04',
+    title: 'Lead',
+    body: 'I mentored junior developers, onboarded new engineers, and gave teammates guidance and feedback. That is the pod lead half of the posting.',
+  },
+];
+
+// Where Massive shows three smaller quote cards.
+const work = [
+  {
+    initial: 'F',
+    tone: 'peach',
+    body: 'Finnear, the finance app I am building now in React, TypeScript, and Convex. It has a remote MCP server with 50+ OAuth-scoped tools for Claude and other assistants.',
+    name: 'Finnear',
+    meta: 'Founder · Oct 2026 to now',
+    href: 'https://finnear.app',
+  },
+  {
+    initial: 'K',
+    tone: 'pink',
+    body: 'Kualia, a paid envelope budgeting app on web and iOS that I built and ran. It had a 35-tool MCP server and an assistant that recorded per-step model usage and cost.',
+    name: 'Kualia',
+    meta: 'Founder · 2023 to 2026 · open source',
+    href: 'https://github.com/igoramidzic/kualia-oss',
+  },
+  {
+    initial: 'K',
+    tone: 'lav',
+    body: 'An internal AI agent chat platform at KeyBank. I own the React app and the TypeScript/Express backend that collects feedback on agent responses.',
+    name: 'KeyBank',
+    meta: 'Senior Software Developer · 2022 to now',
+    href: '/keybank',
+  },
+];
+
+const stack = [
+  {
+    tag: 'Daily',
+    title: 'What I work in every day',
+    rows: [
+      { k: 'TypeScript', v: 'KeyBank, Finnear' },
+      { k: 'React', v: 'KeyBank, Finnear' },
+      { k: 'Node.js and Express', v: 'KeyBank backend' },
+      { k: 'Convex', v: 'Finnear' },
+      { k: 'Claude Code', v: 'Primary workflow' },
+    ],
+  },
+  {
+    tag: 'Shipped',
+    title: 'What I have shipped with',
+    rows: [
+      { k: 'Vitest, Jasmine/Karma', v: 'Finnear, KeyBank' },
+      { k: 'GitHub Actions CI', v: 'Finnear, Kualia' },
+      { k: 'MCP and OAuth', v: 'Two servers' },
+      { k: 'Angular, .NET', v: 'KeyBank, Foundations IT' },
+      { k: 'Flutter, SwiftUI', v: 'Kualia iOS' },
+    ],
+  },
+  {
+    tag: 'New to me',
+    title: 'What I would be learning',
+    rows: [
+      { k: 'RLHF and reward models', v: 'Not yet' },
+      { k: 'Rubrics and calibration', v: 'Not at a lab' },
+      { k: 'Go, Rust, systems C', v: 'Coursework C only' },
+    ],
+  },
+];
+
+const faq = [
+  {
+    q: 'Why this project?',
+    a: 'Because I already do a small version of it every day. I build with Claude Code, so I spend a lot of my time reading diffs I did not type and deciding whether they do what they claim. I would like that judgment to feed back into the models instead of stopping at my own pull requests.',
+  },
+  {
+    q: 'Independent contractor or pod lead?',
+    a: 'Either. The review work is the core of both tracks. I have also led 5+ developers through code review, mentoring, and onboarding, so I would be glad to be considered for pod lead.',
+  },
+  {
+    q: 'What would be new to me?',
+    a: 'I have not worked inside RLHF or reward-model pipelines, and I have not written rubrics for an AI lab. What I bring is a reviewer’s eye for what a diff really changes and a builder’s sense of where tests can pass without the problem being solved.',
+  },
+  {
+    q: 'How do I reach Igor?',
+    a: `Email ${email}. The resume and the cover letter are both on this page.`,
+  },
+];
+
+const footerLinks = [
+  { name: 'About me', href: '/' },
+  { name: 'KeyBank', href: '/keybank' },
+  { name: 'Finnear', href: '/finnear' },
+  { name: 'Kualia', href: '/kualia' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="text/markdown" href="/massive.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/massive/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+
+    <header class="bar">
+      <nav class="bar-in container" aria-label="Sections">
+        <a class="brand" href="/massive" aria-label="Igor Amidzic, back to top">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Igor Amidzic
+        </a>
+        <div class="bar-links">
+          <a class="nav-link" href="#work">The work</a>
+          <a class="nav-link" href="#role">The role</a>
+          <a class="btn btn-ink btn-sm" href={mailto}>Email Igor</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="backdrop" aria-hidden="true"></div>
+        <div class="hero-in container">
+          <div class="hero-copy">
+            <h1 class="display" data-llm-text="Igor Amidzic: a reviewer's eye for AI-written code.">
+              A <mark>reviewer&rsquo;s</mark> eye for AI&#8209;written code.
+            </h1>
+            <p class="lede">
+              I'm Igor Amidzic, a software engineer applying for the SWE Expert role on the
+              Anthropic project. 7+ years of production software, a former team lead, and Claude
+              Code every day.
+            </p>
+            <div class="actions" data-llm-skip>
+              <a class="btn btn-ink btn-lg" href="#letter">
+                Read the letter <span aria-hidden="true" set:html={arrow} />
+              </a>
+              <a class="btn btn-line btn-lg" href={resume} target="_blank" rel="noopener">Resume</a>
+            </div>
+            <p class="verify" data-llm-skip>
+              <span class="verify-tick" set:html={check} />
+              Personal page, made for the Massive team.
+              <a href={posting} target="_blank" rel="noopener noreferrer">See the posting <span aria-hidden="true">&rarr;</span></a>
+            </p>
+          </div>
+
+          <figure class="clip" aria-hidden="true" data-llm-skip>
+            <div class="clip-media">
+              <div class="pr">
+                <p class="pr-title">finnear <span>/ pull request</span></p>
+                <ul class="pr-checks">
+                  {['Lint', 'Typecheck', 'Vitest, 60+ files', 'Build', 'Cloudflare validation'].map((c) => (
+                    <li><span class="tick" set:html={check} />{c}</li>
+                  ))}
+                  <li class="soft"><span class="tick tick-soft" set:html={check} />Claude review <small>advisory</small></li>
+                </ul>
+                <p class="pr-note">Green checks are where the review starts, not where it ends.</p>
+              </div>
+            </div>
+            <figcaption class="clip-foot">
+              <span class="avatar avatar-lav">IA</span>
+              <span>
+                <strong>Igor Amidzic</strong>
+                <small>Finnear's CI, as it runs on every change</small>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Places -->
+      <section class="places" aria-label="Where I have shipped software">
+        <h2 class="places-head">Where I've shipped software</h2>
+        <ul class="places-row">
+          {places.map((p) => <li>{p}</li>)}
+        </ul>
+      </section>
+
+      <!-- Intro and steps -->
+      <section class="intro container" id="work">
+        <div class="intro-top">
+          <h2 class="h2 reveal">Read the diff. Say what it really changed.</h2>
+          <div class="intro-copy reveal" style="--d:.06s">
+            <p>
+              Most of my day is code: owning a React app and its backend at KeyBank, and building
+              Finnear on my own with Claude Code doing much of the typing. Either way the job is the
+              same. Read the change, check it against what it was meant to do, and write down why
+              it holds up or where it breaks.
+            </p>
+            <a class="text-link" href="#stack" data-llm-skip>The stack, honestly <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+        <ol class="steps">
+          {
+            steps.map((s, i) => (
+              <li class={`step step-${i + 1} reveal`} style={`--d:${i * 0.06}s`}>
+                <p class="step-n" data-llm-skip>{s.n}</p>
+                <h3 class="h3">{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- Voices -->
+      <section class="voices">
+        <div class="container">
+          <h2 class="h2 reveal">From my own work.</h2>
+          <figure class="quote-lead reveal">
+            <blockquote>
+              <p>
+                &ldquo;A green check and a solved problem are not the same thing. The tests deserve
+                as much review as the code they test.&rdquo;
+              </p>
+            </blockquote>
+            <figcaption>
+              <span class="avatar avatar-lav" data-llm-skip>IA</span>
+              <span><strong>Igor Amidzic</strong><small>Software engineer · code review, AI coding agents</small></span>
+            </figcaption>
+          </figure>
+          <ul class="quotes">
+            {
+              work.map((w, i) => (
+                <li><a
+                  class="quote reveal"
+                  style={`--d:${i * 0.06}s`}
+                  data-llm-text={`${w.name} (${w.meta}): ${w.body}`}
+                  href={w.href}
+                  target={w.href.startsWith('http') ? '_blank' : undefined}
+                  rel={w.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  <p>{w.body}</p>
+                  <span class="quote-by">
+                    <span class={`avatar avatar-${w.tone}`} data-llm-skip>{w.initial}</span>
+                    <span><strong>{w.name}</strong><small>{w.meta}</small></span>
+                  </span>
+                </a></li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section class="block container" id="stack">
+        <h2 class="h2 reveal">Stack, honestly.</h2>
+        <div class="cards">
+          {
+            stack.map((c, i) => (
+              <article class="card reveal" style={`--d:${i * 0.06}s`}>
+                <span class="pill" data-llm-skip>{c.tag}</span>
+                <h3 class="card-title">{c.title}</h3>
+                <dl class="rows">
+                  {c.rows.map((r) => (
+                    <div class="row" data-llm-text={`${r.k}: ${r.v}. `}>
+                      <dt>{r.k}</dt>
+                      <dd>{r.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Role and letter -->
+      <section class="block block-rule container" id="role">
+        <h2 class="h2 reveal">The role.</h2>
+        <div class="role-grid">
+          <article class="card role reveal">
+            <h3 class="card-title">SWE Expert, Anthropic AI training project</h3>
+            <span class="pill" data-llm-text="Remote (US), W-2 contract, 5 months. ">Remote (US) · W-2 contract · 5 months</span>
+            <p class="card-body">
+              Reviewing AI-written code, agent transcripts, and pull requests, and writing judgments
+              that hold up. Open to the independent and the pod lead track.
+            </p>
+            <div class="role-actions">
+              <a class="btn btn-ink" href={resume} target="_blank" rel="noopener">Resume, PDF</a>
+              <a class="btn btn-line" href={posting} target="_blank" rel="noopener noreferrer">
+                View the posting <span aria-hidden="true" set:html={out} />
+              </a>
+            </div>
+          </article>
+
+          <article class="letter reveal" id="letter" style="--d:.06s" data-llm-heading="Cover letter">
+            <p class="letter-kicker" data-llm-skip>Cover letter</p>
+            {letter.map((p) => <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>)}
+          </article>
+        </div>
+      </section>
+
+      <!-- Questions -->
+      <section class="block block-rule container faq-wrap">
+        <h2 class="h2">Questions.</h2>
+        <div class="faq">
+          {
+            faq.map((f) => (
+              <details>
+                <summary>
+                  {f.q}
+                  <span class="faq-plus" aria-hidden="true" set:html={plus} />
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-in container">
+        <div class="foot-lead">
+          <p class="brand brand-light" data-llm-skip>
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            Igor Amidzic
+          </p>
+          <p class="foot-hi">Thanks for reading. Say hello:</p>
+          <a class="foot-mail" href={mailto}>{email}</a>
+        </div>
+        <div class="foot-col">
+          <h3>Igor</h3>
+          <ul>
+            {footerLinks.map((l) => <li><a href={l.href}>{l.name}</a></li>)}
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h3>Elsewhere</h3>
+          <ul>
+            {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}
+          </ul>
+        </div>
+        <div class="foot-base">
+          <p>&copy; 2026 Igor Amidzic</p>
+          <p>
+            A personal page by Igor Amidzic, made for the Massive team. It is not affiliated with or
+            endorsed by Massive or Anthropic.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        --display: 'Unbounded Variable', 'DM Sans Variable', sans-serif;
+        --sans: 'DM Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --ink: #000;
+        --text: #262626;
+        --muted: #4d4d4d;
+        --soft: #6b6b6b;
+        --line: #e6e6e6;
+        --lav: #f0f3ff;
+        --lav-2: #f3f4fc;
+        --lav-mark: #d6daf5;
+        --lav-shadow: #b9c8ff;
+        --peach: #fff7ea;
+        --pink: #fff2f5;
+        --cream: #fffaf6;
+        --av-lav: #d6daf5;
+        --av-peach: #ffe0ae;
+        --av-pink: #fdd4ce;
+        --max: 1240px;
+        --gutter: 32px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      .container {
+        max-width: calc(var(--max) + var(--gutter) * 2);
+        margin: 0 auto;
+        padding-left: var(--gutter);
+        padding-right: var(--gutter);
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 16px;
+        top: 16px;
+        z-index: 100;
+        background: #000;
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+
+      /* Header */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: saturate(1.4) blur(12px);
+        -webkit-backdrop-filter: saturate(1.4) blur(12px);
+        border-bottom: 1px solid transparent;
+      }
+      .bar-in {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .brand-mark {
+        display: grid;
+        grid-template-columns: repeat(2, 9px);
+        gap: 2px;
+      }
+      .brand-mark i {
+        width: 9px;
+        height: 9px;
+        background: currentColor;
+        border-radius: 3px 1px;
+      }
+      .brand-light {
+        color: #fff;
+      }
+      .bar-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .nav-link {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .nav-link:hover {
+        color: var(--ink);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 22px;
+        border-radius: 8px;
+        font-family: var(--sans);
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: transform 0.15s ease, background-color 0.15s ease;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-sm {
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      .btn-lg {
+        height: 56px;
+        padding: 0 28px;
+        font-size: 17px;
+      }
+      .btn-ink {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-ink:hover {
+        background: #262626;
+      }
+      .btn-line {
+        background: transparent;
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--ink);
+      }
+      .btn-line:hover {
+        background: rgba(0, 0, 0, 0.04);
+      }
+      .btn :global(svg),
+      .btn svg {
+        display: block;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        margin-top: -64px;
+        padding: 160px 0 110px;
+        overflow: hidden;
+      }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(rgba(255, 255, 255, 0) 55%, #fff 96%),
+          radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, rgba(0, 0, 0, 0) 1.6px) 0 0 / 24px 24px,
+          radial-gradient(820px 560px at 22% 30%, rgba(117, 147, 255, 0.16), rgba(117, 147, 255, 0) 70%),
+          radial-gradient(700px 520px at 62% 12%, rgba(255, 196, 120, 0.16), rgba(255, 196, 120, 0) 70%),
+          radial-gradient(640px 480px at 92% 88%, rgba(247, 164, 185, 0.14), rgba(247, 164, 185, 0) 70%);
+      }
+      .hero-in {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 552px);
+        gap: 64px;
+        align-items: center;
+      }
+      .display {
+        margin: 0;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(34px, 4.6vw, 66px);
+        line-height: 1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: var(--ink);
+        font-stretch: 100%;
+      }
+      .display mark {
+        background: var(--lav-mark);
+        color: inherit;
+        padding: 0 0.08em;
+        margin: 0 -0.08em;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+      .lede {
+        max-width: 540px;
+        margin: 28px 0 0;
+        font-size: 20px;
+        line-height: 1.55;
+        color: var(--text);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .verify {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 24px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .verify-tick {
+        display: inline-grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--lav-mark);
+        color: var(--ink);
+      }
+      .verify a {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px dashed var(--ink);
+      }
+
+      /* Hero card */
+      .clip {
+        margin: 0;
+        background: #fff;
+        border: 1px solid var(--text);
+        border-radius: 14px;
+        box-shadow: 8px 8px 0 0 var(--lav-shadow);
+        overflow: hidden;
+      }
+      .clip-media {
+        background: var(--lav);
+        padding: 32px;
+      }
+      .pr {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px 22px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(30, 40, 90, 0.08);
+      }
+      .pr-title {
+        margin: 0 0 14px;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .pr-title span {
+        font-weight: 400;
+        color: var(--soft);
+      }
+      .pr-checks {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 9px;
+        font-size: 15px;
+      }
+      .pr-checks li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pr-checks small {
+        margin-left: 4px;
+        font-size: 12px;
+        color: var(--soft);
+      }
+      .tick {
+        display: inline-grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #000;
+        color: #fff;
+        flex: none;
+      }
+      .tick-soft {
+        background: var(--lav-mark);
+        color: var(--ink);
+      }
+      .pr-note {
+        margin: 16px 0 0;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .clip-foot {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-top: 1px solid var(--line);
+      }
+      .clip-foot strong,
+      .quote-by strong,
+      .quote-lead figcaption strong {
+        display: block;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .clip-foot small,
+      .quote-by small,
+      .quote-lead figcaption small {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .avatar {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--ink);
+        flex: none;
+      }
+      .avatar-lav {
+        background: var(--av-lav);
+      }
+      .avatar-peach {
+        background: var(--av-peach);
+      }
+      .avatar-pink {
+        background: var(--av-pink);
+      }
+
+      /* Places */
+      .places {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 22px var(--gutter);
+        text-align: center;
+      }
+      .places-head {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .places-row {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 48px;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 17px;
+        color: #8a8a8a;
+        letter-spacing: -0.01em;
+      }
+
+      /* Type */
+      .h2 {
+        margin: 0;
+        font-family: var(--sans);
+        font-size: clamp(30px, 3.2vw, 40px);
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .h3 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        line-height: 1.4;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* Intro and steps */
+      .intro {
+        padding-top: 120px;
+        padding-bottom: 120px;
+      }
+      .intro-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+      }
+      .intro-copy p {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--text);
+      }
+      .text-link {
+        display: inline-block;
+        margin-top: 20px;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid var(--ink);
+      }
+      .steps {
+        list-style: none;
+        margin: 56px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .step {
+        border-radius: 16px;
+        padding: 24px;
+        min-height: 230px;
+      }
+      .step p:last-child {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .step-1 {
+        background: var(--lav);
+      }
+      .step-2 {
+        background: var(--peach);
+      }
+      .step-3 {
+        background: var(--pink);
+      }
+      .step-4 {
+        background: var(--lav-2);
+      }
+      .step-n {
+        margin: 0 0 22px;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      /* Voices */
+      .voices {
+        padding: 120px 0;
+        background:
+          radial-gradient(800px 520px at 0% 0%, rgba(117, 147, 255, 0.26), rgba(117, 147, 255, 0) 65%),
+          radial-gradient(760px 520px at 100% 100%, rgba(247, 164, 185, 0.26), rgba(247, 164, 185, 0) 65%),
+          var(--cream);
+      }
+      .quote-lead {
+        margin: 48px 0 0;
+        background: #fff;
+        border: 1px solid var(--text);
+        border-radius: 20px;
+        box-shadow: 8px 8px 0 0 var(--lav-shadow);
+        padding: 56px 48px 44px;
+      }
+      .quote-lead blockquote {
+        margin: 0;
+      }
+      .quote-lead blockquote p {
+        margin: 0;
+        font-size: clamp(24px, 2.4vw, 34px);
+        line-height: 1.3;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+      .quote-lead figcaption {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .quotes {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .quotes > li {
+        display: flex;
+      }
+      .quote {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 28px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: inset 0 0 0 1px var(--line);
+        padding: 24px;
+        text-decoration: none;
+        transition: box-shadow 0.15s ease;
+      }
+      .quote:hover {
+        box-shadow: inset 0 0 0 1px #bdbdbd;
+      }
+      .quote p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.5;
+        color: var(--ink);
+      }
+      .quote-by {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .quote-by .avatar {
+        width: 36px;
+        height: 36px;
+      }
+
+      /* Blocks and cards */
+      .block {
+        padding-top: 110px;
+        padding-bottom: 110px;
+      }
+      .block-rule {
+        border-top: 1px solid var(--line);
+        max-width: none;
+      }
+      .block-rule > * {
+        max-width: var(--max);
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 40px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .card-title {
+        margin: 12px 0 0;
+        font-size: 19px;
+        line-height: 1.37;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .role .card-title {
+        margin: 0 0 12px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 100px;
+        background: var(--lav);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .rows {
+        margin: 16px 0 0;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+        font-size: 15px;
+      }
+      .row dt {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .row dd {
+        margin: 0;
+        color: var(--muted);
+        text-align: right;
+      }
+      .card-body {
+        margin: 14px 0 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .role-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        margin-top: 40px;
+      }
+      .role {
+        position: sticky;
+        top: 88px;
+      }
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+      .letter {
+        border-radius: 16px;
+        background: var(--lav-2);
+        padding: 36px 40px;
+      }
+      .letter p {
+        margin: 0 0 16px;
+        font-size: 17px;
+        line-height: 1.65;
+        color: var(--text);
+      }
+      .letter p:last-child {
+        margin: 0;
+      }
+      .letter-kicker {
+        font-size: 13px !important;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted) !important;
+      }
+
+      /* FAQ */
+      .faq-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 770px);
+        gap: 64px;
+        max-width: calc(var(--max) + var(--gutter) * 2);
+        border-top: 1px solid var(--line);
+      }
+      .faq-wrap > * {
+        max-width: none;
+        margin: 0;
+      }
+      .faq details {
+        border-bottom: 1px solid var(--line);
+      }
+      .faq details:first-child {
+        border-top: 1px solid var(--line);
+      }
+      .faq summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 22px 0;
+        cursor: pointer;
+        list-style: none;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq-plus {
+        display: grid;
+        transition: transform 0.2s ease;
+      }
+      .faq details[open] .faq-plus {
+        transform: rotate(45deg);
+      }
+      .faq details p {
+        margin: 0 0 22px;
+        max-width: 680px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* Footer */
+      .foot {
+        background: #000;
+        color: #fff;
+        padding: 100px 0 40px;
+      }
+      .foot-in {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 48px;
+      }
+      .foot-hi {
+        margin: 18px 0 2px;
+        font-size: 14px;
+        color: #bdbdbd;
+      }
+      .foot-mail {
+        font-size: 14px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .foot-mail:hover {
+        text-decoration: underline;
+      }
+      .foot-col h3 {
+        margin: 6px 0 18px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .foot-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .foot-col a {
+        font-size: 15px;
+        color: #e5e5e5;
+        text-decoration: none;
+      }
+      .foot-col a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+      .foot-base {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 32px;
+        margin-top: 72px;
+        font-size: 14px;
+        color: #bdbdbd;
+      }
+      .foot-base p {
+        margin: 0;
+        max-width: 560px;
+      }
+
+      /* Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.6s ease var(--d, 0s),
+          transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      :focus-visible {
+        outline: 2px solid #4b63ff;
+        outline-offset: 2px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1080px) {
+        .hero-in {
+          grid-template-columns: 1fr;
+        }
+        .clip {
+          max-width: 560px;
+        }
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .quotes,
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .role-grid,
+        .faq-wrap {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .role {
+          position: static;
+        }
+      }
+      @media (max-width: 720px) {
+        :root {
+          --gutter: 16px;
+        }
+        .nav-link {
+          display: none;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .hero {
+          padding: 120px 0 72px;
+        }
+        .lede {
+          font-size: 18px;
+        }
+        .clip-media {
+          padding: 18px;
+        }
+        .intro-top {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .intro,
+        .voices,
+        .block {
+          padding-top: 72px;
+          padding-bottom: 72px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .step {
+          min-height: 0;
+        }
+        .quote-lead {
+          padding: 32px 24px 28px;
+        }
+        .letter {
+          padding: 24px 20px;
+        }
+        .places-row {
+          gap: 8px 24px;
+          font-size: 15px;
+        }
+        .foot-in {
+          grid-template-columns: 1fr 1fr;
+        }
+        .foot-lead {
+          grid-column: 1 / -1;
+        }
+        .foot {
+          padding-top: 64px;
+        }
+      }
+    </style>
+  </body>
+</html>
