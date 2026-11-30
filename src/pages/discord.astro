@@ -1,0 +1,1546 @@
+---
+// A standalone page for Discord's Consumer Revenue team. Like linear.astro and
+// reddit.astro, it skips the Base layout and borrows the company's own look,
+// read from the computed styles of discord.com (2026-11-30): a deep blurple
+// night-sky page (#1A2081 body), white uppercase display headlines with tight
+// leading, 20px body copy, a 1240px container, big frosted "feature" cards
+// with 120px corners holding a 104px-cornered media panel, white and blurple
+// (#5865F2) buttons with 12px corners, a white pill in the nav, a scrolling
+// word band, a centred closing call to action, and a footer with link columns
+// over a huge pale wordmark.
+//
+// Nothing here is Discord's: no logo or mascot, no illustrations, photos,
+// textures, or copy. The glyph is drawn for this page, the stars are CSS, and
+// every mock-up is HTML and CSS filled with my own work.
+//
+// Fonts: Discord uses ABC Ginto Nord and ABC Ginto (licensed). Swapped for
+// Unbounded (display, SIL OFL) and Figtree (body, SIL OFL) via @fontsource.
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/figtree';
+import letterRaw from '../data/discord/consumer-revenue.txt?raw';
+import { socials } from '../data/profile';
+
+const slug = 'discord';
+const title = 'Igor Amidzic for Discord';
+const description =
+  'Igor Amidzic is applying to Discord for Senior Software Engineer, Consumer Revenue. Full-stack product engineer at KeyBank, founder of Kualia, Inc. (Kualia, a paid subscription app, and Finnear).';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=Discord%20%2B%20Igor`;
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const role = {
+  title: 'Senior Software Engineer, Consumer Revenue',
+  team: 'Consumer Revenue',
+  where: 'San Francisco Bay Area (open to relocating)',
+  applied: 'Nov 30, 2026',
+  resume: '/discord/igor-amidzic-senior-software-engineer-consumer-revenue.pdf',
+  posting: 'https://job-boards.greenhouse.io/discord/jobs/8731320002',
+};
+
+const reasons = [
+  {
+    title: 'Premium without the paywall feel.',
+    body: 'The posting asks for a premium experience that never takes away from free users. I had to strike the same balance in Kualia: what is worth paying for, and what has to stay simple for everyone.',
+  },
+  {
+    title: 'Full stack, every platform.',
+    body: 'Nitro, shop, boosting, and identity run from backend data models to Web, Android, and iOS. I have owned a product the same way, on Angular web and Flutter/SwiftUI iOS over one data model.',
+  },
+  {
+    title: 'Games are part of my week.',
+    body: 'Gaming is one of the things I make time for outside of work. A team whose revenue keeps people hanging out around games is one I want to work for.',
+  },
+];
+
+const stack = [
+  { name: 'React', note: 'Finnear, KeyBank AI agent chat platform', state: 'Daily' },
+  { name: 'TypeScript', note: 'Every project since 2018, front and back', state: 'Daily' },
+  { name: 'Agentic coding tools', note: 'Claude Code is how I write code every day', state: 'Daily' },
+  { name: 'Subscriptions', note: 'Subscription management and state in Kualia', state: 'Shipped' },
+  { name: 'Experiments and analytics', note: 'A/B tests and PostHog on Kualia', state: 'Shipped' },
+  { name: 'iOS', note: 'Flutter and SwiftUI for Kualia, widgets and push', state: 'Shipped' },
+  { name: 'APIs and data models', note: 'REST at KeyBank, JSON-RPC MCP servers, PostgreSQL, Convex', state: 'Shipped' },
+  { name: 'Node.js and Express', note: 'TypeScript backend at KeyBank', state: 'Shipped' },
+  { name: 'Testing and CI', note: 'Vitest, Jasmine/Karma, GitHub Actions', state: 'Shipped' },
+  { name: 'React Native', note: 'React on the web, Flutter and SwiftUI on iOS so far', state: 'New to me' },
+  { name: 'Python backends', note: 'Coursework only; TypeScript, Convex, and .NET in production', state: 'New to me' },
+  { name: 'Kotlin and Objective-C', note: 'Swift via SwiftUI so far', state: 'New to me' },
+];
+
+const words = ['Ship', 'Measure', 'Iterate', 'Delight'];
+
+// A small four-point spark drawn for this page (not Discord's mark).
+const spark =
+  '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 1.5c.6 5.6 2.9 8.6 10.5 10.5-7.6 1.9-9.9 4.9-10.5 10.5-.6-5.6-2.9-8.6-10.5-10.5C9.1 10.1 11.4 7.1 12 1.5Z"/></svg>';
+const icon = {
+  download:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
+  out: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v14h14v-4M14 4h6v6M20 4l-9 9"/></svg>',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#1a2081" />
+    <link rel="alternate" type="text/markdown" href={`/${slug}.md`} title="Markdown version" />
+    <link rel="alternate" type="text/plain" href={`/${slug}/llms.txt`} title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <header class="nav" data-llm-skip>
+      <div class="container nav-inner">
+        <a class="brand" href="#top" data-top>
+          <span class="brand-glyph" set:html={spark} />
+          <span>Igor Amidzic</span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#why">Why Discord</a>
+          <a href="#stack">Stack</a>
+          <a href="#role">Role</a>
+          <a href="#letter">Cover letter</a>
+        </nav>
+        <a class="btn-pill" href={mailto}>Email Igor</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero sky" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">For Discord Consumer Revenue</p>
+            <h1>Premium features, built end to end</h1>
+            <p class="lede">
+              I'm Igor, a full-stack product engineer. I built and ran a paid
+              subscription app on web and iOS, I'm building Finnear in React and
+              TypeScript, and at KeyBank I own a React app and its backend. I'd
+              like to help build the premium side of Discord: Nitro, shop,
+              boosting, and identity.
+            </p>
+          </div>
+
+          <div class="app" aria-hidden="true">
+            <div class="app-rail">
+              <span class="rail-dot rail-on">IA</span>
+              <span class="rail-dot" style="--c: var(--fuchsia)">F</span>
+              <span class="rail-dot" style="--c: var(--green)">K</span>
+              <span class="rail-dot" style="--c: var(--yellow)">KB</span>
+            </div>
+            <div class="app-side">
+              <p class="side-title">igor's work</p>
+              <p class="side-label">Text channels</p>
+              <p class="side-chan side-on"># welcome</p>
+              <p class="side-chan"># finnear</p>
+              <p class="side-chan"># kualia</p>
+              <p class="side-chan"># keybank</p>
+              <p class="side-label">Voice</p>
+              <p class="side-chan">interview-room</p>
+              <p class="side-voice"><span class="mini">IA</span>Igor</p>
+              <p class="side-voice"><span class="mini mini-you">?</span>You</p>
+            </div>
+            <div class="app-main">
+              <p class="main-head"># welcome</p>
+              <div class="msg">
+                <span class="avatar">IA</span>
+                <div>
+                  <p class="msg-meta"><b>Igor</b> <span>today</span></p>
+                  <p>hey Consumer Revenue team, applying for the senior SWE role</p>
+                </div>
+              </div>
+              <div class="msg">
+                <span class="avatar">IA</span>
+                <div>
+                  <p class="msg-meta"><b>Igor</b> <span>today</span></p>
+                  <p>7+ years. React + TypeScript daily. shipped subscriptions, A/B tests, web + iOS</p>
+                  <div class="embed">
+                    <p class="embed-title">resume.pdf</p>
+                    <p>Senior Software Engineer, Consumer Revenue</p>
+                  </div>
+                  <p class="reacts"><span>React 1</span><span>TS 1</span><span>ship it 1</span></p>
+                </div>
+              </div>
+              <p class="composer">Message #welcome</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero-ctas" data-llm-skip>
+          <a class="btn btn-white" href={role.resume} target="_blank" rel="noopener">
+            <span set:html={icon.download} />Download my resume
+          </a>
+          <a class="btn btn-blurple" href="#letter">Read the cover letter</a>
+        </div>
+      </section>
+
+      <!-- Feature cards -->
+      <section class="features sky sky-2" id="work" data-llm-heading="Work">
+        <div class="container">
+          <article class="block">
+            <div class="media media-pink" aria-hidden="true">
+              <div class="sub">
+                <p class="sub-plan">Kualia <span>paid plan</span></p>
+                <p class="sub-big">~60</p>
+                <p class="sub-small">paying subscribers at its peak</p>
+                <ul class="states">
+                  <li><span class="pip pip-g"></span>active</li>
+                  <li><span class="pip pip-y"></span>trialing</li>
+                  <li><span class="pip pip-r"></span>canceled</li>
+                </ul>
+                <p class="sub-foot">Subscription state, synced web + iOS</p>
+              </div>
+            </div>
+            <div class="block-copy">
+              <h2>I've built a subscription product</h2>
+              <p>
+                I founded Kualia, Inc. and built and ran Kualia, a paid budgeting
+                app on Angular web and Flutter/SwiftUI iOS. I built its
+                subscription management and state tracking, modeled the data in
+                PostgreSQL with real-time sync, and used analytics and A/B tests
+                to improve activation, engagement, and retention. It grew to about
+                60 paying subscribers; I have since sunset it and open-sourced it
+                under MIT.
+              </p>
+              <a class="text-link" href="https://github.com/igoramidzic/kualia-oss" target="_blank" rel="noopener noreferrer">kualia-oss on GitHub<span set:html={icon.out} /></a>
+            </div>
+          </article>
+
+          <article class="block block-rev">
+            <div class="block-copy">
+              <h2>Now building Finnear</h2>
+              <p>
+                Finnear is the personal finance app I'm building in React 19,
+                TypeScript, TanStack Router, and Tailwind on Convex. It links
+                accounts through Plaid, turns messy bank descriptions into real
+                merchants, suggests categories that learn from your corrections,
+                and has an MCP server with 50+ tools so AI assistants can work with
+                the same data.
+              </p>
+              <a class="text-link" href="https://finnear.app" target="_blank" rel="noopener noreferrer">finnear.app<span set:html={icon.out} /></a>
+            </div>
+            <div class="media media-green" aria-hidden="true">
+              <div class="txn">
+                <p class="txn-raw">SQ *TAKE 5 #0423</p>
+                <p class="txn-arrow">becomes</p>
+                <p class="txn-clean">Take 5</p>
+                <div class="chips">
+                  <span class="chip chip-solid">Car maintenance</span>
+                  <span class="chip">Change</span>
+                </div>
+                <p class="txn-note">Your correction becomes a rule.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="block">
+            <div class="media media-blurple" aria-hidden="true">
+              <div class="rollout">
+                <div class="stage"><b>18</b><span>V1 bankers</span></div>
+                <div class="stage"><b>160</b><span>pilot</span></div>
+                <div class="stage stage-on"><b>1,500+</b><span>nationwide</span></div>
+                <p class="clock"><s>60+ min</s> <b>~10 min</b> to open an account</p>
+              </div>
+            </div>
+            <div class="block-copy">
+              <h2>Shipped to 1,500+ bankers</h2>
+              <p>
+                At KeyBank I joined a greenfield account-opening platform at the
+                start and built its navigation, progress tracking, product
+                selection, cart review, and complex forms. It went from 18 bankers
+                to a 160-banker pilot to 1,500+ nationwide, and cut opening a
+                business account from 60+ minutes to about 10.
+              </p>
+            </div>
+          </article>
+
+          <article class="block block-rev">
+            <div class="block-copy">
+              <h2>Own the whole stack today</h2>
+              <p>
+                Today I own the complete React application for KeyBank's internal
+                AI agent chat platform, plus the TypeScript/Express backend that
+                serves chat sessions and collects feedback on agent responses.
+                Before KeyBank, I led a team of 5+ developers through planning,
+                code review, and onboarding.
+              </p>
+            </div>
+            <div class="media media-fuchsia" aria-hidden="true">
+              <div class="chat">
+                <p class="bubble bubble-me">Find related client info for this case</p>
+                <p class="bubble">Here are 3 related accounts and the last two cases.</p>
+                <p class="feedback"><span>Helpful</span><span>Not helpful</span></p>
+                <p class="chat-foot">React app + TypeScript/Express API</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Word band -->
+      <div class="band" aria-hidden="true" data-llm-skip>
+        <div class="band-track">
+          {
+            [0, 1, 2, 3].map(() =>
+              words.map((w) => (
+                <span class="band-item">
+                  {w}
+                  <span class="band-glyph" set:html={spark} />
+                </span>
+              )),
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Why Discord -->
+      <section class="section sky sky-3" id="why">
+        <div class="container">
+          <h2 class="section-title">Why Discord</h2>
+          <div class="reasons">
+            {
+              reasons.map((r) => (
+                <article class="reason">
+                  <h3>{r.title}</h3>
+                  <p>{r.body}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section class="section" id="stack">
+        <div class="container">
+          <h2 class="section-title">The honest stack</h2>
+          <p class="section-sub">
+            Discord works in React and TypeScript on the web, React Native on
+            mobile, and Python on the backend. Here's where I stand on each.
+          </p>
+          <div class="stack-card">
+            <ul class="stack">
+              {
+                stack.map((s) => (
+                  <li data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
+                    <span class="stack-name">{s.name}</span>
+                    <span class="stack-note">{s.note}</span>
+                    <span class={`tag tag-${s.state.toLowerCase().replace(/\s+/g, '-')}`}>{s.state}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Role -->
+      <section class="section sky sky-2" id="role">
+        <div class="container">
+          <article class="block role-block">
+            <div class="block-copy">
+              <p class="eyebrow">The role</p>
+              <h2>{role.title}</h2>
+              <p>
+                Product engineering on {role.team}: building premium Discord across
+                Nitro, shop, boosting, and user identity, from backend data
+                modeling to polished interfaces on Web, Android, and iOS.
+              </p>
+              <dl class="facts">
+                <div><dt>Location</dt><dd>{role.where}</dd></div>
+                <div><dt>Applied</dt><dd>{role.applied}</dd></div>
+              </dl>
+              <div class="row" data-llm-skip>
+                <a class="btn btn-white" href={role.resume} target="_blank" rel="noopener"><span set:html={icon.download} />Resume (PDF)</a>
+                <a class="btn btn-blurple" href={role.posting} target="_blank" rel="noopener noreferrer">View the posting</a>
+              </div>
+              <p class="sr-only">Resume: https://amidzic.me{role.resume}. Posting: {role.posting}</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Cover letter -->
+      <section class="section" id="letter">
+        <div class="container narrow">
+          <h2 class="section-title">Cover letter</h2>
+          <div class="letter">
+            {letter.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="closing sky sky-3">
+        <div class="container">
+          <h2>Still here? Let's talk.</h2>
+          <a class="btn btn-white" href={mailto}>{email}</a>
+          <div class="stars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <span class="brand-glyph big" set:html={spark} />
+          <p class="foot-note">
+            A personal page by Igor Amidzic, made for the Discord Consumer Revenue
+            team. Not affiliated with or endorsed by Discord. The colors and layout
+            are a nod to discord.com; the words and work are mine.
+          </p>
+        </div>
+        <div class="foot-col">
+          <h3>Me</h3>
+          <a href="/">amidzic.me</a>
+          <a href={mailto}>{email}</a>
+          {socials.map((s) => <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
+        </div>
+        <div class="foot-col">
+          <h3>Work</h3>
+          <a href="https://finnear.app" target="_blank" rel="noopener noreferrer">Finnear</a>
+          <a href="/kualia">Kualia</a>
+          <a href="/keybank">KeyBank</a>
+        </div>
+        <div class="foot-col">
+          <h3>This application</h3>
+          <a href={role.resume} target="_blank" rel="noopener">Resume</a>
+          <a href="#letter">Cover letter</a>
+          <a href={role.posting} target="_blank" rel="noopener noreferrer">Posting</a>
+        </div>
+      </div>
+      <p class="wordmark" aria-hidden="true">Igor</p>
+    </footer>
+
+    <script>
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        --night: #1a2081;
+        --night-deep: #0c0f4a;
+        --blurple: #5865f2;
+        --blurple-hover: #4752c4;
+        --fuchsia: #eb459e;
+        --green: #23a55a;
+        --yellow: #fee75c;
+        --red: #ed4245;
+        --ink: #23272a;
+        --app-bg: #1e1f22;
+        --app-side: #2b2d31;
+        --app-main: #313338;
+        --white: #ffffff;
+        --muted: rgba(255, 255, 255, 0.72);
+        --pale: #c9cdfb;
+        --display: 'Unbounded Variable', 'Arial Black', Arial, sans-serif;
+        --body: 'Figtree Variable', Arial, sans-serif;
+        --container: 1240px;
+        --gutter: 100px;
+        --card-radius: 120px;
+        --media-radius: 104px;
+        --btn-radius: 12px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 96px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--night);
+        color: var(--white);
+        font-family: var(--body);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 8px;
+        background: var(--white);
+        color: var(--ink);
+        padding: 8px 14px;
+        border-radius: 8px;
+        z-index: 100;
+      }
+      .skip:focus {
+        left: 8px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      .container {
+        width: 100%;
+        max-width: calc(var(--container) + 2 * var(--gutter));
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+      }
+      .narrow {
+        max-width: calc(820px + 2 * var(--gutter));
+      }
+
+      /* Starry night backgrounds, all CSS. */
+      .sky {
+        position: relative;
+        background:
+          radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 78% 12%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+          radial-gradient(2px 2px at 64% 72%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 30% 84%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+          radial-gradient(2px 2px at 90% 46%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 46% 36%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+          radial-gradient(60% 50% at 80% 30%, rgba(88, 101, 242, 0.55), transparent 70%),
+          radial-gradient(50% 60% at 10% 90%, rgba(235, 69, 158, 0.18), transparent 70%),
+          linear-gradient(180deg, var(--night-deep) 0%, var(--night) 60%);
+      }
+      .sky-2 {
+        background:
+          radial-gradient(1.5px 1.5px at 8% 30%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+          radial-gradient(2px 2px at 92% 20%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 55% 92%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+          radial-gradient(60% 35% at 50% 45%, rgba(88, 101, 242, 0.4), transparent 70%),
+          radial-gradient(50% 40% at 100% 70%, rgba(88, 101, 242, 0.35), transparent 70%),
+          var(--night);
+      }
+      .sky-3 {
+        background:
+          radial-gradient(1.5px 1.5px at 20% 20%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+          radial-gradient(2px 2px at 84% 64%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 40% 76%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+          radial-gradient(55% 40% at 50% 65%, rgba(88, 101, 242, 0.45), transparent 70%),
+          var(--night);
+      }
+
+      /* Nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(12, 15, 74, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .nav-inner {
+        height: 80px;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        padding-left: 40px;
+        padding-right: 40px;
+        max-width: none;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+      .brand-glyph {
+        display: inline-flex;
+        font-size: 24px;
+        color: var(--white);
+      }
+      .brand-glyph.big {
+        font-size: 48px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        margin: 0 auto;
+      }
+      .nav-links a {
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .btn-pill {
+        background: var(--white);
+        color: #000;
+        border-radius: 16px;
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.25px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: box-shadow 0.2s, color 0.2s;
+      }
+      .btn-pill:hover {
+        color: var(--blurple);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: var(--btn-radius);
+        padding: 16px 28px;
+        font-size: 20px;
+        line-height: 26px;
+        letter-spacing: 0.25px;
+        text-decoration: none;
+        transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+      }
+      .btn-white {
+        background: var(--white);
+        color: var(--ink);
+      }
+      .btn-white:hover {
+        color: var(--blurple);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+      }
+      .btn-blurple {
+        background: var(--blurple);
+        color: var(--white);
+      }
+      .btn-blurple:hover {
+        background: var(--blurple-hover);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 28px;
+      }
+
+      /* Type */
+      h1,
+      h2,
+      .section-title {
+        font-family: var(--display);
+        font-weight: 800;
+        text-transform: uppercase;
+        margin: 0;
+      }
+      h1 {
+        font-size: 56px;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+      }
+      .block h2,
+      .section-title {
+        font-size: 36px;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+      .eyebrow {
+        margin: 0 0 16px;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--pale);
+      }
+      .lede,
+      .block-copy p,
+      .section-sub {
+        font-size: 20px;
+        line-height: 26px;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 96px 0 125px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: center;
+      }
+      .lede {
+        margin: 24px 0 0;
+        max-width: 500px;
+      }
+      .hero-ctas {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-top: 64px;
+      }
+
+      /* Hero mock-up: a chat app window, drawn in CSS */
+      .app {
+        display: grid;
+        grid-template-columns: 56px 150px 1fr;
+        height: 400px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--app-bg);
+        box-shadow:
+          0 0 0 10px rgba(255, 255, 255, 0.08),
+          0 40px 80px rgba(0, 0, 0, 0.45);
+        transform: perspective(1400px) rotateY(-8deg) rotateX(2deg);
+        font-size: 13px;
+      }
+      .app p {
+        margin: 0;
+      }
+      .app-rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+      }
+      .rail-dot {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 12px;
+        background: var(--c, var(--app-main));
+        color: var(--white);
+      }
+      .rail-dot[style*='yellow'] {
+        color: var(--ink);
+      }
+      .rail-on {
+        border-radius: 12px;
+        background: var(--blurple);
+      }
+      .app-side {
+        background: var(--app-side);
+        padding: 12px 8px;
+        color: #949ba4;
+      }
+      .side-title {
+        color: var(--white);
+        font-weight: 700;
+        padding: 2px 6px 10px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+        margin-bottom: 10px !important;
+      }
+      .side-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        padding: 8px 6px 4px;
+      }
+      .side-chan {
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+      .side-on {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--white);
+      }
+      .side-voice {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 8px 3px 20px;
+      }
+      .mini {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--blurple);
+        color: var(--white);
+        display: grid;
+        place-items: center;
+        font-size: 8px;
+        font-weight: 800;
+        box-shadow: 0 0 0 2px var(--green);
+      }
+      .mini-you {
+        background: var(--fuchsia);
+      }
+      .app-main {
+        background: var(--app-main);
+        display: flex;
+        flex-direction: column;
+        padding: 0 16px 14px;
+        min-width: 0;
+      }
+      .main-head {
+        color: var(--white);
+        font-weight: 700;
+        padding: 14px 0 12px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+        margin-bottom: 14px !important;
+      }
+      .msg {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 14px;
+        color: #dbdee1;
+        line-height: 1.4;
+      }
+      .avatar {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--blurple);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 12px;
+        color: var(--white);
+      }
+      .msg-meta b {
+        color: var(--white);
+      }
+      .msg-meta span {
+        color: #949ba4;
+        font-size: 11px;
+        margin-left: 4px;
+      }
+      .embed {
+        margin-top: 8px;
+        border-left: 4px solid var(--blurple);
+        background: var(--app-side);
+        border-radius: 4px;
+        padding: 8px 12px;
+      }
+      .embed-title {
+        color: #00a8fc;
+        font-weight: 700;
+      }
+      .reacts {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px !important;
+      }
+      .reacts span {
+        background: rgba(88, 101, 242, 0.25);
+        border: 1px solid var(--blurple);
+        border-radius: 8px;
+        padding: 1px 8px;
+        font-size: 11px;
+        color: var(--white);
+      }
+      .composer {
+        margin-top: auto !important;
+        background: #383a40;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #6d6f78;
+      }
+
+      /* Feature cards */
+      .features {
+        padding: 40px 0 80px;
+      }
+      .block {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+        padding: 28px 52px 28px 28px;
+        margin-bottom: 120px;
+        border-radius: var(--card-radius);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08) 40%, rgba(255, 255, 255, 0.04));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .block-rev {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        padding: 28px 28px 28px 52px;
+      }
+      .block:last-child {
+        margin-bottom: 0;
+      }
+      .block-copy p {
+        margin: 20px 0 0;
+      }
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 20px;
+        font-weight: 700;
+        font-size: 18px;
+        text-underline-offset: 4px;
+      }
+      .media {
+        min-height: 554px;
+        border-radius: var(--media-radius);
+        display: grid;
+        place-items: center;
+        padding: 48px;
+      }
+      .media p {
+        margin: 0;
+      }
+      .media-pink {
+        background: radial-gradient(90% 80% at 50% 100%, #ff4fb0, #8a2ccf 55%, #3a1a8a);
+      }
+      .media-green {
+        background: radial-gradient(90% 80% at 50% 100%, #3ee57f, #138a52 55%, #0d3f4a);
+      }
+      .media-blurple {
+        background: radial-gradient(90% 80% at 50% 100%, #8f9bff, var(--blurple) 55%, #2a2fa8);
+      }
+      .media-fuchsia {
+        background: radial-gradient(90% 80% at 50% 100%, #ff7ac4, var(--fuchsia) 50%, #6b1f9a);
+      }
+
+      /* Subscription mock */
+      .sub {
+        width: min(340px, 100%);
+        background: var(--app-side);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      .sub-plan {
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .sub-plan span {
+        margin-left: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--fuchsia), var(--blurple));
+        vertical-align: 2px;
+      }
+      .sub-big {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 72px;
+        line-height: 1;
+        margin-top: 24px !important;
+      }
+      .sub-small {
+        color: var(--muted);
+      }
+      .states {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+        display: grid;
+        gap: 8px;
+      }
+      .states li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 14px;
+      }
+      .pip {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .pip-g { background: #57f287; }
+      .pip-y { background: var(--yellow); }
+      .pip-r { background: var(--red); }
+      .sub-foot {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Finnear mock */
+      .txn {
+        width: min(360px, 100%);
+        background: var(--white);
+        color: var(--ink);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      }
+      .txn-raw {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 15px;
+        background: #f2f3f5;
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .txn-arrow {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5c5e66;
+        margin: 10px 0 !important;
+        font-weight: 700;
+      }
+      .txn-clean {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 32px;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin: 18px 0 14px;
+      }
+      .chip {
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-weight: 700;
+        font-size: 14px;
+        border: 2px solid var(--green);
+        color: #138a52;
+      }
+      .chip-solid {
+        background: var(--green);
+        color: var(--white);
+      }
+      .txn-note {
+        font-size: 14px;
+        color: #5c5e66;
+      }
+
+      /* Rollout mock */
+      .rollout {
+        width: min(380px, 100%);
+        display: grid;
+        gap: 12px;
+      }
+      .stage {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        padding: 16px 22px;
+      }
+      .stage b {
+        font-family: var(--display);
+        font-size: 34px;
+        font-weight: 800;
+      }
+      .stage span {
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .stage-on {
+        background: var(--white);
+        color: var(--ink);
+      }
+      .stage-on span {
+        color: var(--blurple);
+      }
+      .clock {
+        text-align: center;
+        font-size: 16px;
+        margin-top: 8px !important;
+      }
+      .clock s {
+        color: var(--muted);
+      }
+
+      /* Agent chat mock */
+      .chat {
+        width: min(380px, 100%);
+        background: var(--app-main);
+        border-radius: 20px;
+        padding: 24px;
+        display: grid;
+        gap: 12px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      .bubble {
+        background: var(--app-side);
+        border-radius: 16px 16px 16px 4px;
+        padding: 12px 16px;
+        font-size: 15px;
+      }
+      .bubble-me {
+        background: var(--blurple);
+        border-radius: 16px 16px 4px 16px;
+        justify-self: end;
+        max-width: 85%;
+      }
+      .feedback {
+        display: flex;
+        gap: 8px;
+      }
+      .feedback span {
+        font-size: 13px;
+        font-weight: 700;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        padding: 4px 12px;
+      }
+      .feedback span:first-child {
+        background: rgba(87, 242, 135, 0.2);
+        border-color: #57f287;
+      }
+      .chat-foot {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Word band */
+      .band {
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.06);
+        border-block: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 22px 0;
+      }
+      .band-track {
+        display: flex;
+        width: max-content;
+        animation: band 40s linear infinite;
+      }
+      .band-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 40px;
+        padding-right: 40px;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 64px;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .band-glyph {
+        display: inline-flex;
+        font-size: 36px;
+        color: var(--pale);
+      }
+      @keyframes band {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Sections */
+      .section {
+        padding: 120px 0;
+      }
+      .section-title {
+        margin-bottom: 24px;
+      }
+      .section-sub {
+        margin: 0 0 40px;
+        max-width: 720px;
+        color: var(--muted);
+      }
+      .reasons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .reason {
+        border-radius: 40px;
+        padding: 36px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      .reason h3 {
+        margin: 0 0 12px;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      .reason p {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .stack-card {
+        border-radius: 40px;
+        background: var(--app-side);
+        padding: 12px 36px;
+      }
+      .stack {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .stack li {
+        display: grid;
+        grid-template-columns: 240px 1fr auto;
+        gap: 24px;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .stack li:last-child {
+        border-bottom: 0;
+      }
+      .stack-name {
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .stack-note {
+        color: #b5bac1;
+      }
+      .tag {
+        font-size: 13px;
+        font-weight: 800;
+        border-radius: 999px;
+        padding: 4px 12px;
+        white-space: nowrap;
+      }
+      .tag-daily {
+        background: #57f287;
+        color: #0b3d1e;
+      }
+      .tag-shipped {
+        background: var(--blurple);
+        color: var(--white);
+      }
+      .tag-new-to-me {
+        background: var(--yellow);
+        color: #3d3405;
+      }
+
+      .role-block {
+        grid-template-columns: 1fr;
+        padding: 72px;
+        border-radius: 80px;
+      }
+      .role-block h2 {
+        font-size: 44px;
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin: 28px 0 0;
+      }
+      .facts dt {
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--pale);
+      }
+      .facts dd {
+        margin: 4px 0 0;
+        font-size: 18px;
+      }
+
+      .letter {
+        background: var(--white);
+        color: var(--ink);
+        border-radius: 40px;
+        padding: 56px;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+      .letter p {
+        margin: 0 0 18px;
+      }
+      .letter p:last-child {
+        margin: 0;
+        white-space: pre-line;
+      }
+
+      /* Closing */
+      .closing {
+        text-align: center;
+        padding: 120px 0 180px;
+        overflow: hidden;
+      }
+      .closing h2 {
+        font-size: 48px;
+        line-height: 1.2;
+        margin-bottom: 48px;
+      }
+      .stars {
+        position: relative;
+        height: 0;
+      }
+      .stars span {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--pale);
+        box-shadow: 0 0 24px 6px rgba(201, 205, 251, 0.6);
+        animation: twinkle 3s ease-in-out infinite;
+      }
+      .stars span:nth-child(1) { left: 12%; top: -180px; }
+      .stars span:nth-child(2) { left: 86%; top: -220px; animation-delay: 0.6s; }
+      .stars span:nth-child(3) { left: 24%; top: 40px; animation-delay: 1.2s; }
+      .stars span:nth-child(4) { left: 74%; top: 60px; animation-delay: 1.8s; }
+      .stars span:nth-child(5) { left: 50%; top: 100px; animation-delay: 0.9s; }
+      .stars span:nth-child(6) { left: 6%; top: 80px; animation-delay: 2.2s; }
+      @keyframes twinkle {
+        50% {
+          opacity: 0.25;
+          transform: scale(0.6);
+        }
+      }
+
+      /* Footer */
+      .footer {
+        background: linear-gradient(180deg, var(--night), #2a32b8);
+        padding-top: 80px;
+        overflow: hidden;
+      }
+      .foot-grid {
+        display: grid;
+        grid-template-columns: 1.4fr repeat(3, 1fr);
+        gap: 40px;
+      }
+      .foot-note {
+        margin: 20px 0 0;
+        max-width: 340px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .foot-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .foot-col h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .foot-col a {
+        font-size: 16px;
+        text-decoration: none;
+      }
+      .foot-col a:hover {
+        text-decoration: underline;
+      }
+      .wordmark {
+        margin: 60px 0 0;
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(120px, 30vw, 440px);
+        line-height: 0.78;
+        letter-spacing: -0.04em;
+        text-align: center;
+        color: var(--pale);
+        transform: translateY(8%);
+      }
+
+      /* Responsive */
+      @media (max-width: 1180px) {
+        :root {
+          --gutter: 40px;
+        }
+        .nav-links {
+          gap: 20px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .app {
+          transform: none;
+        }
+        .block,
+        .block-rev {
+          grid-template-columns: 1fr;
+          padding: 24px 24px 48px;
+          border-radius: 64px;
+        }
+        .block-rev .block-copy {
+          order: 2;
+        }
+        .block-copy {
+          padding: 0 24px;
+        }
+        .media {
+          min-height: 420px;
+          border-radius: 48px;
+        }
+        .reasons {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        :root {
+          --gutter: 16px;
+        }
+        .nav-inner {
+          padding: 0 16px;
+          height: 64px;
+          justify-content: space-between;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding: 56px 0 80px;
+        }
+        h1 {
+          font-size: 38px;
+        }
+        .block h2,
+        .section-title {
+          font-size: 28px;
+        }
+        .lede,
+        .block-copy p,
+        .section-sub {
+          font-size: 18px;
+          line-height: 25px;
+        }
+        .app {
+          grid-template-columns: 44px 1fr;
+          height: 380px;
+        }
+        .app-side {
+          display: none;
+        }
+        .rail-dot {
+          width: 32px;
+          height: 32px;
+          font-size: 10px;
+        }
+        .hero-ctas {
+          margin-top: 40px;
+          gap: 12px;
+        }
+        .btn {
+          font-size: 17px;
+          padding: 14px 20px;
+          width: 100%;
+          justify-content: center;
+        }
+        .block,
+        .block-rev {
+          padding: 12px 12px 36px;
+          border-radius: 36px;
+          margin-bottom: 48px;
+        }
+        .block-copy {
+          padding: 0 12px;
+        }
+        .media {
+          min-height: 0;
+          padding: 32px 16px;
+          border-radius: 28px;
+        }
+        .band-item {
+          font-size: 40px;
+          gap: 24px;
+          padding-right: 24px;
+        }
+        .band-glyph {
+          font-size: 24px;
+        }
+        .section {
+          padding: 72px 0;
+        }
+        .reason {
+          border-radius: 28px;
+          padding: 28px;
+        }
+        .stack-card {
+          border-radius: 28px;
+          padding: 4px 20px;
+        }
+        .stack li {
+          grid-template-columns: 1fr auto;
+          gap: 4px 12px;
+        }
+        .stack-note {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          font-size: 15px;
+        }
+        .role-block {
+          padding: 36px 24px;
+          border-radius: 36px;
+        }
+        .role-block h2 {
+          font-size: 28px;
+        }
+        .letter {
+          border-radius: 28px;
+          padding: 28px 22px;
+          font-size: 17px;
+        }
+        .closing {
+          padding: 80px 0 140px;
+        }
+        .closing h2 {
+          font-size: 32px;
+        }
+        .closing .btn {
+          width: auto;
+        }
+        .foot-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .foot-brand {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .band-track,
+        .stars span {
+          animation: none;
+        }
+      }
+    </style>
+  </body>
+</html>
