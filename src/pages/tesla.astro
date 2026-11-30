@@ -30,8 +30,7 @@
 // License. Saved as public/tesla/hero-2400.jpg and hero-1400.jpg.
 //
 // Nothing here is Tesla's: no logo files, no photos, no video, no copy from
-// their site. The card "pictures" are HTML and CSS drawn for this page with
-// my own facts.
+// their site. The cards show the logos of my own products and my employer.
 import '@fontsource-variable/inter';
 import energyRaw from '../data/tesla/energy-products.txt?raw';
 import supplyRaw from '../data/tesla/supply-chain.txt?raw';
@@ -134,6 +133,7 @@ const cards = [
     href: 'https://finnear.app',
     link: 'finnear.app',
     art: 'finnear',
+    logo: '/logos/finnear.svg',
   },
   {
     eyebrow: 'KeyBank',
@@ -142,6 +142,7 @@ const cards = [
     href: '/keybank',
     link: 'The project',
     art: 'steps',
+    logo: '/logos/keybank.jpg',
   },
   {
     eyebrow: 'KeyBank',
@@ -150,6 +151,7 @@ const cards = [
     href: '/keybank',
     link: 'The project',
     art: 'chat',
+    logo: '/logos/keybank.jpg',
   },
   {
     eyebrow: 'Open source',
@@ -158,6 +160,7 @@ const cards = [
     href: 'https://github.com/igoramidzic/kualia-oss',
     link: 'The code',
     art: 'env',
+    logo: '/logos/kualia.jpg',
   },
 ];
 
@@ -272,36 +275,12 @@ const stack = [
       </section>
 
       <div class="wrap">
-        <section class="cards" aria-label="Work">
+        <section class="cards" aria-label="Work" tabindex="0">
           {
             cards.map((c) => (
               <article class={`card art-${c.art}`}>
                 <div class="card-art" aria-hidden="true" data-llm-skip>
-                  {c.art === 'finnear' && (
-                    <div class="mock dash">
-                      <div class="m-row"><span class="m-k">Net worth</span><span class="m-bar w70" /></div>
-                      <div class="m-chart"><span style="height:35%" /><span style="height:48%" /><span style="height:44%" /><span style="height:60%" /><span style="height:66%" /><span style="height:78%" /></div>
-                      <div class="m-row"><span class="m-k">Checking</span><span class="m-bar w40" /></div>
-                      <div class="m-row"><span class="m-k">401(k)</span><span class="m-bar w55" /></div>
-                    </div>
-                  )}
-                  {c.art === 'steps' && (
-                    <div class="mock steps">
-                      <span class="s done">Business</span><span class="s done">Applicants</span><span class="s on">Products</span><span class="s">Review</span>
-                    </div>
-                  )}
-                  {c.art === 'chat' && (
-                    <div class="mock chat">
-                      <span class="b me" /><span class="b agent" /><span class="b me short" /><span class="b agent long" />
-                    </div>
-                  )}
-                  {c.art === 'env' && (
-                    <div class="mock env">
-                      <div class="m-row"><span class="m-k">Groceries</span><span class="m-bar w55" /></div>
-                      <div class="m-row"><span class="m-k">Rent</span><span class="m-bar w70" /></div>
-                      <div class="m-row"><span class="m-k">Travel</span><span class="m-bar w40" /></div>
-                    </div>
-                  )}
+                  <img class="card-logo" src={c.logo} alt="" width="120" height="120" loading="lazy" draggable="false" />
                 </div>
                 <div class="card-text">
                   <p class="card-eyebrow">{c.eyebrow}</p>
@@ -448,6 +427,52 @@ const stack = [
           sticky.hidden = e.isIntersecting;
         }, { rootMargin: '-56px 0px 0px 0px' }).observe(hero);
       })();
+
+      // Card row: drag with the mouse (touch already swipes), and advance one
+      // card every few seconds while it is on screen and nobody is using it.
+      (() => {
+        const row = document.querySelector('.cards');
+        if (!row) return;
+        let down = false, moved = false, startX = 0, startLeft = 0;
+        row.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          down = true; moved = false; startX = e.clientX; startLeft = row.scrollLeft;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!down) return;
+          const dx = e.clientX - startX;
+          if (!moved && Math.abs(dx) > 5) { moved = true; row.classList.add('dragging'); }
+          if (moved) row.scrollLeft = startLeft - dx;
+        });
+        const release = () => {
+          if (!down) return;
+          down = false;
+          if (moved) setTimeout(() => row.classList.remove('dragging'), 0);
+        };
+        window.addEventListener('pointerup', release);
+        window.addEventListener('pointercancel', release);
+        row.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+        row.addEventListener('dragstart', (e) => e.preventDefault());
+
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let visible = false, busy = false, timer = null;
+        const step = () => {
+          const card = row.querySelector('.card');
+          if (!card || !visible || busy || down) return;
+          const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+          row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + card.offsetWidth + 24, behavior: 'smooth' });
+        };
+        const start = () => { clearInterval(timer); timer = setInterval(step, 4500); };
+        const hold = (on) => { busy = on; if (!on) start(); };
+        row.addEventListener('pointerenter', () => hold(true));
+        row.addEventListener('pointerleave', () => hold(false));
+        row.addEventListener('focusin', () => hold(true));
+        row.addEventListener('focusout', () => hold(false));
+        row.addEventListener('touchstart', () => hold(true), { passive: true });
+        row.addEventListener('touchend', () => setTimeout(() => hold(false), 6000), { passive: true });
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(row);
+        start();
+      })();
     </script>
 
     <footer class="foot">
@@ -488,6 +513,7 @@ const stack = [
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       body {
         margin: 0;
+        overflow-x: clip;
         background: var(--bg);
         color: var(--text);
         font-family: var(--font);
@@ -560,31 +586,34 @@ const stack = [
       .accent { color: var(--blue); }
 
       /* Picture cards */
-      .cards { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+      /* The row runs the full width of the window, past the page column, and
+         fades out at both edges. No scroll bar: drag it, swipe it, or let it
+         advance on its own (script at the end of the page). */
+      .cards {
+        --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+        --fade: min(var(--edge), 120px);
+        width: 100vw; margin-left: calc(50% - 50vw);
+        display: grid; grid-auto-flow: column; grid-auto-columns: min(564px, 84vw); gap: 24px;
+        padding: 0 var(--edge); scroll-padding-inline: var(--edge);
+        overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+        cursor: grab; outline-offset: 4px;
+      }
+      .cards::-webkit-scrollbar { display: none; }
+      .cards.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+      .cards.dragging a { pointer-events: none; }
       .card { position: relative; scroll-snap-align: start; height: 520px; border-radius: var(--radius-panel); overflow: hidden; color: #fff; }
       .card-art { position: absolute; inset: 0; display: grid; place-items: center; }
-      .art-finnear .card-art { background: linear-gradient(160deg, #20324f, #0d1522); }
-      .art-steps .card-art { background: linear-gradient(160deg, #3d4a5c, #171c24); }
-      .art-chat .card-art { background: linear-gradient(160deg, #2c2f4a, #11121d); }
-      .art-env .card-art { background: linear-gradient(160deg, #34443a, #121814); }
+      .art-finnear .card-art { background: radial-gradient(80% 60% at 50% 30%, #3a3d42, #15171a); }
+      .art-steps .card-art { background: radial-gradient(80% 60% at 50% 30%, #b3331f, #3a0f09); }
+      .art-chat .card-art { background: radial-gradient(80% 60% at 50% 30%, #7d2a1c, #1d0907); }
+      .art-env .card-art { background: radial-gradient(80% 60% at 50% 30%, #6f7ce6, #262c63); }
+      .card-logo { width: 120px; height: 120px; border-radius: 27px; transform: translateY(-70px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12); }
       .card-text { position: absolute; inset: auto 0 0 0; padding: 32px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.55)); }
       .card-eyebrow { font-size: 14px; line-height: 20px; font-weight: 500; }
       .card h2 { color: #fff; font-size: 40px; line-height: 48px; }
       .card-sub { font-size: 17px; line-height: 24px; margin: 4px 0 20px; }
-      .mock { width: 62%; transform: translateY(-50px); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 20px; display: grid; gap: 12px; }
-      .m-row { display: flex; align-items: center; gap: 12px; }
-      .m-k { width: 80px; font-size: 12px; color: rgba(255, 255, 255, 0.75); }
-      .m-bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.7); }
-      .w40 { width: 40%; } .w55 { width: 55%; } .w70 { width: 70%; }
-      .m-chart { display: flex; align-items: flex-end; gap: 8px; height: 90px; }
-      .m-chart span { flex: 1; background: rgba(110, 150, 240, 0.85); border-radius: 3px 3px 0 0; }
-      .steps { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-      .steps .s { font-size: 11px; text-align: center; padding: 8px 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.7); }
-      .steps .s.done { background: rgba(255, 255, 255, 0.22); color: #fff; }
-      .steps .s.on { background: var(--blue); color: #fff; }
-      .chat .b { height: 22px; width: 60%; border-radius: 11px; background: rgba(255, 255, 255, 0.18); }
-      .chat .b.me { justify-self: end; background: var(--blue); width: 45%; }
-      .chat .short { width: 30%; } .chat .long { width: 75%; height: 40px; }
 
       /* Roles */
       .block h2 { font-size: 40px; line-height: 48px; }
@@ -639,7 +668,6 @@ const stack = [
       @media (max-width: 900px) {
         .bar-nav { display: none; }
         .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding-top: 32px; }
-        .cards { grid-auto-columns: 86%; }
         .roles, .tiles { grid-template-columns: 1fr; }
       }
       @media (max-width: 600px) {
@@ -655,7 +683,6 @@ const stack = [
         .btn { min-width: 0; flex: 1 1 100%; }
         .card { height: 460px; }
         .card-text { padding: 24px; }
-        .mock { width: 80%; }
         .log li { grid-template-columns: 1fr; gap: 2px; }
         .stack th { display: block; width: auto; padding-bottom: 0; }
         .stack td { display: block; border-top: 0 !important; padding-top: 4px; }
