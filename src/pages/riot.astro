@@ -13,8 +13,8 @@
 // drawn in CSS with my own content.
 import '@fontsource-variable/inter';
 import '@fontsource-variable/inter-tight';
-import clientLetterRaw from '../data/riot-games/senior-software-engineer-riot-client.txt?raw';
-import aiLetterRaw from '../data/riot-games/staff-software-engineer-enterprise-ai.txt?raw';
+import clientLetterRaw from '../data/riot/senior-software-engineer-riot-client.txt?raw';
+import aiLetterRaw from '../data/riot/staff-software-engineer-enterprise-ai.txt?raw';
 import { socials } from '../data/profile';
 
 const title = 'Igor Amidzic for Riot Games';
@@ -44,7 +44,7 @@ const roles = [
       { k: 'Location', v: 'Los Angeles (open to relocating)' },
       { k: 'Closest work', v: 'KeyBank React apps, Kualia web and iOS' },
     ],
-    resume: '/riot-games/igor-amidzic-senior-software-engineer-riot-client.pdf',
+    resume: '/riot/igor-amidzic-senior-software-engineer-riot-client.pdf',
     posting: 'https://www.riotgames.com/en/work-with-us/job/8222064',
     letter: paragraphs(clientLetterRaw),
   },
@@ -60,7 +60,7 @@ const roles = [
       { k: 'Location', v: 'Los Angeles (open to relocating)' },
       { k: 'Closest work', v: 'KeyBank agent platform, Finnear and Kualia MCP' },
     ],
-    resume: '/riot-games/igor-amidzic-staff-software-engineer-enterprise-ai.pdf',
+    resume: '/riot/igor-amidzic-staff-software-engineer-enterprise-ai.pdf',
     posting: 'https://www.riotgames.com/en/work-with-us/job/8174908',
     letter: paragraphs(aiLetterRaw),
   },
@@ -190,8 +190,8 @@ const ext = (href: string) =>
     <meta name="robots" content="noindex" />
     <meta name="author" content="Igor Amidzic" />
     <meta name="theme-color" content="#111111" />
-    <link rel="alternate" type="text/markdown" href="/riot-games.md" title="Markdown version" />
-    <link rel="alternate" type="text/plain" href="/riot-games/llms.txt" title="llms.txt" />
+    <link rel="alternate" type="text/markdown" href="/riot.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/riot/llms.txt" title="llms.txt" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -209,7 +209,7 @@ const ext = (href: string) =>
 
     <header class="bar">
       <nav class="bar-in" aria-label="Sections">
-        <a class="mark" href="/riot-games" aria-label="Igor Amidzic, back to top">
+        <a class="mark" href="/riot" aria-label="Igor Amidzic, back to top">
           <span class="mark-box" aria-hidden="true">IA</span>
           <span class="mark-name">Igor<br />Amidzic</span>
         </a>
@@ -865,7 +865,6 @@ const ext = (href: string) =>
       }
       .hero-title {
         margin-top: 18px;
-        max-width: 11ch;
         font: 800 clamp(48px, 7.4vw, 104px) / 0.94 var(--head);
         letter-spacing: -0.04em;
         color: var(--white);
@@ -873,6 +872,9 @@ const ext = (href: string) =>
       .hero-for {
         display: block;
         color: var(--red-hi);
+        /* Uppercase like Riot's wordmark; running text keeps "Riot". */
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
       }
       .hero-lede {
         margin-top: 26px;
