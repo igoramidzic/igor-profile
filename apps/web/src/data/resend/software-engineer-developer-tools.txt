@@ -1,0 +1,14 @@
+Dear Resend team,
+
+I am applying for the Software Engineer, Developer Tools role. The posting describes the DevTools Squad's work as building the interfaces that developers and agents use to work with Resend, including MCP, skills, and the CLI. That is the kind of work I have been doing on my own products, and I would like to do it for a platform that over 4 million developers already use.
+
+I founded Kualia, Inc. and have built two remote MCP servers on it. Finnear's (finnear.app) gives Claude, ChatGPT, and other assistants 50+ tools to read and update a user's finances, with OAuth sign-in instead of API keys, read-only or read-write access, and a settings page where users see and disconnect the agents they have connected. Kualia's had 35 tools over JSON-RPC, with OAuth scopes separating reads from budget and transaction writes, and spec tests for the tools and the OAuth flow. Deciding what an agent may read and what it may change was a large part of that work. Ahead of Kualia's sunset, I open-sourced it under MIT with a one-command local setup, a contributor guide, an AGENTS.md, and CI.
+
+My day job is at KeyBank, where I work full stack on an internal AI agent chat platform, owning the React application and a TypeScript/Express backend. One of its agent workflows gives external developers documentation about KeyBank's internal APIs. Before that I helped build a business account opening platform from the start, defining API contracts with backend engineers and flagging missing endpoints, and it rolled out to 1,500+ bankers nationwide. Earlier, at Foundations IT, I led a team of 5+ developers and created Postman API scripts that improved our testing accuracy and speed.
+
+To be plain about the gaps: I have not published an SDK or a CLI as a package, and most of my backend work has been in TypeScript, with C# at Foundations IT. Email itself is not new to me, since I built production HTML emails and set up email campaigns early in my career, but React Email would be. I have moved between Angular, React, Flutter, and several backends, and I expect to pick those up quickly.
+
+Thank you for reading. I would be glad to talk about what the DevTools Squad is building next.
+
+Best,
+Igor Amidzic

@@ -1,0 +1,14 @@
+Dear OpenRouter team,
+
+I am applying for the Software Engineer, Developer Products role. The posting says AI coding agents are users of your APIs and SDKs, and that every developer-facing surface should work for them. That is the work I have enjoyed most recently: building the surfaces that agents and developers plug into. I have also been on the other side of your API. The in-app assistant in my budgeting app, Kualia, ran on the AI SDK with OpenRouter.
+
+I founded Kualia, Inc. and built a remote MCP server for each of its two products. Kualia's exposes 35 tools over JSON-RPC, with OAuth scopes that separate read access from budget and transaction writes, a settings page where users see and revoke connections, and spec tests for the tools and the OAuth flow. Finnear's, which I am building now, has 50+ tools that Claude, ChatGPT, and other assistants use to read and update a user's finances, with OAuth sign-in instead of API keys and a choice of read-only or read-write access. Kualia's assistant shared one tool registry with its MCP server, pulled product documentation from a docs MCP server, and recorded each step's model usage and cost in PostHog.
+
+As I sunset Kualia, I open-sourced it under MIT and set the repo up for whoever picks it up next: a one-command local setup, a contributor guide, an AGENTS.md for coding agents, and CI for lint, typecheck, build, and test. At KeyBank I work full stack on an internal AI agent platform, owning the React application and the TypeScript/Express backend, and I built agent workflows that include giving external developers documentation about KeyBank's internal APIs. TypeScript is my main language, and Claude Code is how I write code every day.
+
+To be plain about the gaps: my developer-facing work has been MCP servers, an open-source repo, and API contracts inside a bank, not five years at a developer-tools company. I have not maintained a published SDK or owned a versioned public REST API with rate limits, I have built agents on the AI SDK rather than an agent SDK for others, and my Python is from coursework. What I bring is strong TypeScript, agent tooling I have built and use myself, and a founder's habit of noticing what is missing and shipping it.
+
+Thank you for reading. I would be glad to talk.
+
+Best,
+Igor Amidzic

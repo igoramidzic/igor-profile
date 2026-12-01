@@ -1,0 +1,14 @@
+Dear Warp team,
+
+I am applying for the Senior Software Engineer, Product role in New York. Your posting describes software built for AI to be the primary operator, and engineers who own outcomes instead of executing tickets. That is how I have worked for the last three years on my own products, and payroll is a domain I have already been working in from the other side: the employee's paycheck.
+
+My current product, Finnear (finnear.app), is a personal finance app I am building end to end in React, TypeScript, and Convex. It reads pay stubs into gross pay, deductions, taxes withheld, employer contributions, and net pay, matches them against bank deposits, and uses them to drive savings goals and 401(k) pace against IRS limits. Its remote MCP server gives Claude, ChatGPT, and other assistants 50+ OAuth-scoped tools to read and update a user's finances, so the assistant does the work instead of handing it back. Before Finnear I built and ran Kualia, a paid budgeting app on web and iOS, where I owned the product decisions, the data models, and the UI, and used user feedback and analytics to decide what came next.
+
+At KeyBank I helped build a business account opening platform from the start, a regulated workflow made of long applicant and business forms. It cut opening time from 60+ minutes to about 10 and rolled out to 1,500+ bankers. Today I work full stack on the bank's internal AI agent chat platform, owning the React application and a TypeScript/Express backend. Earlier, at Foundations IT, I led a team of 5+ developers through planning and code review and mentored junior developers.
+
+To be plain about the gaps: I have not built payroll or HR software for employers, and my customer contact has been with bankers, operations staff, and my own users rather than alongside a sales team. I work in TypeScript every day, front and back, and I learn a domain fastest by building in it. I am based in Tampa and would relocate to New York to be in the office five days a week.
+
+Thank you for reading. I would be glad to talk about the product areas that need an owner.
+
+Best,
+Igor Amidzic

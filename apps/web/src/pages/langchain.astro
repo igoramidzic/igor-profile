@@ -1,0 +1,2384 @@
+---
+// A standalone page for the LangChain (LangSmith) hiring team. Like
+// linear.astro and owner.astro, it skips the Base layout and borrows the
+// company's own landing-page language, read from langchain.com on 2026-12-01:
+// near-black navy sections (#030710) with pale blue text, a light ice-blue
+// band (#F2FAFF) for the middle of the page, light-blue accent headlines
+// (#7FC8FF), a blue announcement bar, a floating bordered nav, 6px buttons set
+// in a mono face, the lifecycle section with stage pills on an arc and product
+// shots in gradient frames, dark diagram cards with mono node pills, outlined
+// story cards, big light-weight stat numbers, and a footer with an outlined
+// wordmark. LangChain sets its site in TWK Lausanne and Aeonik Mono, both
+// licensed, so this page uses Inter Tight (light weights) and JetBrains Mono
+// as the closest open faces. No LangChain fonts, images, logos, or copy are
+// used; every mock-up below is HTML and CSS filled with Igor's own work.
+import '@fontsource-variable/inter-tight';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import letterRaw from '../data/langchain/senior-frontend-engineer-ai-observability.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for LangChain';
+const description =
+  'Igor Amidzic is applying to LangChain as a Senior Frontend Engineer on the LangSmith AI observability and evals platform. React and TypeScript engineer who owns the React app for an AI agent chat platform at KeyBank, and founder of Finnear.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=LangChain%20%2B%20Igor`;
+const posting = 'https://jobs.ashbyhq.com/langchain/afb91b9b-46d5-4c9d-aa84-a4f1a3f74263';
+const resume = '/langchain/igor-amidzic-senior-frontend-engineer-ai-observability.pdf';
+const roleName = 'Senior Frontend Engineer, AI Observability & Evals Platform';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const out =
+  '<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>';
+
+const tick =
+  '<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg>';
+const arrowLeft =
+  '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg>';
+const arrowRight =
+  '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+
+// The logo row under the hero. LangChain shows customer logos; here each mark
+// is a place I have built software, set as plain text.
+const marks = ['KeyBank', 'Finnear', 'Kualia', 'Foundations IT', 'Vanguard', 'USF'];
+
+// The lifecycle section, one stage per part of my work.
+const stages = [
+  {
+    id: 'build',
+    name: 'Build',
+    lead: 'The React app people use to talk to agents, and to tell you how the agent did.',
+    points: [
+      ['Own', 'the complete React application for KeyBank\'s internal AI agent chat platform'],
+      ['Collect', 'feedback on agent responses through a TypeScript/Express backend I also work on'],
+      ['Ship', 'agent workflows that find related client information and give external developers internal API docs'],
+    ],
+    links: [{ href: '/keybank', text: 'KeyBank' }],
+  },
+  {
+    id: 'observe',
+    name: 'Observe',
+    lead: 'Seeing what an agent did, one step at a time, and what each step cost.',
+    points: [
+      ['Record', 'per-step model usage and cost for Kualia\'s in-app AI assistant in PostHog'],
+      ['Chart', 'data in customizable dashboards with Recharts cards on Finnear'],
+      ['Instrumented', 'multiple projects with Honeycomb logging and built Splunk dashboards at Vanguard'],
+    ],
+    links: [{ href: 'https://github.com/igoramidzic/kualia-oss', text: 'kualia-oss' }],
+  },
+  {
+    id: 'connect',
+    name: 'Connect',
+    lead: 'Tools for agents, with sign-in, scopes, and a page to see who is connected.',
+    points: [
+      ['Expose', '50+ tools on Finnear\'s remote MCP server for Claude, ChatGPT, and other assistants'],
+      ['Scope', 'access with OAuth sign-in for agents, read-only or read-write'],
+      ['Show', 'every connected agent on a settings page, with a way to disconnect it'],
+    ],
+    links: [{ href: 'https://finnear.app', text: 'finnear.app' }],
+  },
+  {
+    id: 'ship',
+    name: 'Ship',
+    lead: 'Shipping continuously, from the first bankers to a nationwide rollout.',
+    points: [
+      ['Test', 'with 60+ Vitest files, plus Jasmine and Karma on the KeyBank Angular app'],
+      ['Run', 'CI in GitHub Actions on Finnear: lint, typecheck, tests, and builds'],
+      ['Roll out', 'a banking platform from 18 bankers to 160, then 1,500+ nationwide'],
+    ],
+    links: [{ href: '/finnear', text: 'More on Finnear' }],
+  },
+];
+
+// The open-source frameworks row. Here: the three codebases I work in.
+const projects = [
+  {
+    id: 'finnear',
+    icon: 'F',
+    name: 'finnear',
+    heading: 'Personal finance with agents in the loop',
+    body: 'React 19, TypeScript, Vite, TanStack Router and Virtual, Tailwind CSS, and Recharts on Convex.',
+    link: { href: 'https://finnear.app', text: 'Explore finnear' },
+  },
+  {
+    id: 'kualia',
+    icon: 'K',
+    name: 'kualia-oss',
+    heading: 'An AI assistant and MCP server on one tool registry',
+    body: 'An envelope budgeting app for web and iOS, now sunset and open source under MIT.',
+    link: { href: 'https://github.com/igoramidzic/kualia-oss', text: 'Explore kualia-oss' },
+  },
+  {
+    id: 'keybank',
+    icon: 'K',
+    name: 'keybank',
+    heading: 'An agent chat platform for bank employees',
+    body: 'The React application, plus chat sessions and feedback in TypeScript and Express.',
+    link: { href: '/keybank', text: 'Explore keybank' },
+  },
+];
+
+// The customer stories row. Here: results from my own work.
+const stories = [
+  { who: 'KeyBank', text: 'Business account opening went from 60+ minutes to about 10', more: { href: '/keybank', text: 'Read more' } },
+  { who: 'KeyBank', text: 'A platform I helped build grew from 18 bankers to 1,500+ nationwide', more: { href: '/keybank', text: 'Read more' } },
+  { who: 'Finnear', text: '50+ MCP tools that Claude, ChatGPT, and other assistants can use', more: { href: 'https://finnear.app', text: 'Visit finnear.app' } },
+  { who: 'Kualia', text: 'A paid web and iOS app, built and run by me, now open source under MIT', more: { href: '/kualia', text: 'Read the story' } },
+  { who: 'Foundations IT', text: 'Led a team of 5+ developers on an e-commerce platform', more: { href: '/foundations-it', text: 'Read more' } },
+];
+
+const reasons = [
+  {
+    title: 'I build the feedback half already.',
+    body: 'At KeyBank, collecting feedback on agent responses is part of the app I own. LangSmith is where that feedback turns into better agents.',
+  },
+  {
+    title: 'React and TypeScript, every day.',
+    body: 'The posting leads with React and TypeScript. That is my day job and my side project.',
+  },
+  {
+    title: 'I have watched agents step by step.',
+    body: 'Kualia\'s assistant logged model usage and cost per step. Before that I built Splunk dashboards and Honeycomb instrumentation at Vanguard.',
+  },
+  {
+    title: 'I build for agents too.',
+    body: 'Two MCP servers: 50+ tools on Finnear and 35 on Kualia, with OAuth scopes and spec tests for the tools.',
+  },
+  {
+    title: 'Design and backend, side by side.',
+    body: 'The role works with designers and backend engineers. At KeyBank I reviewed mockups with design and defined API contracts with backend.',
+  },
+  {
+    title: 'Comfortable without a map.',
+    body: 'As a solo founder I took two products from an empty repo to shipped. An unstructured start-up suits me.',
+  },
+];
+
+const stack = [
+  { name: 'React and TypeScript', note: 'KeyBank AI agent platform and Finnear', state: 'Daily' },
+  { name: 'Agent chat and feedback UI', note: 'The React app for KeyBank\'s internal agent platform', state: 'Daily' },
+  { name: 'REST APIs with backend teams', note: 'TypeScript/Express at KeyBank; API contracts and missing endpoints', state: 'Daily' },
+  { name: 'Vite and pnpm', note: 'Finnear\'s build and monorepo', state: 'Shipped' },
+  { name: 'Dashboards and charts', note: 'Recharts cards on Finnear; Splunk dashboards at Vanguard', state: 'Shipped' },
+  { name: 'Authorization', note: 'OAuth sign-in and scoped access for agents on two MCP servers', state: 'Shipped' },
+  { name: 'Long lists and heavy views', note: 'TanStack Virtual and chart dashboards on Finnear', state: 'Shipped' },
+  { name: 'Babel, Webpack, Yarn', note: 'Not my current setup; Finnear builds with Vite and pnpm', state: 'To pick up' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#030710" />
+    <link rel="alternate" type="text/markdown" href="/langchain.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/langchain/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <div class="banner" data-llm-skip>
+      <p>
+        <span>Applying for {roleName} on LangSmith.</span>
+        <a href="#letter">Read the letter <span aria-hidden="true" set:html={out} /></a>
+      </p>
+    </div>
+
+    <header class="nav">
+      <div class="nav-box">
+        <a class="brand" href="/langchain" data-top aria-label="Igor Amidzic, back to top">
+          <span class="brand-mark" aria-hidden="true">IA</span>
+          <span>Igor Amidzic</span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#lifecycle">Work</a>
+          <a href="#projects">Projects</a>
+          <a href="#why">Why LangChain</a>
+          <a href="#stack">Stack</a>
+          <a href="#role">Role</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-light" href={resume} target="_blank" rel="noopener">Resume</a>
+          <a class="btn btn-line" href={mailto}>Email me</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Frontend for agents in production</h1>
+            <p class="hero-sub">
+              I'm Igor, a React and TypeScript engineer applying for Senior
+              Frontend Engineer on LangSmith.
+            </p>
+            <p class="hero-body">
+              I own the React app for an AI agent chat platform at KeyBank,
+              including how it collects feedback on agent responses, and I build
+              Finnear, a personal finance app with 50+ tools for AI assistants.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-light btn-lg" href="#letter" data-llm-skip>Read the letter</a>
+              <a class="btn btn-line btn-lg" href={mailto}>Email me</a>
+            </div>
+          </div>
+
+          <div class="hero-trace reveal" aria-hidden="true">
+            <div class="trace-head">
+              <span class="mono">run</span>
+              <b>agent chat, one reply</b>
+              <span class="trace-ok">feedback collected</span>
+            </div>
+            <ul class="trace-tree">
+              <li style="--depth:0;--w:100%"><span class="mono">chat_session</span><i></i></li>
+              <li style="--depth:1;--w:34%;--x:4%"><span class="mono">model</span><i></i></li>
+              <li style="--depth:1;--w:28%;--x:40%"><span class="mono">tool</span><i></i></li>
+              <li style="--depth:2;--w:18%;--x:44%"><span class="mono">tool call</span><i></i></li>
+              <li style="--depth:1;--w:26%;--x:70%"><span class="mono">model</span><i></i></li>
+              <li style="--depth:0;--w:8%;--x:92%" class="is-fb"><span class="mono">feedback</span><i></i></li>
+            </ul>
+            <p class="trace-note mono">Illustration of the kind of view I like building</p>
+          </div>
+        </div>
+
+        <div class="container">
+          <ul class="marks" aria-label="Where I have worked and studied" data-llm-text={`Where I have worked and studied: ${marks.join(', ')}.`}>
+            {marks.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Lifecycle -->
+      <section class="life" id="lifecycle">
+        <header class="life-head reveal">
+          <h2>My work, across the agent lifecycle</h2>
+          <p class="mono life-note">Mock-ups on this page are illustrations built for it, not screenshots.</p>
+        </header>
+
+        <div class="container life-grid">
+          <aside class="rail" aria-hidden="true">
+            <div class="rail-inner">
+              <div class="wheel"></div>
+              <span class="wheel-node">IA</span>
+              {stages.map((s, i) => (
+                <span class={`rail-pill ${i === 0 ? 'is-on' : ''}`} data-pill={s.id} style={`--i:${i}`}>{s.name}</span>
+              ))}
+            </div>
+          </aside>
+
+          <div class="stages">
+            {
+              stages.map((s) => (
+                <article class="stage" id={s.id} data-stage={s.id}>
+                  <div class="stage-copy reveal">
+                    <h3>{s.name}</h3>
+                    <p class="stage-lead">{s.lead}</p>
+                    <ul class="points">
+                      {s.points.map(([verb, rest]) => (
+                        <li>
+                          <b>{verb}</b> {rest}
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="tag-links">
+                      {s.links.map((l) => (
+                        <a
+                          class="btn btn-line btn-sm"
+                          href={l.href}
+                          target={l.href.startsWith('http') ? '_blank' : undefined}
+                          rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        >
+                          {l.text}
+                          <span aria-hidden="true" set:html={out} />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div class="shot reveal" style="--d:.08s" aria-hidden="true">
+                    <div class="screen">
+                      {s.id === 'build' && (
+                        <div class="ui-chat">
+                          <p class="ui-title">Agent chat</p>
+                          <p class="msg you">Find related client information for this case.</p>
+                          <p class="msg agent">
+                            <span class="mono tiny">tool call</span>
+                            Here is what I found for the client on this case, with the sources I used.
+                          </p>
+                          <div class="fb">
+                            <span>Was this response helpful?</span>
+                            <i>Yes</i>
+                            <i>No</i>
+                            <em>Add a comment</em>
+                          </div>
+                          <div class="ui-input">
+                            <span>Ask the agent</span>
+                            <b></b>
+                          </div>
+                        </div>
+                      )}
+                      {s.id === 'observe' && (
+                        <div class="ui-run">
+                          <div class="ui-row-head">
+                            <p class="ui-title">Assistant run</p>
+                            <span class="mono tiny">per-step usage and cost</span>
+                          </div>
+                          <div class="steps">
+                            <div><span class="mono">step 1</span><p>model</p><i style="--w:62%"></i></div>
+                            <div><span class="mono">step 2</span><p>tool</p><i style="--w:18%"></i></div>
+                            <div><span class="mono">step 3</span><p>model</p><i style="--w:80%"></i></div>
+                            <div><span class="mono">step 4</span><p>tool</p><i style="--w:12%"></i></div>
+                            <div><span class="mono">step 5</span><p>model</p><i style="--w:44%"></i></div>
+                          </div>
+                          <div class="bars">
+                            {[30, 52, 38, 70, 46, 58, 34, 64, 50, 42, 76, 56].map((h) => (
+                              <i style={`--h:${h}%`}></i>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {s.id === 'connect' && (
+                        <div class="ui-agents">
+                          <p class="ui-title">Connected agents</p>
+                          <div class="agent-row"><span class="dot"></span><p>Claude<small>Read and write</small></p><em>Disconnect</em></div>
+                          <div class="agent-row"><span class="dot"></span><p>ChatGPT<small>Read only</small></p><em>Disconnect</em></div>
+                          <p class="ui-sub mono tiny">tools</p>
+                          <ul class="chips">
+                            {['get_accounts', 'search_transactions', 'get_recurring', 'summarize_transactions', 'get_plan'].map((t) => (
+                              <li class="mono">{t}</li>
+                            ))}
+                            <li class="chips-more">50+ tools</li>
+                          </ul>
+                        </div>
+                      )}
+                      {s.id === 'ship' && (
+                        <div class="ui-ci">
+                          <p class="ui-title">Pull request checks</p>
+                          {['lint', 'typecheck', 'test', 'build'].map((c) => (
+                            <div class="check"><span class="ok" set:html={tick} /><p class="mono">{c}</p><small>passed</small></div>
+                          ))}
+                          <div class="rollout">
+                            <p class="mono tiny">rollout</p>
+                            <div class="roll"><span>18</span><span>160</span><span>1,500+</span></div>
+                            <div class="meter"><i></i></div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects, in the frameworks layout -->
+      <section class="light" id="projects">
+        <div class="container">
+          <div class="split-head reveal">
+            <h2 class="h-lg">Built in the codebases I work in</h2>
+            <p>
+              Three projects I build in today or built recently. Each one has
+              an agent, or a person talking to one, somewhere in it.
+            </p>
+          </div>
+
+          <div class="cards">
+            {
+              projects.map((p, i) => (
+                <article class="card reveal" style={`--d:${i * 0.06}s`}>
+                  <div class="diagram" aria-hidden="true">
+                    {p.id === 'finnear' && (
+                      <div class="dg dg-pipe">
+                        <span class="node">transaction</span>
+                        <span class="node">your rules</span>
+                        <span class="node">learned rules</span>
+                        <span class="node">openai model</span>
+                        <span class="node">category</span>
+                      </div>
+                    )}
+                    {p.id === 'kualia' && (
+                      <div class="dg dg-hub">
+                        <span class="node node-ring">tool registry</span>
+                        <span class="node n1">ai assistant</span>
+                        <span class="node n2">mcp server</span>
+                        <span class="node n3">docs mcp</span>
+                        <span class="node n4">usage + cost</span>
+                      </div>
+                    )}
+                    {p.id === 'keybank' && (
+                      <div class="dg dg-flow">
+                        <span class="node">react app</span>
+                        <span class="node">express api</span>
+                        <div class="dg-split">
+                          <span class="node">chat sessions</span>
+                          <span class="node">feedback</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div class="card-name">
+                    <span class="card-icon" aria-hidden="true">{p.icon}</span>
+                    <span class="mono">{p.name}</span>
+                  </div>
+                  <h3>{p.heading}</h3>
+                  <p>{p.body}</p>
+                  <a
+                    class="explore mono"
+                    href={p.link.href}
+                    target={p.link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={p.link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  >
+                    {p.link.text}
+                    <span aria-hidden="true" set:html={out} />
+                  </a>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Results, in the customer stories layout -->
+      <section class="light stories-sec" aria-labelledby="stories-h">
+        <div class="container">
+          <div class="stories-wrap">
+            <div class="timeline" aria-hidden="true"><i></i></div>
+            <div class="stories-main">
+              <div class="stories-head reveal">
+                <h2 class="h-lg" id="stories-h">Results from work running in production</h2>
+                <a class="btn btn-dark" href={resume} target="_blank" rel="noopener">See the resume</a>
+              </div>
+              <ul class="story-track reveal" data-track>
+                {
+                  stories.map((s) => (
+                    <li class="story" data-llm-text={`${s.who}: ${s.text}. `}>
+                      <span class="story-who">{s.who}</span>
+                      <p>{s.text}</p>
+                      <a
+                        class="explore mono"
+                        href={s.more.href}
+                        target={s.more.href.startsWith('http') ? '_blank' : undefined}
+                        rel={s.more.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      >
+                        {s.more.text}
+                        <span aria-hidden="true" set:html={out} />
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+              <div class="track-nav" data-llm-skip>
+                <div class="dots" aria-hidden="true">
+                  {stories.map((_, i) => <i class={i === 0 ? 'is-on' : ''}></i>)}
+                </div>
+                <div class="arrows">
+                  <button type="button" class="arrow" data-dir="-1" aria-label="Previous results"><span aria-hidden="true" set:html={arrowLeft} /></button>
+                  <button type="button" class="arrow" data-dir="1" aria-label="Next results"><span aria-hidden="true" set:html={arrowRight} /></button>
+                </div>
+              </div>
+
+              <div class="numbers">
+                <h2 class="h-xl reveal">Seven years of shipping, in three numbers</h2>
+                <dl class="stats reveal">
+                  <div data-llm-text="7+ years building production software. "><dt>7+</dt><dd class="mono">Years building production software</dd></div>
+                  <div data-llm-text="1,500+ bankers on a platform I helped build. "><dt>1,500+</dt><dd class="mono">Bankers on a platform I helped build</dd></div>
+                  <div data-llm-text="50+ tools on Finnear's MCP server. "><dt>50+</dt><dd class="mono">Tools on Finnear's MCP server</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why LangChain -->
+      <section class="light why" id="why">
+        <div class="container">
+          <div class="split-head reveal">
+            <h2 class="h-lg">Why I want to build LangSmith</h2>
+            <p>
+              The role builds React and TypeScript features in LangSmith,
+              which teams use to observe, test, and debug LLM applications.
+              Here is how my work lines up.
+            </p>
+          </div>
+          <ul class="reasons">
+            {
+              reasons.map((r, i) => (
+                <li class="reason reveal" style={`--d:${(i % 3) * 0.06}s`}>
+                  <span class="mono reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{r.title}</h3>
+                  <p>{r.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+
+          <figure class="quote reveal">
+            <blockquote>
+              "I like building the screen where people decide whether an agent
+              did a good job, and then make it better."
+            </blockquote>
+            <figcaption class="mono">Igor Amidzic, founder of Kualia, Inc.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section class="light stack-sec" id="stack">
+        <div class="container split">
+          <div class="split-col reveal">
+            <h2 class="h-lg">Your stack, honestly</h2>
+            <p>
+              The posting asks for React, JavaScript, and TypeScript, build
+              tools like Babel, Vite, Webpack, npm, and Yarn, REST APIs, and
+              modern authorization. Here is what I use every day, what I have
+              shipped, and what I would learn on the job.
+            </p>
+          </div>
+          <ul class="rows reveal" style="--d:.06s">
+            {
+              stack.map((s) => (
+                <li data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
+                  <div>
+                    <b>{s.name}</b>
+                    <span>{s.note}</span>
+                  </div>
+                  <em class={`mono ${s.state === 'Daily' || s.state === 'Shipped' ? '' : 'is-new'}`}>{s.state}</em>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Role and letter -->
+      <section class="light role-sec" id="role">
+        <div class="container apply">
+          <article class="role reveal">
+            <p class="mono kicker">Remote, United States</p>
+            <h2>{roleName}</h2>
+            <p>
+              Seven-plus years building production web software in TypeScript,
+              React, and Angular. Today I own the React app for an AI agent
+              chat platform at KeyBank and build Finnear on my own.
+            </p>
+            <div class="role-actions">
+              <a class="btn btn-dark" href={resume} target="_blank" rel="noopener">Resume, PDF</a>
+              <a class="btn btn-outline" href={posting} target="_blank" rel="noopener noreferrer">View posting</a>
+            </div>
+          </article>
+
+          <article class="letter reveal" id="letter" style="--d:.06s" data-llm-heading="Cover letter">
+            <h3 data-llm-skip>Cover letter</h3>
+            {letter.map((p) => (
+              <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <div class="cta-dots" aria-hidden="true"></div>
+        <div class="container cta-grid">
+          <div></div>
+          <div class="cta-copy reveal">
+            <h2>Let's talk about what LangSmith ships next</h2>
+            <div class="hero-actions">
+              <a class="btn btn-light btn-lg" href={mailto}>Email Igor</a>
+              <a class="btn btn-line btn-lg" href={resume} target="_blank" rel="noopener" data-llm-skip>See the resume</a>
+            </div>
+            <p>
+              I would like to build the screens where LangSmith users read
+              traces and run evals. Reach me at {email}.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid" data-llm-skip>
+          <div>
+            <h3>Work</h3>
+            <a href="#build">Build</a>
+            <a href="#observe">Observe</a>
+            <a href="#connect">Connect</a>
+            <a href="#ship">Ship</a>
+          </div>
+          <div>
+            <h3>Application</h3>
+            <a href="#why">Why LangChain</a>
+            <a href="#stack">Stack</a>
+            <a href="#role">Role</a>
+            <a href="#letter">Cover letter</a>
+            <a href={resume} target="_blank" rel="noopener">Resume</a>
+            <a href={posting} target="_blank" rel="noopener noreferrer">The posting</a>
+          </div>
+          <div>
+            <h3>More</h3>
+            <a href="/">About me</a>
+            <a href="/finnear">Finnear</a>
+            <a href="/kualia">Kualia story</a>
+            <a href="/keybank">KeyBank</a>
+          </div>
+          <div>
+            <h3>Say hello</h3>
+            <a class="footer-mail" href={`mailto:${email}`}>{email}</a>
+            <div class="socials">
+              {
+                socials.map((s) => (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.name}
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <p class="wordmark" aria-hidden="true">Igor Amidzic</p>
+
+        <p class="footer-note mono">
+          A personal page by Igor Amidzic, made for the LangChain hiring team.
+          Not affiliated with or endorsed by LangChain.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Reveal on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+
+        // Light up the stage pill on the arc for the stage in view.
+        const pills = [...document.querySelectorAll<HTMLElement>('[data-pill]')];
+        const stageIo = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const id = (entry.target as HTMLElement).dataset.stage;
+              pills.forEach((p) => p.classList.toggle('is-on', p.dataset.pill === id));
+            }
+          },
+          { rootMargin: '-45% 0px -45% 0px' },
+        );
+        document.querySelectorAll('[data-stage]').forEach((el) => stageIo.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Nav turns light over the ice-blue sections, like the original.
+      const nav = document.querySelector<HTMLElement>('.nav');
+      const lights = [...document.querySelectorAll<HTMLElement>('.light')];
+      let ticking = false;
+      const paintNav = () => {
+        ticking = false;
+        if (!nav) return;
+        const y = nav.getBoundingClientRect().top + 34;
+        nav.classList.toggle(
+          'is-light',
+          lights.some((el) => {
+            const r = el.getBoundingClientRect();
+            return r.top <= y && r.bottom >= y;
+          }),
+        );
+      };
+      addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(paintNav);
+          }
+        },
+        { passive: true },
+      );
+      paintNav();
+
+      // Logo: scroll to the top of this page without leaving it or adding a hash.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+
+      // Results track: arrows and dots.
+      const track = document.querySelector<HTMLElement>('[data-track]');
+      const dots = [...document.querySelectorAll<HTMLElement>('.dots i')];
+      if (track) {
+        const step = () => (track.querySelector('.story') as HTMLElement | null)?.offsetWidth ?? 320;
+        for (const btn of document.querySelectorAll<HTMLButtonElement>('.arrow')) {
+          btn.addEventListener('click', () => {
+            track.scrollBy({ left: Number(btn.dataset.dir) * (step() + 16), behavior: 'smooth' });
+          });
+        }
+        track.addEventListener(
+          'scroll',
+          () => {
+            const i = Math.round(track.scrollLeft / (step() + 16));
+            dots.forEach((d, j) => d.classList.toggle('is-on', j === Math.min(i, dots.length - 1)));
+          },
+          { passive: true },
+        );
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        --night: #030710;
+        --night-2: #05070b;
+        --panel: #0d1323;
+        --ice: #f2faff;
+        --ice-2: #e5f4ff;
+        --sky: #cce9ff;
+        --snow: #f2faff;
+        --mist: #e8edf5;
+        --accent: #7fc8ff;
+        --blue: #006ddd;
+        --line-dark: #2f4b68;
+        --hair-dark: #262c36;
+        --line-light: rgba(3, 7, 16, 0.12);
+        --card-line: rgba(127, 200, 255, 0.7);
+        --muted-dark: rgba(204, 233, 255, 0.62);
+        --muted-light: rgba(3, 7, 16, 0.6);
+        --node: #b6defc;
+        --sans: 'Inter Tight Variable', 'Inter Tight', Tahoma, system-ui, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+        --pad: max(16px, 3vw);
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 110px;
+        -webkit-text-size-adjust: 100%;
+        background: var(--night);
+      }
+      body {
+        margin: 0;
+        background: var(--night);
+        color: var(--sky);
+        font-family: var(--sans);
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl,
+      dd,
+      figure,
+      blockquote {
+        margin: 0;
+        padding: 0;
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      ::selection {
+        background: var(--accent);
+        color: var(--night);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .mono {
+        font-family: var(--mono);
+        font-weight: 400;
+      }
+      .tiny {
+        font-size: 10.5px;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 12px 18px;
+        border-radius: 6px;
+        background: var(--ice-2);
+        color: var(--night);
+        font-family: var(--mono);
+        font-size: 14px;
+      }
+      .skip:focus {
+        top: 16px;
+      }
+      .container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding-inline: max(env(safe-area-inset-left), var(--pad)) max(env(safe-area-inset-right), var(--pad));
+      }
+
+      /* ---- buttons ---- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 48px;
+        padding: 0 24px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1;
+        white-space: nowrap;
+        transition:
+          background 0.2s var(--ease),
+          border-color 0.2s var(--ease),
+          color 0.2s var(--ease);
+      }
+      .btn-light {
+        background: var(--ice-2);
+        color: var(--night);
+      }
+      .btn-light:hover {
+        background: #fff;
+      }
+      .btn-line {
+        border-color: var(--line-dark);
+        color: var(--sky);
+      }
+      .btn-line:hover {
+        border-color: var(--accent);
+        color: var(--snow);
+      }
+      .btn-dark {
+        background: var(--night);
+        color: #fff;
+      }
+      .btn-dark:hover {
+        background: #1a2131;
+      }
+      .btn-outline {
+        border-color: rgba(3, 7, 16, 0.2);
+        color: var(--night);
+      }
+      .btn-outline:hover {
+        border-color: var(--night);
+      }
+      .btn-sm {
+        height: 38px;
+        padding: 0 16px;
+      }
+
+      /* ---- banner + nav ---- */
+      .banner {
+        position: relative;
+        z-index: 101;
+        background: var(--blue);
+        color: #fff;
+        text-align: center;
+      }
+      .banner p {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        padding: 8px 24px;
+        font-size: 15px;
+        font-weight: 400;
+      }
+      .banner a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding-left: 18px;
+        border-left: 1px solid rgba(255, 255, 255, 0.6);
+        font-family: var(--mono);
+        font-size: 14px;
+      }
+      .banner a:hover {
+        text-decoration: underline;
+      }
+      .nav {
+        position: sticky;
+        top: 10px;
+        z-index: 100;
+        margin-top: 10px;
+        padding-inline: var(--pad);
+      }
+      .nav-box {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+        max-width: 1354px;
+        height: 68px;
+        margin: 0 auto;
+        padding: 0 10px 0 20px;
+        border: 1px solid var(--hair-dark);
+        border-radius: 6px;
+        background: rgba(3, 7, 16, 0.7);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        width: fit-content;
+        color: var(--snow);
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        background: var(--snow);
+        color: var(--night);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0;
+      }
+      .nav-links {
+        display: flex;
+        gap: 34px;
+      }
+      .nav-links a {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--sky);
+        transition: color 0.15s var(--ease);
+      }
+      .nav-links a:hover {
+        color: #fff;
+      }
+      .nav-box,
+      .nav .brand,
+      .nav .brand-mark,
+      .nav-links a,
+      .nav .btn {
+        transition:
+          background 0.3s var(--ease),
+          border-color 0.3s var(--ease),
+          color 0.3s var(--ease);
+      }
+      .nav.is-light .nav-box {
+        border-color: rgba(3, 7, 16, 0.06);
+        background: rgba(242, 250, 255, 0.82);
+      }
+      .nav.is-light .brand,
+      .nav.is-light .nav-links a {
+        color: var(--night);
+      }
+      .nav.is-light .brand-mark {
+        background: var(--night);
+        color: var(--snow);
+      }
+      .nav.is-light .btn-light {
+        background: var(--night);
+        color: #fff;
+      }
+      .nav.is-light .btn-line {
+        border-color: rgba(3, 7, 16, 0.16);
+        color: var(--night);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 16px;
+        padding-left: 12px;
+      }
+
+      /* ---- reveal ---- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.8s var(--ease) var(--d, 0s),
+          transform 0.8s var(--ease) var(--d, 0s);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---- hero ---- */
+      .hero {
+        position: relative;
+        margin-top: -78px;
+        padding-top: 78px;
+        overflow: hidden;
+      }
+      .hero-glow {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(60% 55% at 80% 45%, rgba(0, 109, 221, 0.18), transparent 70%),
+          radial-gradient(rgba(127, 200, 255, 0.16) 1px, transparent 1.4px) 0 0 / 22px 22px;
+        -webkit-mask-image: radial-gradient(70% 70% at 70% 45%, #000 20%, transparent 75%);
+        mask-image: radial-gradient(70% 70% at 70% 45%, #000 20%, transparent 75%);
+        pointer-events: none;
+      }
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+        gap: 48px;
+        min-height: 640px;
+        padding-top: 120px;
+        padding-bottom: 56px;
+      }
+      .hero h1 {
+        max-width: 11em;
+        color: var(--snow);
+        font-size: clamp(46px, 5vw, 72px);
+        font-weight: 200;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .hero-sub {
+        max-width: 22em;
+        margin-top: 22px;
+        color: var(--accent);
+        font-size: clamp(22px, 2.2vw, 32px);
+        font-weight: 250;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .hero-body {
+        max-width: 34em;
+        margin-top: 22px;
+        color: var(--muted-dark);
+        font-size: 17px;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 36px;
+      }
+      .hero-trace {
+        padding: 22px;
+        border: 1px solid rgba(127, 200, 255, 0.22);
+        border-radius: 16px;
+        background: linear-gradient(160deg, rgba(19, 31, 54, 0.85), rgba(5, 7, 11, 0.9));
+        box-shadow: 0 34px 90px -34px rgba(90, 150, 240, 0.35);
+      }
+      .trace-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--hair-dark);
+        font-size: 14px;
+      }
+      .trace-head .mono {
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: rgba(127, 200, 255, 0.12);
+        color: var(--accent);
+        font-size: 11px;
+      }
+      .trace-head b {
+        color: var(--snow);
+        font-weight: 400;
+      }
+      .trace-ok {
+        margin-left: auto;
+        color: #8fe3b0;
+        font-size: 12px;
+      }
+      .trace-tree {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .trace-tree li {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        align-items: center;
+        gap: 12px;
+        padding-left: calc(var(--depth) * 14px);
+        font-size: 12px;
+        color: var(--sky);
+      }
+      .trace-tree li i {
+        position: relative;
+        height: 8px;
+        border-radius: 99px;
+        background: rgba(127, 200, 255, 0.07);
+      }
+      .trace-tree li i::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--x, 0%);
+        width: var(--w);
+        border-radius: inherit;
+        background: linear-gradient(90deg, #3b8fe0, var(--accent));
+      }
+      .trace-tree li.is-fb i::after {
+        background: #8fe3b0;
+      }
+      .trace-note {
+        margin-top: 18px;
+        color: rgba(204, 233, 255, 0.4);
+        font-size: 11px;
+      }
+      .marks {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 18px 40px;
+        padding: 36px 0 72px;
+      }
+      .marks li {
+        position: relative;
+        padding-right: 14px;
+        color: rgba(242, 250, 255, 0.78);
+        font-size: clamp(18px, 1.7vw, 24px);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+      .marks li::after {
+        content: '+';
+        position: absolute;
+        top: -10px;
+        right: -6px;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 400;
+        color: rgba(204, 233, 255, 0.5);
+      }
+
+      /* ---- lifecycle ---- */
+      .life {
+        background: var(--night-2);
+        padding: clamp(80px, 9vw, 140px) 0 clamp(64px, 7vw, 120px);
+      }
+      .life-head {
+        padding-inline: var(--pad);
+        text-align: center;
+      }
+      .life-note {
+        margin-top: 20px;
+        color: rgba(204, 233, 255, 0.45);
+        font-size: 12px;
+      }
+      .life-head h2 {
+        max-width: 14em;
+        margin: 0 auto;
+        color: var(--accent);
+        font-size: clamp(38px, 3.9vw, 56px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+      }
+      .life-grid {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 24px;
+        margin-top: clamp(48px, 6vw, 96px);
+      }
+      .rail-inner {
+        position: sticky;
+        top: 160px;
+        height: 460px;
+      }
+      .wheel {
+        position: absolute;
+        top: 0;
+        right: 120px;
+        width: 460px;
+        height: 460px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #04060a 0%, #04060a 64%, #0a1322 84%, rgba(45, 75, 130, 0.4) 96%, rgba(127, 200, 255, 0.35) 100%);
+        box-shadow: inset 0 0 90px rgba(70, 125, 235, 0.1);
+      }
+      .wheel-node {
+        position: absolute;
+        top: 206px;
+        right: 96px;
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(127, 200, 255, 0.35);
+        border-radius: 50%;
+        background: #0b1422;
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .wheel-node::after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        width: 90px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(127, 200, 255, 0.35), transparent);
+      }
+      .rail-pill {
+        position: absolute;
+        left: calc(20px + var(--i) * 26px - (var(--i) * var(--i) * 6px));
+        top: calc(40px + var(--i) * 110px);
+        padding: 7px 14px;
+        border: 1px solid rgba(127, 200, 255, 0.2);
+        border-radius: 1600px;
+        background: #070b13;
+        color: rgba(232, 237, 245, 0.45);
+        font-family: var(--mono);
+        font-size: 13px;
+        transition:
+          color 0.3s var(--ease),
+          border-color 0.3s var(--ease),
+          background 0.3s var(--ease);
+      }
+      .rail-pill.is-on {
+        border-color: rgba(127, 200, 255, 0.6);
+        background: #0d1a2c;
+        color: var(--mist);
+      }
+      .stages {
+        display: grid;
+        gap: clamp(80px, 9vw, 140px);
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        align-items: center;
+        gap: clamp(32px, 4vw, 72px);
+      }
+      .stage h3 {
+        color: var(--mist);
+        font-size: clamp(38px, 3.3vw, 48px);
+        font-weight: 300;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .stage-lead {
+        max-width: 19em;
+        margin-top: 22px;
+        color: var(--accent);
+        font-size: clamp(20px, 1.7vw, 24px);
+        line-height: 1.45;
+        font-weight: 300;
+      }
+      .points {
+        display: grid;
+        gap: 6px;
+        margin-top: 34px;
+        padding-left: 18px;
+        list-style: disc;
+      }
+      .points li {
+        padding-left: 8px;
+        color: rgba(204, 233, 255, 0.62);
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .points li::marker {
+        color: var(--blue);
+        font-size: 13px;
+      }
+      .points b {
+        color: var(--snow);
+        font-weight: 400;
+      }
+      .tag-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 32px;
+      }
+      .shot {
+        padding: 14px;
+        border-radius: 28px;
+        background: linear-gradient(45deg, #0a101c, #131f36 42%, #24344f 78%, #2c3e5e);
+        box-shadow: 0 34px 90px -34px rgba(90, 150, 240, 0.28);
+      }
+      .screen {
+        min-height: 330px;
+        padding: 22px;
+        border: 1px solid rgba(127, 200, 255, 0.14);
+        border-radius: 16px;
+        background: #0b111d;
+        color: var(--sky);
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .ui-title {
+        color: var(--snow);
+        font-size: 14px;
+        font-weight: 400;
+      }
+      .ui-row-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .ui-row-head .mono {
+        color: rgba(204, 233, 255, 0.45);
+      }
+      .ui-chat {
+        display: grid;
+        gap: 12px;
+      }
+      .msg {
+        max-width: 85%;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #141c2c;
+      }
+      .msg.you {
+        justify-self: end;
+        background: #17345a;
+        color: var(--snow);
+      }
+      .msg .mono {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--accent);
+      }
+      .fb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border: 1px dashed rgba(127, 200, 255, 0.35);
+        border-radius: 10px;
+        color: var(--snow);
+      }
+      .fb span {
+        margin-right: auto;
+      }
+      .fb i,
+      .fb em {
+        padding: 4px 10px;
+        border: 1px solid var(--line-dark);
+        border-radius: 6px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-style: normal;
+      }
+      .fb em {
+        border-color: transparent;
+        color: rgba(204, 233, 255, 0.55);
+      }
+      .ui-input {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border: 1px solid var(--hair-dark);
+        border-radius: 10px;
+        color: rgba(204, 233, 255, 0.4);
+      }
+      .ui-input b {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: var(--ice-2);
+      }
+      .ui-run .steps {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .ui-run .steps > div {
+        display: grid;
+        grid-template-columns: 56px 50px 1fr;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+      }
+      .ui-run .steps .mono {
+        color: rgba(204, 233, 255, 0.5);
+        font-size: 11px;
+      }
+      .ui-run .steps i {
+        height: 8px;
+        width: var(--w);
+        border-radius: 2px;
+        background: linear-gradient(90deg, #3b8fe0, var(--accent));
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 90px;
+        margin-top: 22px;
+        padding-top: 12px;
+        border-top: 1px solid var(--hair-dark);
+      }
+      .bars i {
+        flex: 1;
+        height: var(--h);
+        background: rgba(91, 145, 205, 0.55);
+      }
+      .ui-agents {
+        display: grid;
+        gap: 10px;
+      }
+      .agent-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--hair-dark);
+        border-radius: 10px;
+      }
+      .agent-row .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #8fe3b0;
+      }
+      .agent-row p {
+        flex: 1;
+        color: var(--snow);
+      }
+      .agent-row small {
+        display: block;
+        color: rgba(204, 233, 255, 0.5);
+        font-size: 11px;
+      }
+      .agent-row em {
+        padding: 4px 10px;
+        border: 1px solid var(--line-dark);
+        border-radius: 6px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-style: normal;
+      }
+      .ui-sub {
+        margin-top: 6px;
+        color: rgba(204, 233, 255, 0.5);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chips li {
+        padding: 4px 9px;
+        border-radius: 4px;
+        background: var(--node);
+        color: var(--night);
+        font-size: 11px;
+      }
+      .chips .chips-more {
+        background: transparent;
+        border: 1px solid rgba(127, 200, 255, 0.4);
+        color: var(--accent);
+        font-family: var(--mono);
+      }
+      .ui-ci {
+        display: grid;
+        gap: 8px;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 12px;
+        border: 1px solid var(--hair-dark);
+        border-radius: 8px;
+      }
+      .check .ok {
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: rgba(143, 227, 176, 0.18);
+        color: #8fe3b0;
+        font-size: 11px;
+      }
+      .check p {
+        flex: 1;
+        color: var(--snow);
+        font-size: 12px;
+      }
+      .check small {
+        color: rgba(204, 233, 255, 0.5);
+        font-size: 11px;
+      }
+      .rollout {
+        margin-top: 10px;
+      }
+      .rollout .mono {
+        color: rgba(204, 233, 255, 0.5);
+      }
+      .roll {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 6px;
+        color: var(--snow);
+        font-size: 18px;
+        font-weight: 300;
+      }
+      .meter {
+        height: 6px;
+        margin-top: 8px;
+        border-radius: 99px;
+        background: rgba(127, 200, 255, 0.1);
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #1d4f86, var(--accent));
+      }
+
+      /* ---- light band ---- */
+      .light {
+        background: var(--ice);
+        color: var(--night);
+      }
+      #projects {
+        padding: clamp(80px, 9vw, 140px) 0 clamp(72px, 7vw, 110px);
+      }
+      .h-lg {
+        font-size: clamp(36px, 3.9vw, 56px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .h-xl {
+        font-size: clamp(40px, 4.45vw, 64px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .split-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px 64px;
+        align-items: start;
+      }
+      .split-head .h-lg {
+        max-width: 11em;
+      }
+      .split-head p {
+        max-width: 28em;
+        padding-top: 14px;
+        font-size: 18px;
+        line-height: 1.4;
+        color: var(--night);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: clamp(56px, 6vw, 84px);
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+      }
+      .diagram {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 435 / 272;
+        padding: 24px;
+        border-radius: 4px;
+        background: var(--panel);
+        overflow: hidden;
+      }
+      .node {
+        display: inline-block;
+        padding: 3px 12px;
+        border-radius: 3px;
+        background: var(--node);
+        color: var(--night);
+        font-family: var(--mono);
+        font-size: 11px;
+        white-space: nowrap;
+        box-shadow: 0 0 0 1px rgba(127, 200, 255, 0.4), 0 6px 18px -6px rgba(127, 200, 255, 0.5);
+      }
+      .dg-pipe {
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+      }
+      .dg-pipe .node {
+        position: relative;
+      }
+      .dg-pipe .node + .node::before {
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        width: 1px;
+        height: 14px;
+        border-left: 1px dotted rgba(127, 200, 255, 0.7);
+      }
+      .dg-pipe .node:last-child {
+        background: transparent;
+        color: var(--accent);
+        border-radius: 99px;
+        box-shadow: 0 0 0 1px rgba(127, 200, 255, 0.45);
+      }
+      .dg-hub {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 170px;
+      }
+      .dg-hub .node {
+        position: absolute;
+      }
+      .dg-hub .node-ring {
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        background: transparent;
+        color: var(--accent);
+        border-radius: 99px;
+        box-shadow: 0 0 0 1px rgba(127, 200, 255, 0.45);
+      }
+      .dg-hub::before,
+      .dg-hub::after {
+        content: '';
+        position: absolute;
+        inset: 22% 18%;
+        border: 1px solid rgba(127, 200, 255, 0.35);
+        border-radius: 14px;
+      }
+      .dg-hub::after {
+        inset: 50% 10% auto;
+        height: 0;
+        border-width: 1px 0 0;
+        border-style: dotted;
+      }
+      .dg-hub .n1 {
+        top: 8%;
+        left: 8%;
+      }
+      .dg-hub .n2 {
+        top: 8%;
+        right: 8%;
+      }
+      .dg-hub .n3 {
+        bottom: 8%;
+        left: 8%;
+      }
+      .dg-hub .n4 {
+        bottom: 8%;
+        right: 8%;
+      }
+      .dg-flow {
+        display: grid;
+        justify-items: center;
+        gap: 22px;
+      }
+      .dg-flow > .node,
+      .dg-split .node {
+        position: relative;
+      }
+      .dg-flow > .node + .node::before,
+      .dg-split::before {
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        height: 22px;
+        border-left: 1px solid rgba(127, 200, 255, 0.6);
+      }
+      .dg-split {
+        position: relative;
+        display: flex;
+        gap: 28px;
+        padding-top: 0;
+      }
+      .dg-split .node:last-child {
+        background: transparent;
+        color: var(--accent);
+        border-radius: 99px;
+        box-shadow: 0 0 0 1px rgba(127, 200, 255, 0.45);
+      }
+      .card-name {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 32px 8px 0;
+        font-size: 18px;
+      }
+      .card-icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 4px;
+        background: var(--night);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 18px;
+      }
+      .card h3 {
+        margin: 26px 8px 0;
+        font-size: clamp(26px, 2.2vw, 32px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .card > p {
+        margin: 18px 8px 0;
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      .explore {
+        display: inline-flex;
+        align-items: center;
+        gap: 22px;
+        width: fit-content;
+        margin: 22px 8px 0;
+        color: var(--muted-light);
+        font-size: 14px;
+        transition: color 0.15s var(--ease);
+      }
+      .explore:hover {
+        color: var(--night);
+      }
+
+      /* ---- stories ---- */
+      .stories-sec {
+        border-top: 1px solid rgba(3, 7, 16, 0.1);
+      }
+      .stories-wrap {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: clamp(24px, 10vw, 152px);
+      }
+      .timeline {
+        position: relative;
+        border-right: 1px solid rgba(3, 7, 16, 0.14);
+      }
+      .timeline i {
+        position: sticky;
+        top: 50vh;
+        display: block;
+        width: 11px;
+        height: 11px;
+        margin: 380px 0 0 auto;
+        translate: 6px 0;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+      .stories-main {
+        min-width: 0;
+        padding: clamp(80px, 9vw, 140px) 0;
+      }
+      .stories-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .stories-head .h-lg {
+        max-width: 14em;
+      }
+      .story-track {
+        display: flex;
+        gap: 16px;
+        margin-top: clamp(40px, 5vw, 64px);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .story-track::-webkit-scrollbar {
+        display: none;
+      }
+      .story {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        width: clamp(270px, 26vw, 374px);
+        min-height: 360px;
+        padding: 40px 48px;
+        border: 1px solid var(--card-line);
+        border-radius: 16px;
+        background: var(--ice);
+        scroll-snap-align: start;
+      }
+      .story-who {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+      }
+      .story p {
+        margin-top: auto;
+        padding-top: 40px;
+        font-size: 24px;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .story .explore {
+        margin: 36px 0 0;
+        color: var(--night);
+      }
+      .track-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 48px;
+      }
+      .dots {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(3, 7, 16, 0.2);
+        transition:
+          width 0.2s var(--ease),
+          background 0.2s var(--ease);
+      }
+      .dots i.is-on {
+        width: 14px;
+        height: 14px;
+        background: var(--night);
+      }
+      .arrows {
+        display: flex;
+        gap: 16px;
+      }
+      .arrow {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(3, 7, 16, 0.16);
+        border-radius: 4px;
+        font-size: 18px;
+        transition: border-color 0.15s var(--ease);
+      }
+      .arrow:hover {
+        border-color: var(--night);
+      }
+      .numbers {
+        margin-top: clamp(96px, 11vw, 160px);
+      }
+      .numbers .h-xl {
+        max-width: 12em;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+        margin-top: clamp(56px, 7vw, 104px);
+      }
+      .stats dt {
+        font-size: clamp(56px, 5.6vw, 80px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .stats dd {
+        margin-top: 12px;
+        font-size: 14px;
+      }
+
+      /* ---- why ---- */
+      .why {
+        padding: clamp(40px, 5vw, 80px) 0 clamp(80px, 9vw, 140px);
+      }
+      .reasons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: clamp(48px, 5vw, 72px);
+      }
+      .reason {
+        display: flex;
+        flex-direction: column;
+        min-height: 250px;
+        padding: 32px 36px;
+        border: 1px solid var(--card-line);
+        border-radius: 16px;
+      }
+      .reason-n {
+        font-size: 13px;
+        color: var(--blue);
+      }
+      .reason h3 {
+        margin-top: 56px;
+        font-size: 24px;
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .reason p {
+        margin-top: 12px;
+        font-size: 15.5px;
+        line-height: 1.45;
+        color: rgba(3, 7, 16, 0.72);
+      }
+      .quote {
+        margin-top: clamp(72px, 8vw, 120px);
+        padding: clamp(32px, 4vw, 56px) 0;
+        border-top: 1px solid var(--line-light);
+        border-bottom: 1px solid var(--line-light);
+      }
+      .quote blockquote {
+        max-width: 22em;
+        font-size: clamp(30px, 3.3vw, 48px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .quote figcaption {
+        margin-top: 26px;
+        font-size: 14px;
+        color: var(--muted-light);
+      }
+
+      /* ---- stack ---- */
+      .stack-sec {
+        padding: 0 0 clamp(80px, 9vw, 140px);
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: start;
+      }
+      .split-col p {
+        max-width: 26em;
+        margin-top: 24px;
+        font-size: 18px;
+        line-height: 1.4;
+      }
+      .rows li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 0;
+        border-top: 1px solid var(--line-light);
+      }
+      .rows li:last-child {
+        border-bottom: 1px solid var(--line-light);
+      }
+      .rows b {
+        display: block;
+        font-size: 20px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+      }
+      .rows span {
+        display: block;
+        margin-top: 4px;
+        font-size: 15px;
+        color: rgba(3, 7, 16, 0.65);
+      }
+      .rows em {
+        flex: none;
+        padding: 6px 12px;
+        border-radius: 1600px;
+        background: var(--night);
+        color: var(--ice);
+        font-size: 12px;
+        font-style: normal;
+        white-space: nowrap;
+      }
+      .rows em.is-new {
+        background: transparent;
+        border: 1px solid rgba(3, 7, 16, 0.25);
+        color: rgba(3, 7, 16, 0.7);
+      }
+
+      /* ---- role + letter ---- */
+      .role-sec {
+        padding: 0 0 clamp(80px, 9vw, 140px);
+      }
+      .apply {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+      .role {
+        position: sticky;
+        top: 110px;
+        padding: clamp(28px, 3vw, 44px);
+        border-radius: 16px;
+        background: var(--night);
+        color: var(--sky);
+      }
+      .kicker {
+        font-size: 13px;
+        color: var(--accent);
+      }
+      .role h2 {
+        margin-top: 18px;
+        color: var(--snow);
+        font-size: clamp(28px, 2.6vw, 38px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .role > p:not(.kicker) {
+        margin-top: 18px;
+        color: var(--muted-dark);
+      }
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 32px;
+      }
+      .role .btn-dark {
+        background: var(--ice-2);
+        color: var(--night);
+      }
+      .role .btn-outline {
+        border-color: var(--line-dark);
+        color: var(--sky);
+      }
+      .role .btn-outline:hover {
+        border-color: var(--accent);
+      }
+      .letter {
+        display: grid;
+        gap: 20px;
+        font-size: 18px;
+        line-height: 1.55;
+        color: rgba(3, 7, 16, 0.82);
+      }
+      .letter h3 {
+        color: var(--night);
+        font-size: clamp(28px, 2.6vw, 38px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      /* ---- cta ---- */
+      .cta {
+        position: relative;
+        overflow: hidden;
+        background: var(--night);
+        padding: clamp(80px, 8vw, 110px) 0;
+      }
+      .cta-dots {
+        position: absolute;
+        inset: 0 50% 0 0;
+        background: radial-gradient(rgba(127, 200, 255, 0.5) 1.2px, transparent 1.6px) 0 0 / 18px 18px;
+        -webkit-mask-image: radial-gradient(60% 55% at 35% 50%, #000 10%, transparent 70%);
+        mask-image: radial-gradient(60% 55% at 35% 50%, #000 10%, transparent 70%);
+        pointer-events: none;
+      }
+      .cta-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+      }
+      .cta h2 {
+        max-width: 10em;
+        color: var(--accent);
+        font-size: clamp(42px, 4.45vw, 64px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .cta-copy > p {
+        max-width: 28em;
+        margin-top: 44px;
+        color: var(--sky);
+        font-size: 18px;
+        line-height: 1.4;
+      }
+
+      /* ---- footer ---- */
+      .footer {
+        background: var(--night);
+        padding: 24px 0 40px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 40px 32px;
+      }
+      .footer-grid > div {
+        padding-top: 52px;
+        border-top: 2px solid #1a2436;
+      }
+      .footer h3 {
+        margin-bottom: 26px;
+        color: var(--accent);
+        font-size: 24px;
+        font-weight: 300;
+        letter-spacing: -0.03em;
+      }
+      .footer-grid a {
+        display: block;
+        width: fit-content;
+        padding: 2px 0;
+        color: rgba(242, 250, 255, 0.62);
+        font-family: var(--mono);
+        font-size: 14px;
+        line-height: 1.3;
+        transition: color 0.15s var(--ease);
+      }
+      .footer-grid a:hover {
+        color: #fff;
+      }
+      .footer-grid .footer-mail {
+        color: var(--snow);
+      }
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        margin-top: 18px;
+      }
+      .wordmark {
+        margin-top: clamp(48px, 6vw, 80px);
+        color: transparent;
+        font-size: clamp(64px, 14.6vw, 210px);
+        font-weight: 300;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+        text-align: right;
+        -webkit-text-stroke: 1.5px #23344d;
+        overflow: hidden;
+      }
+      .footer-note {
+        margin-top: 32px;
+        font-size: 13px;
+        color: rgba(204, 233, 255, 0.5);
+        text-align: right;
+      }
+
+      /* ---- responsive ---- */
+      @media (max-width: 1100px) {
+        .life-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .rail {
+          display: none;
+        }
+      }
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .nav-box {
+          grid-template-columns: 1fr auto;
+        }
+        .hero-grid,
+        .stage,
+        .split-head,
+        .split,
+        .apply,
+        .cta-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-grid {
+          min-height: 0;
+          padding-top: 88px;
+        }
+        .cta-grid > div:first-child {
+          display: none;
+        }
+        .cta-dots {
+          inset: 0;
+          opacity: 0.4;
+        }
+        .cards {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 560px;
+        }
+        .reasons {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .role {
+          position: static;
+        }
+        .stories-wrap {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+        .timeline {
+          display: none;
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .banner p {
+          font-size: 13px;
+          padding-inline: 16px;
+        }
+        .banner a {
+          padding-left: 0;
+          border-left: 0;
+        }
+        .nav-box {
+          height: 60px;
+          padding-left: 14px;
+          padding-right: 8px;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        .nav-actions {
+          gap: 8px;
+          padding-left: 0;
+        }
+        .nav-actions .btn {
+          height: 40px;
+          padding: 0 12px;
+          font-size: 13px;
+        }
+        .nav-actions .btn-line {
+          display: none;
+        }
+        .trace-tree li {
+          grid-template-columns: 118px 1fr;
+          font-size: 11px;
+        }
+        .marks {
+          justify-content: flex-start;
+          gap: 14px 30px;
+        }
+        .reasons,
+        .stats {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .reason {
+          min-height: 0;
+        }
+        .reason h3 {
+          margin-top: 28px;
+        }
+        .story {
+          padding: 32px 28px;
+          min-height: 320px;
+        }
+        .stories-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .screen {
+          padding: 16px;
+          min-height: 0;
+        }
+        .shot {
+          padding: 10px;
+          border-radius: 20px;
+        }
+        .letter {
+          font-size: 17px;
+        }
+        .rows li {
+          align-items: flex-start;
+        }
+        .footer-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .wordmark,
+        .footer-note {
+          text-align: left;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>

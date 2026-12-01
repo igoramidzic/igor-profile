@@ -154,6 +154,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Perplexity',
+    slug: 'perplexity',
     applied: '2026-11-30',
     roles: [{ title: 'Member of Technical Staff (Software Engineer, Monetization)', status: 'applied' }],
   },
@@ -209,6 +210,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Warp',
+    slug: 'warp',
     applied: '2026-11-30',
     roles: [{ title: 'Senior Software Engineer, Product', status: 'applied' }],
   },

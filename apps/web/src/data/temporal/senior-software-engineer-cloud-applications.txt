@@ -1,0 +1,14 @@
+Dear Temporal team,
+
+I am applying for the Senior Software Engineer, Cloud Applications role. Your posting describes Audit Logs and Export as data customers depend on, and asks for someone who holds the line on correctness before bad numbers reach them. Most of my work has been in places where the data has to be right: bank account sync, transaction reconciliation, and regulated account opening.
+
+I founded Kualia, Inc. and ran Kualia, a paid envelope budgeting app on web and iOS, end to end. I designed its PostgreSQL data models and performance-sensitive queries, integrated Plaid bank connections, and built reconciliation flows for manual, automatic, split, and transfer transactions. My current product, Finnear, syncs accounts through Plaid, with webhooks, and categorizes each transaction in a fixed order: the user's own rules, then rules learned from their corrections, then an OpenAI model, with Plaid's category as the fallback. It also has a remote MCP server with 50+ OAuth-scoped tools, and it ships continuously behind CI that runs lint, typecheck, tests, and builds.
+
+At KeyBank I helped build a business account opening platform from its first version to 1,500+ bankers nationwide, cutting opening time from 60+ minutes to about 10. Much of that work was turning ambiguous requirements into plans: defining API contracts with backend engineers, giving technical input on acceptance criteria, and pushing back when a requirement did not make sense. Today I work full stack there on an internal AI agent platform with a TypeScript and Express backend. Earlier, I led a team of 5+ developers at Foundations IT through code review, standards, and onboarding, and at Vanguard I built Splunk dashboards and added Honeycomb instrumentation across several projects.
+
+To be plain about the gaps: I have not shipped Go. My backend work has been TypeScript (Node.js, Express, Convex) and C# on .NET, and I have not run Kinesis, Redshift, ClickHouse, or Kubernetes in production. Temporal itself would also be new to me. I have moved between Angular, React, Flutter, SwiftUI, and several backends over the years, and I would treat learning your Go codebase as the first part of the job.
+
+Thank you for reading. I would be glad to talk about the new initiative and where I could help.
+
+Best,
+Igor Amidzic

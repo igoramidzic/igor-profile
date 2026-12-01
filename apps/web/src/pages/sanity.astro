@@ -1,0 +1,2190 @@
+---
+// A standalone page for the Sanity hiring team. Like linear.astro and
+// owner.astro, it skips the Base layout and borrows the company's own
+// landing-page language: a white page framed by thin dashed grid lines with a
+// faint graph-paper texture in the gutters, black ink, a hot orange accent,
+// square-edged boxes with 1px gray rules, mono uppercase labels and pill
+// buttons, dotted textures behind section headings, big square call-to-action
+// blocks with checkered corners, grey bands that hold product mock-ups, and a
+// black closing panel and footer. Sanity sets its site in Waldenburg, a
+// licensed typeface, so this page uses Inter Tight as the closest open one.
+// Its mono face is IBM Plex Mono, which is open source and used as is.
+// No Sanity assets, logos, illustrations, or copy are used; the mock-ups are
+// HTML and CSS built from Igor's own facts.
+import '@fontsource-variable/inter-tight';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/400-italic.css';
+import letterRaw from '../data/sanity/senior-software-engineer-agent-and-developer-experience.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Sanity';
+const description =
+  'Igor Amidzic is applying to Sanity as a Senior Software Engineer, Agent and Developer Experience. He built remote MCP servers for Finnear (50+ tools) and Kualia (35 tools) and works full stack on an AI agent platform at KeyBank.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=Sanity%20%2B%20Igor`;
+const posting = 'https://jobs.ashbyhq.com/sanity/371433d5-dc01-43c3-bb82-67ce2902488e';
+const resume = '/sanity/igor-amidzic-senior-software-engineer-agent-and-developer-experience.pdf';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const heroWords = ['A', 'full-stack', 'engineer', 'who', 'builds', 'the', 'tools', 'agents', 'use'];
+const ctaWords = ["Let's", 'talk', 'about', 'what', 'agents', 'do', 'next.'];
+
+// The three cards under "The overview", each with a small pixel figure.
+// 1 = solid square, 2 = dotted square, 0 = empty.
+const overview = [
+  {
+    href: '#finnear',
+    title: 'Finnear MCP server',
+    body: '50+ OAuth-scoped tools that let Claude, ChatGPT, and other assistants read and update a user\'s finances.',
+    pixels: [
+      [0, 2, 0, 0, 0, 2, 0],
+      [2, 0, 0, 1, 0, 0, 2],
+      [0, 2, 0, 0, 0, 2, 0],
+    ],
+  },
+  {
+    href: '#kualia',
+    title: 'Kualia, open source',
+    body: 'A 35-tool MCP server and an in-app assistant that share one tool registry. MIT licensed.',
+    pixels: [
+      [0, 0, 0, 0, 2, 2, 2],
+      [0, 0, 1, 1, 1, 0, 0],
+      [2, 2, 2, 0, 0, 0, 0],
+    ],
+  },
+  {
+    href: '#keybank',
+    title: 'KeyBank agent platform',
+    body: 'Full stack on an internal AI agent chat platform: the React app and a TypeScript and Express backend.',
+    pixels: [
+      [1, 0, 2, 0, 2, 0, 0],
+      [2, 0, 2, 0, 1, 0, 0],
+      [2, 0, 1, 0, 2, 0, 0],
+    ],
+  },
+];
+
+const finnearCards = [
+  {
+    label: 'Reads and writes',
+    body: '50+ tools across accounts, transactions, categories, merchants, rules, recurring, paychecks, savings, loans, retirement, and dashboards.',
+  },
+  {
+    label: 'OAuth, no API keys',
+    body: 'Agents sign in with the Finnear account and get read-only or read-write access.',
+  },
+  {
+    label: 'Connected agents',
+    body: 'A settings page shows every connected agent and disconnects it.',
+  },
+];
+
+const kualiaCards = [
+  {
+    label: '35 tools',
+    body: 'Reports, budgets, transactions, categories, targets, recurring, income, and bank accounts over JSON-RPC, with spec tests.',
+  },
+  {
+    label: 'One registry',
+    body: 'The in-app assistant, built on the AI SDK with OpenRouter, calls the same tools and reads docs from a docs MCP server.',
+  },
+  {
+    label: 'Open source',
+    body: 'MIT licensed with a one-command local setup, a contributor guide, AGENTS.md, and CI.',
+  },
+];
+
+const reasons = [
+  {
+    label: 'MCP is the product',
+    body: 'Your remote MCP server is a product in its own right. On Finnear and Kualia, the MCP server was part of the product too.',
+  },
+  {
+    label: 'The whole vertical',
+    body: 'The role moves from MCP tools to React components to services. I have worked that way on my own products for three years.',
+  },
+  {
+    label: 'Developers as users',
+    body: 'At KeyBank, agents give external developers documentation for internal APIs. Developer experience through agents is work I already do.',
+  },
+  {
+    label: 'MCP apps',
+    body: 'The role includes React interfaces on top of MCP. React is my daily tool; MCP apps and the Apps SDK would be new.',
+  },
+  {
+    label: 'Close to design',
+    body: 'You work with a designer and a product manager. At KeyBank I review mockups with design and refine tickets with product.',
+  },
+  {
+    label: 'Remote, US',
+    body: 'The role is remote in the United States. I have worked fully remote since 2022.',
+  },
+];
+
+const stack = [
+  { name: 'TypeScript', note: 'Finnear, Kualia, and KeyBank, front and back', state: 'Daily' },
+  { name: 'React', note: 'Finnear (React 19) and the KeyBank agent platform', state: 'Daily' },
+  { name: 'Node.js', note: 'Express backend at KeyBank', state: 'Daily' },
+  { name: 'Claude Code', note: 'My daily development tool, plus a Claude review on pull requests', state: 'Daily' },
+  { name: 'MCP servers', note: 'Finnear (50+ tools) and Kualia (35 tools), both with OAuth', state: 'Shipped' },
+  { name: 'AI SDKs', note: 'AI SDK with OpenRouter on Kualia, OpenAI on Finnear', state: 'Shipped' },
+  { name: 'Evals', note: 'Spec tests for MCP tools, per-step cost tracking, feedback on agent responses', state: 'Some' },
+  { name: 'Braintrust', note: 'Not used yet', state: 'New to me' },
+  { name: 'MCP apps and the ChatGPT Apps SDK', note: 'React yes, the Apps SDK not yet', state: 'New to me' },
+  { name: 'Sanity Studio and GROQ', note: 'Convex and PostgreSQL so far', state: 'New to me' },
+];
+
+const strip = ['Finnear', 'Kualia', 'KeyBank', 'Foundations IT', 'USF'];
+
+const arrow = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const downArrow = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4 4 12M4 6v6h6"/></svg>';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="text/markdown" href="/sanity.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/sanity/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <header class="nav" data-nav>
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a class="brand" href="/sanity" data-top aria-label="Igor Amidzic, back to top">
+            <span class="brand-mark" aria-hidden="true">IA</span>
+          </a>
+          <nav class="nav-links" aria-label="Sections">
+            <a href="#work">Work</a>
+            <a href="#why">Why Sanity</a>
+            <a href="#stack">Stack</a>
+            <a href="#role">Role</a>
+            <a href="#letter">Letter</a>
+          </nav>
+        </div>
+        <div class="nav-right">
+          <a class="nav-text" href={resume} target="_blank" rel="noopener">Resume</a>
+          <a class="pill pill-orange" href={mailto}>Email me</a>
+          <a class="pill pill-line" href="#letter">Cover letter</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="frame">
+      <main id="main">
+        <!-- Hero -->
+        <section class="hero">
+          <div class="row row-gap"></div>
+          <div class="row">
+            <a class="announce" href={posting} target="_blank" rel="noopener noreferrer">
+              <span>"Applying for": Senior Software Engineer, Agent and Developer Experience</span>
+              <em>View posting <span aria-hidden="true">&rarr;</span></em>
+            </a>
+          </div>
+          <div class="row row-gap"></div>
+          <div class="row">
+            <h1 class="hero-title" data-llm-text="A full-stack engineer who builds the tools agents use">
+              {heroWords.map((w) => <><span class="word">{w}</span>{' '}</>)}
+            </h1>
+          </div>
+          <div class="row">
+            <p class="hero-sub">
+              I'm Igor. I built two MCP servers of my own and work on an AI agent
+              platform at KeyBank. <span class="dotted">TypeScript, React, and Node.js every day.</span>
+            </p>
+          </div>
+          <div class="row row-actions">
+            <div class="blocks">
+              <a class="block block-orange" href={mailto}>
+                <span class="px tl" aria-hidden="true"></span><span class="px tr" aria-hidden="true"></span>
+                <span class="px bl" aria-hidden="true"></span><span class="px br" aria-hidden="true"></span>
+                Email Igor
+              </a>
+              <a class="block block-black" href="#letter">
+                <span class="px tl" aria-hidden="true"></span><span class="px tr" aria-hidden="true"></span>
+                <span class="px bl" aria-hidden="true"></span><span class="px br" aria-hidden="true"></span>
+                Read the letter
+              </a>
+            </div>
+            <div class="chips" data-llm-skip>
+              <button class="chip" type="button" data-copy={email} aria-label={`Copy ${email}`}>
+                <span class="chip-dim">mailto</span>&nbsp;{email}
+                <svg class="chip-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="5" y="5" width="8" height="9" /><path d="M3 11V2h8" /></svg>
+                <span class="chip-done" aria-live="polite"></span>
+              </button>
+              <a class="chip chip-upper" href={resume} target="_blank" rel="noopener">
+                <span class="chip-dim">Resume:</span>&nbsp;PDF, one page
+              </a>
+            </div>
+          </div>
+          <div class="row row-gap"></div>
+          <ul class="strip" data-llm-text="Where I have built: Finnear, Kualia, KeyBank, Foundations IT, and the University of South Florida.">
+            {strip.map((s) => <li>{s}</li>)}
+          </ul>
+        </section>
+
+        <!-- Overview -->
+        <section class="overview" id="work">
+          <h2 class="h-center" data-llm-text="Agents, tools, and the apps around them">
+            {['Agents,', 'tools,', 'and', 'the', 'apps', 'around', 'them'].map((w) => <><span class="word">{w}</span>{' '}</>)}
+          </h2>
+          <ul class="ov-cards">
+            {
+              overview.map((c) => (
+                <li>
+                  <a href={c.href}>
+                    <div class="pixels" aria-hidden="true">
+                      {c.pixels.map((row) => (
+                        <div>
+                          {row.map((v) => (
+                            <i class={v === 1 ? 'on' : v === 2 ? 'dot' : ''} />
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                    <div class="ov-copy">
+                      <h3>
+                        {c.title} <span class="ov-arrow" aria-hidden="true" set:html={downArrow} />
+                      </h3>
+                      <p>{c.body}</p>
+                    </div>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <!-- Finnear -->
+        <section class="feature" id="finnear">
+          <div class="inner">
+            <p class="eyebrow">Finnear, my current product</p>
+            <h2 class="h-dots"><span>Agents that read and update your finances</span></h2>
+            <div class="lead-row">
+              <p class="lead">
+                Finnear puts checking, credit, loan, and investment accounts in one
+                place through Plaid and adds pay, savings, loan, and retirement
+                planning. Its remote MCP server lets Claude, ChatGPT, and other
+                assistants read and update it. Built in React, TypeScript, and
+                Convex, deployed to Cloudflare Workers.
+              </p>
+              <div class="lead-side">
+                <a class="pill pill-line pill-lg" href="https://finnear.app" target="_blank" rel="noopener noreferrer">finnear.app</a>
+              </div>
+            </div>
+          </div>
+          <div class="band" aria-hidden="true">
+            <div class="win win-app">
+              <div class="win-side">
+                <span class="logo-sq">F</span>
+                <i></i><i class="on"></i><i></i><i></i>
+              </div>
+              <div class="win-main">
+                <p class="win-crumb">Settings <span>/</span> Connected agents</p>
+                <div class="win-body">
+                  <p class="win-h">Connected agents <span>2</span></p>
+                  <div class="agent-row">
+                    <span class="dot-g"></span>
+                    <div><b>Claude</b><small>Read and write</small></div>
+                    <span class="tag">OAuth</span>
+                    <span class="mini-btn">Disconnect</span>
+                  </div>
+                  <div class="agent-row">
+                    <span class="dot-g"></span>
+                    <div><b>ChatGPT</b><small>Read only</small></div>
+                    <span class="tag">OAuth</span>
+                    <span class="mini-btn">Disconnect</span>
+                  </div>
+                  <p class="win-h win-h2">MCP server <span>api.finnear.app/mcp</span></p>
+                  <div class="tool-grid">
+                    <span>get_accounts</span><span>search_transactions</span><span>get_recurring</span>
+                    <span>get_paychecks</span><span>get_loans</span><span>set_savings_goal</span>
+                    <span class="more">50+ tools</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="win win-chat">
+              <p class="win-title">Assistant, connected to Finnear</p>
+              <div class="chat">
+                <p class="bubble you">How much did I spend on groceries last month, and am I on pace for my 401(k)?</p>
+                <p class="call"><span></span>summarize_transactions</p>
+                <p class="call"><span></span>get_401k_pace</p>
+                <p class="bubble">Here is last month's grocery total next to your usual month, and where your 401(k) lands against this year's limit.</p>
+              </div>
+              <div class="ask">Ask anything...<span class="ask-go"></span></div>
+            </div>
+          </div>
+          <ul class="mono-cards">
+            {
+              finnearCards.map((c) => (
+                <li>
+                  <h3>{c.label}</h3>
+                  <p>{c.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <!-- Statement -->
+        <section class="statement">
+          <figure class="quote">
+            <div class="quote-mark" aria-hidden="true">
+              <span>IA</span>
+            </div>
+            <div>
+              <blockquote>
+                "I build the tools first and the chat second. Kualia's assistant
+                and its MCP server share one tool registry, so my own assistant
+                and outside agents call the same tools."
+              </blockquote>
+              <figcaption data-llm-text="Igor Amidzic, founder of Kualia, Inc.">
+                <span>Igor Amidzic</span>
+                <span>Founder, Kualia, Inc.</span>
+              </figcaption>
+            </div>
+          </figure>
+        </section>
+
+        <!-- Kualia -->
+        <section class="feature" id="kualia">
+          <div class="inner">
+            <p class="eyebrow">Kualia, open source</p>
+            <h2 class="h-dots"><span>One tool registry for the MCP server and the assistant</span></h2>
+            <div class="lead-row">
+              <p class="lead">
+                Kualia was my envelope budgeting app on web and iOS, a paid
+                product I built and ran. Its remote MCP server speaks JSON-RPC
+                with OAuth scopes that keep reads apart from writes, and users
+                can review and revoke connections in settings. It is now open
+                source under MIT.
+              </p>
+              <div class="lead-side">
+                <a class="pill pill-line pill-lg" href="https://github.com/igoramidzic/kualia-oss" target="_blank" rel="noopener noreferrer">kualia-oss on GitHub</a>
+              </div>
+            </div>
+          </div>
+          <div class="band band-code" aria-hidden="true">
+            <div class="win win-dark">
+              <p class="win-title"><i></i><i></i><i></i>oauth scopes</p>
+              <pre><code><span class="ln">1</span><span class="c">// what an agent can ask for</span>
+<span class="ln">2</span><span class="k">scopes</span>: [
+<span class="ln">3</span>  <span class="s">'app:read'</span>,
+<span class="ln">4</span>  <span class="s">'budgets:write'</span>,
+<span class="ln">5</span>  <span class="s">'transactions:write'</span>,
+<span class="ln">6</span>]
+<span class="ln">7</span>
+<span class="ln">8</span><span class="c">// one registry, two callers</span>
+<span class="ln">9</span><span class="k">mcpServer</span>  -&gt; toolRegistry <span class="c">// 35 tools</span>
+<span class="ln">10</span><span class="k">assistant</span>  -&gt; toolRegistry</code></pre>
+            </div>
+            <div class="win win-term">
+              <p class="win-title">Terminal</p>
+              <pre><code><span class="dim"># one-command local setup</span>
+<span class="dim">$</span> pnpm dev
+
+<span class="dim">CI on every pull request</span>
+<span class="ok">ok</span>  lint
+<span class="ok">ok</span>  typecheck
+<span class="ok">ok</span>  build
+<span class="ok">ok</span>  test</code></pre>
+            </div>
+          </div>
+          <ul class="mono-cards">
+            {
+              kualiaCards.map((c) => (
+                <li>
+                  <h3>{c.label}</h3>
+                  <p>{c.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <!-- KeyBank, dark panel -->
+        <section class="dark" id="keybank">
+          <div class="dark-panel">
+            <div class="dark-head">
+              <h2>Agent platform by day, 1,500+ bankers before that</h2>
+              <p class="dark-tag">KeyBank</p>
+            </div>
+            <dl class="stats">
+              <div data-llm-text="60+ to about 10 minutes to open a business account. ">
+                <dt>60+ &rarr; 10</dt>
+                <dd>Minutes to open a business account</dd>
+              </div>
+              <div data-llm-text="1,500+ bankers nationwide. ">
+                <dt>1,500+</dt>
+                <dd>Bankers nationwide</dd>
+              </div>
+              <div data-llm-text="18 bankers in the first version, 160 in the pilot. ">
+                <dt>18 &rarr; 160</dt>
+                <dd>First version, then the pilot</dd>
+              </div>
+            </dl>
+            <div class="dark-foot">
+              <figure class="dark-quote">
+                <blockquote>
+                  I work full stack on KeyBank's internal AI agent chat platform. I
+                  own the React application and a TypeScript and Express backend for
+                  chat sessions and feedback on agent responses. Its agents find
+                  client information to help employees solve cases and give external
+                  developers documentation for internal APIs.
+                </blockquote>
+                <figcaption data-llm-text="Senior Software Developer, KeyBank, July 2022 - present, remote">
+                  <span>Senior Software Developer</span>
+                  <span>KeyBank, July 2022 - present, remote</span>
+                </figcaption>
+              </figure>
+              <a class="pill pill-white" href="/keybank">More about KeyBank</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Why Sanity -->
+        <section class="feature" id="why">
+          <div class="inner">
+            <p class="eyebrow">Why Sanity</p>
+            <h2 class="h-dots"><span>Why I want this role</span></h2>
+            <ul class="reasons">
+              {
+                reasons.map((r) => (
+                  <li>
+                    <h3>{r.label}</h3>
+                    <p>{r.body}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+
+        <!-- Stack -->
+        <section class="feature" id="stack">
+          <div class="inner">
+            <p class="eyebrow">Stack</p>
+            <h2 class="h-dots"><span>Your stack, honestly</span></h2>
+            <div class="stack-box">
+              <div class="stack-intro">
+                <p class="lead-plain">
+                  The posting asks for TypeScript, React, and Node.js, MCP, AI SDKs,
+                  evals in Braintrust, and MCP apps. Here is what I use every day,
+                  what I have shipped, and what would be new.
+                </p>
+                <p class="stack-key" data-llm-skip>
+                  <span>Daily</span><span>Shipped</span><span>Some</span><span>New to me</span>
+                </p>
+              </div>
+              <ul class="rows">
+                {
+                  stack.map((s) => (
+                    <li data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
+                      <div>
+                        <b>{s.name}</b>
+                        <span>{s.note}</span>
+                      </div>
+                      <em class={`state state-${s.state.toLowerCase().replace(/\s+/g, '-')}`}>{s.state}</em>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Role and letter -->
+        <section class="feature" id="role">
+          <div class="inner">
+            <p class="eyebrow">The role</p>
+            <h2 class="h-dots"><span>Senior Software Engineer, Agent and Developer Experience</span></h2>
+            <div class="apply">
+              <article class="role-box">
+                <p class="mono-label">Remote, United States</p>
+                <p>
+                  Seven-plus years building product in TypeScript, React, and
+                  Node.js. Two remote MCP servers of my own, an AI agent platform at
+                  KeyBank, and a banking platform used by 1,500+ bankers.
+                </p>
+                <div class="role-actions">
+                  <a class="pill pill-orange pill-lg" href={resume} target="_blank" rel="noopener">Resume, PDF</a>
+                  <a class="pill pill-line pill-lg" href={posting} target="_blank" rel="noopener noreferrer">View posting</a>
+                </div>
+              </article>
+              <article class="letter" id="letter" data-llm-heading="Cover letter">
+                <p class="mono-label" data-llm-skip>Cover letter</p>
+                {letter.map((p) => (
+                  <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+                ))}
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+          <h2 class="h-center" data-llm-text="Let's talk about what agents do next.">
+            {ctaWords.map((w) => <><span class="word">{w}</span>{' '}</>)}
+          </h2>
+          <div class="row">
+            <p class="cta-sub">Start with an email, the resume, or the letter.</p>
+          </div>
+          <div class="cta-links">
+            <div>
+              <p>Email</p>
+              <a href={mailto}>{email}</a>
+            </div>
+            <div>
+              <p>Code</p>
+              <a href="https://github.com/igoramidzic" target="_blank" rel="noopener noreferrer">github.com/igoramidzic</a>
+            </div>
+            <div>
+              <p>More about me</p>
+              <a href="/">amidzic.me</a>
+            </div>
+          </div>
+          <div class="blocks blocks-cta" data-llm-skip>
+            <a class="block block-orange" href={mailto}>
+              <span class="px tl" aria-hidden="true"></span><span class="px tr" aria-hidden="true"></span>
+              <span class="px bl" aria-hidden="true"></span><span class="px br" aria-hidden="true"></span>
+              Email Igor
+            </a>
+            <a class="block block-black" href={resume} target="_blank" rel="noopener">
+              <span class="px tl" aria-hidden="true"></span><span class="px tr" aria-hidden="true"></span>
+              <span class="px bl" aria-hidden="true"></span><span class="px br" aria-hidden="true"></span>
+              See the resume
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-keep" data-llm-skip>
+            <h2>Keep in touch</h2>
+            <a class="footer-field" href={mailto}>
+              <span>{email}</span>
+              <span class="pill pill-dark">Email</span>
+            </a>
+          </div>
+          <div class="footer-cols">
+            <div data-llm-skip>
+              <h3>Work</h3>
+              <a href="#finnear">Finnear</a>
+              <a href="#kualia">Kualia</a>
+              <a href="#keybank">KeyBank</a>
+            </div>
+            <div data-llm-skip>
+              <h3>Application</h3>
+              <a href="#why">Why Sanity</a>
+              <a href="#stack">Stack</a>
+              <a href="#role">Role</a>
+              <a href="#letter">Cover letter</a>
+              <a href={resume} target="_blank" rel="noopener">Resume</a>
+              <a href={posting} target="_blank" rel="noopener noreferrer">The posting</a>
+            </div>
+            <div>
+              <h3>Connect</h3>
+              {
+                socials.map((s) => (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.name}
+                  </a>
+                ))
+              }
+              <a href={`mailto:${email}`}>{email}</a>
+            </div>
+            <div>
+              <h3>More</h3>
+              <a href="/">About me</a>
+              <a href="/kualia">Kualia story</a>
+              <a href="https://finnear.app" target="_blank" rel="noopener noreferrer">finnear.app</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="wordmark" aria-hidden="true">Igor Amidzic</p>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Igor Amidzic</p>
+          <p class="status"><span></span>Remote, United States</p>
+        </div>
+        <p class="footer-note">
+          A personal page by Igor Amidzic, made for the Sanity hiring team. Not
+          affiliated with or endorsed by Sanity.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Logo: scroll to the top of this page without leaving it or adding a hash.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+
+      // Rule under the nav once the page scrolls.
+      const nav = document.querySelector<HTMLElement>('[data-nav]');
+      const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 8);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Copy the email address from the hero chip.
+      for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+        btn.addEventListener('click', async () => {
+          const done = btn.querySelector<HTMLElement>('.chip-done');
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+            if (done) done.textContent = 'Copied';
+          } catch {
+            window.location.href = `mailto:${btn.dataset.copy}`;
+            return;
+          }
+          btn.classList.add('is-copied');
+          setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (done) done.textContent = '';
+          }, 1600);
+        });
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        --ink: #0b0b0b;
+        --ink-2: #4a4a4a;
+        --ink-3: #797979;
+        --line: #d6d6d6;
+        --grid: rgba(11, 11, 11, 0.045);
+        --band: #ebebeb;
+        --white: #fff;
+        --orange: #ff5500;
+        --orange-hover: #ff6a1f;
+        --green: #19d600;
+        --blue: #0052ef;
+        --sans: 'Inter Tight Variable', 'Inter Tight', Arial, system-ui, sans-serif;
+        --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+        --nav-h: 67px;
+        --margin: 24px;
+        --col: calc((min(1920px, 100vw - 2 * var(--margin)) - 44px) / 12);
+        --inner: min(1152px, 100vw - 2 * var(--margin) - 48px);
+        --center: min(960px, 100vw - 2 * var(--margin) - 32px);
+        --dots: radial-gradient(circle at 1px 1px, rgba(11, 11, 11, 0.55) 0.75px, transparent 1px);
+        --dots-white: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.5) 0.75px, transparent 1px);
+        color-scheme: light;
+      }
+      @supports (color: color(display-p3 1 1 1)) {
+        :root {
+          --orange: color(display-p3 1 0.3333 0);
+          --orange-hover: color(display-p3 1 0.42 0.12);
+          --green: color(display-p3 0.27 0.84 0);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--nav-h) + 16px);
+        -webkit-text-size-adjust: 100%;
+        background: var(--white);
+      }
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl,
+      dd,
+      figure,
+      blockquote,
+      pre {
+        margin: 0;
+        padding: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 400;
+      }
+      ul {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      svg {
+        display: block;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      ::selection {
+        background: var(--orange);
+        color: var(--ink);
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 4px 12px;
+        border-radius: 99999px;
+        background: var(--blue);
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .skip:focus {
+        top: 16px;
+      }
+
+      /* ---- pills ---- */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border: 1px solid var(--ink);
+        border-radius: 99999px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.3;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+      .pill-orange {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: var(--ink);
+      }
+      .pill-orange:hover {
+        background: var(--orange-hover);
+        border-color: var(--orange-hover);
+      }
+      .pill-line {
+        background: var(--white);
+        border-color: var(--orange);
+      }
+      .pill-line:hover {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .pill-lg {
+        padding: 9px 28px;
+      }
+      .pill-white {
+        border-color: #fff;
+        color: #fff;
+      }
+      .pill-white:hover {
+        background: #fff;
+        color: var(--ink);
+      }
+      .pill-dark {
+        border-color: #fff;
+        background: transparent;
+        color: #fff;
+        padding: 11px 32px;
+      }
+
+      /* ---- nav ---- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--white);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+      }
+      .nav.is-scrolled {
+        border-bottom-color: var(--line);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: var(--nav-h);
+        padding-inline: var(--margin);
+        max-width: 1968px;
+        margin: 0 auto;
+      }
+      .nav-left,
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        background: var(--ink);
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.02em;
+      }
+      .nav-links {
+        display: flex;
+        margin-left: 12px;
+      }
+      .nav-links a,
+      .nav-text {
+        padding: 4px 12px;
+        border-radius: 99999px;
+        font-family: var(--mono);
+        font-size: 13px;
+        text-transform: uppercase;
+        transition: background 0.15s;
+      }
+      .nav-links a:hover,
+      .nav-text:hover {
+        background: #ededed;
+      }
+      .nav-right {
+        gap: 4px;
+      }
+      .nav-right .nav-text {
+        margin-right: 8px;
+      }
+
+      /* ---- frame: dashed rails and a faint grid in the gutters ---- */
+      .frame {
+        position: relative;
+        max-width: 1920px;
+        margin: 0 var(--margin);
+        border-inline: 1px dashed var(--line);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 24px 24px;
+        background-position: -1px -1px;
+      }
+      @media (min-width: 1968px) {
+        .frame {
+          margin-inline: auto;
+        }
+      }
+      .row {
+        display: flex;
+        justify-content: center;
+        border-bottom: 1px dashed var(--line);
+      }
+      .row-gap {
+        height: clamp(40px, 6.6vw, 96px);
+      }
+
+      /* ---- hero ---- */
+      .hero {
+        border-top: 0;
+      }
+      .announce {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        width: var(--center);
+        min-height: 37px;
+        padding: 6px 12px;
+        border-inline: 1px dashed var(--line);
+        background: var(--white);
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .announce em {
+        flex: none;
+        font-style: normal;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        transition: color 0.15s;
+      }
+      .announce:hover em {
+        color: var(--ink);
+      }
+      .hero-title,
+      .h-center {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 8px;
+        width: var(--center);
+        padding: 0;
+        text-align: center;
+      }
+      .word {
+        display: inline-block;
+        padding: 0 2px;
+        border: 1px dashed var(--line);
+        border-top: 0;
+        background: var(--white);
+      }
+      .hero-title .word {
+        font-size: clamp(40px, 5vw, 72px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .hero-sub {
+        width: var(--center);
+        padding: 24px 12px;
+        border-inline: 1px dashed var(--line);
+        background: var(--white);
+        font-size: clamp(18px, 1.67vw, 24px);
+        font-weight: 425;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .dotted {
+        text-decoration: underline dotted;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 5px;
+      }
+      .row-actions {
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 0 24px;
+      }
+      .blocks {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        width: min(864px, var(--center));
+      }
+      .block {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 72px;
+        padding: 12px 24px;
+        font-size: clamp(22px, 2.1vw, 30px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        text-align: center;
+        transition: background 0.15s;
+      }
+      .block-orange {
+        background: var(--orange);
+        color: var(--ink);
+      }
+      .block-orange:hover {
+        background: var(--orange-hover);
+      }
+      .block-black {
+        background: var(--ink);
+        color: #fff;
+      }
+      .block-black:hover {
+        background: #262626;
+      }
+      .px {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: repeating-conic-gradient(var(--ink) 0 25%, #fff 0 50%) 0 0 / 4px 4px;
+        transition:
+          width 0.2s,
+          height 0.2s;
+      }
+      .block:hover .px {
+        width: 16px;
+        height: 16px;
+      }
+      .px.tl {
+        top: 0;
+        left: 0;
+      }
+      .px.tr {
+        top: 0;
+        right: 0;
+      }
+      .px.bl {
+        bottom: 0;
+        left: 0;
+      }
+      .px.br {
+        bottom: 0;
+        right: 0;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px;
+        margin-top: 36px;
+      }
+      .chip {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background: var(--white);
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .chip-upper {
+        text-transform: uppercase;
+      }
+      .chip-dim {
+        color: var(--ink-3);
+      }
+      .chip-icon {
+        margin-left: 8px;
+      }
+      .chip:hover .chip-icon {
+        opacity: 0.6;
+      }
+      .chip-done {
+        position: absolute;
+        right: 8px;
+        top: -24px;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        border-bottom: 1px dashed var(--line);
+      }
+      .strip li {
+        display: grid;
+        place-items: center;
+        height: 72px;
+        border-right: 1px solid var(--line);
+        background: var(--white);
+        font-size: 20px;
+        letter-spacing: -0.03em;
+      }
+      .strip li:last-child {
+        border-right: 0;
+      }
+
+      /* ---- overview ---- */
+      .overview {
+        padding: clamp(72px, 11vw, 168px) 0 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .h-center {
+        margin: 0 auto;
+        width: min(1100px, 100vw - 2 * var(--margin) - 32px);
+      }
+      .h-center .word {
+        border-top: 1px dashed var(--line);
+        font-size: clamp(34px, 4.2vw, 60px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .ov-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 48px var(--margin) 0;
+        border-left: 1px solid var(--line);
+      }
+      .ov-cards li {
+        border: 1px solid var(--line);
+        border-left: 0;
+        border-bottom: 0;
+        background: var(--white);
+      }
+      .ov-cards a {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .pixels {
+        display: grid;
+        place-content: center;
+        gap: 0;
+        height: 145px;
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 12px 12px;
+      }
+      .pixels > div {
+        display: flex;
+      }
+      .pixels i {
+        width: 24px;
+        height: 24px;
+      }
+      .pixels i.on {
+        background: var(--ink);
+        transition: background 0.2s;
+      }
+      .pixels i.dot {
+        background-image: var(--dots);
+        background-size: 4px 4px;
+      }
+      .ov-cards a:hover .pixels i.on {
+        background: var(--orange);
+      }
+      .ov-copy {
+        padding: 12px 16px 20px;
+      }
+      .ov-copy h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .ov-arrow {
+        color: var(--ink-3);
+      }
+      .ov-copy p {
+        margin-top: 12px;
+        max-width: 36em;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ink-2);
+      }
+
+      /* ---- feature sections ---- */
+      .feature {
+        padding-top: clamp(72px, 11vw, 168px);
+        border-bottom: 1px dashed var(--line);
+      }
+      .inner {
+        width: var(--inner);
+        margin: 0 auto;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background: var(--white);
+        font-family: var(--mono);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .h-dots {
+        display: block;
+      }
+      .h-dots span {
+        display: inline;
+        padding: 6px 16px 8px;
+        background-color: var(--white);
+        background-image: var(--dots);
+        background-size: 4px 4px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+        font-size: clamp(32px, 3.33vw, 48px);
+        line-height: 1.5;
+        letter-spacing: -0.025em;
+      }
+      .lead-row {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+        gap: 0;
+        margin-top: 24px;
+        align-items: stretch;
+      }
+      .lead {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background: var(--white);
+        font-size: 18px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+      .lead-side .pill {
+        white-space: normal;
+        text-align: center;
+      }
+      .lead-side {
+        display: grid;
+        place-items: center;
+        margin-left: clamp(0px, 6vw, 96px);
+        padding: 24px 16px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background: var(--white);
+      }
+
+      /* ---- grey bands with mock-ups ---- */
+      .band {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 0;
+        align-items: start;
+        padding: clamp(32px, 4.4vw, 64px) clamp(16px, 8vw, 120px) 0;
+        background: var(--band);
+        overflow: hidden;
+      }
+      .win {
+        border: 1px solid #dcdcdc;
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .win-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 16px;
+        border-bottom: 1px solid #e6e6e6;
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+      .win-app {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        margin-top: 56px;
+        border-radius: 8px 8px 0 0;
+        border-bottom: 0;
+        min-height: 360px;
+      }
+      .win-side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 0;
+        border-right: 1px solid #e6e6e6;
+      }
+      .win-side i {
+        width: 14px;
+        height: 14px;
+        border: 1.5px solid #9a9a9a;
+        border-radius: 3px;
+      }
+      .win-side i.on {
+        border-color: var(--ink);
+        background: #ededed;
+      }
+      .logo-sq {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        background: var(--orange);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .win-crumb {
+        padding: 12px 16px;
+        border-bottom: 1px solid #e6e6e6;
+        color: var(--ink-2);
+      }
+      .win-crumb span {
+        color: #bbb;
+        margin: 0 4px;
+      }
+      .win-body {
+        padding: 20px 20px 28px;
+      }
+      .win-h {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 14px;
+      }
+      .win-h span {
+        color: var(--ink-3);
+        font-size: 13px;
+      }
+      .win-h2 {
+        margin-top: 24px;
+      }
+      .agent-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 1px solid #e3e3e3;
+        border-radius: 6px;
+      }
+      .agent-row + .agent-row {
+        margin-top: 8px;
+      }
+      .agent-row b {
+        display: block;
+        font-weight: 500;
+      }
+      .agent-row small {
+        font-size: 12px;
+        color: var(--ink-3);
+      }
+      .dot-g {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .tag {
+        padding: 1px 6px;
+        border-radius: 3px;
+        background: #ededed;
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+      .mini-btn {
+        padding: 3px 10px;
+        border: 1px solid #e0e0e0;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+      .tool-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tool-grid span {
+        padding: 4px 8px;
+        border: 1px solid #e3e3e3;
+        border-radius: 4px;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .tool-grid .more {
+        border-color: var(--orange);
+        background: var(--orange);
+      }
+      .win-chat {
+        position: relative;
+        z-index: 1;
+        margin-left: -64px;
+        box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.2);
+      }
+      .chat {
+        display: grid;
+        gap: 10px;
+        padding: 16px;
+      }
+      .bubble {
+        max-width: 30em;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: #f3f3f3;
+        line-height: 1.4;
+      }
+      .bubble.you {
+        justify-self: end;
+        max-width: 22em;
+        background: var(--ink);
+        color: #fff;
+      }
+      .call {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+      .call span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .ask {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 4px 16px 16px;
+        padding: 10px 10px 10px 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        color: var(--ink-3);
+      }
+      .ask-go {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--orange);
+      }
+      .band-code {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+        gap: 24px;
+        padding-bottom: clamp(32px, 4.4vw, 64px);
+      }
+      .win pre {
+        padding: 16px 20px 20px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.6;
+        white-space: pre;
+        overflow-x: auto;
+      }
+      .win-dark {
+        border-color: #222;
+        background: #111;
+        color: #e8e8e8;
+      }
+      .win-dark .win-title {
+        border-bottom-color: #2a2a2a;
+        color: #9a9a9a;
+        font-family: var(--mono);
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+      .win-dark .win-title i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #3a3a3a;
+      }
+      .win-dark .win-title i:last-of-type {
+        margin-right: 8px;
+      }
+      .ln {
+        display: inline-block;
+        width: 2.4em;
+        color: #555;
+        user-select: none;
+      }
+      .c {
+        color: #7d7d7d;
+      }
+      .k {
+        color: #fff;
+      }
+      .s {
+        color: #ff9a6b;
+      }
+      .win-term {
+        margin-top: 48px;
+      }
+      .win-term pre {
+        color: var(--ink);
+      }
+      .dim {
+        color: var(--ink-3);
+      }
+      .ok {
+        color: #138a00;
+      }
+      .mono-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: var(--inner);
+        margin: 0 auto;
+        border-left: 1px solid var(--line);
+      }
+      .mono-cards li {
+        padding: 28px 24px;
+        border-right: 1px solid var(--line);
+        background: var(--white);
+      }
+      .mono-cards h3,
+      .reasons h3,
+      .mono-label {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+      .mono-cards p {
+        margin-top: 16px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ink-2);
+      }
+
+      /* ---- statement ---- */
+      .statement {
+        padding: clamp(56px, 8vw, 120px) 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .quote {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 24px;
+        width: var(--inner);
+        margin: 0 auto;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-right: 0;
+        background: var(--white);
+      }
+      .quote-mark {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        background-color: var(--ink);
+        background-image: var(--dots-white);
+        background-size: 6px 6px;
+      }
+      .quote-mark span {
+        display: grid;
+        place-items: center;
+        width: 96px;
+        height: 96px;
+        background: var(--orange);
+        font-size: 40px;
+        letter-spacing: -0.04em;
+      }
+      .quote blockquote {
+        font-size: clamp(26px, 2.64vw, 38px);
+        font-style: italic;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        text-wrap: pretty;
+      }
+      .quote figcaption {
+        display: grid;
+        margin-top: 20px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.3;
+        text-transform: uppercase;
+        color: var(--ink-2);
+      }
+
+      /* ---- dark panel ---- */
+      .dark {
+        padding: clamp(56px, 8vw, 120px) 0 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .dark-panel {
+        margin: 0 var(--margin);
+        padding: clamp(24px, 3.3vw, 48px) var(--margin) clamp(32px, 4.4vw, 64px);
+        background:
+          radial-gradient(60% 80% at 75% 30%, rgba(255, 255, 255, 0.09), transparent 70%),
+          radial-gradient(40% 60% at 20% 90%, rgba(255, 85, 0, 0.12), transparent 70%),
+          var(--ink);
+        color: #fff;
+      }
+      .dark-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .dark-head h2 {
+        max-width: 14em;
+        font-size: clamp(36px, 4.2vw, 60px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .dark-tag {
+        flex: none;
+        padding: 4px 8px;
+        background: #fff;
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: clamp(48px, 8vw, 120px);
+      }
+      .stats div {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .stats dt {
+        flex: none;
+        padding: 2px 32px 2px 12px;
+        background-image: var(--dots-white);
+        background-size: 6px 6px;
+        font-size: clamp(28px, 2.64vw, 38px);
+        line-height: 1.3;
+        letter-spacing: -0.03em;
+      }
+      .stats dd {
+        max-width: 12em;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+      .dark-foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-top: clamp(48px, 8vw, 120px);
+      }
+      .dark-quote {
+        max-width: 640px;
+        padding: 12px 0 12px 24px;
+        border-left: 1px solid #fff;
+      }
+      .dark-quote blockquote {
+        font-size: 18px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+      .dark-quote figcaption {
+        display: grid;
+        margin-top: 16px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.3;
+      }
+      .dark-quote figcaption span:first-child {
+        text-transform: uppercase;
+      }
+
+      /* ---- reasons ---- */
+      .reasons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 24px;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+      .reasons li {
+        padding: 24px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--white);
+      }
+      .reasons li:nth-last-child(-n + 3) {
+        border-bottom: 0;
+      }
+      .reasons p {
+        margin-top: 14px;
+        font-size: 18px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+
+      /* ---- stack ---- */
+      .stack-box {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background: var(--white);
+      }
+      .stack-intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 24px;
+        border-right: 1px solid var(--line);
+      }
+      .lead-plain {
+        font-size: 18px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+      .stack-key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        font-family: var(--mono);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .stack-key span::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 8px;
+        background: var(--ink);
+      }
+      .stack-key span:nth-child(2)::before {
+        background: var(--orange);
+      }
+      .stack-key span:nth-child(3)::before {
+        background: var(--white);
+        border: 1px dashed var(--ink);
+      }
+      .stack-key span:nth-child(4)::before {
+        background: var(--white);
+        border: 1px solid var(--ink);
+      }
+      .rows li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px 24px;
+      }
+      .rows li + li {
+        border-top: 1px solid var(--line);
+      }
+      .rows b {
+        display: block;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .rows span {
+        display: block;
+        margin-top: 4px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ink-2);
+      }
+      .state {
+        flex: none;
+        padding: 3px 10px;
+        border: 1px solid var(--ink);
+        border-radius: 99999px;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-style: normal;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .state-daily {
+        background: var(--ink);
+        color: #fff;
+      }
+      .state-shipped {
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+      .state-some {
+        border-style: dashed;
+        background: var(--white);
+      }
+      .state-new-to-me {
+        color: var(--ink-2);
+        border-color: var(--line);
+      }
+      .stack-intro .lead-plain {
+        position: sticky;
+        top: calc(var(--nav-h) + 24px);
+      }
+
+      /* ---- role + letter ---- */
+      .apply {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        margin-top: 24px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background: var(--white);
+      }
+      .role-box {
+        align-self: start;
+        position: sticky;
+        top: calc(var(--nav-h) + 16px);
+        display: grid;
+        gap: 20px;
+        padding: 24px;
+      }
+      .role-box p:not(.mono-label) {
+        font-size: 18px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .letter {
+        display: grid;
+        gap: 18px;
+        padding: 24px 24px 40px;
+        border-left: 1px solid var(--line);
+        font-size: 18px;
+        line-height: 1.45;
+        letter-spacing: -0.01em;
+      }
+      .letter .mono-label {
+        color: var(--ink-3);
+      }
+
+      /* ---- cta ---- */
+      .cta {
+        padding: clamp(72px, 11vw, 168px) 0 clamp(72px, 9vw, 128px);
+      }
+      .cta .row {
+        border-top: 1px dashed var(--line);
+        margin-top: 48px;
+      }
+      .cta-sub {
+        width: var(--center);
+        padding: 16px 12px;
+        border-inline: 1px solid var(--line);
+        background: var(--white);
+        font-size: clamp(18px, 1.67vw, 24px);
+        font-weight: 425;
+        line-height: 1.2;
+        text-align: center;
+      }
+      .cta-links {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        width: min(912px, var(--center));
+        margin: 36px auto 0;
+      }
+      .cta-links div {
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background: var(--white);
+        font-family: var(--mono);
+        font-size: 13px;
+        text-align: center;
+      }
+      .cta-links p {
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--line);
+        text-transform: uppercase;
+      }
+      .cta-links a {
+        display: block;
+        padding: 10px 12px;
+        overflow-wrap: anywhere;
+        transition: background 0.15s;
+      }
+      .cta-links a:hover {
+        background: #f3f3f3;
+      }
+      .blocks-cta {
+        margin: 72px auto 0;
+        width: min(960px, var(--center));
+      }
+      .blocks-cta .block {
+        min-height: 120px;
+        font-size: clamp(26px, 2.64vw, 38px);
+      }
+
+      /* ---- footer ---- */
+      .footer {
+        background: var(--ink);
+        color: #fff;
+      }
+      .footer-inner {
+        max-width: 1968px;
+        margin: 0 auto;
+        padding: 72px var(--margin) 24px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 48px;
+      }
+      .footer-keep h2 {
+        font-size: clamp(28px, 2.2vw, 32px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .footer-field {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        width: fit-content;
+      }
+      .footer-field > span:first-child {
+        min-width: 240px;
+        padding: 10px 18px;
+        border: 1px solid #333;
+        border-radius: 99999px;
+        color: #9a9a9a;
+        font-size: 16px;
+      }
+      .footer-field:hover .pill-dark {
+        background: #fff;
+        color: var(--ink);
+      }
+      .footer-cols {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .footer h3 {
+        margin-bottom: 12px;
+        font-family: var(--mono);
+        font-size: 10px;
+        line-height: 1.3;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+      .footer-cols a {
+        display: block;
+        width: fit-content;
+        padding: 5px 0;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      .footer-cols a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .wordmark {
+        margin: clamp(72px, 10vw, 144px) 0;
+        font-size: clamp(56px, 9vw, 136px);
+        line-height: 1;
+        letter-spacing: -0.04em;
+        text-align: center;
+      }
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border: 1px solid #333;
+        border-radius: 99999px;
+        color: var(--green);
+        font-size: 13px;
+      }
+      .status span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .footer-note {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #262626;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--ink-3);
+      }
+
+      /* ---- responsive ---- */
+      @media (max-width: 1100px) {
+        .nav-links {
+          display: none;
+        }
+        .band {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .win-chat {
+          margin: -120px 0 0 clamp(24px, 12vw, 160px);
+        }
+        .win-app {
+          margin-top: 0;
+        }
+        .band-code .win-term {
+          margin-top: 0;
+        }
+        .footer-top {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 860px) {
+        .ov-cards,
+        .mono-cards,
+        .reasons {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ov-cards li + li {
+          border-top: 1px solid var(--line);
+        }
+        .mono-cards li + li {
+          border-top: 1px solid var(--line);
+        }
+        .reasons li:nth-last-child(-n + 3) {
+          border-bottom: 1px solid var(--line);
+        }
+        .reasons li:last-child {
+          border-bottom: 0;
+        }
+        .lead-row,
+        .stack-box,
+        .apply,
+        .quote {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .lead-side {
+          margin-left: 0;
+          justify-items: start;
+        }
+        .stack-intro {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .role-box {
+          position: static;
+        }
+        .letter {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .quote {
+          border-right: 1px solid var(--line);
+        }
+        .quote-mark {
+          aspect-ratio: auto;
+          height: 140px;
+        }
+        .stats {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .dark-foot {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .strip li:nth-child(3) {
+          border-right: 0;
+        }
+        .strip li:nth-child(n + 4) {
+          border-top: 1px solid var(--line);
+        }
+        .cta-links {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+        }
+        .footer-cols {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        :root {
+          --margin: 16px;
+        }
+        .nav-right .nav-text,
+        .nav-right .pill-line {
+          display: none;
+        }
+        .blocks {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+        }
+        .announce {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+        .agent-row {
+          grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+        .agent-row .tag {
+          display: none;
+        }
+        .band {
+          padding-inline: 12px;
+        }
+        .win-chat {
+          margin: -96px 0 0 24px;
+        }
+        .win pre {
+          font-size: 12px;
+        }
+        .dark-head {
+          flex-direction: column-reverse;
+        }
+        .rows li {
+          align-items: flex-start;
+          padding-inline: 16px;
+        }
+        .letter {
+          font-size: 17px;
+        }
+        .footer-field > span:first-child {
+          min-width: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>

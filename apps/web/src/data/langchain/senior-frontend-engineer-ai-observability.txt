@@ -1,0 +1,14 @@
+Dear LangChain team,
+
+I am applying for the Senior Frontend Engineer, AI Observability & Evals Platform role on LangSmith. At KeyBank I own the React application for an internal AI agent chat platform, including the part that collects feedback on agent responses. That feedback is where the loop LangSmith is built around begins, and I would like to work on the product that helps every team running agents close that loop.
+
+The posting asks for strong React and TypeScript and real care for clean, intuitive interfaces. Besides the React app, I work on the platform's TypeScript/Express backend that retrieves chat sessions and collects that feedback. Before that I helped build a greenfield Angular/TypeScript business account opening platform from the start: navigation, progress tracking, product selection, cart review, and complex applicant and business forms. It cut account opening from 60+ minutes to about 10 and rolled out to 1,500+ bankers. On that project I reviewed mockups and interaction patterns with design and worked out API contracts and missing endpoints with backend engineers.
+
+Outside KeyBank I founded Kualia, Inc. Its current product, Finnear (finnear.app), is built in React 19, TypeScript, and Vite with TanStack Router, TanStack Virtual, and Recharts dashboards. It has a remote MCP server with 50+ OAuth-scoped tools that Claude and ChatGPT can use, and a settings page where users review and disconnect connected agents. Before that, I built Kualia's in-app AI assistant and recorded per-step model usage and cost in PostHog, which was my own small version of watching what an agent does step by step. Earlier, at Vanguard, I built Splunk dashboards and added Honeycomb logging instrumentation across several projects.
+
+To be plain about the stack: React and TypeScript are what I work in every day, and my current projects build with Vite and pnpm. For authorization, the work I can point to is OAuth sign-in with scoped access for agents on two MCP servers. I have moved between Angular, React, Flutter, and several backends, and I expect to pick up the rest of LangSmith's tooling quickly.
+
+Thank you for reading. I would be glad to talk about what the LangSmith frontend team is building next.
+
+Best,
+Igor Amidzic
