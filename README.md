@@ -113,6 +113,9 @@ and where each stands. It reads `packages/profile/src/applications.ts`:
 
 - Add a company once its application is submitted, with its roles.
 - Set `slug` when the company has a landing page, and the row links to it.
+- Set `logo` to the company's slug on [simpleicons.org](https://simpleicons.org), or, when it
+  has none there, to an image saved under `apps/web/public/logos/companies/`
+  (the company's own site icon). Without a logo the row shows an initial.
 - Change a role's `status` (`applied`, `interviewing`, `offer`, `closed`) as
   things move. A company shows the furthest-along status of its roles.
 

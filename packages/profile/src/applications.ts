@@ -72,12 +72,14 @@ export const applications: Application[] = [
   },
   {
     company: 'Campfire',
+    logo: '/logos/companies/campfire.png',
     slug: 'campfire',
     applied: '2026-11-29',
     roles: [{ title: 'Software Engineer', status: 'applied' }],
   },
   {
     company: 'Cognition',
+    logo: '/logos/companies/cognition.png',
     applied: '2026-10-06',
     roles: [
       { title: 'Product Engineer', status: 'applied' },
@@ -87,12 +89,14 @@ export const applications: Application[] = [
   },
   {
     company: 'Copilot Money',
+    logo: '/logos/companies/copilot-money.png',
     slug: 'copilot-money',
     applied: '2026-11-30',
     roles: [{ title: 'Senior Fullstack Engineer', status: 'applied' }],
   },
   {
     company: 'Customer.io',
+    logo: '/logos/companies/customer-io.svg',
     slug: 'customer-io',
     applied: '2026-11-29',
     roles: [{ title: 'Senior Software Engineer, Product/AI', status: 'applied' }],
@@ -106,6 +110,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Gamma',
+    logo: '/logos/companies/gamma.svg',
     slug: 'gamma',
     applied: '2026-11-29',
     roles: [{ title: 'Software Engineer, Frontend', status: 'applied' }],
@@ -123,6 +128,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Hex',
+    logo: '/logos/companies/hex.svg',
     slug: 'hex',
     applied: '2026-11-29',
     roles: [{ title: 'Software Engineer, Fullstack', status: 'applied' }],
@@ -139,12 +145,14 @@ export const applications: Application[] = [
   },
   {
     company: 'Massive',
+    logo: '/logos/companies/massive.png',
     slug: 'massive',
     applied: '2026-11-30',
     roles: [{ title: 'SWE Expert (AI training project)', status: 'applied' }],
   },
   {
     company: 'Mercury',
+    logo: '/logos/companies/mercury.png',
     slug: 'mercury',
     applied: '2026-11-29',
     roles: [{ title: 'Senior Full-Stack Engineer', status: 'applied' }],
@@ -162,6 +170,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Owner',
+    logo: '/logos/companies/owner.png',
     slug: 'owner',
     applied: '2026-11-29',
     roles: [{ title: 'Senior Software Engineer, Full-Stack', status: 'applied' }],
@@ -175,6 +184,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Plaid',
+    logo: '/logos/companies/plaid.png',
     applied: '2026-10-06',
     roles: [{ title: 'Senior Software Engineer, Full Stack', status: 'applied' }],
   },
@@ -237,6 +247,7 @@ export const applications: Application[] = [
   },
   {
     company: 'xAI',
+    logo: '/logos/companies/xai.png',
     slug: 'xai',
     applied: '2026-11-29',
     roles: [
@@ -246,6 +257,7 @@ export const applications: Application[] = [
   },
   {
     company: 'YNAB',
+    logo: '/logos/companies/ynab.png',
     slug: 'ynab',
     applied: '2026-11-29',
     roles: [{ title: 'Software Engineer (registered interest)', status: 'applied' }],
