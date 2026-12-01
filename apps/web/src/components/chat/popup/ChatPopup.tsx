@@ -381,9 +381,6 @@ function PopupChat({
           hint={false}
           placeholder={config.placeholder}
         />
-        <p className="px-1 pt-2 text-center text-[0.6875rem] text-muted-foreground leading-snug">
-          AI-generated, and can be wrong. This conversation is saved for when you come back.
-        </p>
       </div>
     </>
   );
