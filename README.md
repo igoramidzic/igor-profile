@@ -165,7 +165,9 @@ button that grows it into a large card while the page steps back behind it.
   and its roles on an application page, general ones elsewhere.
 - **Scrolling.** The conversation does not follow a reply as it streams. The
   visitor's question is scrolled to the top once and the reply grows beneath
-  it (`ChatMessages.tsx`).
+  it (`ChatMessages.tsx`). The arrow button that appears below is the
+  exception: after it, the box stays at the end, the rest of the reply
+  included, until the visitor scrolls it themselves.
 - **Expanded view.** `popup/recede.ts` scales and clips `<body>` to make the
   page look like a card behind the chat, corrects the page's own fixed
   elements so they do not jump, and removes every style it added when the view

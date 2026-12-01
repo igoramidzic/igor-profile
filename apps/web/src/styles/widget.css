@@ -94,6 +94,11 @@
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  /* iOS Safari enlarges text in wide blocks on its own (most visibly in
+     landscape, and in the expanded chat) unless a page opts out. Company pages
+     do not all opt out, so the chat does it for itself. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   color-scheme: light;
 }
 .igor-chat[data-scheme='dark'] {
@@ -171,7 +176,15 @@
   display: flex;
   flex-direction: column;
   width: min(26rem, calc(100vw - 2.5rem));
-  height: min(40rem, calc(100dvh - 2.5rem - var(--chat-lift, 0px)));
+  /* As tall as the screen allows, keeping a gap above it. The gap counts the
+     same things its bottom edge does (the launcher's offset and the phone's
+     safe area), or on a short screen such as a phone held sideways the top of
+     the window ends up under the browser's own bar. */
+  --chat-top-gap: calc(1rem + env(safe-area-inset-top));
+  height: min(
+    40rem,
+    calc(100dvh - var(--chat-offset) - env(safe-area-inset-bottom) - var(--chat-top-gap))
+  );
   overflow: hidden;
   border-radius: var(--chat-panel-radius);
   background: var(--panel);
@@ -200,6 +213,27 @@
     width var(--chat-grow),
     height var(--chat-grow),
     box-shadow var(--chat-grow);
+}
+
+/* A short screen, such as a phone held sideways: Safari's collapsed address
+   bar floats over the top of the page there, so leave room for it. */
+@media (max-height: 560px) {
+  .chat-popup {
+    --chat-top-gap: calc(3.25rem + env(safe-area-inset-top));
+  }
+  /* The text box and its send button share one row, so the conversation
+     keeps more of the short window. */
+  .chat-popup form {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  .chat-popup form textarea {
+    min-height: 0;
+    padding-block: 0.75rem;
+  }
+  .chat-popup form > div {
+    padding: 0 0.5rem 0.5rem 0;
+  }
 }
 
 /* ---- expanded: a large card in front of the page ---- */

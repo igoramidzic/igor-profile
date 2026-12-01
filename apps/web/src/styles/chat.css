@@ -213,3 +213,11 @@
 textarea[data-slot='textarea']:focus-visible {
   outline: none;
 }
+/* Safari on phones zooms the whole page in when a text box whose text is
+   smaller than 16px gets focus, and leaves it zoomed after the keyboard goes
+   away, so everything, the chat included, stays too big. */
+@media (pointer: coarse) {
+  textarea[data-slot='textarea'] {
+    font-size: 16px;
+  }
+}

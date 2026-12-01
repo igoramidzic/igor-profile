@@ -16,10 +16,17 @@ import type { Chat } from './use-chat';
 // same goes for opening the chat on an existing conversation: it lands on the
 // latest question, not at the very end of the answer.
 //
+// Pressing that button is the visitor asking for the end, so from then on the
+// box stays at the end, also while the reply is still coming in, until they
+// scroll it themselves.
+//
 // For a message to reach the top, there has to be something below it to scroll
 // past, so the last turn is always at least as tall as the box (see
 // `.chat-turn-last` in chat.css). A short answer just leaves the rest of the
 // box empty, as it would anyway.
+
+/** How long the box takes to glide to a new position. */
+const GLIDE_MS = 450;
 
 /** A visitor's message and the reply to it. */
 interface Turn {
@@ -60,26 +67,60 @@ export function ChatMessages({
     const inner = content.current;
     return turn && inner ? turn.offsetTop - parseFloat(getComputedStyle(inner).paddingTop) : 0;
   };
-  // True while the latest question is where we put it. It turns false the
-  // moment the visitor scrolls by any means, and then nothing here moves them.
-  const pinned = useRef(true);
-  // True while the smooth scroll after sending is still on its way.
-  const gliding = useRef(false);
+  // Where the box is kept: the latest question at its top, or the end of the
+  // conversation once the visitor has asked for it with the button. It turns
+  // null the moment the visitor scrolls by any means, and then nothing here
+  // moves them.
+  const hold = useRef<'question' | 'end' | null>('question');
+  /** Where the box has to be scrolled to for what it is holding. */
+  const holdTop = () => {
+    const box = scroller.current;
+    if (!box) return 0;
+    return hold.current === 'end' ? box.scrollHeight - box.clientHeight : anchorTop();
+  };
+  // The animation frame of a glide that is still on its way, or 0.
+  const glide = useRef(0);
+  const stopGlide = () => {
+    cancelAnimationFrame(glide.current);
+    glide.current = 0;
+  };
+  /**
+   * Scroll to what the box is holding, at once or in a short glide.
+   *
+   * The end does not stay put: a reply streams in below it, and the thinking
+   * steps fold away when the answer starts, which shortens the conversation
+   * and pulls the box back up, all the way to the question while the answer
+   * is still short. That is why the box keeps following the end once the
+   * visitor has asked for it, and why the glide is done here, aiming again on
+   * every frame, rather than with the browser's smooth scrolling, which keeps
+   * going to where the end was when it started.
+   */
+  const settle = (smooth: boolean) => {
+    const box = scroller.current;
+    if (!box) return;
+    stopGlide();
+    if (!smooth || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      box.scrollTo({ top: holdTop(), behavior: 'instant' });
+      return;
+    }
+    const from = box.scrollTop;
+    const start = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - start) / GLIDE_MS);
+      const eased = 1 - (1 - progress) ** 3;
+      box.scrollTo({ top: from + (holdTop() - from) * eased, behavior: 'instant' });
+      glide.current = progress < 1 ? requestAnimationFrame(step) : 0;
+    };
+    glide.current = requestAnimationFrame(step);
+  };
 
   // Bring the latest question to the top: at once when the conversation is
   // first shown, smoothly when the visitor has just sent it.
   const shownBefore = useRef(false);
   useLayoutEffect(() => {
-    const box = scroller.current;
-    if (!box) return;
-    const smooth = shownBefore.current && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    box.scrollTo({ top: anchorTop(), behavior: smooth ? 'smooth' : 'instant' });
-    pinned.current = true;
+    hold.current = 'question';
+    settle(shownBefore.current);
     shownBefore.current = true;
-    if (!smooth) return;
-    gliding.current = true;
-    const timer = setTimeout(() => (gliding.current = false), 700);
-    return () => clearTimeout(timer);
   }, [lastTurnKey]);
 
   useEffect(() => {
@@ -92,14 +133,19 @@ export function ChatMessages({
     // Scrolling the visitor does themselves: wheel, touch, keys, or dragging
     // the scrollbar (a press on the box itself rather than on its content).
     const release = (event: Event) => {
-      if (event.type !== 'mousedown' || event.target === box) pinned.current = false;
+      if (event.type !== 'mousedown' || event.target === box) {
+        hold.current = null;
+        stopGlide();
+      }
     };
     const userScrolls = ['wheel', 'touchmove', 'keydown', 'mousedown'] as const;
     // Earlier messages can change height after the fact (the chat being
     // expanded or shrunk rewraps them; Markdown rendering arrives late), which
-    // moves the latest question. While it is still where we put it, put it back.
+    // moves the latest question, and a streaming reply moves the end. While the
+    // box is still holding one of them, put it back. A glide under way aims at
+    // it by itself.
     const onResize = () => {
-      if (pinned.current && !gliding.current) box.scrollTo({ top: anchorTop(), behavior: 'instant' });
+      if (hold.current && !glide.current) box.scrollTo({ top: holdTop(), behavior: 'instant' });
       measure();
     };
 
@@ -110,6 +156,7 @@ export function ChatMessages({
     box.addEventListener('scroll', measure, { passive: true });
     for (const type of userScrolls) box.addEventListener(type, release, { passive: true });
     return () => {
+      stopGlide();
       contentWatcher.disconnect();
       boxWatcher.disconnect();
       box.removeEventListener('scroll', measure);
@@ -167,9 +214,8 @@ export function ChatMessages({
           aria-label="Scroll to the end"
           className="fade-in-0 -translate-x-1/2 absolute bottom-3 left-1/2 size-8 animate-in rounded-full shadow-sm"
           onClick={() => {
-            const box = scroller.current;
-            pinned.current = false;
-            box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+            hold.current = 'end';
+            settle(true);
           }}
           size="icon"
           type="button"
