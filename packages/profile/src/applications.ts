@@ -3,7 +3,8 @@
 //
 // The source of truth is the tracker in my notes; this file is the public copy.
 // Add a company once its application is submitted. Set `slug` when the company
-// has a landing page at amidzic.me/<slug>, and the row links to it.
+// has a landing page at amidzic.me/<slug>, and the row links to it. Set `logo`
+// so the row shows the company's mark.
 
 export type ApplicationStatus = 'applied' | 'interviewing' | 'offer' | 'closed';
 
@@ -16,6 +17,12 @@ export interface Application {
   company: string;
   /** Landing page slug (amidzic.me/<slug>), if the company has one. */
   slug?: string;
+  /**
+   * The company's logo in the menu: a simple-icons slug (simpleicons.org), or
+   * a path to an image under apps/web/public (e.g. "/logos/companies/hex.svg").
+   * Without one the row shows the company's initial.
+   */
+  logo?: string;
   /** Date of the first application, YYYY-MM-DD. */
   applied: string;
   roles: ApplicationRole[];
@@ -39,12 +46,14 @@ const STATUS_RANK: Record<ApplicationStatus, number> = {
 export const applications: Application[] = [
   {
     company: 'Anthropic',
+    logo: 'anthropic',
     slug: 'anthropic',
     applied: '2026-11-29',
     roles: [{ title: 'Senior Software Engineer, Full-stack', status: 'applied' }],
   },
   {
     company: 'Apple',
+    logo: 'apple',
     slug: 'apple',
     applied: '2026-11-29',
     roles: [
@@ -56,6 +65,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Brex',
+    logo: 'brex',
     slug: 'brex',
     applied: '2026-11-29',
     roles: [{ title: 'Senior Software Engineer, Frontend', status: 'applied' }],
@@ -89,6 +99,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Discord',
+    logo: 'discord',
     slug: 'discord',
     applied: '2026-11-30',
     roles: [{ title: 'Senior Software Engineer, Consumer Revenue', status: 'applied' }],
@@ -101,6 +112,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Google',
+    logo: 'google',
     slug: 'google',
     applied: '2026-11-29',
     roles: [
@@ -117,6 +129,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Linear',
+    logo: 'linear',
     slug: 'linear',
     applied: '2026-11-29',
     roles: [
@@ -138,6 +151,7 @@ export const applications: Application[] = [
   },
   {
     company: 'OpenAI',
+    logo: 'openai',
     slug: 'openai',
     applied: '2026-11-29',
     roles: [
@@ -154,6 +168,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Perplexity',
+    logo: 'perplexity',
     slug: 'perplexity',
     applied: '2026-11-30',
     roles: [{ title: 'Member of Technical Staff (Software Engineer, Monetization)', status: 'applied' }],
@@ -165,6 +180,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Reddit',
+    logo: 'reddit',
     slug: 'reddit',
     applied: '2026-11-29',
     roles: [
@@ -175,6 +191,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Riot Games',
+    logo: 'riotgames',
     slug: 'riot',
     applied: '2026-11-30',
     roles: [
@@ -184,6 +201,7 @@ export const applications: Application[] = [
   },
   {
     company: 'SpaceX',
+    logo: 'spacex',
     slug: 'spacex',
     applied: '2026-11-29',
     roles: [
@@ -194,11 +212,13 @@ export const applications: Application[] = [
   },
   {
     company: 'Supabase',
+    logo: 'supabase',
     applied: '2026-11-27',
     roles: [{ title: 'Software Engineer, AI Tooling', status: 'applied' }],
   },
   {
     company: 'Tesla',
+    logo: 'tesla',
     slug: 'tesla',
     applied: '2026-11-29',
     roles: [
@@ -210,6 +230,7 @@ export const applications: Application[] = [
   },
   {
     company: 'Warp',
+    logo: 'warp',
     slug: 'warp',
     applied: '2026-11-30',
     roles: [{ title: 'Senior Software Engineer, Product', status: 'applied' }],

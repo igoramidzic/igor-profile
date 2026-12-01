@@ -6,6 +6,8 @@
 // It is a <details> element, so it opens without JavaScript; the script at the
 // bottom only adds closing on Escape and on a click outside.
 import Icon from './Icon.astro';
+import * as simpleIcons from 'simple-icons';
+import type { SimpleIcon } from 'simple-icons';
 import {
   type ApplicationStatus,
   companyStatus,
@@ -13,9 +15,25 @@ import {
   STATUS_LABEL,
 } from '@igor/profile';
 
+const brandIcons = new Map(
+  Object.values(simpleIcons)
+    .filter((icon): icon is SimpleIcon => typeof icon === 'object' && icon !== null && 'slug' in icon)
+    .map((icon) => [icon.slug, icon]),
+);
+
+/** A company's `logo` is either a simple-icons slug or the path of an image in public/. */
+function logoFor(logo: string | undefined) {
+  if (!logo) return null;
+  if (logo.startsWith('/')) return { kind: 'image' as const, src: logo };
+  const icon = brandIcons.get(logo);
+  if (!icon) throw new Error(`applications.ts: no simple-icons logo named "${logo}".`);
+  return { kind: 'icon' as const, path: icon.path, color: `#${icon.hex}` };
+}
+
 const companies = sortedApplications().map((application) => ({
   ...application,
   status: companyStatus(application),
+  mark: logoFor(application.logo),
 }));
 const open = companies.filter((company) => company.status !== 'closed').length;
 
@@ -57,6 +75,17 @@ const summary = (['offer', 'interviewing', 'applied', 'closed'] as const)
                 href={company.slug ? `/${company.slug}` : undefined}
                 data-linked={company.slug ? '' : undefined}
               >
+                <span class="apps-logo" aria-hidden="true">
+                  {company.mark?.kind === 'icon' ? (
+                    <svg viewBox="0 0 24 24" style={`color:${company.mark.color}`}>
+                      <path fill="currentColor" d={company.mark.path} />
+                    </svg>
+                  ) : company.mark?.kind === 'image' ? (
+                    <img src={company.mark.src} alt="" loading="lazy" />
+                  ) : (
+                    <span class="apps-initial">{company.company.charAt(0)}</span>
+                  )}
+                </span>
                 <span class="apps-main">
                   <span class="apps-company">
                     {company.company}
@@ -189,8 +218,7 @@ const summary = (['offer', 'interviewing', 'applied', 'closed'] as const)
   .apps-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.7rem;
     padding: 0.5rem 0.65rem;
     border-radius: var(--radius-sm);
     color: inherit;
@@ -200,8 +228,34 @@ const summary = (['offer', 'interviewing', 'applied', 'closed'] as const)
   .apps-row[data-linked]:focus-visible {
     background: var(--panel-2);
   }
+  .apps-logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .apps-logo svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .apps-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .apps-initial {
+    color: var(--text-dim);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
   .apps-main {
     display: flex;
+    flex: 1;
     flex-direction: column;
     min-width: 0;
   }
