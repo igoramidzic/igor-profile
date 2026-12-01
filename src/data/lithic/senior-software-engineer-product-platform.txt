@@ -1,0 +1,14 @@
+Dear Lithic team,
+
+I am applying for the Senior Software Engineer role on the Product Platform team. The posting describes the team's job as making Lithic's API reliable, consistent, and a joy to integrate with, from API key management and authorization to audit logging, events, and versioning. I have spent the last few years on both sides of that kind of API. Lithic's customers are teams building financial products on someone else's infrastructure, and that is what I have done as a founder, on top of Plaid. I have also built the APIs that other software integrates with.
+
+At Kualia, Inc., the company I founded, I built two personal finance products. Kualia was a paid envelope budgeting app on web and iOS, with Plaid connections in the US and Canada, PostgreSQL data models for accounts, transactions, and balances, and reconciliation for manual, automatic, split, and transfer transactions. Its remote MCP server exposed 35 tools over JSON-RPC, with OAuth scopes that separate reads from budget and transaction writes, connections users can see and revoke in settings, two deprecated aliases kept for backward compatibility, and spec tests for the tools and the OAuth flow. My current product, Finnear (finnear.app), goes further: 50+ tools for Claude, ChatGPT, and other assistants, OAuth sign-in instead of API keys, read-only or read-write access, and a page where users see and disconnect each connected agent.
+
+At KeyBank I have worked fully remote since 2022. I joined a greenfield business account opening platform from the start, defined API contracts with backend engineers, and helped cut opening time from 60+ minutes to about 10 as it grew from 18 bankers to 1,500+ nationwide. Today I work full stack on an internal AI agent platform, owning the React application and a TypeScript/Express backend. Earlier, at Vanguard, I built Splunk monitoring dashboards and added Honeycomb logging instrumentation across several projects.
+
+To be plain about the stack: my production backend work is in TypeScript (Node.js/Express and Convex) and, earlier, .NET. Rust would be new to me, and I know Java and Python from coursework rather than production. I have moved between Angular, React, Flutter, .NET, Supabase, and Convex, and I use Claude Code every day, so I expect to get productive in a new codebase quickly.
+
+Thank you for reading. I would be glad to talk about where Product Platform is headed.
+
+Best,
+Igor Amidzic
