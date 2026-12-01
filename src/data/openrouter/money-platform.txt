@@ -1,0 +1,14 @@
+Dear OpenRouter team,
+
+I am applying for the Software Engineer, Money Platform role. The posting says every token that flows through OpenRouter is a financial event, and that any dollar that cannot be explained is a bug. I have spent most of my career on software where the numbers have to add up, and I already build on OpenRouter: the in-app AI assistant in my budgeting app called its models through it.
+
+I founded Kualia, Inc. and built and ran Kualia, a paid envelope budgeting app on web and iOS that grew to about 60 paying subscribers and $250 MRR before I sunset it. I built its subscription-management flows and subscription state tracking, designed the PostgreSQL data models and queries behind transactions, balances, and subscription state, and built reconciliation flows for manual, automatic, split, and transfer transactions. When I added the assistant, I recorded each step's model usage and cost in PostHog, a small version of the per-generation cost attribution the posting describes. Now I am building Finnear (finnear.app), which models paychecks from pay stubs, deductions and taxes included, and matches them against the deposits that reach the bank.
+
+At KeyBank I helped build a greenfield business account opening platform, a regulated banking workflow, from a first version for 18 bankers to 1,500+ bankers nationwide, cutting account opening from over an hour to about 10 minutes. That meant defining API contracts with backend engineers and working with operations and banker stakeholders until the flows met business and compliance requirements. Today I work full stack on KeyBank's internal AI agent platform, and I use Claude Code every day.
+
+To be plain about the gaps: my financial work has been banking workflows and my own paid product, not 5+ years on billing, payments, or ledger infrastructure at a usage-based company. I have not built a double-entry ledger or usage-based billing, ClickHouse and month-end close with a finance team would be new to me, and so would Stripe billing at contract and usage scale. What I bring is TypeScript and PostgreSQL, financial data that had to reconcile, and experience owning a paid product from the data model to the customer. I expect to learn the accounting side quickly and would enjoy doing it.
+
+Thank you for reading. I would be glad to talk.
+
+Best,
+Igor Amidzic
