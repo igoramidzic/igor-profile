@@ -30,6 +30,7 @@
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/figtree';
 import moneyPlatformRaw from '../data/openrouter/money-platform.txt?raw';
+import developerProductsRaw from '../data/openrouter/developer-products.txt?raw';
 import { socials } from '../data/profile';
 
 const slug = 'openrouter';
@@ -56,6 +57,34 @@ const roles = [
     resume: '/openrouter/igor-amidzic-software-engineer-money-platform.pdf',
     posting: 'https://jobs.ashbyhq.com/openrouter/7bff9169-ffb2-4a03-a0ee-2a5e73c0c0dd',
     letter: paragraphs(moneyPlatformRaw),
+    // What the posting asks for, for the stack table's intro line.
+    asks: 'TypeScript, SQL, Postgres, Stripe, ledgers, and accounting',
+    hero: {
+      h1: 'The numbers have to add up',
+      lede: "I'm Igor, a full-stack engineer and founder. I built subscription state and reconciliation for a paid app, tracked LLM usage and cost per step through OpenRouter, and shipped a regulated banking workflow to 1,500+ bankers. I'd like to help build OpenRouter's money engine.",
+    },
+    quote:
+      "I've run a paid product on my own, so a wrong number was never abstract to me: it lands on a real person. I want to build the system that makes every dollar at OpenRouter explainable.",
+  },
+  {
+    id: 'developer-products',
+    short: 'Developer Products',
+    title: 'Software Engineer, Developer Products',
+    team: 'Engineering',
+    where: 'Remote (US)',
+    summary:
+      'The surfaces external developers and AI coding agents use to integrate with OpenRouter: the public REST API, the TypeScript and Python SDKs, the Agent SDK, docs, examples, starter repos, and the CLI.',
+    fit: 'I bring two remote MCP servers with OAuth-scoped tools, an in-app agent on the AI SDK with OpenRouter that shares its tool registry with one of them, and an open-source repo with a one-command setup, AGENTS.md, and CI. I have not maintained a published SDK or a versioned public REST API, and the stack table above says so.',
+    resume: '/openrouter/igor-amidzic-software-engineer-developer-products.pdf',
+    posting: 'https://jobs.ashbyhq.com/openrouter/dcc05e06-39fa-4860-a50c-5e2f8d57263a',
+    letter: paragraphs(developerProductsRaw),
+    asks: 'TypeScript, API and SDK design, agent tooling, and docs',
+    hero: {
+      h1: 'Built for the agents that call it',
+      lede: "I'm Igor, a full-stack TypeScript engineer and founder. I built two remote MCP servers that agents sign in to with OAuth, an in-app agent on OpenRouter, and an open-source repo with an AGENTS.md. I'd like to build OpenRouter's developer products.",
+    },
+    quote:
+      "Agents call my tools on a real person's behalf, so a vague tool or a confusing setup was never abstract to me. I want every surface at OpenRouter to be easy for the next developer, or agent, to pick up.",
   },
 ];
 
@@ -65,6 +94,20 @@ const title = 'Igor Amidzic for OpenRouter';
 const description = `Igor Amidzic is applying to OpenRouter for ${roleTitles}. Full-stack engineer at KeyBank and founder of Kualia, Inc. (Kualia, a paid subscription app, and Finnear).`;
 const rolesLabel = multi ? 'Roles' : 'Role';
 const firstRole = roles[0];
+
+// With one role the hero and quote are that role's; with several they speak to all of them.
+const hero = multi
+  ? {
+      h1: 'Agents, APIs, and the money behind them',
+      lede: "I'm Igor, a full-stack TypeScript engineer and founder. I built two remote MCP servers, an in-app agent on OpenRouter that tracked usage and cost per step, and subscription state and reconciliation for a paid app, and I shipped a regulated banking workflow to 1,500+ bankers.",
+    }
+  : firstRole.hero;
+const quote = multi
+  ? "I've run a paid product on my own and built tools that agents call on a real person's behalf. A wrong number or a confusing tool was never abstract to me: it lands on someone. That's the care I want to bring to OpenRouter."
+  : firstRole.quote;
+const stackSub = multi
+  ? `${roles.map((r) => `${r.short} asks for ${r.asks}`).join('; ')}. Here's where I stand on each.`
+  : `The posting asks for ${firstRole.asks}. Here's where I stand on each.`;
 
 // The tabbed cards: things I have shipped or am building. `cat` drives the tabs.
 const work = [
@@ -77,12 +120,24 @@ const work = [
   { mark: 'B', tone: 'blue', name: 'Business account opening', path: 'keybank/account-opening', big: '1,500+', small: 'bankers nationwide', cat: 'money' },
   { mark: 'B', tone: 'blue', name: 'AI agent chat platform', path: 'keybank/agent-chat', big: 'Full stack', small: 'React and Express', cat: 'ai' },
   { mark: 'F', tone: 'green', name: 'Plaid sync with webhooks', path: 'finnear/accounts', big: '5 types', small: 'checking to investments', cat: 'money', llm: '5 account types, checking to investments' },
+  { mark: 'K', tone: 'grape', name: 'Open-source repo', path: 'igoramidzic/kualia-oss', big: 'MIT', small: 'one-command setup', cat: 'dev', llm: 'MIT licensed, with a one-command local setup' },
+  { mark: 'K', tone: 'grape', name: 'Shared tool registry', path: 'kualia/assistant', big: '1 registry', small: 'MCP server and agent', cat: 'dev', llm: 'one tool registry shared by the MCP server and the in-app agent' },
+  { mark: 'B', tone: 'blue', name: 'API docs agent', path: 'keybank/agents', big: 'Internal APIs', small: 'docs for outside devs', cat: 'dev', llm: 'an agent workflow that gives external developers documentation about internal APIs' },
 ];
 const tabs = [
   { id: 'all', label: 'All', count: work.length },
   { id: 'money', label: 'Money', count: work.filter((w) => w.cat === 'money').length },
   { id: 'ai', label: 'AI', count: work.filter((w) => w.cat === 'ai').length },
+  { id: 'dev', label: 'Developers', count: work.filter((w) => w.cat === 'dev').length },
 ];
+
+// The open-source repo panel.
+const repoFiles = [
+  { k: 'pnpm dev', v: 'one-command local setup' },
+  { k: 'AGENTS.md', v: 'for coding agents' },
+  { k: 'CONTRIBUTING.md', v: 'contributor guide' },
+];
+const ciChecks = ['lint', 'typecheck', 'build', 'test'];
 
 const stepRows = [
   { k: 'tool', v: 'shared registry' },
@@ -138,38 +193,75 @@ const built = [
   },
 ];
 
-const reasons = [
+// `role` ties a reason to one role; reasons without one are shared. With one
+// role the page shows the shared reason and that role's; with several, the
+// shared reason and the first of each role's.
+const allReasons = [
   {
     title: 'I already build on OpenRouter',
-    body: "Kualia's in-app assistant called its models through OpenRouter on the AI SDK, and I recorded each step's usage and cost. I'd like to work on the system that meters those requests.",
+    body: multi
+      ? "Kualia's in-app assistant called its models through OpenRouter on the AI SDK, and I recorded each step's usage and cost. I've been a developer on the other side of the API."
+      : firstRole.id === 'money-platform'
+        ? "Kualia's in-app assistant called its models through OpenRouter on the AI SDK, and I recorded each step's usage and cost. I'd like to work on the system that meters those requests."
+        : "Kualia's in-app assistant called its models through OpenRouter on the AI SDK, sharing one tool registry with its MCP server. I've been a developer on the other side of the API.",
   },
   {
+    role: 'money-platform',
     title: 'Money that has to be right',
-    body: "The posting says any dollar that can't be explained is a bug. I've built reconciliation for manual, automatic, split, and transfer transactions, and a regulated banking flow that had to meet business and compliance requirements.",
+    body: `${multi ? 'The Money Platform posting' : 'The posting'} says any dollar that can't be explained is a bug. I've built reconciliation for manual, automatic, split, and transfer transactions, and a regulated banking flow that had to meet business and compliance requirements.`,
   },
   {
+    role: 'money-platform',
     title: 'A first engineer owns the whole thing',
     body: "The posting asks for the first engineer to envision, build, and own the platform. I've done that twice on my own products, from the data model to the customer, with coding agents in the loop every day.",
   },
+  {
+    role: 'developer-products',
+    title: 'Agents are users now',
+    body: `${multi ? 'The Developer Products posting' : 'The posting'} treats AI coding agents as users of the API and SDKs. I've built two MCP servers that agents sign in to with OAuth, and an AGENTS.md so coding agents can work in my open-source repo.`,
+  },
+  {
+    role: 'developer-products',
+    title: 'Spot the gap, ship it',
+    body: "The posting asks for someone who sees what's missing and ships it without a ticket. That's how Kualia and Finnear got built: by me, from the data model to the screen, with Claude Code every day.",
+  },
 ];
+const reasons = multi
+  ? allReasons.filter((r) => !r.role || allReasons.find((x) => x.role === r.role) === r)
+  : allReasons.filter((r) => !r.role || r.role === firstRole.id);
 
-const stack = [
+// `role` ties a row to one role's posting; rows without one apply to every
+// role. Each role's honest gaps stay in its own group.
+const allStack = [
   { name: 'TypeScript', note: 'Every project since 2018, front and back', state: 'Daily' },
   { name: 'Coding agents', note: 'Claude Code is how I write code every day', state: 'Daily' },
   { name: 'Node.js and Express', note: 'TypeScript backend at KeyBank', state: 'Daily' },
-  { name: 'PostgreSQL', note: 'Kualia data models and performance-sensitive queries', state: 'Shipped' },
-  { name: 'Subscription state', note: 'Subscription management and state in Kualia', state: 'Shipped' },
-  { name: 'Reconciliation', note: 'Manual, automatic, split, and transfer transactions', state: 'Shipped' },
-  { name: 'LLM usage and cost', note: 'Per step, through OpenRouter, captured to PostHog', state: 'Shipped' },
-  { name: 'Plaid and webhooks', note: 'Account and transaction sync in Kualia and Finnear', state: 'Shipped' },
-  { name: 'Regulated workflows', note: 'Business account opening at KeyBank', state: 'Shipped' },
-  { name: 'Stripe at contract and usage scale', note: 'Not something I have run', state: 'New to me' },
-  { name: 'Double-entry ledger', note: 'Not built yet', state: 'New to me' },
-  { name: 'Usage-based billing and metering', note: 'Cost tracking yes, billing on it no', state: 'New to me' },
-  { name: 'ClickHouse and streaming pipelines', note: 'PostgreSQL and Convex so far', state: 'New to me' },
-  { name: 'AR/AP, revenue recognition, close', note: 'I would learn this with Finance', state: 'New to me' },
-  { name: 'Tax/VAT and multi-currency', note: 'Not yet', state: 'New to me' },
+  { role: 'money-platform', name: 'PostgreSQL', note: 'Kualia data models and performance-sensitive queries', state: 'Shipped' },
+  { role: 'money-platform', name: 'Subscription state', note: 'Subscription management and state in Kualia', state: 'Shipped' },
+  { role: 'money-platform', name: 'Reconciliation', note: 'Manual, automatic, split, and transfer transactions', state: 'Shipped' },
+  { role: 'money-platform', name: 'LLM usage and cost', note: 'Per step, through OpenRouter, captured to PostHog', state: 'Shipped' },
+  { role: 'money-platform', name: 'Plaid and webhooks', note: 'Account and transaction sync in Kualia and Finnear', state: 'Shipped' },
+  { role: 'money-platform', name: 'Regulated workflows', note: 'Business account opening at KeyBank', state: 'Shipped' },
+  { role: 'money-platform', name: 'Stripe at contract and usage scale', note: 'Not something I have run', state: 'New to me' },
+  { role: 'money-platform', name: 'Double-entry ledger', note: 'Not built yet', state: 'New to me' },
+  { role: 'money-platform', name: 'Usage-based billing and metering', note: 'Cost tracking yes, billing on it no', state: 'New to me' },
+  { role: 'money-platform', name: 'ClickHouse and streaming pipelines', note: 'PostgreSQL and Convex so far', state: 'New to me' },
+  { role: 'money-platform', name: 'AR/AP, revenue recognition, close', note: 'I would learn this with Finance', state: 'New to me' },
+  { role: 'money-platform', name: 'Tax/VAT and multi-currency', note: 'Not yet', state: 'New to me' },
+  { role: 'developer-products', name: 'MCP servers', note: 'Finnear (50+ tools) and Kualia (35), OAuth-scoped', state: 'Shipped' },
+  { role: 'developer-products', name: 'AI SDK with OpenRouter', note: "Kualia's in-app agent, one tool registry with its MCP server", state: 'Shipped' },
+  { role: 'developer-products', name: 'Open source and setup', note: 'kualia-oss: one-command setup, CONTRIBUTING.md, AGENTS.md, CI', state: 'Shipped' },
+  { role: 'developer-products', name: 'API contracts', note: 'Defined with backend engineers at KeyBank', state: 'Shipped' },
+  { role: 'developer-products', name: 'Agents for developer docs', note: 'KeyBank agent workflow giving outside developers internal API docs', state: 'Shipped' },
+  { role: 'developer-products', name: 'Published SDKs (npm, PyPI)', note: 'Not something I have maintained', state: 'New to me' },
+  { role: 'developer-products', name: 'Versioned public REST API', note: 'Internal APIs and MCP so far; no public rate limits', state: 'New to me' },
+  { role: 'developer-products', name: 'An agent SDK for others', note: 'I have built agents on the AI SDK, not an SDK', state: 'New to me' },
+  { role: 'developer-products', name: 'Python', note: 'Coursework only; TypeScript is my main language', state: 'New to me' },
 ];
+const stackGroups = [
+  { label: multi ? (roles.length === 2 ? 'Both roles' : 'Every role') : '', llm: roles.length === 2 ? 'For both roles' : 'For every role', rows: allStack.filter((s) => !s.role) },
+  ...roles.map((r) => ({ label: multi ? r.short : '', llm: `For ${r.title}`, rows: allStack.filter((s) => s.role === r.id) })),
+].filter((g) => g.rows.length);
 
 const icon = {
   arrow:
@@ -182,9 +274,10 @@ const icon = {
   coin: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5v7M10 6H7.2a1.2 1.2 0 0 0 0 2.4h1.6a1.2 1.2 0 0 1 0 2.4H6"/></svg>',
   spark:
     '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M4 4l2 2M10 10l2 2M12 4l-2 2M6 10l-2 2"/></svg>',
+  code: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>',
   down: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',
 };
-const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: icon.spark };
+const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: icon.spark, dev: icon.code };
 ---
 
 <!doctype html>
@@ -252,17 +345,11 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
         </div>
         <div class="container hero-inner">
           <div class="hero-copy">
-            <h1>The numbers have to add up</h1>
-            <p class="lede">
-              I'm Igor, a full-stack engineer and founder. I built subscription
-              state and reconciliation for a paid app, tracked LLM usage and
-              cost per step through OpenRouter, and shipped a regulated banking
-              workflow to 1,500+ bankers. I'd like to help build OpenRouter's
-              money engine.
-            </p>
+            <h1>{hero.h1}</h1>
+            <p class="lede">{hero.lede}</p>
             <div class="row" data-llm-skip>
               <a class="btn btn-primary btn-lg" href={multi ? '#roles' : firstRole.resume} target={multi ? undefined : '_blank'} rel={multi ? undefined : 'noopener'}>{multi ? 'See the roles' : 'Download resume'}</a>
-              <a class="btn btn-outline btn-lg" href={`#${firstRole.id}-letter`}>Read the cover letter <span set:html={icon.copy} /></a>
+              <a class="btn btn-outline btn-lg" href={multi ? '#roles' : `#${firstRole.id}-letter`}>{multi ? 'Read the cover letters' : 'Read the cover letter'} <span set:html={icon.copy} /></a>
             </div>
             <dl class="hero-stats" data-llm-text="7+ years shipping software, 1,500+ bankers served, 50+ MCP tools built.">
               <div><dt>7+ years</dt><dd>shipping software</dd></div>
@@ -290,7 +377,7 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
           <header class="sec-head">
             <div>
               <h2 class="h2">One engineer for every layer</h2>
-              <p class="sec-sub">Money and AI work across KeyBank, Kualia, and Finnear, from the data model to the screen.</p>
+              <p class="sec-sub">Money, AI, and developer-facing work across KeyBank, Kualia, and Finnear, from the data model to the screen.</p>
             </div>
             <a class="arrow-link" href="https://github.com/igoramidzic/kualia-oss" target="_blank" rel="noopener noreferrer" data-llm-skip>See the code <span set:html={icon.arrow} /></a>
           </header>
@@ -468,6 +555,44 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
         </div>
       </section>
 
+      <!-- Split: the open-source repo -->
+      <section class="section">
+        <div class="container split">
+          <div class="split-copy">
+            <h2 class="h2">A repo the next developer can run</h2>
+            <p class="lede">
+              As I sunset Kualia, I open-sourced the whole app under MIT and set
+              it up for whoever comes next, person or coding agent: one command
+              to run it locally, a contributor guide, an AGENTS.md, and GitHub
+              Actions CI for lint, typecheck, build, and test. Its in-app agent
+              got documentation tools from a docs MCP server.
+            </p>
+            <a class="arrow-link" href="https://github.com/igoramidzic/kualia-oss" target="_blank" rel="noopener noreferrer">Read the repo <span set:html={icon.arrow} /></a>
+          </div>
+          <div class="card panel repo" aria-hidden="true">
+            <p class="panel-head mono"><span>igoramidzic/kualia-oss</span><span class="dim">MIT</span></p>
+            <div class="panel-body">
+              <div class="stub">
+                {
+                  repoFiles.map((f) => (
+                    <p class="stub-row">
+                      <span class="mono">{f.k}</span>
+                      <span class="dim">{f.v}</span>
+                    </p>
+                  ))
+                }
+              </div>
+              <div class="goal">
+                <p class="stage-top"><span>GitHub Actions CI</span></p>
+                <ul class="ci">
+                  {ciChecks.map((c) => <li><span set:html={icon.check} />{c}</li>)}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Three tiles -->
       <section class="section">
         <div class="container">
@@ -505,7 +630,7 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
           <header class="sec-head">
             <div>
               <h2 class="h2">Why OpenRouter</h2>
-              <p class="sec-sub">Three reasons, all from the posting and my own work.</p>
+              <p class="sec-sub">{`Three reasons, all from the posting${multi ? 's' : ''} and my own work.`}</p>
             </div>
           </header>
           <div class="reasons">
@@ -520,11 +645,7 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
             }
           </div>
           <figure class="card quote">
-            <blockquote>
-              "I've run a paid product on my own, so a wrong number was never
-              abstract to me: it lands on a real person. I want to build the
-              system that makes every dollar at OpenRouter explainable."
-            </blockquote>
+            <blockquote>"{quote}"</blockquote>
             <figcaption>Igor Amidzic, founder of Kualia, Inc.</figcaption>
           </figure>
         </div>
@@ -536,18 +657,23 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
           <header class="sec-head">
             <div>
               <h2 class="h2">The honest stack</h2>
-              <p class="sec-sub">The posting asks for TypeScript, SQL, Postgres, Stripe, ledgers, and accounting. Here's where I stand on each.</p>
+              <p class="sec-sub">{stackSub}</p>
             </div>
           </header>
           <div class="card table-card">
             <div class="t-head" aria-hidden="true"><span>Skill</span><span>Where</span><span>Status</span></div>
             {
-              stack.map((s) => (
-                <div class="t-row" data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
-                  <span class="t-name">{s.name}</span>
-                  <span class="t-note">{s.note}</span>
-                  <span class={`tag tag-${s.state.toLowerCase().replace(/\s+/g, '-')}`}>{s.state}</span>
-                </div>
+              stackGroups.map((g) => (
+                <>
+                  {g.label && <div class="t-group" data-llm-text={`${g.llm}:`}>{g.label}</div>}
+                  {g.rows.map((s) => (
+                    <div class="t-row" data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
+                      <span class="t-name">{s.name}</span>
+                      <span class="t-note">{s.note}</span>
+                      <span class={`tag tag-${s.state.toLowerCase().replace(/\s+/g, '-')}`}>{s.state}</span>
+                    </div>
+                  ))}
+                </>
               ))
             }
           </div>
@@ -614,7 +740,7 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
               <b class="cta-mark">ia</b>
             </div>
             <div class="cta-copy">
-              <h2 class="h3">{multi ? "Let's talk about OpenRouter." : "Let's talk about the Money Platform."}</h2>
+              <h2 class="h3">{multi ? "Let's talk about OpenRouter." : `Let's talk about the ${firstRole.short} role.`}</h2>
               <p>Email is the fastest way to reach me. I work remotely from Tampa, Florida.</p>
               <div class="row">
                 <a class="btn btn-primary btn-lg" href={mailto}>{email}</a>
@@ -648,7 +774,7 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
           <a href="/keybank">KeyBank</a>
         </div>
         <div class="foot-col">
-          <h3>This application</h3>
+          <h3>{multi ? 'These applications' : 'This application'}</h3>
           {
             roles.map((r) => (
               <>
@@ -1874,6 +2000,52 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
         color: var(--muted);
       }
 
+      .t-group {
+        padding: 10px 16px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--chip);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .t-head + .t-group {
+        border-top: 0;
+      }
+
+      /* Repo panel */
+      .repo .stub-row:last-child {
+        border-bottom: 0;
+      }
+
+      .repo .stub-row {
+        align-items: baseline;
+      }
+
+      .repo .stub-row .mono {
+        color: var(--ink);
+      }
+
+      .ci {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .ci li {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--positive-bg);
+        color: var(--positive-text);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
       .tag {
         justify-self: end;
         padding: 2px 8px;
@@ -2244,6 +2416,14 @@ const tabIcon: Record<string, string> = { all: icon.grid, money: icon.coin, ai: 
 
         .work-grid {
           grid-template-columns: minmax(0, 1fr);
+        }
+
+        .tab {
+          padding: 8px 10px;
+        }
+
+        .tab > span:first-child {
+          display: none;
         }
 
         .checks {
