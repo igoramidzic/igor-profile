@@ -25,6 +25,18 @@ export const begin = internalQuery({
   },
 });
 
+/** Whether the visitor has asked for this reply to stop (or it has already ended some other way). */
+export const shouldStop = internalQuery({
+  args: { assistantMessageId: v.id('messages') },
+  returns: v.boolean(),
+  handler: async (ctx, args) => {
+    const message = await ctx.db.get(args.assistantMessageId);
+    if (!message || (message.status !== 'pending' && message.status !== 'streaming')) return true;
+    const thread = await ctx.db.get(message.threadId);
+    return thread?.stopRequested ?? true;
+  },
+});
+
 /**
  * Save the reply so far. Called a few times a second while the model streams,
  * which is what the visitor's browser is subscribed to. Returns whether the

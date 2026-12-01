@@ -9,6 +9,7 @@
     "build": "node scripts/build.mjs",
     "typecheck": "turbo run typecheck",
     "backend:setup": "pnpm --filter @igor/backend exec convex dev --once",
+    "deploy:backend": "pnpm --filter @igor/backend exec convex deploy",
     "convex": "pnpm --filter @igor/backend exec convex",
     "preview:cloudflare": "pnpm build && wrangler dev"
   },

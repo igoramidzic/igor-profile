@@ -20,6 +20,9 @@ type MessageParam = Anthropic.Beta.BetaMessageParam;
 /** How often the reply-so-far is written to the database while streaming. */
 const SAVE_INTERVAL_MS = 150;
 
+/** How often the action checks whether the visitor pressed stop. */
+const STOP_CHECK_MS = 600;
+
 const STOPPED_NOTE = '[The visitor stopped this reply before it was written.]';
 const REFUSED_TEXT =
   "I can't help with that. I'm glad to answer questions about Igor's work and experience.";
@@ -56,6 +59,24 @@ export const respond = internalAction({
     }
     const client = new Anthropic({ apiKey });
 
+    let stopRequested = false;
+    // The request currently streaming, so a stop can cut it off mid-thought.
+    let activeStream: { abort: () => void } | null = null;
+    // Checked on a timer as well as on every save: the model can think for
+    // several seconds without sending anything, and stop should not wait for it.
+    const stopWatcher = setInterval(() => {
+      if (stopRequested) return;
+      void ctx
+        .runQuery(internal.turns.shouldStop, { assistantMessageId })
+        .then((stop) => {
+          if (stop && !stopRequested) {
+            stopRequested = true;
+            activeStream?.abort();
+          }
+        })
+        .catch(() => {});
+    }, STOP_CHECK_MS);
+
     try {
       if (await shouldRemove(client, turn.userText)) {
         await ctx.runMutation(internal.turns.remove, {
@@ -70,7 +91,6 @@ export const respond = internalAction({
       // What this turn adds to the model's history, built up as rounds complete.
       const turnMessages: MessageParam[] = [userMessage];
 
-      let stopRequested = false;
       let unsaved = false;
       let savedAt = 0;
       const save = async (force = false) => {
@@ -113,79 +133,88 @@ export const respond = internalAction({
       });
 
       let refused = false;
-      rounds: for await (const stream of runner) {
-        settleTools();
-        // Content block index in this response -> the part it is filling in.
-        const open = new Map<number, { part: Part; startedAt: number }>();
+      try {
+        rounds: for await (const stream of runner) {
+          if (stopRequested) break;
+          activeStream = stream;
+          settleTools();
+          // Content block index in this response -> the part it is filling in.
+          const open = new Map<number, { part: Part; startedAt: number }>();
 
-        for await (const event of stream) {
-          if (event.type === 'content_block_start') {
-            const block = event.content_block;
-            let part: Part | null = null;
-            if (block.type === 'thinking') {
-              part = { type: 'reasoning', text: block.thinking, done: false };
-            } else if (block.type === 'text') {
-              part = { type: 'text', text: block.text };
-            } else if (block.type === 'tool_use') {
-              part = { type: 'tool', id: block.id, name: block.name, input: '', state: 'running' };
-            }
-            if (part) {
-              parts.push(part);
-              open.set(event.index, { part, startedAt: Date.now() });
-              unsaved = true;
-            }
-          } else if (event.type === 'content_block_delta') {
-            const part = open.get(event.index)?.part;
-            const delta = event.delta;
-            if (part?.type === 'reasoning' && delta.type === 'thinking_delta') {
-              part.text += delta.thinking;
-              unsaved = true;
-            } else if (part?.type === 'text' && delta.type === 'text_delta') {
-              part.text += delta.text;
-              unsaved = true;
-            } else if (part?.type === 'tool' && delta.type === 'input_json_delta') {
-              part.input += delta.partial_json;
-            }
-          } else if (event.type === 'content_block_stop') {
-            const entry = open.get(event.index);
-            if (entry?.part.type === 'reasoning') {
-              if (entry.part.text.trim()) {
-                entry.part.done = true;
-                entry.part.durationMs = Date.now() - entry.startedAt;
-              } else {
-                // The model thought without producing a summary: nothing to show.
-                parts.splice(parts.indexOf(entry.part), 1);
+          for await (const event of stream) {
+            if (event.type === 'content_block_start') {
+              const block = event.content_block;
+              let part: Part | null = null;
+              if (block.type === 'thinking') {
+                part = { type: 'reasoning', text: block.thinking, done: false };
+              } else if (block.type === 'text') {
+                part = { type: 'text', text: block.text };
+              } else if (block.type === 'tool_use') {
+                part = { type: 'tool', id: block.id, name: block.name, input: '', state: 'running' };
               }
-              unsaved = true;
-            } else if (entry?.part.type === 'tool') {
-              unsaved = true;
+              if (part) {
+                parts.push(part);
+                open.set(event.index, { part, startedAt: Date.now() });
+                unsaved = true;
+              }
+            } else if (event.type === 'content_block_delta') {
+              const part = open.get(event.index)?.part;
+              const delta = event.delta;
+              if (part?.type === 'reasoning' && delta.type === 'thinking_delta') {
+                part.text += delta.thinking;
+                unsaved = true;
+              } else if (part?.type === 'text' && delta.type === 'text_delta') {
+                part.text += delta.text;
+                unsaved = true;
+              } else if (part?.type === 'tool' && delta.type === 'input_json_delta') {
+                part.input += delta.partial_json;
+              }
+            } else if (event.type === 'content_block_stop') {
+              const entry = open.get(event.index);
+              if (entry?.part.type === 'reasoning') {
+                if (entry.part.text.trim()) {
+                  entry.part.done = true;
+                  entry.part.durationMs = Date.now() - entry.startedAt;
+                } else {
+                  // The model thought without producing a summary: nothing to show.
+                  parts.splice(parts.indexOf(entry.part), 1);
+                }
+                unsaved = true;
+              } else if (entry?.part.type === 'tool') {
+                unsaved = true;
+              }
+            }
+
+            await save();
+            if (stopRequested) {
+              stream.abort();
+              break rounds;
             }
           }
 
-          await save();
-          if (stopRequested) {
-            stream.abort();
-            break rounds;
+          if (stopRequested) break;
+          const message = await stream.finalMessage();
+          if (message.stop_reason === 'refusal') {
+            refused = true;
+            break;
+          }
+          const callsTools = message.content.some((block) => block.type === 'tool_use');
+          if (callsTools && message.stop_reason === 'max_tokens') {
+            throw new Error('The reply was cut off in the middle of a tool call.');
+          }
+          const stored = storedAssistantMessage(message.content);
+          if (stored) turnMessages.push(stored);
+          if (callsTools) {
+            // Runs the tools (once: the runner reuses this result for its next request).
+            const results = await runner.generateToolResponse();
+            if (results) turnMessages.push(results);
           }
         }
-
-        const message = await stream.finalMessage();
-        if (message.stop_reason === 'refusal') {
-          refused = true;
-          break;
-        }
-        const callsTools = message.content.some((block) => block.type === 'tool_use');
-        if (callsTools && message.stop_reason === 'max_tokens') {
-          throw new Error('The reply was cut off in the middle of a tool call.');
-        }
-        const stored = storedAssistantMessage(message.content);
-        if (stored) turnMessages.push(stored);
-        if (callsTools) {
-          // Runs the tools (once: the runner reuses this result for its next request).
-          const results = await runner.generateToolResponse();
-          if (results) turnMessages.push(results);
-        }
+      } catch (error) {
+        // Cutting the request off on stop surfaces here as an abort error.
+        if (!stopRequested) throw error;
       }
+      activeStream = null;
       settleTools();
 
       const writtenText = parts
@@ -258,6 +287,8 @@ export const respond = internalAction({
           return part;
         }),
       });
+    } finally {
+      clearInterval(stopWatcher);
     }
     return null;
   },

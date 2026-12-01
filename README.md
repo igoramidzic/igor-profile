@@ -43,10 +43,10 @@ pnpm backend:setup     # first time only: pick or create the Convex dev deployme
 pnpm dev               # site on http://localhost:4321, plus the Convex backend
 ```
 
-`pnpm backend:setup` is Convex asking where the dev backend should run. Choose a local
-deployment to keep everything on this machine, or a cloud one. It writes the
-answer to `packages/backend/.env.local`, which the site reads to find the
-backend.
+`pnpm backend:setup` is only needed on a machine that has no
+`packages/backend/.env.local` yet. It is Convex asking which dev deployment to
+use: pick the existing `igor-profile` project and a local deployment. The site
+reads that file to find the dev backend.
 
 `pnpm dev` runs both apps through Turborepo. On start it copies
 `ANTHROPIC_API_KEY` (and `ANTHROPIC_MODEL`, if set) from `.env` into the Convex
@@ -262,33 +262,42 @@ The Workers Builds settings, if the connection ever has to be made again:
 - Production branch: `main`, root directory: repository root
 - Build command: `pnpm build`
 - Deploy command: `pnpm exec wrangler deploy`
-- Build variable: `CONVEX_DEPLOY_KEY` (see below)
+- Build variable (optional): `CONVEX_DEPLOY_KEY` (see below)
 
 `wrangler.jsonc` stays at the repository root, pointing into `apps/web`, so
 those two commands work from there.
 
 ### The agent: Convex
 
-`pnpm build` runs `scripts/build.mjs`. When `CONVEX_DEPLOY_KEY` is set, it
-runs `convex deploy`, which pushes the functions in `packages/backend` to
-production and then builds the site with `PUBLIC_CONVEX_URL` pointing at that
-deployment. So the backend and the site always ship together.
+The backend runs on the Convex project `igor-profile` (team `igor-amidzic`).
+Its production URL is committed in `apps/web/astro.config.mjs`, which is what a
+site build points the chat at. The Anthropic key is set on the production
+deployment (`pnpm convex env list --prod` shows the names).
 
-One-time setup:
+The site deploys on every push to `main`; the backend deploys when you run:
 
-1. Create the production deployment and a deploy key: in the
-   [Convex dashboard](https://dashboard.convex.dev), open the project, switch
-   to **Production**, then **Settings → Deploy keys → Generate**.
-2. Add it to Cloudflare: the Worker's **Settings → Builds → Variables and
-   secrets**, as a secret named `CONVEX_DEPLOY_KEY`.
-3. Give production the Anthropic key:
+```bash
+pnpm deploy:backend
+```
 
-   ```bash
-   pnpm convex env set ANTHROPIC_API_KEY --prod
-   ```
+Run it before pushing whenever `packages/backend` or `packages/profile`
+changed (new knowledge, a new application, a prompt edit), so the live agent
+matches the live site.
 
-Without `CONVEX_DEPLOY_KEY` the site still builds and deploys; the chat just
-shows as not connected.
+To make that automatic, give Cloudflare a Convex deploy key. `pnpm build` runs
+`scripts/build.mjs`, and when `CONVEX_DEPLOY_KEY` is set it runs
+`convex deploy` first and then builds the site against that deployment:
+
+1. In the [Convex dashboard](https://dashboard.convex.dev/t/igor-amidzic/igor-profile),
+   switch to **Production**, then **Settings → Deploy keys → Generate**.
+2. Add it to the Worker's **Settings → Builds → Variables and secrets** in
+   Cloudflare, as a secret named `CONVEX_DEPLOY_KEY`.
+
+To rotate the Anthropic key:
+
+```bash
+pnpm convex env set ANTHROPIC_API_KEY --prod
+```
 
 ### Previewing the Worker locally
 

@@ -377,3 +377,8 @@ body {
     background-position: 0% center;
   }
 }
+
+/* The chat's text box shows focus on its surrounding frame, not on itself. */
+textarea[data-slot='textarea']:focus-visible {
+  outline: none;
+}
