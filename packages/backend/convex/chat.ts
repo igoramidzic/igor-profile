@@ -25,17 +25,20 @@ function requireSession(sessionId: string): void {
 }
 
 /**
- * The page a conversation is on, as the browser reports it. It has to be one
- * of the site's application pages; anything else is rejected rather than
- * stored, since it is the one piece of visitor-supplied context that reaches
- * the agent. Absent means the home page.
+ * The page a conversation is on, as the browser reports it: one of the site's
+ * application pages, or absent for the home page. It is the one piece of
+ * visitor-supplied context that reaches the agent, so only a known slug is
+ * ever stored or used.
+ *
+ * An unknown slug is treated as the home page rather than rejected. That is
+ * what a brand-new company page sends until the backend has been deployed with
+ * the updated page list: its chat then works with the general context instead
+ * of failing.
  */
 const pageArg = v.optional(v.string());
 
 function requirePage(page: string | undefined): string | undefined {
-  if (page === undefined) return undefined;
-  if (!APPLICATION_PAGE_SLUGS.includes(page)) throw new ConvexError({ code: 'bad_page' as const });
-  return page;
+  return page !== undefined && APPLICATION_PAGE_SLUGS.includes(page) ? page : undefined;
 }
 
 async function activeThread(
