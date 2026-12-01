@@ -226,10 +226,10 @@
 
 /* While the window changes size its text keeps the layout it had, then
    cross-fades once into the new one, so no line re-wraps in view (morph.ts). */
-.igor-chat[data-morph] :is(.chat-column, .chat-hold) {
+.igor-chat[data-morph] .chat-column {
   transition: opacity 0.24s ease;
 }
-.igor-chat[data-morph='out'] :is(.chat-column, .chat-hold) {
+.igor-chat[data-morph='out'] .chat-column {
   opacity: 0;
   transition-duration: 0.11s;
 }

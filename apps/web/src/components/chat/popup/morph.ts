@@ -7,8 +7,8 @@
 // and cross-fade once into the width they will end up with. The window moves;
 // the text only ever changes layout while it is invisible.
 
-/** What is held: the message and composer columns, and the header's subtitle. */
-const HELD = '.chat-column, .chat-hold';
+/** What is held: the message and composer columns. */
+const HELD = '.chat-column';
 
 /** Matches --chat-grow in widget.css, plus a frame. */
 const GROW_MS = 520;
@@ -17,7 +17,7 @@ function pin(element: HTMLElement, width: number): void {
   element.style.width = `${width}px`;
   element.style.maxWidth = 'none';
   element.style.flex = 'none';
-  if (element.matches('.chat-column')) element.style.marginInline = 'auto';
+  element.style.marginInline = 'auto';
 }
 
 function unpin(element: HTMLElement): void {

@@ -12,8 +12,6 @@ export interface PopupConfig {
    * conversation.
    */
   page?: ApplicationPage;
-  /** Under the title, in my voice. */
-  subtitle: string;
   /** The agent's opening line before any message, and the sentence under it. */
   greeting: string;
   blurb: string;
@@ -28,7 +26,6 @@ export function configFor(slug: string): PopupConfig {
     return {
       key: slug,
       page,
-      subtitle: `It knows my background and what I wrote for ${page.company}, and I've told it to be honest with you, gaps included.`,
       greeting: `Looking at Igor for ${page.company}?`,
       blurb: "I'm his agent. Ask about his work or how he'd fit, and I'll give you a straight answer.",
       placeholder: `Ask about my work or my fit for ${page.company}`,
@@ -37,8 +34,6 @@ export function configFor(slug: string): PopupConfig {
   }
   return {
     key: slug || 'home',
-    subtitle:
-      "It has read my résumé and project notes, and I've told it to be honest with you, gaps included.",
     greeting: "Curious about Igor's work?",
     blurb:
       "I'm his agent. Ask about his experience, his projects, or how he'd fit a role, and I'll give you a straight answer.",
