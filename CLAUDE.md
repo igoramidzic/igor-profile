@@ -12,4 +12,4 @@ This is a pnpm + Turborepo monorepo. The site is in `apps/web` (pages in `apps/w
 
 The agent's backend does not deploy on push. After changing anything in `packages/backend` or `packages/profile`, run `pnpm deploy:backend` before pushing, so the live agent matches the live site.
 
-Every page gets the chat popup automatically (`apps/web/integrations/chat-widget.mjs`); never add it to a page by hand. Adding or removing a company page changes `packages/profile/src/pages.generated.ts` the next time `pnpm build` or `pnpm dev` runs. Commit that file with the page and run `pnpm deploy:backend`, or the chat will not work on the new page.
+Every page gets the chat popup automatically (`apps/web/integrations/chat-widget.mjs`); never add it to a page by hand. Adding or removing a company page changes `packages/profile/src/pages.generated.ts` the next time `pnpm build` or `pnpm dev` runs. Commit that file with the page and run `pnpm deploy:backend`; until the backend is deployed, the popup on the new page works but answers without that page's context.

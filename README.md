@@ -88,8 +88,9 @@ Visitors are anonymous. The browser keeps a random id in `localStorage`, and
 the conversation is stored under it.
 
 **It knows which company's page it is on.** On a company application page the
-browser sends that page's slug with every call. The backend only accepts a slug
-from the list of application pages (`applicationPages` in `packages/profile`),
+browser sends that page's slug with every call. The backend only uses a slug
+from the list of application pages (`applicationPages` in `packages/profile`)
+and treats anything else as the home page. It
 keeps a separate conversation for each page, and adds a short note to the
 agent's instructions saying which company the visitor is looking at and what is
 on record for that application (`pageContext` in `lib/prompt.ts`). Nothing a
@@ -147,7 +148,7 @@ button that grows it into a large card while the page steps back behind it.
   plain job pages. The backend uses it to check the slug a browser sends.
   Adding or removing a company page changes that file, so commit it and run
   `pnpm deploy:backend`; until the backend knows a page, the chat on it
-  removes itself the first time someone opens it.
+  still works but answers without that page's context.
 - **Isolation.** The chat lives in a shadow root (`popup/mount.tsx`) with its
   own Tailwind build, `src/styles/widget.css`, which is imported as text and
   never linked from a page. A page's styles cannot reach in and the chat's
