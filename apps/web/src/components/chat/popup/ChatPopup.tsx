@@ -15,6 +15,7 @@ import { ChatMessages } from '../ChatMessages';
 import { createConvexClient } from '../convex';
 import { Icon } from '../Icon';
 import { useChat } from '../use-chat';
+import { holdLayout } from './morph';
 import { rememberOpen, wasExpanded, wasOpen } from './open-state';
 import { type Receded, recedePage } from './recede';
 import type { PopupConfig } from './config';
@@ -120,16 +121,24 @@ export function ChatPopup({ config, theme }: { config: PopupConfig; theme: Theme
     setOpenedByVisitor((count) => count + 1);
     setOpen(true);
   };
+  // Ends the text hold of a size change that is still under way (see morph.ts).
+  const endHold = useRef<(() => void) | null>(null);
   const closeChat = useCallback(() => {
     setInstant(false);
+    endHold.current?.();
     setExpanded(false);
     setOpen(false);
     launcher.current?.focus({ preventScroll: true });
   }, []);
-  const toggleExpanded = () => {
+  /** Grow into the expanded card or shrink back, with the text held still while the window moves. */
+  const changeExpanded = useCallback((next: boolean) => {
     setInstant(false);
-    setExpanded((value) => !value);
-  };
+    endHold.current?.();
+    const animated = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    endHold.current = root.current && animated ? holdLayout(root.current, next) : null;
+    setExpanded(next);
+  }, []);
+  const toggleExpanded = () => changeExpanded(!expanded);
 
   // Escape steps back one level: out of the expanded view first, then closed.
   useEffect(() => {
@@ -137,14 +146,12 @@ export function ChatPopup({ config, theme }: { config: PopupConfig; theme: Theme
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      if (expanded) {
-        setInstant(false);
-        setExpanded(false);
-      } else closeChat();
+      if (expanded) changeExpanded(false);
+      else closeChat();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, expanded, config.key, closeChat]);
+  }, [open, expanded, config.key, closeChat, changeExpanded]);
 
   // The page steps back while the chat is expanded (see recede.ts).
   const showExpanded = open && expanded;
@@ -293,7 +300,7 @@ function PopupChat({
             <span className="chat-live-dot" />
             Ask my agent
           </h2>
-          <p className="mt-1 text-[0.8125rem] text-muted-foreground leading-snug">
+          <p className="chat-hold mt-1 text-[0.8125rem] text-muted-foreground leading-snug">
             {config.subtitle}
           </p>
         </div>
