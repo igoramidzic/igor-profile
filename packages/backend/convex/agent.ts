@@ -8,9 +8,9 @@ import {
   AGENT_MAX_TOKENS,
   AGENT_MODEL,
 } from './lib/config';
-import { systemPrompt } from './lib/prompt';
+import { pageContext, systemPrompt } from './lib/prompt';
 import { shouldRemove } from './lib/screen';
-import { agentTools } from './lib/tools';
+import { createAgentTools } from './lib/tools';
 import { parseTranscript, storedAssistantMessage } from './lib/transcript';
 import type { partValidator } from './schema';
 
@@ -27,6 +27,25 @@ const STOPPED_NOTE = '[The visitor stopped this reply before it was written.]';
 const REFUSED_TEXT =
   "I can't help with that. I'm glad to answer questions about Igor's work and experience.";
 const EMPTY_TEXT = "I wasn't able to finish that answer. Could you ask again?";
+
+/**
+ * True when the API turned the request down because the workspace's spending
+ * limit for the month is used up (or the account has a billing problem). The
+ * chat is then closed until the limit resets, which is different from being
+ * busy: retrying will not help.
+ */
+function outOfBudget(error: unknown): boolean {
+  if (!(error instanceof Anthropic.APIError)) return false;
+  // The API's own signals: a "..._spend_limit_reached" code on a 429, or a 402 billing error.
+  if (error.errorCode?.endsWith('spend_limit_reached') || error.type === 'billing_error') return true;
+  // A limit set on the workspace in the Console has no code of its own yet. It
+  // arrives as a plain 400 whose message says the usage limits were reached, so
+  // this one case is matched on the wording, as narrowly as possible.
+  return (
+    error instanceof Anthropic.BadRequestError &&
+    /reached your specified (workspace )?API usage limits/i.test(error.apiMessage ?? error.message)
+  );
+}
 
 /**
  * Answers one visitor message: screens it, then runs the model with its tools,
@@ -87,6 +106,7 @@ export const respond = internalAction({
         return null;
       }
 
+      const context = turn.page ? pageContext(turn.page) : null;
       const userMessage: MessageParam = { role: 'user', content: turn.userText };
       // What this turn adds to the model's history, built up as rounds complete.
       const turnMessages: MessageParam[] = [userMessage];
@@ -123,10 +143,20 @@ export const respond = internalAction({
         // "summarized" returns readable reasoning for the UI to show.
         thinking: { type: 'adaptive', display: 'summarized' },
         output_config: { effort: AGENT_EFFORT },
-        // Caches the prompt, tools and conversation so far between requests.
+        // Caches the conversation so far between requests.
         cache_control: { type: 'ephemeral' },
-        system: systemPrompt(new Date().toISOString().slice(0, 10)),
-        tools: agentTools,
+        system: [
+          // The tools and this block are the same for every visitor on every
+          // page, so they are cached once and shared.
+          {
+            type: 'text',
+            text: systemPrompt(new Date().toISOString().slice(0, 10)),
+            cache_control: { type: 'ephemeral' },
+          },
+          // On a company's page, what the agent should know about where it is.
+          ...(context ? [{ type: 'text' as const, text: context }] : []),
+        ],
+        tools: createAgentTools(ctx),
         messages: [...parseTranscript(turn.transcript), userMessage],
         stream: true,
         max_iterations: AGENT_MAX_ITERATIONS,
@@ -207,7 +237,20 @@ export const respond = internalAction({
           if (callsTools) {
             // Runs the tools (once: the runner reuses this result for its next request).
             const results = await runner.generateToolResponse();
-            if (results) turnMessages.push(results);
+            if (results) {
+              turnMessages.push(results);
+              // A tool that failed shows as failed in the trail, not as done.
+              for (const block of typeof results.content === 'string' ? [] : results.content) {
+                if (block.type !== 'tool_result' || !block.is_error) continue;
+                const part = parts.find(
+                  (entry) => entry.type === 'tool' && entry.id === block.tool_use_id,
+                );
+                if (part?.type === 'tool') {
+                  part.state = 'error';
+                  unsaved = true;
+                }
+              }
+            }
           }
         }
       } catch (error) {
@@ -265,8 +308,10 @@ export const respond = internalAction({
     } catch (error) {
       // Logged for the Convex dashboard. The visitor's text is deliberately left out.
       console.error('Agent reply failed:', error instanceof Error ? error.message : error);
-      let code: 'not_configured' | 'busy' | 'unknown' = 'unknown';
-      if (
+      let code: 'not_configured' | 'busy' | 'budget' | 'unknown' = 'unknown';
+      if (outOfBudget(error)) {
+        code = 'budget';
+      } else if (
         error instanceof Anthropic.AuthenticationError ||
         error instanceof Anthropic.PermissionDeniedError
       ) {

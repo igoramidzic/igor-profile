@@ -16,6 +16,7 @@ import type * as lib_prompt from "../lib/prompt.js";
 import type * as lib_screen from "../lib/screen.js";
 import type * as lib_tools from "../lib/tools.js";
 import type * as lib_transcript from "../lib/transcript.js";
+import type * as pages from "../pages.js";
 import type * as turns from "../turns.js";
 
 import type {
@@ -33,6 +34,7 @@ declare const fullApi: ApiFromModules<{
   "lib/screen": typeof lib_screen;
   "lib/tools": typeof lib_tools;
   "lib/transcript": typeof lib_transcript;
+  pages: typeof pages;
   turns: typeof turns;
 }>;
 

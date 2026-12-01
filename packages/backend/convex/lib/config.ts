@@ -17,3 +17,12 @@ export const AGENT_MAX_ITERATIONS = 6;
 
 /** Screens each visitor message before the agent sees it. */
 export const SCREEN_MODEL = 'claude-haiku-5-5';
+
+/** Where the application pages' Markdown copies are read from (`<SITE_URL>/<slug>.md`). */
+export const SITE_URL = 'https://amidzic.me';
+
+/** How long a fetched page is reused before it is read from the site again. */
+export const PAGE_CACHE_MS = 60 * 60 * 1000;
+
+/** Longest page handed to the model, in characters. Real pages are well under this. */
+export const PAGE_MAX_CHARS = 40_000;

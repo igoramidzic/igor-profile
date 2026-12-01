@@ -13,7 +13,10 @@ const REMOVED_NOTICE =
 /** Everything the action needs to start answering. */
 export const begin = internalQuery({
   args: { threadId: v.id('threads'), userMessageId: v.id('messages') },
-  returns: v.union(v.null(), v.object({ userText: v.string(), transcript: v.string() })),
+  returns: v.union(
+    v.null(),
+    v.object({ userText: v.string(), transcript: v.string(), page: v.optional(v.string()) }),
+  ),
   handler: async (ctx, args) => {
     const userMessage = await ctx.db.get(args.userMessageId);
     if (!userMessage) return null;
@@ -21,7 +24,12 @@ export const begin = internalQuery({
       .query('transcripts')
       .withIndex('by_thread', (q) => q.eq('threadId', args.threadId))
       .unique();
-    return { userText: userMessage.text, transcript: transcript?.messages ?? '[]' };
+    const thread = await ctx.db.get(args.threadId);
+    return {
+      userText: userMessage.text,
+      transcript: transcript?.messages ?? '[]',
+      page: thread?.page,
+    };
   },
 });
 
@@ -116,7 +124,12 @@ export const remove = internalMutation({
 export const fail = internalMutation({
   args: {
     assistantMessageId: v.id('messages'),
-    error: v.union(v.literal('not_configured'), v.literal('busy'), v.literal('unknown')),
+    error: v.union(
+      v.literal('not_configured'),
+      v.literal('busy'),
+      v.literal('budget'),
+      v.literal('unknown'),
+    ),
     parts: v.array(partValidator),
   },
   returns: v.null(),

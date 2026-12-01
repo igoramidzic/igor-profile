@@ -1,3 +1,4 @@
+import { APPLICATION_PAGE_SLUGS } from '@igor/profile';
 import { ConvexError, v } from 'convex/values';
 import { internal } from './_generated/api';
 import type { Doc } from './_generated/dataModel';
@@ -23,19 +24,36 @@ function requireSession(sessionId: string): void {
   }
 }
 
+/**
+ * The page a conversation is on, as the browser reports it. It has to be one
+ * of the site's application pages; anything else is rejected rather than
+ * stored, since it is the one piece of visitor-supplied context that reaches
+ * the agent. Absent means the home page.
+ */
+const pageArg = v.optional(v.string());
+
+function requirePage(page: string | undefined): string | undefined {
+  if (page === undefined) return undefined;
+  if (!APPLICATION_PAGE_SLUGS.includes(page)) throw new ConvexError({ code: 'bad_page' as const });
+  return page;
+}
+
 async function activeThread(
   ctx: QueryCtx | MutationCtx,
   sessionId: string,
+  page: string | undefined,
 ): Promise<Doc<'threads'> | null> {
   return await ctx.db
     .query('threads')
-    .withIndex('by_session_and_active', (q) => q.eq('sessionId', sessionId).eq('active', true))
+    .withIndex('by_session_page_active', (q) =>
+      q.eq('sessionId', sessionId).eq('page', page).eq('active', true),
+    )
     .unique();
 }
 
 /** The visitor's current conversation. Reactive, so it streams as the agent writes. */
 export const thread = query({
-  args: { sessionId: v.string() },
+  args: { sessionId: v.string(), page: pageArg },
   returns: v.object({
     status: v.union(v.literal('idle'), v.literal('generating')),
     /** True once the conversation has hit its length limit. */
@@ -52,9 +70,10 @@ export const thread = query({
       }),
     ),
   }),
-  handler: async (ctx, { sessionId }) => {
+  handler: async (ctx, args) => {
+    const { sessionId } = args;
     requireSession(sessionId);
-    const current = await activeThread(ctx, sessionId);
+    const current = await activeThread(ctx, sessionId, requirePage(args.page));
     if (!current) return { status: 'idle' as const, full: false, messages: [] };
 
     // Bounded by MAX_USER_MESSAGES: at most two messages per visitor turn.
@@ -81,7 +100,7 @@ export const thread = query({
 
 /** Send a message. The agent's reply is generated in the background. */
 export const send = mutation({
-  args: { sessionId: v.string(), text: v.string() },
+  args: { sessionId: v.string(), text: v.string(), page: pageArg },
   returns: v.null(),
   handler: async (ctx, args) => {
     requireSession(args.sessionId);
@@ -89,7 +108,8 @@ export const send = mutation({
     if (!text) throw new ConvexError({ code: 'empty' as const });
     if (text.length > MAX_MESSAGE_CHARS) throw new ConvexError({ code: 'too_long' as const });
 
-    let current = await activeThread(ctx, args.sessionId);
+    const page = requirePage(args.page);
+    let current = await activeThread(ctx, args.sessionId, page);
     if (current?.status === 'generating') throw new ConvexError({ code: 'busy' as const });
     if (current && current.userMessageCount >= MAX_USER_MESSAGES) {
       throw new ConvexError({ code: 'thread_full' as const });
@@ -105,6 +125,7 @@ export const send = mutation({
     if (!current) {
       const threadId = await ctx.db.insert('threads', {
         sessionId: args.sessionId,
+        page,
         active: true,
         status: 'idle',
         stopRequested: false,
@@ -146,11 +167,12 @@ export const send = mutation({
 
 /** Try again after a reply failed. Reuses the visitor's message instead of sending it twice. */
 export const retry = mutation({
-  args: { sessionId: v.string() },
+  args: { sessionId: v.string(), page: pageArg },
   returns: v.null(),
-  handler: async (ctx, { sessionId }) => {
+  handler: async (ctx, args) => {
+    const { sessionId } = args;
     requireSession(sessionId);
-    const current = await activeThread(ctx, sessionId);
+    const current = await activeThread(ctx, sessionId, requirePage(args.page));
     if (!current || current.status === 'generating') return null;
 
     const [last, previous] = await ctx.db
@@ -183,11 +205,12 @@ export const retry = mutation({
 
 /** Ask the agent to stop writing. It notices within a moment and keeps what it has. */
 export const stop = mutation({
-  args: { sessionId: v.string() },
+  args: { sessionId: v.string(), page: pageArg },
   returns: v.null(),
-  handler: async (ctx, { sessionId }) => {
+  handler: async (ctx, args) => {
+    const { sessionId } = args;
     requireSession(sessionId);
-    const current = await activeThread(ctx, sessionId);
+    const current = await activeThread(ctx, sessionId, requirePage(args.page));
     if (current?.status === 'generating') {
       await ctx.db.patch(current._id, { stopRequested: true });
     }
@@ -197,11 +220,12 @@ export const stop = mutation({
 
 /** Start over. The old conversation is kept in the database but no longer shown. */
 export const reset = mutation({
-  args: { sessionId: v.string() },
+  args: { sessionId: v.string(), page: pageArg },
   returns: v.null(),
-  handler: async (ctx, { sessionId }) => {
+  handler: async (ctx, args) => {
+    const { sessionId } = args;
     requireSession(sessionId);
-    const current = await activeThread(ctx, sessionId);
+    const current = await activeThread(ctx, sessionId, requirePage(args.page));
     if (current) {
       // A reply still being written sees stopRequested and winds down on its own.
       await ctx.db.patch(current._id, { active: false, stopRequested: true });

@@ -1,15 +1,21 @@
 import { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod';
 import {
+  APPLICATION_PAGE_SLUGS,
   applications,
   companyStatus,
+  findApplicationPage,
   findSection,
   SECTION_IDS,
   STATUS_LABEL,
 } from '@igor/profile';
 import { z } from 'zod';
+import { internal } from '../_generated/api';
+import type { ActionCtx } from '../_generated/server';
+import { PAGE_CACHE_MS, PAGE_MAX_CHARS, SITE_URL } from './config';
 
-// The agent's tools. Both only read data that ships with the site, so they are
-// safe to run for any visitor and cannot be made to do anything else.
+// The agent's tools. They only read: data that ships with the site, and the
+// site's own published pages. They are safe to run for any visitor and cannot
+// be made to do anything else.
 
 const readProfile = betaZodTool({
   name: 'read_profile',
@@ -60,4 +66,61 @@ const listApplications = betaZodTool({
   },
 });
 
-export const agentTools = [readProfile, listApplications];
+/** Fetches a page's Markdown copy from the site. Null if it cannot be read. */
+async function fetchPageMarkdown(slug: string): Promise<string | null> {
+  try {
+    const response = await fetch(`${SITE_URL}/${slug}.md`, {
+      headers: { Accept: 'text/markdown' },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return null;
+    const type = response.headers.get('content-type') ?? '';
+    if (!type.includes('markdown') && !type.includes('text/plain')) return null;
+    const text = (await response.text()).trim();
+    return text ? text.slice(0, PAGE_MAX_CHARS) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The tools for one reply. `read_application_page` needs the action's context
+ * to reach its cache in the database, so the set is built per request; the
+ * definitions the model sees are the same every time, which keeps the prompt
+ * cache valid.
+ */
+export function createAgentTools(ctx: ActionCtx) {
+  const readApplicationPage = betaZodTool({
+    name: 'read_application_page',
+    description:
+      "Read the page Igor wrote for one company he is applying to, as published on this site: the role, why that company, how his experience and stack line up with it, and his cover letter. Use it when the visitor asks about a specific company or role, about his fit there, or is chatting from that company's page. The page is Igor's own pitch, so pair it with read_profile for the full record, and use list_applications (not this page) to say whether an application was submitted. Returns the page as Markdown.",
+    inputSchema: z.object({
+      slug: z
+        .enum(APPLICATION_PAGE_SLUGS as [string, ...string[]])
+        .describe("The company page to read, by its slug (the page's path without the slash)."),
+    }),
+    eager_input_streaming: true,
+    run: async ({ slug }) => {
+      const page = findApplicationPage(slug);
+      if (!page) return `There is no application page named "${slug}".`;
+
+      const cached = await ctx.runQuery(internal.pages.cached, { slug });
+      if (cached && Date.now() - cached.fetchedAt < PAGE_CACHE_MS) return cached.markdown;
+
+      const markdown = await fetchPageMarkdown(slug);
+      if (markdown) {
+        await ctx.runMutation(internal.pages.store, { slug, markdown });
+        return markdown;
+      }
+      // An older copy beats nothing.
+      if (cached) return cached.markdown;
+      // Thrown so the result is marked as an error: the model is told the read
+      // failed, and the chat shows the step as failed rather than done.
+      throw new Error(
+        `The ${page.company} page could not be opened just now. Answer from the profile sections instead, and tell the visitor you could not open the page.`,
+      );
+    },
+  });
+
+  return [readProfile, listApplications, readApplicationPage];
+}
