@@ -1,0 +1,2467 @@
+---
+// A standalone page for the LiveKit hiring team. Like linear.astro and
+// owner.astro, it skips the Base layout and borrows the company's own
+// landing-page language: the near-black canvas, hairline #202020 borders,
+// cyan highlight words and cyan primary buttons, small translucent ghost
+// buttons, monospace eyebrows with wide tracking, the tabbed showcase card,
+// the code panel with a preview pane, the numbered "how it works" steps, the
+// stats grid, and the column footer. LiveKit sets body text in Public Sans and
+// labels in Commit Mono, both open source, so this page uses them too. Its
+// display face is Everett, a licensed typeface, so headings here use Hanken
+// Grotesk (light) as the closest open one. No LiveKit fonts, images,
+// illustrations, logos, or copy are used.
+import '@fontsource-variable/public-sans';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/commit-mono/400.css';
+import '@fontsource/commit-mono/700.css';
+import { siGithub } from 'simple-icons';
+import letterRaw from '../data/livekit/senior-product-engineer.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for LiveKit';
+const description =
+  'Igor Amidzic is applying to LiveKit as a Senior Product Engineer. Full-stack engineer on an AI agent platform at KeyBank, and founder of Finnear and Kualia, each with an MCP server for AI assistants.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=LiveKit%20%2B%20Igor`;
+const posting = 'https://jobs.ashbyhq.com/livekit/463e2769-bb85-4429-96a3-3a175eb228cd';
+const resume = '/livekit/igor-amidzic-senior-product-engineer.pdf';
+const repo = 'https://github.com/igoramidzic/kualia-oss';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const icon = {
+  arrow:
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg>',
+  chat: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>',
+  code: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>',
+  key: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="5.5" cy="8" r="2.75"/><path d="M8.25 8H14M12 8v2.5M14 8v1.75"/></svg>',
+  chart:
+    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg>',
+  cloud:
+    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M4.5 12.5a3 3 0 0 1-.4-5.97A4 4 0 0 1 11.8 6a3.25 3.25 0 0 1 .2 6.5z"/></svg>',
+  people:
+    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="6" cy="5.5" r="2.25"/><path d="M2 13c.4-2.3 2-3.5 4-3.5s3.6 1.2 4 3.5"/><circle cx="11.25" cy="6" r="1.75"/><path d="M11 9.6c1.6.1 2.7 1.2 3 3.4"/></svg>',
+  check:
+    '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>',
+  book: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3.5 2.5h7l2 2v9h-9z"/><path d="M5.5 6.5h5M5.5 9h5" stroke-linecap="round"/></svg>',
+  mail: '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 3.5h11v9h-11z"/><path d="m2.5 4 5.5 4.5L13.5 4"/></svg>',
+};
+const gh = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="${siGithub.path}"/></svg>`;
+
+// The strip under the hero, where LiveKit lists customers.
+const places = [
+  { name: 'KeyBank', logo: '/logos/keybank.jpg' },
+  { name: 'Finnear', logo: '/logos/finnear.svg' },
+  { name: 'Kualia', logo: '/logos/kualia.jpg' },
+  { name: 'Foundations IT', logo: '/logos/foundations-it.svg' },
+  { name: 'Vanguard', logo: '/logos/vanguard.jpg' },
+];
+
+// The tabbed showcase card.
+const showcase = [
+  {
+    id: 'keybank',
+    tab: 'Agent platform',
+    org: 'KeyBank',
+    logo: '/logos/keybank.jpg',
+    lead: 'At KeyBank I work full stack on an internal AI agent chat platform that employees use for their day-to-day work.',
+    points: [
+      { i: 'code', t: 'I own the complete React application' },
+      { i: 'chat', t: 'TypeScript and Express backend for chat sessions' },
+      { i: 'check', t: 'Feedback on agent responses, collected in the app' },
+    ],
+    link: { href: '/keybank', text: 'More about KeyBank' },
+  },
+  {
+    id: 'finnear',
+    tab: 'MCP server',
+    org: 'Finnear',
+    logo: '/logos/finnear.svg',
+    lead: 'Finnear, my current product, has a remote MCP server so Claude, ChatGPT, and other assistants can read and update a user\'s finances.',
+    points: [
+      { i: 'code', t: '50+ tools across accounts, transactions, and plans' },
+      { i: 'key', t: 'OAuth sign-in for agents, no API keys' },
+      { i: 'people', t: 'A settings page to see and disconnect agents' },
+    ],
+    link: { href: 'https://finnear.app', text: 'Visit finnear.app' },
+  },
+  {
+    id: 'kualia',
+    tab: 'Open source',
+    org: 'Kualia',
+    logo: '/logos/kualia.jpg',
+    lead: 'Kualia was a paid budgeting app on web and iOS that I built and ran. It is sunset now, and the whole app is open source under MIT.',
+    points: [
+      { i: 'code', t: 'A 35-tool MCP server with OAuth scopes and spec tests' },
+      { i: 'chart', t: 'Per-step model usage and cost recorded in PostHog' },
+      { i: 'cloud', t: 'One-command local setup, a contributor guide, and CI' },
+    ],
+    link: { href: repo, text: 'kualia-oss on GitHub' },
+  },
+];
+
+// Cards under the code panel.
+const quick = [
+  {
+    i: 'key',
+    title: 'Finnear MCP server',
+    body: '50+ tools with OAuth sign-in, for Claude, ChatGPT, and other assistants.',
+    href: 'https://finnear.app',
+    cta: 'Visit',
+  },
+  {
+    i: 'code',
+    title: 'Kualia MCP server',
+    body: '35 tools over JSON-RPC, with OAuth scopes that separate reads from writes.',
+    href: repo,
+    cta: 'Read the source',
+  },
+  {
+    i: 'chat',
+    title: 'In-app AI assistant',
+    body: 'Shares one tool registry with Kualia\'s MCP server and pulls in product docs.',
+    href: repo,
+    cta: 'Read the source',
+  },
+  {
+    i: 'people',
+    title: 'Agent chat platform',
+    body: 'KeyBank\'s internal platform: the React app and its TypeScript backend.',
+    href: '/keybank',
+    cta: 'Learn more',
+  },
+];
+
+const stackList = [
+  { i: 'code', t: 'React and TypeScript front ends, dashboards included' },
+  { i: 'cloud', t: 'Node.js, Express, Convex, and PostgreSQL back ends' },
+  { i: 'key', t: 'OAuth-scoped tools for AI agents over MCP' },
+  { i: 'chart', t: 'Product analytics and model-cost telemetry in PostHog' },
+  { i: 'check', t: 'CI on GitHub Actions, deploys to Cloudflare Workers' },
+];
+
+const stack = [
+  { name: 'TypeScript', note: 'Finnear, Kualia, and KeyBank, front and back', state: 'Daily' },
+  { name: 'React', note: 'Finnear and the KeyBank AI agent platform', state: 'Daily' },
+  { name: 'Node.js', note: 'Express backend on the KeyBank agent platform', state: 'Daily' },
+  { name: 'AI agents and MCP', note: 'MCP servers on Finnear (50+ tools) and Kualia (35)', state: 'Shipped' },
+  { name: 'Dashboards and telemetry', note: 'Finnear dashboards, PostHog, Splunk and Honeycomb', state: 'Shipped' },
+  { name: 'Open source', note: 'kualia-oss under MIT, with CI and a contributor guide', state: 'Shipped' },
+  { name: 'Python', note: 'University coursework only', state: 'Light' },
+  { name: 'Go', note: 'TypeScript on the backend so far', state: 'New to me' },
+  { name: 'WebRTC, realtime audio and video', note: 'Real-time data sync so far, not media', state: 'New to me' },
+  { name: 'CLIs and Kubernetes', note: 'Web apps on Cloudflare Workers and Convex so far', state: 'New to me' },
+];
+
+const steps = [
+  {
+    title: 'Start from how people actually use it',
+    body: 'On Kualia, user feedback and analytics set the roadmap. At KeyBank I work with bankers, operations, and product to see where a flow breaks.',
+  },
+  {
+    title: 'Frame the problem and agree on the contract',
+    body: 'I define API contracts with backend engineers, flag missing endpoints, and give technical input on acceptance criteria before building.',
+  },
+  {
+    title: 'Ship a first version to real users',
+    body: 'KeyBank\'s account opening platform went to 18 bankers first, then to a 160-banker pilot.',
+  },
+  {
+    title: 'Measure, then iterate',
+    body: 'It then reached 1,500+ bankers and cut opening time from 60+ minutes to about 10. On Kualia, A/B tests decided what stayed.',
+  },
+];
+
+const numbers = [
+  { n: '7+', l: 'Years building software' },
+  { n: '1,500+', l: 'Bankers on a platform I helped build' },
+  { n: '60+ to 10', l: 'Minutes to open an account' },
+  { n: '50+', l: 'Finnear MCP tools' },
+  { n: '35', l: 'Kualia MCP tools' },
+  { n: '5+', l: 'Developers led' },
+];
+
+const reasons = [
+  {
+    title: 'Agents are the product.',
+    body: 'The role builds the surfaces developers use to ship agentic apps. I have built for agents in three places: KeyBank, Kualia, and Finnear.',
+    by: 'Applies to', tag: 'the whole role',
+  },
+  {
+    title: 'Dashboards and debug surfaces.',
+    body: 'Finnear has customizable dashboards. Kualia recorded model usage and cost per step. At Vanguard I built Splunk dashboards and added Honeycomb instrumentation.',
+    by: 'Applies to', tag: 'observability',
+  },
+  {
+    title: 'Prototype to production.',
+    body: 'I have taken two products of my own from an empty repo to shipped, and helped take a banking platform from 18 bankers to 1,500+.',
+    by: 'Applies to', tag: 'shipping end to end',
+  },
+  {
+    title: 'Talking to the people who use it.',
+    body: 'The posting asks engineers to work directly with developers and customers. On Kualia that was my whole roadmap process.',
+    by: 'Applies to', tag: 'product sense',
+  },
+  {
+    title: 'Open source.',
+    body: 'Kualia is public under MIT, with a one-command local setup, a contributor guide, an AGENTS.md, and CI.',
+    by: 'Applies to', tag: 'working in the open',
+  },
+  {
+    title: 'Explaining it clearly.',
+    body: 'I define API contracts with backend engineers, give technical input on acceptance criteria, and produce sprint demos for executive stakeholders.',
+    by: 'Applies to', tag: 'communication',
+  },
+  {
+    title: 'New tools, quickly.',
+    body: 'I have shipped in Angular, React, Flutter, and SwiftUI, on .NET, Express, Supabase, and Convex. Go would be the next one.',
+    by: 'Applies to', tag: 'learning fast',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#070707" />
+    <link rel="alternate" type="text/markdown" href="/livekit.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/livekit/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .panel {
+          display: grid !important;
+        }
+        .panel + .panel {
+          margin-top: 16px;
+        }
+        .code-body {
+          display: block !important;
+        }
+        .step-body {
+          display: block !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <a class="banner" href="#role" data-llm-skip>
+      Igor Amidzic is applying for Senior Product Engineer at LiveKit
+      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>
+    </a>
+
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/livekit" data-top aria-label="Igor Amidzic, back to top">
+          <span class="brand-mark" aria-hidden="true">IA</span>
+          <span>Igor Amidzic</span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#stack">Stack</a>
+          <a href="#why">Why LiveKit</a>
+          <a href="#role">Role</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="repo" href={repo} target="_blank" rel="noopener noreferrer" data-llm-skip>
+            <span set:html={gh} />
+            <span>igoramidzic</span>
+            <i>/</i>
+            <span>kualia-oss</span>
+            <em>MIT</em>
+          </a>
+          <a class="btn btn-ghost btn-sm" href={resume} target="_blank" rel="noopener">Resume</a>
+          <a class="btn btn-cyan btn-sm" href={mailto}>Email me</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-square"><span>IA</span></div>
+        </div>
+        <div class="container hero-copy">
+          <h1>
+            A product engineer for <span class="hl">AI agents</span> and the
+            <span class="hl">people</span> who use them
+          </h1>
+          <p class="hero-sub">
+            I'm Igor. I build an internal AI agent platform at KeyBank and
+            founded two products of my own, each with an MCP server that AI
+            assistants use. I'm applying for Senior Product Engineer at LiveKit.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-cyan btn-lg" href={mailto} data-llm-text={`Email Igor at ${email}`}>Email me</a>
+            <a class="btn btn-outline btn-lg" href="#letter" data-llm-skip>Read the cover letter</a>
+          </div>
+        </div>
+
+        <div class="strip" data-llm-heading="Where I have built">
+          <div class="container strip-inner">
+            <p class="strip-label">Shipping software in production at:</p>
+            <ul class="strip-list">
+              {
+                places.map((p) => (
+                  <li>
+                    <img src={p.logo} alt="" width="24" height="24" loading="lazy" />
+                    <span>{p.name}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase tabs -->
+      <section class="section showcase" id="work">
+        <div class="container">
+          <div class="pills" role="tablist" aria-label="Work" data-tabs="work" data-llm-skip>
+            {
+              showcase.map((s, i) => (
+                <button
+                  class={`pill ${i === 0 ? 'is-active' : ''}`}
+                  role="tab"
+                  id={`tab-${s.id}`}
+                  aria-controls={s.id}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  tabindex={i === 0 ? 0 : -1}
+                  type="button"
+                >
+                  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  {s.tab}
+                </button>
+              ))
+            }
+          </div>
+
+          {
+            showcase.map((s, i) => (
+              <article
+                class={`panel ${i === 0 ? 'is-active' : ''}`}
+                id={s.id}
+                role="tabpanel"
+                aria-labelledby={`tab-${s.id}`}
+                data-group="work"
+                data-llm-heading={`${s.tab}: ${s.org}`}
+              >
+                <div class="panel-copy">
+                  <div class="pair" aria-hidden="true">
+                    <span class="pair-me">IA</span>
+                    <span class="pair-dots"></span>
+                    <span class="pair-org">
+                      <img src={s.logo} alt="" width="22" height="22" loading="lazy" />
+                      {s.org}
+                    </span>
+                  </div>
+                  <p class="panel-lead">{s.lead}</p>
+                  <ul class="ticks">
+                    {s.points.map((p) => (
+                      <li>
+                        <span aria-hidden="true" set:html={icon[p.i as keyof typeof icon]} />
+                        {p.t}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    class="btn btn-ghost"
+                    href={s.link.href}
+                    target={s.link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={s.link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  >
+                    {s.link.text}
+                  </a>
+                </div>
+
+                <div class="panel-visual" aria-hidden="true">
+                  <div class="device">
+                    {s.id === 'keybank' && (
+                      <div class="screen">
+                        <p class="screen-head">Agent chat</p>
+                        <p class="msg me">Find related client information for this case.</p>
+                        <p class="msg">Here is the related client information I found for the case.</p>
+                        <div class="rate">
+                          <span>Was this helpful?</span>
+                          <b>Yes</b>
+                          <b>No</b>
+                        </div>
+                        <p class="msg me">Where are the docs for this internal API?</p>
+                        <p class="typing"><i></i><i></i><i></i></p>
+                      </div>
+                    )}
+                    {s.id === 'finnear' && (
+                      <div class="screen">
+                        <p class="screen-head">Assistant, connected to Finnear</p>
+                        <p class="msg me">Which of my subscriptions renew this month?</p>
+                        <p class="call"><span></span>get_recurring</p>
+                        <p class="msg">Here are the subscriptions due this month, with what each one costs.</p>
+                        <ul class="tool-chips">
+                          <li>get_accounts</li>
+                          <li>search_transactions</li>
+                          <li>get_paychecks</li>
+                          <li>get_plan</li>
+                          <li class="more">50+ tools</li>
+                        </ul>
+                      </div>
+                    )}
+                    {s.id === 'kualia' && (
+                      <div class="screen term">
+                        <p class="screen-head">Terminal</p>
+                        <p><b>$</b> git clone github.com/igoramidzic/kualia-oss</p>
+                        <p><b>$</b> cd kualia-oss</p>
+                        <p><b>$</b> pnpm dev</p>
+                        <p class="dim">Running locally on Convex</p>
+                        <p class="ci-title">CI</p>
+                        <p class="ok"><span></span>lint</p>
+                        <p class="ok"><span></span>typecheck</p>
+                        <p class="ok"><span></span>build</p>
+                        <p class="ok"><span></span>test</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Code panel -->
+      <section class="section tools" id="tools">
+        <div class="container">
+          <p class="eyebrow">Tools for agents</p>
+          <h2 class="h2">Quickly <span class="hl">connect</span> an assistant to Finnear</h2>
+
+          <div class="code" data-llm-skip>
+            <div class="code-tabs" role="tablist" aria-label="Code samples" data-tabs="code">
+              <button class="code-tab is-active" role="tab" id="tab-config" aria-controls="code-config" aria-selected="true" tabindex="0" type="button">mcp.json</button>
+              <button class="code-tab" role="tab" id="tab-call" aria-controls="code-call" aria-selected="false" tabindex="-1" type="button">tools-call.json</button>
+            </div>
+            <div class="code-grid">
+              <div class="code-src">
+                <pre class="code-body is-active" id="code-config" role="tabpanel" aria-labelledby="tab-config" data-group="code"><code><span class="ln">1</span><span class="p">{'{'}</span>
+<span class="ln">2</span>  <span class="k">"mcpServers"</span><span class="p">: {'{'}</span>
+<span class="ln">3</span>    <span class="k">"finnear"</span><span class="p">: {'{'}</span>
+<span class="ln">4</span>      <span class="k">"url"</span><span class="p">:</span> <span class="s">"https://api.finnear.app/mcp"</span>
+<span class="ln">5</span>    <span class="p">{'}'}</span>
+<span class="ln">6</span>  <span class="p">{'}'}</span>
+<span class="ln">7</span><span class="p">{'}'}</span>
+<span class="ln">8</span>
+<span class="ln">9</span><span class="c">// Sign in with a Finnear account over OAuth.</span>
+<span class="ln">10</span><span class="c">// No API keys. Read-only or read-write.</span></code></pre>
+                <pre class="code-body" id="code-call" role="tabpanel" aria-labelledby="tab-call" data-group="code" hidden><code><span class="ln">1</span><span class="p">{'{'}</span>
+<span class="ln">2</span>  <span class="k">"jsonrpc"</span><span class="p">:</span> <span class="s">"2.0"</span><span class="p">,</span>
+<span class="ln">3</span>  <span class="k">"id"</span><span class="p">:</span> <span class="n">7</span><span class="p">,</span>
+<span class="ln">4</span>  <span class="k">"method"</span><span class="p">:</span> <span class="s">"tools/call"</span><span class="p">,</span>
+<span class="ln">5</span>  <span class="k">"params"</span><span class="p">: {'{'}</span>
+<span class="ln">6</span>    <span class="k">"name"</span><span class="p">:</span> <span class="s">"get_recurring"</span><span class="p">,</span>
+<span class="ln">7</span>    <span class="k">"arguments"</span><span class="p">: {'{}'}</span>
+<span class="ln">8</span>  <span class="p">{'}'}</span>
+<span class="ln">9</span><span class="p">{'}'}</span></code></pre>
+              </div>
+              <div class="preview" aria-hidden="true">
+                <p class="preview-head">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>
+                  Preview: Connected agents
+                </p>
+                <div class="preview-body">
+                  <div class="agent">
+                    <span class="agent-dot"></span>
+                    <p>Claude<small>Read and write</small></p>
+                    <b>Disconnect</b>
+                  </div>
+                  <div class="agent">
+                    <span class="agent-dot"></span>
+                    <p>ChatGPT<small>Read only</small></p>
+                    <b>Disconnect</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="sr-only" data-llm-text="Finnear's MCP server lives at https://api.finnear.app/mcp. Assistants sign in with a Finnear account over OAuth, with read-only or read-write access and no API keys, and users can see and disconnect them on a Connected agents settings page.">
+            Finnear's MCP server lives at api.finnear.app/mcp, with OAuth sign-in and a Connected agents settings page.
+          </p>
+
+          <ul class="quick">
+            {
+              quick.map((q) => (
+                <li class="card">
+                  <span class="card-icon" aria-hidden="true" set:html={icon[q.i as keyof typeof icon]} />
+                  <h3>{q.title}</h3>
+                  <p>{q.body}</p>
+                  <a
+                    class="btn btn-ghost btn-xs"
+                    href={q.href}
+                    target={q.href.startsWith('http') ? '_blank' : undefined}
+                    rel={q.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    data-llm-skip
+                  >
+                    {q.cta}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section class="section stack" id="stack">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="container split">
+          <div>
+            <p class="eyebrow">Full stack</p>
+            <h2 class="h2">The <span class="hl">complete</span> stack, honestly</h2>
+            <p class="lede">
+              The posting asks for strong TypeScript and modern web frameworks,
+              with Go as a plus. Here is what I use every day, what I have
+              shipped, and what would be new.
+            </p>
+            <ul class="ticks ticks-lg">
+              {
+                stackList.map((s) => (
+                  <li>
+                    <span aria-hidden="true" set:html={icon[s.i as keyof typeof icon]} />
+                    {s.t}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <ul class="rows">
+            {
+              stack.map((s) => (
+                <li data-llm-text={`${s.name}: ${s.state} (${s.note})`}>
+                  <div>
+                    <b>{s.name}</b>
+                    <span>{s.note}</span>
+                  </div>
+                  <em class={s.state === 'Daily' ? 'is-daily' : s.state === 'Shipped' ? 'is-shipped' : 'is-new'}>{s.state}</em>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- How I work -->
+      <section class="section how" id="how">
+        <div class="container">
+          <div class="how-card">
+            <div class="how-copy">
+              <h2 class="h2"><span class="hl">How</span> I work</h2>
+              <ol class="steps" data-steps>
+                {
+                  steps.map((s, i) => (
+                    <li class={`step ${i === 0 ? 'is-active' : ''}`} data-llm-text={`${s.title}. ${s.body}`}>
+                      <button class="step-head" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`step-${i}`}>
+                        <span class="step-n" aria-hidden="true">{i + 1}</span>
+                        <span>{s.title}</span>
+                      </button>
+                      <p class="step-body" id={`step-${i}`}>{s.body}</p>
+                    </li>
+                  ))
+                }
+              </ol>
+              <div class="how-links" data-llm-skip>
+                <a class="btn btn-ghost btn-xs" href={resume} target="_blank" rel="noopener">
+                  <span aria-hidden="true" set:html={icon.book} />
+                  Resume, PDF
+                  <span aria-hidden="true" set:html={icon.arrow} />
+                </a>
+                <a class="btn btn-ghost btn-xs" href={repo} target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true" set:html={gh} />
+                  igoramidzic/kualia-oss
+                  <span aria-hidden="true" set:html={icon.arrow} />
+                </a>
+              </div>
+            </div>
+            <div class="how-visual" aria-hidden="true" data-stage="0">
+              <div class="layer l1"><span>Users</span></div>
+              <div class="layer l2"><span>Contract</span></div>
+              <div class="layer l3"><span>First version</span><b>18</b></div>
+              <div class="layer l4"><span>Rollout</span><b>1,500+</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Numbers -->
+      <section class="section numbers" id="numbers">
+        <div class="container center">
+          <p class="eyebrow">Built to last</p>
+          <h2 class="h2"><span class="hl">Production</span> results,<br />not prototypes</h2>
+        </div>
+        <div class="stats-wrap">
+          <div class="stats-grid" aria-hidden="true"></div>
+          <div class="arc" aria-hidden="true"></div>
+          <dl class="container stats">
+            {
+              numbers.map((n) => (
+                <div data-llm-text={`${n.n}: ${n.l}. `}>
+                  <dt>{n.n}</dt>
+                  <dd>{n.l}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </section>
+
+      <!-- Why LiveKit -->
+      <section class="section why" id="why">
+        <div class="container">
+          <div class="why-head">
+            <div>
+              <p class="eyebrow">Why LiveKit</p>
+              <h2 class="h2">From <span class="hl">agent tools</span> to <span class="hl">agent infrastructure</span></h2>
+            </div>
+            <a class="btn btn-ghost" href="#letter" data-llm-skip>Read the cover letter</a>
+          </div>
+          <ul class="wall">
+            <li class="card quote">
+              <p class="quote-text">
+                "Good developer tools get out of the way. I want to build them
+                for the people shipping agents."
+              </p>
+              <p class="by"><b>Igor Amidzic</b> founder of Kualia, Inc.</p>
+            </li>
+            {
+              reasons.map((r) => (
+                <li class="card reason">
+                  <h3>{r.title}</h3>
+                  <p>{r.body}</p>
+                  <p class="by" data-llm-skip><b>{r.by}</b> {r.tag}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Role and letter -->
+      <section class="section apply-sec" id="role">
+        <div class="container apply">
+          <article class="role-card">
+            <p class="eyebrow eyebrow-sm">Remote, North America</p>
+            <h2 class="h3">Senior Product Engineer</h2>
+            <p>
+              7+ years of engineering in TypeScript, React, and Node.js. An AI
+              agent platform at KeyBank, two products of my own with MCP servers
+              for AI assistants, and a banking platform used by 1,500+ bankers.
+            </p>
+            <div class="role-actions">
+              <a class="btn btn-cyan" href={resume} target="_blank" rel="noopener">Resume, PDF</a>
+              <a class="btn btn-ghost" href={posting} target="_blank" rel="noopener noreferrer">View posting</a>
+            </div>
+          </article>
+
+          <article class="letter" id="letter" data-llm-heading="Cover letter">
+            <h3 data-llm-skip>Cover letter</h3>
+            {letter.map((p) => (
+              <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section cta">
+        <div class="container">
+          <h2 class="h2">Ready to <span class="hl">talk?</span></h2>
+          <p class="lede">
+            Email me about the role. I am based in Tampa, Florida, and glad to
+            work remotely or spend time in San Francisco.
+          </p>
+          <div class="hero-actions left" data-llm-skip>
+            <a class="btn btn-cyan" href={mailto}>Email me</a>
+            <a class="btn btn-ghost" href={resume} target="_blank" rel="noopener">See the resume</a>
+          </div>
+          <p class="fine" data-llm-skip><span>7+ years of engineering</span><span>TypeScript every day</span><span>Two products shipped</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <span class="brand-mark brand-mark-lg" aria-hidden="true">IA</span>
+          <p>Software engineer at KeyBank and founder of Finnear. Building tools for AI agents and the people who use them.</p>
+        </div>
+        <div data-llm-skip>
+          <h2>Work</h2>
+          <a href="#keybank" data-tab="keybank">KeyBank</a>
+          <a href="#finnear" data-tab="finnear">Finnear</a>
+          <a href="#kualia" data-tab="kualia">Kualia</a>
+          <a href="/">About me</a>
+        </div>
+        <div data-llm-skip>
+          <h2>Application</h2>
+          <a href="#stack">Stack</a>
+          <a href="#why">Why LiveKit</a>
+          <a href="#letter">Cover letter</a>
+          <a href={resume} target="_blank" rel="noopener">Resume</a>
+          <a href={posting} target="_blank" rel="noopener noreferrer">The posting</a>
+        </div>
+        <div>
+          <h2>Connect</h2>
+          {
+            socials.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            ))
+          }
+          <a href={`mailto:${email}`}>{email}</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>
+          A personal page by Igor Amidzic, made for the LiveKit hiring team. Not
+          affiliated with or endorsed by LiveKit.
+        </p>
+        <p class="status" data-llm-skip><span aria-hidden="true"></span>Open to talk</p>
+      </div>
+    </footer>
+
+    <script>
+      // Logo: scroll to the top without leaving the page or adding a hash.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+
+      // Tab groups: the showcase pills and the code tabs.
+      const groups = new Map<string, (id: string, focus?: boolean) => void>();
+      for (const list of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+        const group = list.dataset.tabs!;
+        const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+        const panels = [...document.querySelectorAll<HTMLElement>(`[data-group="${group}"]`)];
+        const select = (id: string, focus = false) => {
+          tabs.forEach((t) => {
+            const on = t.getAttribute('aria-controls') === id;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            if (on && focus) t.focus();
+          });
+          panels.forEach((p) => {
+            const on = p.id === id;
+            p.classList.toggle('is-active', on);
+            if (p.tagName === 'PRE') p.hidden = !on;
+          });
+        };
+        groups.set(group, select);
+        tabs.forEach((t, i) => {
+          t.addEventListener('click', () => select(t.getAttribute('aria-controls')!));
+          t.addEventListener('keydown', (e) => {
+            const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (!step) return;
+            e.preventDefault();
+            select(tabs[(i + step + tabs.length) % tabs.length].getAttribute('aria-controls')!, true);
+          });
+        });
+      }
+
+      // Footer links and #keybank style hashes open the matching showcase tab.
+      const work = groups.get('work');
+      const openWork = (id: string, smooth: boolean) => {
+        if (!work || !document.querySelector(`[data-group="work"]#${CSS.escape(id)}`)) return false;
+        work(id);
+        document.getElementById('work')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+        return true;
+      };
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-tab]')) {
+        a.addEventListener('click', (e) => {
+          if (openWork(a.dataset.tab!, true)) e.preventDefault();
+        });
+      }
+      if (location.hash) openWork(location.hash.slice(1), false);
+
+      // How I work: one open step at a time, and the picture follows it.
+      const stepList = document.querySelector<HTMLElement>('[data-steps]');
+      const stage = document.querySelector<HTMLElement>('.how-visual');
+      if (stepList) {
+        const items = [...stepList.querySelectorAll<HTMLElement>('.step')];
+        items.forEach((item, i) => {
+          item.querySelector('button')!.addEventListener('click', () => {
+            items.forEach((other, j) => {
+              other.classList.toggle('is-active', i === j);
+              other.querySelector('button')!.setAttribute('aria-expanded', String(i === j));
+            });
+            if (stage) stage.dataset.stage = String(i);
+          });
+        });
+      }
+
+      // Nav gets its hairline once the page scrolls.
+      const nav = document.querySelector<HTMLElement>('.nav');
+      const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #070707;
+        --bg-2: #0d0d0d;
+        --surface: #131313;
+        --line: #202020;
+        --line-2: #2a2a2a;
+        --text: #b2b2b2;
+        --text-2: #cccccc;
+        --muted: #999999;
+        --dim: #666666;
+        --white: #ffffff;
+        --cyan: #1fd5f9;
+        --cyan-2: #05b6da;
+        --cyan-ink: #051518;
+        --teal: #012a32;
+        --green: #22de6b;
+        --ghost: rgba(204, 204, 204, 0.06);
+        --ghost-hover: rgba(204, 204, 204, 0.12);
+        --sans: 'Public Sans Variable', 'Public Sans', Arial, system-ui, sans-serif;
+        --display: 'Hanken Grotesk Variable', 'Hanken Grotesk', Arial, system-ui, sans-serif;
+        --mono: 'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --pad: clamp(16px, 5.56vw, 80px);
+        --max: 1440px;
+        --nav-h: 77px;
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--nav-h) + 16px);
+        -webkit-text-size-adjust: 100%;
+        background: var(--bg);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd,
+      pre,
+      figure {
+        margin: 0;
+        padding: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img,
+      svg {
+        display: block;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        text-align: left;
+      }
+      ::selection {
+        background: var(--teal);
+        color: var(--white);
+      }
+      :focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 10px 14px;
+        border-radius: 6px;
+        background: var(--cyan);
+        color: var(--bg);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .skip:focus {
+        top: 16px;
+      }
+      .container {
+        width: 100%;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding-inline: max(env(safe-area-inset-left), var(--pad)) max(env(safe-area-inset-right), var(--pad));
+      }
+      .center {
+        text-align: center;
+      }
+
+      /* ---- type ---- */
+      h1,
+      .h2,
+      .h3 {
+        font-family: var(--display);
+        font-weight: 300;
+        color: var(--white);
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(34px, 3.34vw, 48px);
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+      }
+      .h2 {
+        font-size: clamp(30px, 2.5vw, 36px);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+      }
+      .h3 {
+        font-size: clamp(26px, 2.1vw, 30px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      .hl {
+        color: var(--cyan);
+      }
+      .eyebrow {
+        margin-bottom: 12px;
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .eyebrow-sm {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+      .lede {
+        max-width: 36em;
+        margin-top: 20px;
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--text);
+        text-wrap: pretty;
+      }
+
+      /* ---- buttons ---- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 12px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        transition:
+          background 0.15s var(--ease),
+          border-color 0.15s var(--ease),
+          color 0.15s var(--ease);
+      }
+      .btn-cyan {
+        padding: 0 16px;
+        background: var(--cyan);
+        border-color: var(--cyan);
+        color: var(--bg);
+        letter-spacing: 0.01em;
+      }
+      .btn-cyan:hover {
+        background: #6ae4fb;
+        border-color: #6ae4fb;
+      }
+      .btn-ghost {
+        background: var(--ghost);
+        border-color: var(--ghost);
+        color: var(--text-2);
+      }
+      .btn-ghost:hover {
+        background: var(--ghost-hover);
+        color: var(--white);
+      }
+      .btn-outline {
+        border-color: var(--line-2);
+        color: var(--text-2);
+      }
+      .btn-outline:hover {
+        border-color: #3a3a3a;
+        background: var(--ghost);
+        color: var(--white);
+      }
+      .btn-lg {
+        width: 216px;
+      }
+      .btn-sm {
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        line-height: 16px;
+      }
+      .btn-xs {
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        line-height: 16px;
+      }
+      .btn-xs svg {
+        opacity: 0.8;
+      }
+
+      /* ---- banner + nav ---- */
+      .banner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 37px;
+        padding: 8px 16px;
+        background: linear-gradient(90deg, var(--cyan-ink), var(--teal) 50%, var(--cyan-ink));
+        color: var(--cyan-2);
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        transition: color 0.15s var(--ease);
+      }
+      .banner:hover {
+        color: var(--cyan);
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(7, 7, 7, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s var(--ease);
+      }
+      .nav.is-scrolled {
+        border-bottom-color: var(--line);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        height: var(--nav-h);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--display);
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        color: var(--white);
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid var(--white);
+        border-radius: 3px;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: var(--white);
+        box-shadow: 3px 3px 0 -1px var(--cyan);
+      }
+      .brand-mark-lg {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+      }
+      .nav-links a {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--white);
+        transition: color 0.15s var(--ease);
+      }
+      .nav-links a:hover {
+        color: var(--cyan);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+      }
+      .repo {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-right: 8px;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.15s var(--ease);
+      }
+      .repo:hover {
+        color: var(--white);
+      }
+      .repo i {
+        font-style: normal;
+        color: var(--dim);
+      }
+      .repo em {
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: var(--surface);
+        font-family: var(--mono);
+        font-size: 10px;
+        font-style: normal;
+        color: var(--muted);
+      }
+
+      /* ---- hero ---- */
+      .hero {
+        position: relative;
+        padding-top: clamp(56px, 6vw, 88px);
+      }
+      .hero-art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: 240px;
+        background: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px) 0 0 / 12px 12px;
+        -webkit-mask-image: radial-gradient(ellipse 34% 60% at 50% 50%, #000 20%, transparent 75%);
+        mask-image: radial-gradient(ellipse 34% 60% at 50% 50%, #000 20%, transparent 75%);
+      }
+      .hero-square {
+        display: grid;
+        place-items: center;
+        width: 154px;
+        height: 154px;
+        border: 1px solid rgba(31, 213, 249, 0.35);
+        border-radius: 8px;
+        background:
+          radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.4px) 6px 6px / 12px 12px,
+          var(--bg);
+        box-shadow:
+          0 0 40px -6px rgba(31, 213, 249, 0.35),
+          inset 0 0 24px rgba(31, 213, 249, 0.08);
+      }
+      .hero-square span {
+        font-family: var(--mono);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--cyan);
+        text-shadow: 0 0 18px rgba(31, 213, 249, 0.7);
+      }
+      .hero-copy {
+        margin-top: 40px;
+        text-align: center;
+      }
+      .hero h1 {
+        max-width: 19em;
+        margin: 0 auto;
+      }
+      .hero-sub {
+        max-width: 44em;
+        margin: 16px auto 0;
+        font-size: clamp(17px, 1.39vw, 20px);
+        line-height: 1.6;
+        letter-spacing: 0.01em;
+        color: var(--text-2);
+        text-wrap: pretty;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 36px;
+      }
+      .hero-actions.left {
+        justify-content: flex-start;
+        margin-top: 32px;
+        gap: 12px;
+      }
+      .strip {
+        margin-top: clamp(80px, 11vw, 160px);
+        border-block: 1px solid var(--line);
+      }
+      .strip-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
+      }
+      .strip-label {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        border-inline: 1px solid var(--line);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--text-2);
+      }
+      .strip-list {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .strip-list li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 64px;
+        padding: 8px 12px;
+        border-right: 1px solid var(--line);
+        font-family: var(--display);
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--white);
+      }
+      .strip-list img {
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.1);
+        background: #fff;
+      }
+
+      /* ---- sections ---- */
+      .section {
+        position: relative;
+        padding-top: clamp(96px, 8.9vw, 128px);
+      }
+
+      /* ---- showcase ---- */
+      .pills {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-family: var(--mono);
+        font-size: 14px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--text-2);
+        transition:
+          color 0.15s var(--ease),
+          background 0.15s var(--ease);
+      }
+      .pill:hover {
+        color: var(--white);
+      }
+      .pill.is-active {
+        background: var(--cyan-ink);
+        font-weight: 700;
+        color: var(--cyan);
+      }
+      .bars {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        height: 14px;
+      }
+      .bars i {
+        width: 2px;
+        height: 6px;
+        border-radius: 1px;
+        background: currentColor;
+      }
+      .bars i:nth-child(2) {
+        height: 12px;
+      }
+      .bars i:nth-child(3) {
+        height: 9px;
+      }
+      .pill.is-active .bars i {
+        animation: eq 1s ease-in-out infinite alternate;
+      }
+      .pill.is-active .bars i:nth-child(2) {
+        animation-delay: -0.3s;
+      }
+      .pill.is-active .bars i:nth-child(3) {
+        animation-delay: -0.6s;
+      }
+      .pill.is-active .bars i:nth-child(4) {
+        animation-delay: -0.15s;
+      }
+      @keyframes eq {
+        from {
+          transform: scaleY(0.4);
+        }
+        to {
+          transform: scaleY(1.15);
+        }
+      }
+      .panel {
+        display: none;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+        min-height: 420px;
+        margin-top: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .panel.is-active {
+        display: grid;
+        animation: fade 0.35s var(--ease);
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      .panel-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+      }
+      .pair {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pair-me,
+      .pair-org {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 54px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: var(--display);
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--white);
+      }
+      .pair-me {
+        width: 54px;
+        justify-content: center;
+        padding: 0;
+        font-family: var(--mono);
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .pair-org img {
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+        object-fit: cover;
+        filter: grayscale(1);
+        background: #fff;
+      }
+      .pair-dots {
+        width: 44px;
+        height: 2px;
+        background: radial-gradient(circle, var(--muted) 1px, transparent 1.2px) 0 0 / 6px 2px;
+      }
+      .panel-lead {
+        max-width: 26em;
+        margin-top: 28px;
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--white);
+        text-wrap: pretty;
+      }
+      .ticks {
+        display: grid;
+        gap: 12px;
+        margin: 24px 0 36px;
+      }
+      .ticks li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        line-height: 20px;
+        color: var(--muted);
+      }
+      .ticks li > span {
+        flex: none;
+        color: var(--dim);
+      }
+      .panel-copy .btn {
+        margin-top: auto;
+      }
+      .panel-visual {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-top: 40px;
+        background: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.3px) 0 0 / 14px 14px;
+      }
+      .device {
+        width: min(88%, 360px);
+        padding: 10px 10px 0;
+        border: 1px solid #3a3a3a;
+        border-bottom: 0;
+        border-radius: 44px 44px 0 0;
+        background: #000;
+        box-shadow:
+          0 -1px 0 0 rgba(255, 255, 255, 0.1),
+          0 0 60px -10px rgba(31, 213, 249, 0.16);
+      }
+      .screen {
+        display: grid;
+        align-content: start;
+        gap: 10px;
+        min-height: 330px;
+        padding: 26px 18px 24px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        border-radius: 36px 36px 0 0;
+        background: var(--bg-2);
+      }
+      .screen-head {
+        margin-bottom: 4px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-align: center;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .msg {
+        max-width: 88%;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: var(--surface);
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--text-2);
+      }
+      .msg.me {
+        justify-self: end;
+        background: var(--white);
+        color: var(--bg);
+      }
+      .rate {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--dim);
+      }
+      .rate b {
+        padding: 3px 9px;
+        border: 1px solid var(--line-2);
+        border-radius: 999px;
+        font-weight: 600;
+        color: var(--text-2);
+      }
+      .rate b:first-of-type {
+        border-color: rgba(31, 213, 249, 0.5);
+        color: var(--cyan);
+      }
+      .typing {
+        display: flex;
+        gap: 5px;
+        width: fit-content;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .typing i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--muted);
+        animation: blink 1.2s ease-in-out infinite;
+      }
+      .typing i:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing i:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.25;
+        }
+      }
+      .call {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--cyan);
+      }
+      .call span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 10px var(--cyan);
+      }
+      .tool-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .tool-chips li {
+        padding: 4px 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .tool-chips .more {
+        border-color: rgba(31, 213, 249, 0.4);
+        color: var(--cyan);
+      }
+      .term {
+        gap: 6px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--text-2);
+      }
+      .term b {
+        color: var(--cyan);
+      }
+      .term .dim {
+        color: var(--dim);
+      }
+      .ci-title {
+        margin-top: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .ok {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .ok span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      /* ---- code ---- */
+      .tools .h2 {
+        max-width: 22em;
+      }
+      .code {
+        margin-top: 32px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .code-tabs {
+        display: flex;
+        border-bottom: 1px solid var(--line);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .code-tab {
+        padding: 8px 16px;
+        border-right: 1px solid var(--line);
+        font-size: 14px;
+        line-height: 17.5px;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+      .code-tab:hover {
+        color: var(--white);
+      }
+      .code-tab.is-active {
+        background: var(--surface);
+        color: var(--white);
+      }
+      .code-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px;
+      }
+      .code-src {
+        min-width: 0;
+        overflow-x: auto;
+      }
+      .code-body {
+        display: none;
+        font-family: var(--mono);
+        font-size: 14px;
+        line-height: 1.75;
+        color: var(--text-2);
+      }
+      .code-body.is-active {
+        display: block;
+      }
+      .code-body .ln {
+        display: inline-block;
+        width: 2.2em;
+        margin-right: 12px;
+        text-align: right;
+        color: var(--dim);
+        user-select: none;
+      }
+      .code-body .k {
+        color: #8fd8ff;
+      }
+      .code-body .s {
+        color: var(--cyan);
+      }
+      .code-body .n {
+        color: #f0b36b;
+      }
+      .code-body .p {
+        color: var(--muted);
+      }
+      .code-body .c {
+        color: var(--dim);
+      }
+      .preview {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .preview-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--text-2);
+      }
+      .preview-body {
+        display: grid;
+        align-content: center;
+        gap: 10px;
+        min-height: 214px;
+        padding: 20px;
+        background: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.3px) 0 0 / 10px 10px;
+      }
+      .agent {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+      }
+      .agent-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px rgba(34, 222, 107, 0.6);
+      }
+      .agent p {
+        flex: 1;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--white);
+      }
+      .agent small {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .agent b {
+        padding: 4px 10px;
+        border-radius: 4px;
+        background: var(--ghost);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-2);
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .card {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+      }
+      .quick .card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .card-icon {
+        color: var(--text-2);
+      }
+      .quick h3 {
+        margin-top: 16px;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        color: var(--white);
+      }
+      .quick p {
+        margin: 2px 0 18px;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        color: var(--text);
+      }
+      .quick .btn {
+        margin-top: auto;
+      }
+
+      /* ---- stack ---- */
+      .stack {
+        padding-bottom: clamp(80px, 8vw, 120px);
+        overflow: hidden;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 72px 72px,
+          linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 72px 72px;
+        opacity: 0.45;
+        -webkit-mask-image: radial-gradient(ellipse 50% 60% at 75% 55%, #000, transparent 80%);
+        mask-image: radial-gradient(ellipse 50% 60% at 75% 55%, #000, transparent 80%);
+        pointer-events: none;
+      }
+      .split {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: start;
+      }
+      .split .h2 {
+        max-width: 14em;
+      }
+      .ticks-lg {
+        margin: 32px 0 0;
+        gap: 16px;
+      }
+      .ticks-lg li {
+        font-size: 15px;
+        color: var(--text-2);
+      }
+      .ticks-lg li > span {
+        color: var(--text);
+      }
+      .rows {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(7, 7, 7, 0.85);
+        backdrop-filter: blur(4px);
+      }
+      .rows li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+      }
+      .rows li + li {
+        border-top: 1px solid var(--line);
+      }
+      .rows b {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--white);
+      }
+      .rows span {
+        display: block;
+        margin-top: 2px;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--muted);
+      }
+      .rows em {
+        flex: none;
+        padding: 3px 8px;
+        border: 1px solid var(--line-2);
+        border-radius: 4px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+      .rows em.is-daily {
+        border-color: var(--cyan);
+        background: var(--cyan-ink);
+        color: var(--cyan);
+      }
+      .rows em.is-shipped {
+        border-color: rgba(31, 213, 249, 0.3);
+        color: var(--cyan-2);
+      }
+
+      /* ---- how I work ---- */
+      .how-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        min-height: 560px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(160deg, #0c0c0c, var(--bg) 60%);
+        overflow: hidden;
+      }
+      .how-copy {
+        display: flex;
+        flex-direction: column;
+        padding: clamp(24px, 3.3vw, 48px) clamp(20px, 2.3vw, 32px);
+      }
+      .how-copy .h2 {
+        font-size: clamp(32px, 2.8vw, 40px);
+      }
+      .steps {
+        position: relative;
+        display: grid;
+        gap: 18px;
+        margin: 28px 0 40px;
+      }
+      .step {
+        position: relative;
+      }
+      .step + .step::before {
+        content: '';
+        position: absolute;
+        left: 12px;
+        top: -18px;
+        width: 1px;
+        height: 18px;
+        background: var(--line-2);
+      }
+      .step-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        width: 100%;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 22px;
+        color: var(--muted);
+        transition: color 0.15s var(--ease);
+      }
+      .step-head:hover {
+        color: var(--text-2);
+      }
+      .step-n {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 25px;
+        height: 25px;
+        border: 1.5px solid var(--line-2);
+        border-radius: 50%;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-2);
+        background: var(--bg);
+      }
+      .step.is-active .step-head {
+        color: var(--white);
+      }
+      .step.is-active .step-n {
+        border-color: var(--white);
+        background: var(--white);
+        color: var(--bg);
+        box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--line-2);
+      }
+      .step-body {
+        display: none;
+        max-width: 28em;
+        margin: 8px 0 0 39px;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--text-2);
+        text-wrap: pretty;
+      }
+      .step.is-active .step-body {
+        display: block;
+        animation: fade 0.3s var(--ease);
+      }
+      .how-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+      }
+      .how-visual {
+        position: relative;
+        perspective: 1200px;
+        background:
+          linear-gradient(115deg, transparent 49.8%, var(--line) 50%, transparent 50.2%) 0 0 / 100% 100%,
+          linear-gradient(65deg, transparent 49.8%, var(--line) 50%, transparent 50.2%) 0 0 / 100% 100%;
+      }
+      .layer {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 200px;
+        height: 250px;
+        padding: 16px;
+        border: 1px solid var(--line-2);
+        border-radius: 6px;
+        background:
+          radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.3px) 0 0 / 10px 10px,
+          rgba(10, 10, 10, 0.92);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--dim);
+        transform: translate(-50%, -50%) translateX(var(--x)) rotateY(-32deg) rotateX(8deg);
+        transition:
+          border-color 0.3s var(--ease),
+          color 0.3s var(--ease),
+          box-shadow 0.3s var(--ease);
+      }
+      .layer b {
+        font-family: var(--display);
+        font-size: 40px;
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        text-transform: none;
+        color: inherit;
+      }
+      .l1 {
+        --x: -165px;
+      }
+      .l2 {
+        --x: -55px;
+      }
+      .l3 {
+        --x: 55px;
+      }
+      .l4 {
+        --x: 165px;
+      }
+      .how-visual[data-stage='0'] .l1,
+      .how-visual[data-stage='1'] .l2,
+      .how-visual[data-stage='2'] .l3,
+      .how-visual[data-stage='3'] .l4 {
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow: 0 0 40px -8px rgba(31, 213, 249, 0.4);
+      }
+      .how-visual[data-stage='3'] .l4 b,
+      .how-visual[data-stage='2'] .l3 b {
+        color: var(--cyan);
+      }
+
+      /* ---- numbers ---- */
+      .numbers .h2 {
+        margin: 0 auto;
+      }
+      .stats-wrap {
+        position: relative;
+        margin-top: 56px;
+        border-block: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .stats-grid {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(var(--line) 1px, transparent 1px) 0 -1px / 70px 70px,
+          linear-gradient(90deg, var(--line) 1px, transparent 1px) -15px 0 / 70px 70px;
+        opacity: 0.8;
+      }
+      .arc {
+        position: absolute;
+        left: 50%;
+        top: -60%;
+        width: min(560px, 80vw);
+        aspect-ratio: 1;
+        border: 1px solid #2c2c2c;
+        border-radius: 50%;
+        background:
+          radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1.4px) 0 0 / 10px 10px,
+          var(--bg);
+        transform: translateX(-50%);
+        -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 45%, rgba(0, 0, 0, 0.6) 70%);
+        mask-image: radial-gradient(circle at 50% 40%, #000 45%, rgba(0, 0, 0, 0.6) 70%);
+      }
+      .stats {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        padding-block: 40px;
+      }
+      .stats > div {
+        padding: 22px 24px;
+        border-left: 1px solid var(--line);
+        background: rgba(7, 7, 7, 0.82);
+      }
+      .stats dt {
+        font-family: var(--mono);
+        font-size: clamp(22px, 1.8vw, 26px);
+        line-height: 1.2;
+        color: var(--white);
+      }
+      .stats dd {
+        margin-top: 6px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+
+      /* ---- why ---- */
+      .why-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .why-head .h2 {
+        max-width: 20em;
+      }
+      .wall {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .wall .card {
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 8px;
+      }
+      .wall h3 {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        color: var(--white);
+      }
+      .wall p {
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--text-2);
+        text-wrap: pretty;
+      }
+      .reason h3 + p {
+        margin-top: 8px;
+      }
+      .wall .by {
+        margin-top: auto;
+        padding-top: 20px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .wall .by b {
+        font-weight: 600;
+        color: var(--white);
+      }
+      .quote {
+        grid-row: span 2;
+        justify-content: space-between;
+        background:
+          radial-gradient(120% 80% at 0% 0%, rgba(31, 213, 249, 0.1), transparent 60%),
+          var(--bg);
+      }
+      .quote-text {
+        font-family: var(--display);
+        font-size: clamp(24px, 2.1vw, 30px) !important;
+        font-weight: 300;
+        line-height: 1.25 !important;
+        letter-spacing: -0.02em;
+        color: var(--white) !important;
+      }
+
+      /* ---- role + letter ---- */
+      .apply {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+      .role-card {
+        position: sticky;
+        top: calc(var(--nav-h) + 24px);
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          radial-gradient(100% 70% at 100% 0%, rgba(31, 213, 249, 0.12), transparent 65%),
+          var(--bg);
+      }
+      .role-card .h3 {
+        margin-top: 4px;
+      }
+      .role-card > p:not(.eyebrow) {
+        margin-top: 14px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--text-2);
+        text-wrap: pretty;
+      }
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .letter {
+        display: grid;
+        gap: 18px;
+        font-size: 17px;
+        line-height: 1.65;
+        color: var(--text-2);
+      }
+      .letter h3 {
+        font-family: var(--display);
+        font-size: clamp(26px, 2.1vw, 30px);
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        color: var(--white);
+      }
+
+      /* ---- cta + footer ---- */
+      .cta {
+        padding-bottom: clamp(72px, 6.7vw, 96px);
+        border-bottom: 1px solid var(--line);
+      }
+      .fine {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 40px;
+        font-size: 14px;
+        color: var(--text-2);
+      }
+      .fine span + span::before {
+        content: '\2022';
+        margin: 0 8px;
+        color: var(--dim);
+      }
+      .footer {
+        padding-top: 64px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+        gap: 40px 24px;
+        padding-bottom: 64px;
+      }
+      .footer-brand p {
+        max-width: 24em;
+        margin-top: 20px;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--muted);
+      }
+      .footer h2 {
+        margin-bottom: 16px;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .footer-grid a {
+        display: block;
+        width: fit-content;
+        padding: 6px 0;
+        font-size: 15px;
+        color: var(--white);
+        transition: color 0.15s var(--ease);
+      }
+      .footer-grid a:hover {
+        color: var(--cyan);
+      }
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-block: 20px 28px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--text);
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+      .status span {
+        width: 7px;
+        height: 7px;
+        background: var(--green);
+      }
+
+      /* ---- responsive ---- */
+      @media (max-width: 1100px) {
+        .repo {
+          display: none;
+        }
+        .quick {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .panel,
+        .split,
+        .apply,
+        .how-card,
+        .code-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .panel-visual {
+          min-height: 340px;
+        }
+        .how-visual {
+          min-height: 340px;
+          border-top: 1px solid var(--line);
+        }
+        .role-card {
+          position: static;
+        }
+        .wall {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .quote {
+          grid-row: auto;
+          grid-column: 1 / -1;
+        }
+        .strip-inner {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .strip-label {
+          border-inline: 0;
+          border-bottom: 1px solid var(--line);
+          justify-content: center;
+        }
+        .strip-list li:first-child {
+          border-left: 1px solid var(--line);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .footer-brand {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 640px) {
+        .btn-lg {
+          width: 100%;
+        }
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .hero-actions.left {
+          flex-direction: row;
+        }
+        .hero-art {
+          height: 190px;
+        }
+        .hero-square {
+          width: 120px;
+          height: 120px;
+        }
+        .strip-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .strip-list li {
+          border-bottom: 1px solid var(--line);
+          border-left: 1px solid var(--line);
+          min-height: 56px;
+          font-size: 16px;
+        }
+        .strip-list li:last-child {
+          grid-column: 1 / -1;
+          border-bottom: 0;
+        }
+        .strip-list li:nth-last-child(2),
+        .strip-list li:nth-last-child(3) {
+          border-bottom: 1px solid var(--line);
+        }
+        .pill {
+          padding: 8px 10px;
+          font-size: 12px;
+        }
+        .pill .bars {
+          display: none;
+        }
+        .pair-org {
+          font-size: 18px;
+        }
+        .panel-lead {
+          font-size: 17px;
+          line-height: 26px;
+        }
+        .ticks li {
+          align-items: flex-start;
+          font-size: 15px;
+        }
+        .quick,
+        .wall,
+        .stats {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .stats > div {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .code-body {
+          font-size: 12.5px;
+        }
+        .rows li {
+          align-items: flex-start;
+          padding: 14px;
+        }
+        .layer {
+          width: 130px;
+          height: 170px;
+          padding: 12px;
+          font-size: 9px;
+        }
+        .layer b {
+          font-size: 26px;
+        }
+        .l1 {
+          --x: -96px;
+        }
+        .l2 {
+          --x: -32px;
+        }
+        .l3 {
+          --x: 32px;
+        }
+        .l4 {
+          --x: 96px;
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .letter {
+          font-size: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>
