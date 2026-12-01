@@ -255,7 +255,8 @@
   /* Keep these two in step with SCALE and RADIUS_PX in recede.ts. */
   transform: scale(0.93);
   border-radius: 22px;
-  background: rgba(0, 0, 0, 0.14);
+  /* Dimmed enough that the chat in front is clearly the thing to look at. */
+  background: rgba(0, 0, 0, 0.34);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.06),
     0 30px 90px rgba(0, 0, 0, 0.55);
@@ -268,7 +269,7 @@
     visibility 0s;
 }
 .igor-chat[data-scheme='dark'][data-expanded] .chat-page-shade {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.52);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.1),
     0 30px 90px rgba(0, 0, 0, 0.8);
