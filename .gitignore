@@ -19,3 +19,8 @@ pnpm-debug.log*
 # Cloudflare local state and secrets
 .wrangler/
 .dev.vars*
+.env.local
+# Turborepo cache
+.turbo/
+# Local Convex deployment state
+.convex/

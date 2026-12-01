@@ -1,0 +1,37 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalEnv": [
+    "PUBLIC_CONVEX_URL",
+    "CONVEX_DEPLOY_KEY"
+  ],
+  "tasks": {
+    "setup": {
+      "cache": false
+    },
+    "dev": {
+      "dependsOn": [
+        "@igor/backend#setup"
+      ],
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    }
+  },
+  "globalPassThroughEnv": [
+    "CONVEX_*",
+    "ANTHROPIC_*"
+  ]
+}

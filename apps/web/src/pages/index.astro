@@ -1,0 +1,302 @@
+---
+import Base from '../layouts/Base.astro';
+import ApplicationsMenu from '../components/ApplicationsMenu.astro';
+import ChipLink from '../components/ChipLink.astro';
+import Icon from '../components/Icon.astro';
+import Socials from '../components/Socials.astro';
+import FeaturedThreads from '../components/FeaturedThreads.astro';
+import Chat from '../components/chat/Chat';
+import { orgs, site, socials } from '../data/profile';
+
+const { keybank, finnear } = orgs;
+
+// The order the experience ledger lists things in: most recent first.
+const experience = [
+  orgs.keybank,
+  orgs.finnear,
+  orgs.kualia,
+  orgs['foundations-it'],
+  orgs.vanguard,
+  orgs.usf,
+];
+
+// Structured data that search engines and AI tools read (schema.org Person).
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  description: site.description,
+  jobTitle: orgs.keybank.role,
+  worksFor: { '@type': 'Organization', name: orgs.keybank.label },
+  founder: { '@type': 'Organization', name: orgs.finnear.label, url: orgs.finnear.website },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of South Florida' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Tampa', addressRegion: 'FL', addressCountry: 'US' },
+  knowsAbout: ['TypeScript', 'React', 'Angular', 'SwiftUI', 'Node.js', 'AI agents', 'Model Context Protocol'],
+  sameAs: socials.map((s) => s.url),
+};
+---
+
+<Base>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+
+  <main id="main" class="home">
+    <nav class="bar" aria-label="Site">
+      <a class="mark" href="/" aria-label="Igor Amidzic, home">IA</a>
+      <ApplicationsMenu />
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Software engineer &amp; founder · Tampa, Florida</p>
+      <h1 class="name">Igor Amidzic</h1>
+      <p class="lede">
+        I'm a senior software engineer with nearly a decade of experience across the full stack,
+        strongest on the frontend with TypeScript, React, and Angular. By day I work at <ChipLink
+          href={`/${keybank.slug}`}
+          label={keybank.label}
+          logo={keybank.logo}
+        />. On my own time I'm building <ChipLink
+          href={`/${finnear.slug}`}
+          label={finnear.label}
+          logo={finnear.logo}
+        />, a personal finance app.
+      </p>
+    </header>
+
+    <section
+      class="chat"
+      data-llm-heading="Ask my agent"
+      data-llm-text="On the site, this is a chat with an AI agent that has read Igor's résumé and project notes and answers questions about his work. The pages linked below cover the same material."
+    >
+      <Chat client:only="react">
+        <div slot="fallback" class="chat-fallback" aria-hidden="true">
+          <p class="chat-fallback-title">Ask my agent</p>
+          <p class="chat-fallback-text">
+            It has read my résumé and project notes, and I've told it to be honest with you, gaps
+            included.
+          </p>
+          <div class="chat-fallback-input"></div>
+        </div>
+      </Chat>
+    </section>
+
+    <section class="block" aria-labelledby="experience-heading">
+      <h2 class="label" id="experience-heading">Experience</h2>
+      <ul class="ledger">
+        {
+          experience.map((org) => (
+            <li>
+              <a class="row" href={`/${org.slug}`}>
+                <img class="row-logo" src={org.logo} alt="" loading="lazy" data-llm-skip />
+                <span class="row-main">
+                  <span class="row-org">{org.label}</span>
+                  <span class="row-role">{org.role}</span>
+                </span>
+                <span class="row-period">{org.period}</span>
+                <Icon name="arrowRight" size={14} class="row-arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="work-heading">
+      <h2 class="label" id="work-heading">How I work</h2>
+      <div class="prose">
+        <p>
+          These days, AI agents write all of my code. I decide what should exist, give the agents
+          the right context, review their work, and steer when they go off course. I've shipped
+          production apps in <strong>React</strong> and <strong>SwiftUI</strong> without writing
+          either one by hand.
+        </p>
+        <p>
+          The move happened gradually, starting in early 2025. I think less about syntax and more
+          about features, systems, and architecture, and I'm roughly 10x faster for it. What matters
+          now is understanding the ideas underneath: programming fundamentals, how frontend
+          frameworks work, and backend system design.
+        </p>
+        <p>
+          On the <a href="https://yegge.ai/essays/welcome-to-gas-town/"
+            >Yegge Scale for AI-assisted development</a
+          >, I'm around level 6 or 7: several agents running in parallel, still managed by hand.
+        </p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <Socials />
+      <FeaturedThreads />
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .home {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.25rem clamp(1.1rem, 5vw, 2rem) 4rem;
+  }
+
+  /* ---- top bar ---- */
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 9px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  /* ---- hero ---- */
+  .hero {
+    padding: clamp(2.75rem, 9vh, 5rem) 0 clamp(2rem, 5vh, 2.75rem);
+  }
+  .eyebrow {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .name {
+    margin-top: 0.9rem;
+    font-size: clamp(2.6rem, 9vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+  .lede {
+    max-width: 38rem;
+    margin-top: 1.4rem;
+    color: var(--text-dim);
+    font-size: clamp(1.02rem, 2.3vw, 1.15rem);
+    line-height: 1.65;
+  }
+
+  /* ---- chat: what shows until the island loads ---- */
+  .chat-fallback {
+    padding: 1.25rem 1.5rem 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 1.25rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .chat-fallback-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .chat-fallback-text {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .chat-fallback-input {
+    height: 5.25rem;
+    margin: 3.4rem -0.5rem 2.6rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 1rem;
+  }
+
+  /* ---- sections ---- */
+  .block {
+    margin-top: clamp(2.75rem, 7vh, 3.75rem);
+  }
+  .label {
+    margin-bottom: 0.9rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ---- experience ledger ---- */
+  .ledger {
+    border-top: 1px solid var(--border);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 0.25rem;
+    border-bottom: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.18s ease;
+  }
+  .row:hover {
+    background: var(--panel-2);
+  }
+  .row-logo {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--panel);
+    object-fit: cover;
+  }
+  .row-main {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.6rem;
+    min-width: 0;
+  }
+  .row-org {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .row-role {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .row-period {
+    flex: none;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .row :global(.row-arrow) {
+    flex: none;
+    color: var(--border-strong);
+    transition:
+      transform 0.18s ease,
+      color 0.18s ease;
+  }
+  .row:hover :global(.row-arrow) {
+    color: var(--text);
+    transform: translateX(2px);
+  }
+  @media (max-width: 540px) {
+    .row-main {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .row :global(.row-arrow) {
+      display: none;
+    }
+  }
+
+  .foot {
+    margin-top: clamp(2.75rem, 7vh, 3.75rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+</style>

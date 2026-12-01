@@ -1,0 +1,379 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/* Tailwind reads class names out of these packages (the chat's Markdown renderer). */
+@source '../../node_modules/streamdown/dist/*.js';
+
+/* The site is light only, so `dark:` utilities in copied components never apply. */
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ *
+ *  Theme: a ledger. Warm paper, near-black ink, hairline rules, and
+ *  one signal color (the green of money coming in) for anything live.
+ *  Geist for text, Geist Mono for labels, dates, and figures.
+ *  Light mode only.
+ * ------------------------------------------------------------------ */
+@theme inline {
+  --font-sans:
+    'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    'Helvetica Neue', sans-serif;
+  --font-mono:
+    'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Names the shadcn components expect, pointed at the site's own tokens. */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--text);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--panel-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--panel-2);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--panel-3);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--red);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-ring: var(--accent);
+  --color-signal: var(--accent);
+  --color-ink-dim: var(--text-dim);
+}
+
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --panel-2: #f4f2ec;
+  --panel-3: #ebe8df;
+  --border: #e7e3da;
+  --border-strong: #d6d1c5;
+  --text: #17160f;
+  --text-dim: #45423a;
+  --muted: #716c60;
+  --accent: #17804f;
+  --accent-soft: #2a9a66;
+  --accent-dim: #116640;
+  --accent-tint: #e6f3ec;
+  --accent-glow: rgba(23, 128, 79, 0.16);
+  --green: #17804f;
+  --red: #b3402b;
+  --selection: rgba(23, 128, 79, 0.2);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(23, 22, 15, 0.05);
+  --shadow:
+    0 1px 2px rgba(23, 22, 15, 0.04), 0 12px 32px -16px rgba(23, 22, 15, 0.18);
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.006em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---- focus + a11y ---- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -100px;
+  z-index: 10000;
+  background: var(--text);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---- layout: a single, centered, left-aligned column (~max-w-3xl) ---- */
+.wrap {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 12vh, 7rem) clamp(1.25rem, 5vw, 2rem) 4rem;
+}
+
+/* ---- prose: readable left-aligned body copy ---- */
+.prose {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+.prose p {
+  margin: 0 0 1.15rem;
+}
+.prose p:last-child {
+  margin-bottom: 0;
+}
+.prose a:not(.chip) {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.prose a:not(.chip):hover {
+  text-decoration-color: var(--text);
+}
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Chat (src/components/chat). Small pieces that are easier to write
+ *  as CSS than as utility classes: the animated marks and the answer's
+ *  Markdown typography.
+ * ------------------------------------------------------------------ */
+
+/* The green "live" dot beside the chat's title. */
+.chat-live-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.chat-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: chat-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes chat-ping {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* "Agent is working": a 3x3 grid of dots lit in a diagonal wave. */
+.chat-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 2px;
+  flex: none;
+  padding: 1px;
+}
+.chat-matrix > span {
+  width: 3px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0.18;
+  animation: chat-matrix 1.2s ease-in-out infinite;
+}
+@keyframes chat-matrix {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* A tool call in progress. */
+.chat-spinner {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  border: 1.5px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: chat-spin 0.7s linear infinite;
+}
+@keyframes chat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The check that lands when a tool call finishes. */
+.chat-pop {
+  animation: chat-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* The thinking icon while the model reasons. */
+.chat-breathe {
+  animation: chat-breathe 1.6s ease-in-out infinite;
+}
+@keyframes chat-breathe {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.chat-scroll,
+.chat-thinking {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* The agent's answer, rendered from Markdown. */
+.chat-answer {
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.chat-answer p,
+.chat-answer ul,
+.chat-answer ol {
+  margin: 0 0 0.75rem;
+}
+.chat-answer ul,
+.chat-answer ol {
+  padding-left: 1.25rem;
+}
+.chat-answer ul {
+  list-style: disc;
+}
+.chat-answer ol {
+  list-style: decimal;
+}
+.chat-answer li {
+  margin: 0.25rem 0;
+  padding-left: 0.15rem;
+}
+.chat-answer li::marker {
+  color: var(--muted);
+}
+.chat-answer strong {
+  font-weight: 600;
+}
+.chat-answer a {
+  color: var(--accent-dim);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-glow);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+.chat-answer a:hover {
+  text-decoration-color: currentColor;
+}
+.chat-answer h1,
+.chat-answer h2,
+.chat-answer h3,
+.chat-answer h4 {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.chat-answer code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--panel-2);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* Text with a highlight sweeping across it, for "the agent is working" labels. */
+.shimmer {
+  display: inline-block;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - var(--shimmer-spread, 40px)),
+      var(--bg),
+      transparent calc(50% + var(--shimmer-spread, 40px))
+    ),
+    linear-gradient(var(--muted), var(--muted));
+  background-repeat: no-repeat, padding-box;
+  background-size:
+    250% 100%,
+    auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer var(--shimmer-duration, 2s) linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% center;
+  }
+  to {
+    background-position: 0% center;
+  }
+}

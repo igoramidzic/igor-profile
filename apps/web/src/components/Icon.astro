@@ -1,0 +1,22 @@
+---
+// One icon from src/lib/icons.ts, sized by `size` (px) and colored by the
+// surrounding text color. Decorative: hidden from screen readers.
+import { ICONS, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+const { name, size = 16, class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 18 18"
+  fill="none"
+  aria-hidden="true"
+  set:html={ICONS[name]}
+/>

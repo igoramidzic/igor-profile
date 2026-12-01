@@ -2,11 +2,13 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "igor-profile",
   "compatibility_date": "2026-09-22",
-  // Astro pre-renders every page into dist/. The small Worker in front only
-  // adds Markdown for AI tools (Accept: text/markdown) and a few headers.
-  "main": "./worker/index.js",
+  // This file stays at the repo root so Cloudflare Workers Builds can run
+  // `pnpm build` and `pnpm exec wrangler deploy` from there. The site itself
+  // is in apps/web: Astro pre-renders every page into apps/web/dist, and the
+  // small Worker in front only adds Markdown for AI tools and a few headers.
+  "main": "./apps/web/worker/index.js",
   "assets": {
-    "directory": "./dist",
+    "directory": "./apps/web/dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",

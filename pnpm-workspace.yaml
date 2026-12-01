@@ -1,4 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
 allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+
+minimumReleaseAgeExclude:
+  - '@anthropic-ai/sdk@1.16.0'

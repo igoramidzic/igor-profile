@@ -1,0 +1,267 @@
+---
+// The "Applications" menu in the home page's top bar: every company I've
+// applied to, with where each application stands. A row links to my landing
+// page for that company when there is one.
+//
+// It is a <details> element, so it opens without JavaScript; the script at the
+// bottom only adds closing on Escape and on a click outside.
+import Icon from './Icon.astro';
+import {
+  type ApplicationStatus,
+  companyStatus,
+  sortedApplications,
+  STATUS_LABEL,
+} from '@igor/profile';
+
+const companies = sortedApplications().map((application) => ({
+  ...application,
+  status: companyStatus(application),
+}));
+const open = companies.filter((company) => company.status !== 'closed').length;
+
+/** "Product Engineer" or "Product Engineer + 2 more". */
+function roleSummary(roles: { title: string }[]): string {
+  return roles.length === 1 ? roles[0].title : `${roles[0].title} + ${roles.length - 1} more`;
+}
+
+const counts = companies.reduce<Partial<Record<ApplicationStatus, number>>>((acc, company) => {
+  acc[company.status] = (acc[company.status] ?? 0) + 1;
+  return acc;
+}, {});
+const summary = (['offer', 'interviewing', 'applied', 'closed'] as const)
+  .filter((status) => counts[status])
+  .map((status) => `${counts[status]} ${STATUS_LABEL[status].toLowerCase()}`)
+  .join(' · ');
+---
+
+<details class="apps" data-applications-menu data-llm-skip>
+  <summary class="apps-trigger">
+    <span>Applications</span>
+    <span class="apps-count">{open}</span>
+    <Icon name="chevronDown" size={14} class="apps-chevron" />
+  </summary>
+
+  <div class="apps-panel">
+    <div class="apps-head">
+      <p class="apps-title">Where I've applied</p>
+      <p class="apps-summary">{summary}</p>
+    </div>
+    <ul class="apps-list">
+      {
+        companies.map((company) => {
+          const Row = company.slug ? 'a' : 'div';
+          return (
+            <li>
+              <Row
+                class="apps-row"
+                href={company.slug ? `/${company.slug}` : undefined}
+                data-linked={company.slug ? '' : undefined}
+              >
+                <span class="apps-main">
+                  <span class="apps-company">
+                    {company.company}
+                    {company.slug && <Icon name="arrowUpRight" size={12} class="apps-arrow" />}
+                  </span>
+                  <span class="apps-role">{roleSummary(company.roles)}</span>
+                </span>
+                <span class="apps-status" data-status={company.status}>
+                  <span class="apps-dot" />
+                  {STATUS_LABEL[company.status]}
+                </span>
+              </Row>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</details>
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-applications-menu]')) {
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .apps {
+    position: relative;
+  }
+  .apps-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.125rem;
+    padding: 0 0.65rem 0 0.8rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 550;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.18s ease,
+      background 0.18s ease;
+  }
+  .apps-trigger::-webkit-details-marker {
+    display: none;
+  }
+  .apps-trigger:hover,
+  .apps[open] .apps-trigger {
+    border-color: var(--text);
+  }
+  .apps-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.3rem;
+    height: 1.3rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .apps-trigger :global(.apps-chevron) {
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+  .apps[open] .apps-trigger :global(.apps-chevron) {
+    transform: rotate(180deg);
+  }
+
+  .apps-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 50;
+    width: min(23rem, calc(100vw - 2rem));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transform-origin: top right;
+    animation: apps-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes apps-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+  .apps-head {
+    padding: 0.85rem 1rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .apps-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .apps-summary {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.01em;
+  }
+  .apps-list {
+    max-height: min(24rem, 60vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.35rem;
+  }
+  .apps-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: var(--radius-sm);
+    color: inherit;
+    text-decoration: none;
+  }
+  .apps-row[data-linked]:hover,
+  .apps-row[data-linked]:focus-visible {
+    background: var(--panel-2);
+  }
+  .apps-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .apps-company {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .apps-company :global(.apps-arrow) {
+    color: var(--muted);
+    transition:
+      transform 0.18s ease,
+      color 0.18s ease;
+  }
+  .apps-row[data-linked]:hover :global(.apps-arrow) {
+    color: var(--text);
+    transform: translate(1px, -1px);
+  }
+  .apps-role {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .apps-status {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.01em;
+  }
+  .apps-dot {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .apps-status[data-status='interviewing'],
+  .apps-status[data-status='offer'] {
+    color: var(--accent-dim);
+    font-weight: 600;
+  }
+  .apps-status[data-status='interviewing'] .apps-dot,
+  .apps-status[data-status='offer'] .apps-dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .apps-status[data-status='closed'] {
+    color: var(--muted);
+  }
+  .apps-status[data-status='closed'] .apps-dot {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--border-strong);
+  }
+</style>

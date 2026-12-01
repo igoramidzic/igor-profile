@@ -2,19 +2,35 @@
 
 Personal site for Igor Amidzic — software engineer at KeyBank & founder of
 Finnear (finnear.app).
-A clean, Linear-inspired light theme (indigo `#5E6AD2` accent, hairline borders,
-near-white surfaces, Inter), a profile hero, a scroll-animated career timeline
-(most recent first), and pages for Finnear, Kualia (sunset), and past roles. Written to be easily understood by
-anyone, recruiters included.
+
+The home page is a short introduction, a menu of where I've applied, a chat
+with an AI agent that answers questions about my work, and my experience.
+Around it are pages for Finnear, Kualia (sunset), past roles, and a landing
+page for each company I apply to. Written to be easily understood by anyone,
+recruiters included.
+
+## Layout
+
+A pnpm + Turborepo monorepo:
+
+| Folder             | What it is                                                        |
+| ------------------ | ----------------------------------------------------------------- |
+| `apps/web`         | The site. Astro, static output, served by a Cloudflare Worker.    |
+| `packages/backend` | The agent's backend on Convex: chat storage, limits, the model.   |
+| `packages/profile` | Data both of those read: my applications and what the agent knows. |
 
 ## Stack
 
-- **Astro** (static output) — fast, SEO-friendly single page
-- **Tailwind CSS v4** + CSS custom properties for theming (light only)
-- **Inter** (self-hosted via `@fontsource-variable/inter`)
-- **simple-icons** for the GitHub / LinkedIn / Threads marks
-- One small vanilla TS island for scroll animations (no framework runtime, tiny
-  JS). Honors `prefers-reduced-motion`.
+- **Astro** (static output) with **Tailwind CSS v4**. Light theme only: warm
+  paper, near-black ink, one green signal color, Geist and Geist Mono
+  (`apps/web/src/styles/global.css`).
+- **React** for one island, the chat (`apps/web/src/components/chat`), built
+  from shadcn/ui and [AI Elements](https://ai-sdk.dev/elements) components
+  that were copied in and trimmed (`apps/web/src/components/ui`,
+  `apps/web/src/components/ai-elements`).
+- **Convex** for the chat's backend, with the official **Anthropic SDK**.
+- **simple-icons** for the GitHub / LinkedIn / Threads marks, and a handful of
+  **Nucleo** icons (`apps/web/src/lib/icons.ts`).
 
 ## Develop
 
@@ -22,16 +38,91 @@ Use Node.js 22 (see `.node-version`) and pnpm 12.5.1 (pinned in `package.json`).
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:4321
-pnpm build      # static site → dist/
-pnpm preview    # preview the production build
+cp .env.example .env   # then put your Anthropic API key in it
+pnpm backend:setup     # first time only: pick or create the Convex dev deployment
+pnpm dev               # site on http://localhost:4321, plus the Convex backend
 ```
+
+`pnpm backend:setup` is Convex asking where the dev backend should run. Choose a local
+deployment to keep everything on this machine, or a cloud one. It writes the
+answer to `packages/backend/.env.local`, which the site reads to find the
+backend.
+
+`pnpm dev` runs both apps through Turborepo. On start it copies
+`ANTHROPIC_API_KEY` (and `ANTHROPIC_MODEL`, if set) from `.env` into the Convex
+dev deployment, because Convex functions read settings from the deployment
+rather than from files.
+
+Other commands:
+
+```bash
+pnpm build       # build the site into apps/web/dist
+pnpm typecheck   # TypeScript across all three packages
+pnpm convex ...  # the Convex CLI, e.g. `pnpm convex dashboard`
+```
+
+## The agent
+
+The chat on the home page is an AI agent that answers questions about my
+background. It is told to be accurate rather than flattering, including about
+gaps.
+
+**How a message flows** (`packages/backend/convex`):
+
+1. `chat.send` checks the rate limits, saves the visitor's message and an empty
+   reply, and schedules `agent.respond`.
+2. `agent.respond` first asks a small model whether the message is fit to
+   answer (`lib/screen.ts`). Sexual, abusive, or hateful messages are erased
+   and get a fixed note instead of an answer.
+3. Otherwise it runs the main model with two tools (`lib/tools.ts`):
+   `read_profile` reads a section of my background and `list_applications`
+   reads my applications. As the model thinks, calls tools, and writes, the
+   reply is saved to the database several times a second.
+4. The browser is subscribed to that reply, so it streams in. Because the work
+   happens on the server and the state is in the database, reloading the page
+   mid-answer picks up exactly where it is.
+
+Visitors are anonymous. The browser keeps a random id in `localStorage`, and
+the conversation is stored under it.
+
+**What it knows** is `packages/profile/src/knowledge.ts`, and nothing else.
+That file is public-safe by construction: it holds the same material as my
+resumes and this site, and leaves out anything I would not put on a resume
+(phone, address, pay, demographics). To change what the agent can say, edit
+that file. Its instructions are in `packages/backend/convex/lib/prompt.ts`.
+
+**Settings**, all in `packages/backend/convex/lib`:
+
+| What                         | Where       | Default                          |
+| ---------------------------- | ----------- | -------------------------------- |
+| Model that answers           | `config.ts` | `claude-opus-5-5` (or `ANTHROPIC_MODEL`) |
+| How hard it thinks           | `config.ts` | `medium` effort                  |
+| Model that screens messages  | `config.ts` | `claude-haiku-5-5`               |
+| Messages per visitor         | `limits.ts` | 4 at once, then 6 a minute; 60 a day |
+| Messages across all visitors | `limits.ts` | 150 an hour, 800 a day           |
+| Longest message              | `limits.ts` | 6,000 characters                 |
+| Longest conversation         | `limits.ts` | 30 messages                      |
+
+The limits across all visitors are what cap the API bill if someone scripts
+the chat.
+
+## Applications menu
+
+The "Applications" menu on the home page lists every company I've applied to
+and where each stands. It reads `packages/profile/src/applications.ts`:
+
+- Add a company once its application is submitted, with its roles.
+- Set `slug` when the company has a landing page, and the row links to it.
+- Change a role's `status` (`applied`, `interviewing`, `offer`, `closed`) as
+  things move. A company shows the furthest-along status of its roles.
+
+The agent reads the same file, so it can answer "did he apply to X?".
 
 ## Job landing pages
 
 Each company I apply to can get its own page, like `amidzic.me/linear`.
 
-1. Copy `src/content/jobs/_template.md` to `src/content/jobs/<company-slug>.md`
+1. Copy `apps/web/src/content/jobs/_template.md` to `apps/web/src/content/jobs/<company-slug>.md`
    (lowercase, dashes: `linear.md`, `rocket-money.md`).
 2. Fill in `company`, `roles` (one or more), `applied`, and a short note.
 3. Commit and push to `main` (see [Deploy](#deploy-cloudflare-workers)). The page shows the note, then the regular "about me" copy.
@@ -43,15 +134,15 @@ matches an existing page (e.g. `keybank`) fails the build.
 
 This is the default for every application: the page borrows that company's own
 landing-page look (design, styles, formatting) and is filled with information
-about me. The plain template above is only a fallback. `src/pages/linear.astro`
-(dark, Linear's language), `src/pages/campfire.astro` (Campfire's green and
-lime), and `src/pages/owner.astro` (Owner's cream sheets and deep green) are
+about me. The plain template above is only a fallback. `apps/web/src/pages/linear.astro`
+(dark, Linear's language), `apps/web/src/pages/campfire.astro` (Campfire's green and
+lime), and `apps/web/src/pages/owner.astro` (Owner's cream sheets and deep green) are
 the examples; read one before starting another.
 
-- **One self-contained file**: `src/pages/<company-slug>.astro`. It skips the
+- **One self-contained file**: `apps/web/src/pages/<company-slug>.astro`. It skips the
   `Base` layout, so it carries its own `<head>` (title, description, `noindex`,
   the two `rel="alternate"` links from "AI-readable pages" below) and one
-  `<style is:global>` block. Do not also add `src/content/jobs/<slug>.md` for
+  `<style is:global>` block. Do not also add `apps/web/src/content/jobs/<slug>.md` for
   the same company.
 - **Take the look from the live site, not from memory.** Open the company's
   landing page and read the computed styles: colors, fonts, type scale,
@@ -64,8 +155,8 @@ the examples; read one before starting another.
   the swap in the comment at the top of the file.
 - **Do not redraw a detailed hero picture.** If their hero is a full-bleed
   photo, video, or detailed illustration, do not recreate it in SVG or CSS; it
-  looks crude. Use a properly licensed stock photo (see `src/pages/tesla.astro`:
-  an Unsplash photo saved under `public/<slug>/` in two sizes, credited in the
+  looks crude. Use a properly licensed stock photo (see `apps/web/src/pages/tesla.astro`:
+  an Unsplash photo saved under `apps/web/public/<slug>/` in two sizes, credited in the
   file's top comment and the footer note, with the text laid out around the
   subject), or design a hero that needs no picture (large type, a soft
   background, key numbers). The hero does not have to match theirs exactly.
@@ -73,11 +164,11 @@ the examples; read one before starting another.
   logos, or copy from their site. Product mock-ups are built in HTML and CSS
   with my own content. Keep the footer line that says the page is personal and
   not affiliated with or endorsed by the company.
-- **Files**: cover letter text in `src/data/<slug>/<role>.txt` (imported with
-  `?raw`), resume PDF in `public/<slug>/`, both copied from the vault
+- **Files**: cover letter text in `apps/web/src/data/<slug>/<role>.txt` (imported with
+  `?raw`), resume PDF in `apps/web/public/<slug>/`, both copied from the vault
   application folder.
 - **Check it** at desktop and phone widths, with reduced motion in mind, and
-  read `dist/<slug>.md` after `pnpm build` to see that the Markdown twin reads
+  read `apps/web/dist/<slug>.md` after `pnpm build` to see that the Markdown twin reads
   well (`data-llm-skip` and `data-llm-text` fix what does not).
 
 ## AI-readable pages
@@ -85,12 +176,12 @@ the examples; read one before starting another.
 The site is set up for AI tools and agents to read cleanly:
 
 - **`/llms.txt`**: a short Markdown index of the site ([llmstxt.org](https://llmstxt.org)),
-  built from `src/data/profile.ts` by `src/pages/llms.txt.ts`.
+  built from `apps/web/src/data/profile.ts` by `apps/web/src/pages/llms.txt.ts`.
 - **A Markdown twin of every page**, generated from the built HTML by
-  `integrations/llms.mjs`: `/finnear` → `/finnear.md`, `/` → `/index.md`. Job
+  `apps/web/integrations/llms.mjs`: `/finnear` → `/finnear.md`, `/` → `/index.md`. Job
   pages also get `/<slug>/llms.txt`. `/llms-full.txt` has every indexable page
   in one file (job pages are left out, like they are from search).
-- **Content negotiation**: `worker/index.js` serves the Markdown twin at the
+- **Content negotiation**: `apps/web/worker/index.js` serves the Markdown twin at the
   normal URL when a request prefers `text/markdown`, so an agent fetching
   `amidzic.me/linear` gets clean text. Browsers always get HTML.
 - **Discovery**: every page links its twin with
@@ -107,11 +198,11 @@ Anything `aria-hidden="true"` is left out automatically.
 ## Analytics
 
 PostHog (project "amidzic.me") records pageviews, referrers, UTM tags and
-devices on every page. `integrations/posthog.mjs` injects the snippet into each
+devices on every page. `apps/web/integrations/posthog.mjs` injects the snippet into each
 page's `<head>`, company-styled pages included, so new pages need nothing.
 It only runs on `amidzic.me`, so local dev and previews send no events.
 Events and the SDK go through the Worker at `amidzic.me/_r/*` (see
-`worker/index.js`), which forwards them to PostHog, so ad blockers don't drop them.
+`apps/web/worker/index.js`), which forwards them to PostHog, so ad blockers don't drop them.
 To keep your own visits out of the stats, open `amidzic.me/?internal=1` once in
 each browser you use. It tags that browser as internal ("Internal / Test users"
 cohort) until its cookies are cleared.
@@ -119,7 +210,7 @@ cohort) until its cookies are cleared.
 ## Font loading
 
 Pages import their fonts from `@fontsource` like normal; nothing else is
-needed. After the build, `integrations/fonts.mjs` reads each page's
+needed. After the build, `apps/web/integrations/fonts.mjs` reads each page's
 `@font-face` rules, preloads the Latin font files that page uses (so they
 download alongside the CSS rather than after it), and adds a tiny inline gate
 that keeps the page hidden, with its CSS entrance animations paused, until those
@@ -132,32 +223,38 @@ year, so repeat visits read fonts from the browser cache.
 
 | What               | Where                                                  |
 | ------------------ | ------------------------------------------------------ |
-| About-me copy      | `src/components/Bio.astro` (home + job pages)          |
-| Org pages          | `src/pages/<slug>.astro`, data in `src/data/profile.ts` |
-| Job pages          | `src/content/jobs/*.md`, route `src/pages/[job].astro` |
-| Company-styled job pages | `src/pages/linear.astro`, `src/pages/campfire.astro`, `src/pages/owner.astro` |
-| Brand logos        | `public/logos/*`                                       |
-| Colors / theme     | `src/styles/global.css` (`:root` tokens)               |
+| Home page          | `apps/web/src/pages/index.astro`                       |
+| Chat UI            | `apps/web/src/components/chat`                         |
+| Agent backend      | `packages/backend/convex`                              |
+| What the agent knows | `packages/profile/src/knowledge.ts`                  |
+| Applications list  | `packages/profile/src/applications.ts`                 |
+| About-me copy      | `apps/web/src/components/Bio.astro` (plain job pages)  |
+| Org pages          | `apps/web/src/pages/<slug>.astro`, data in `apps/web/src/data/profile.ts` |
+| Job pages          | `apps/web/src/content/jobs/*.md`, route `apps/web/src/pages/[job].astro` |
+| Company-styled job pages | `apps/web/src/pages/linear.astro`, `apps/web/src/pages/campfire.astro`, `apps/web/src/pages/owner.astro` |
+| Brand logos        | `apps/web/public/logos/*`                              |
+| Colors / theme     | `apps/web/src/styles/global.css` (`:root` tokens)      |
 
-## Deploy (Cloudflare Workers)
+## Deploy
 
-This is a fully static Astro site. Cloudflare Workers serves `dist/` using
-`wrangler.jsonc`, with a small Worker (`worker/index.js`) in front that only
-adds Markdown for AI tools and a few headers; no Astro Cloudflare adapter is
-needed. An unknown page URL (e.g. `/<company>` with no landing page) redirects
-to the home page with a 302; missing files like images still return 404.
+Two things are deployed: the site (Cloudflare Workers) and the agent's backend
+(Convex). Both go live by pushing to `main`. There is no deploy script to run
+by hand.
 
-### Deploying: push to `main`
+### The site: Cloudflare Workers
 
-The only way the site goes live is pushing to `main`. There is no deploy script
-to run by hand.
+Astro pre-renders every page into `apps/web/dist`. Cloudflare Workers serves
+that folder using `wrangler.jsonc`, with a small Worker
+(`apps/web/worker/index.js`) in front that only adds Markdown for AI tools and
+a few headers; no Astro Cloudflare adapter is needed. An unknown page URL
+(e.g. `/<company>` with no landing page) redirects to the home page with a
+302; missing files like images still return 404.
 
 Cloudflare Workers Builds connects the `igor-profile` Worker to this GitHub
-repository, the same way Finnear's Workers are set up. Every push to `main`
-(including a merged pull request) builds and deploys the site; other branches
-do not deploy. Nothing is stored in GitHub: no workflow file and no secrets.
-Build status shows on each commit as "Workers Builds: igor-profile" and under
-the Worker's **Settings → Builds** in Cloudflare.
+repository. Every push to `main` (including a merged pull request) builds and
+deploys the site; other branches do not deploy. Build status shows on each
+commit as "Workers Builds: igor-profile" and under the Worker's
+**Settings → Builds** in Cloudflare.
 
 The Workers Builds settings, if the connection ever has to be made again:
 
@@ -165,10 +262,37 @@ The Workers Builds settings, if the connection ever has to be made again:
 - Production branch: `main`, root directory: repository root
 - Build command: `pnpm build`
 - Deploy command: `pnpm exec wrangler deploy`
+- Build variable: `CONVEX_DEPLOY_KEY` (see below)
+
+`wrangler.jsonc` stays at the repository root, pointing into `apps/web`, so
+those two commands work from there.
+
+### The agent: Convex
+
+`pnpm build` runs `scripts/build.mjs`. When `CONVEX_DEPLOY_KEY` is set, it
+runs `convex deploy`, which pushes the functions in `packages/backend` to
+production and then builds the site with `PUBLIC_CONVEX_URL` pointing at that
+deployment. So the backend and the site always ship together.
+
+One-time setup:
+
+1. Create the production deployment and a deploy key: in the
+   [Convex dashboard](https://dashboard.convex.dev), open the project, switch
+   to **Production**, then **Settings → Deploy keys → Generate**.
+2. Add it to Cloudflare: the Worker's **Settings → Builds → Variables and
+   secrets**, as a secret named `CONVEX_DEPLOY_KEY`.
+3. Give production the Anthropic key:
+
+   ```bash
+   pnpm convex env set ANTHROPIC_API_KEY --prod
+   ```
+
+Without `CONVEX_DEPLOY_KEY` the site still builds and deploys; the chat just
+shows as not connected.
 
 ### Previewing the Worker locally
 
-`pnpm dev` does not run `worker/index.js`. To check Worker behavior (Markdown
+`pnpm dev` does not run `apps/web/worker/index.js`. To check Worker behavior (Markdown
 for AI tools, the unknown-page redirect) before pushing:
 
 ```bash
@@ -177,13 +301,13 @@ pnpm preview:cloudflare # build and serve with Cloudflare's local runtime
 
 After checking the deployed `workers.dev` URL, attach `igoramidzic.com` under the
 Worker's **Settings → Domains & Routes** as a custom domain and complete the DNS
-cutover from Vercel. The canonical site URL in `astro.config.mjs` stays the same.
+cutover from Vercel. The canonical site URL in `apps/web/astro.config.mjs` stays the same.
 Retire the Vercel deployment after confirming the custom domain works.
 
 Vercel Analytics has been removed. Configure Cloudflare Web Analytics separately
 if visitor analytics are wanted.
 
 If using **Cloudflare Pages** instead, use build command `pnpm build` and output
-directory `dist`; Pages does not use this Workers deployment configuration.
+directory `apps/web/dist`; Pages does not use this Workers deployment configuration.
 
 See [Cloudflare's Astro deployment guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#if-you-have-a-static-site).
