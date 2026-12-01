@@ -1,0 +1,2768 @@
+---
+// A standalone page for the ElevenLabs hiring team. Like linear.astro and
+// owner.astro, it skips the Base layout and borrows the company's own
+// landing-page language: the warm off-white page framed by hairline rails,
+// light large headlines with small Inter body copy, black and white pill
+// buttons, stone-grey cards with 16px corners, a tabbed product panel under
+// the hero, grainy gradient feature cards, an API-style table with code
+// blocks, a timeline with tick marks, and a link-column footer.
+// Fonts: ElevenLabs sets headlines in Waldenburg, a licensed typeface, so this
+// page uses Hanken Grotesk at weight 300 as the closest open one. Body text is
+// Inter and code is Geist Mono, both open source, as on their site.
+// The mock-ups are HTML and CSS with my own facts. No ElevenLabs assets, logo,
+// images, or copy are used.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/geist-mono';
+import letterRaw from '../data/elevenlabs/full-stack-engineer-frontend-leaning.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for ElevenLabs';
+const description =
+  'Igor Amidzic is applying to ElevenLabs as a Full-Stack Engineer (Frontend Leaning) on Studio. A frontend-leaning full-stack engineer at KeyBank and the founder of Finnear and Kualia.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=ElevenLabs%20Studio%20%2B%20Igor`;
+const posting = 'https://jobs.ashbyhq.com/ElevenLabs/e6924f60-c8cc-42b3-9d05-2442ec30e12d';
+const resume = '/elevenlabs/igor-amidzic-full-stack-engineer-frontend-leaning.pdf';
+const role = 'Full-Stack Engineer (Frontend Leaning), Studio';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+// Tabs in the hero panel, like their product switcher.
+const tabs = [
+  {
+    id: 'finnear',
+    name: 'Finnear',
+    dot: 'dot-warm',
+    chips: ['React 19', 'TypeScript', 'TanStack Router', 'Tailwind CSS', 'Recharts', 'Convex'],
+    cta: { href: 'https://finnear.app', text: 'finnear.app' },
+    llm: 'Finnear, my current product: a personal finance app built in React 19, TypeScript, TanStack Router, Tailwind CSS, Recharts, and Convex, with customizable dashboards and chart cards.',
+  },
+  {
+    id: 'kualia',
+    name: 'Kualia',
+    dot: 'dot-cool',
+    chips: ['Angular web', 'Flutter and SwiftUI iOS', 'Real-time sync', 'Paid subscribers', 'MIT open source'],
+    cta: { href: 'https://github.com/igoramidzic/kualia-oss', text: 'kualia-oss' },
+    llm: 'Kualia, the envelope budgeting app I built and ran on Angular web and Flutter and SwiftUI iOS, with real-time sync and paid subscribers. Now open source under MIT.',
+  },
+  {
+    id: 'keybank',
+    name: 'KeyBank',
+    dot: 'dot-grey',
+    chips: ['Angular', 'React', 'TypeScript and Express', 'Jasmine and Karma', '1,500+ bankers'],
+    cta: { href: '/keybank', text: 'More about KeyBank' },
+    llm: 'KeyBank, my day job: a greenfield business account opening platform used by 1,500+ bankers, and today an internal AI agent chat platform in React with a TypeScript and Express backend.',
+  },
+];
+
+const places = [
+  { name: 'Finnear', logo: '/logos/finnear.svg', href: '/finnear' },
+  { name: 'Kualia', logo: '/logos/kualia.jpg', href: '/kualia' },
+  { name: 'KeyBank', logo: '/logos/keybank.jpg', href: '/keybank' },
+  { name: 'Foundations IT', logo: '/logos/foundations-it.svg', href: '/foundations-it' },
+  { name: 'University of South Florida', logo: '/logos/usf.jpg', href: '/usf' },
+];
+
+const finnearCards = [
+  { icon: 'grid', title: 'Dashboards', body: 'Customizable dashboards with chart cards, plus insights and money-flow views.' },
+  { icon: 'stub', title: 'Paychecks', body: 'Pay stubs drive savings goals and 401(k) pace against IRS limits.' },
+  { icon: 'curve', title: 'Loans and retirement', body: 'Payoff what-ifs and retirement projections from shared planning math, tested with Vitest.' },
+  { icon: 'plug', title: 'Connected agents', body: 'A settings page to see every connected assistant and disconnect it.' },
+];
+
+const keybankCards = [
+  { icon: 'steps', title: 'Navigation and progress', body: 'The navigation system and progress tracker for a long, regulated flow.' },
+  { icon: 'cart', title: 'Product selection and cart review', body: 'Choosing products, then reviewing them in a cart before submitting.' },
+  { icon: 'form', title: 'Complex forms', body: 'Applicant and business detail forms, with API contracts agreed with backend.' },
+];
+
+// The API table, used here for an honest stack.
+const stackRows = [
+  {
+    title: 'What I use every day',
+    body: 'TypeScript and React in both jobs, with Convex or Express behind them. Claude Code is part of how I build.',
+    items: [
+      { name: 'React 19', note: 'Finnear and the KeyBank agent platform' },
+      { name: 'TypeScript', note: 'Front and back, every project' },
+      { name: 'Tailwind and TanStack', note: 'Router and Virtual, in Finnear' },
+      { name: 'Claude Code', note: 'My daily development tool' },
+    ],
+    code: [
+      ['c', '// What I reach for first'],
+      ['', '<k>const</k> <v>daily</v> = {'],
+      ['', '  <p>ui</p>: [<s>"React 19"</s>, <s>"TypeScript"</s>, <s>"Tailwind CSS"</s>],'],
+      ['', '  <p>routing</p>: [<s>"TanStack Router"</s>, <s>"TanStack Virtual"</s>],'],
+      ['', '  <p>data</p>: [<s>"Convex"</s>, <s>"Node.js"</s>, <s>"Express"</s>],'],
+      ['', '  <p>checks</p>: [<s>"Vitest"</s>, <s>"Biome"</s>, <s>"GitHub Actions"</s>],'],
+      ['', '};'],
+    ],
+  },
+  {
+    title: 'What I have shipped',
+    body: 'Frameworks and integrations I have taken to production, on my own products and at work.',
+    items: [
+      { name: 'Angular', note: 'KeyBank, Kualia web, Foundations IT' },
+      { name: 'Flutter and SwiftUI', note: 'Kualia on iOS, with widgets' },
+      { name: 'MCP servers', note: '50+ tools on Finnear, 35 on Kualia' },
+      { name: 'Plaid', note: 'Bank connections in both products' },
+    ],
+    code: [
+      ['c', '// An assistant calling Finnear over MCP'],
+      ['', '{'],
+      ['', '  <p>"jsonrpc"</p>: <s>"2.0"</s>,'],
+      ['', '  <p>"method"</p>: <s>"tools/call"</s>,'],
+      ['', '  <p>"params"</p>: { <p>"name"</p>: <s>"get_recurring"</s> }'],
+      ['', '}'],
+    ],
+  },
+  {
+    title: 'What would be new to me',
+    body: 'I have not built a video editor. Studio\'s engine, timelines, and media work are where I would start learning.',
+    items: [
+      { name: 'Your in-house engine', note: 'New to me' },
+      { name: 'Timelines and transitions', note: 'New to me' },
+      { name: 'Color grading', note: 'New to me' },
+      { name: 'Presets over many controls', note: 'New to me; closest to my complex forms work' },
+    ],
+    code: [
+      ['c', '// Not shipped yet. First things to learn on Studio:'],
+      ['', '<k>const</k> <v>next</v> = ['],
+      ['', '  <s>"the in-house engine"</s>,'],
+      ['', '  <s>"timeline editing"</s>,'],
+      ['', '  <s>"transitions and presets"</s>,'],
+      ['', '  <s>"color grading"</s>,'],
+      ['', '];'],
+    ],
+  },
+];
+
+// The timeline with tick marks. Newest last, selected by default.
+const timeline = [
+  { name: 'Freenters', when: 'Spring 2016', body: 'Software developer intern. Login flows and a profile page in Angular and Node.js.' },
+  { name: 'Foundations IT', when: 'Oct 2018', body: 'Built a customizable website builder for an e-commerce platform, then led 5+ developers.' },
+  { name: 'Computer Science degree', when: 'Fall 2020', body: 'Bachelor of Computer Science, University of South Florida.' },
+  { name: 'KeyBank', when: 'Jul 2022', body: 'Business account opening for 1,500+ bankers, then an internal AI agent chat platform.' },
+  { name: 'Kualia', when: 'Aug 2023', body: 'Founded Kualia, Inc. and launched an envelope budgeting app on web and iOS.' },
+  { name: 'Finnear', when: 'Oct 2026', body: 'Started Finnear, a personal finance app that works with AI assistants.' },
+  { name: 'Kualia, open source', when: 'Nov 2026', body: 'Published the full Kualia app under MIT, with a one-command local setup.' },
+];
+const tickCount = 72;
+const majorAt = timeline.map((_, i) => Math.round(4 + (i * (tickCount - 9)) / (timeline.length - 1)));
+
+const updates = [
+  { art: 'art-warm', word: 'kualia-oss', title: 'Kualia is open source under MIT', tag: 'Open source', when: 'Nov 2026', href: 'https://github.com/igoramidzic/kualia-oss' },
+  { art: 'art-green', word: 'Finnear', title: 'Building Finnear, a finance app that AI assistants can work with', tag: 'Product', when: 'Oct 2026', href: 'https://finnear.app' },
+  { art: 'art-blue', word: 'Agents', title: 'Full stack on KeyBank\'s internal AI agent chat platform', tag: 'Work', when: 'Now', href: '/keybank' },
+];
+
+const reasons = [
+  {
+    art: 'layers',
+    title: 'Product responsibility',
+    body: 'The posting asks for side projects, open source, or product-facing work. I can show all three: Finnear, Kualia under MIT, and KeyBank.',
+  },
+  {
+    art: 'controls',
+    title: 'Complex, interactive UIs',
+    body: 'Long banking flows, customizable dashboards, and a website builder. An editor full of controls and presets is the UI I want to build next.',
+  },
+  {
+    art: 'launch',
+    title: 'Owning it through launch',
+    body: 'Proposals, fast feedback, and owning a feature to launch is how I ran Kualia, from the first idea to paid subscribers.',
+  },
+];
+
+const arrow =
+  '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5"/></svg>';
+const icons: Record<string, string> = {
+  grid: '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><path d="M11 16l2.5-3 1.5 1.5 2-3"/>',
+  stub: '<rect x="4" y="2.5" width="12" height="15" rx="1.5"/><path d="M7 6.5h6M7 9.5h6M7 12.5h3"/>',
+  curve: '<path d="M3 16c4 0 5-9 9-9 2 0 3 1 5 1"/><path d="M3 3v13h14"/>',
+  plug: '<path d="M7 3v4M13 3v4M5 7h10v3a5 5 0 01-10 0V7zM10 15v3"/>',
+  steps: '<circle cx="4.5" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="15.5" cy="10" r="1.8"/><path d="M6.3 10h1.9M11.8 10h1.9"/>',
+  cart: '<path d="M2.5 3.5h2l2 9h9l1.5-6.5H5.5"/><circle cx="8" cy="16" r="1.2"/><circle cx="14" cy="16" r="1.2"/>',
+  form: '<rect x="3" y="3" width="14" height="4" rx="1"/><rect x="3" y="9" width="14" height="4" rx="1"/><path d="M3 16h7"/>',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#fdfcfc" />
+    <link rel="alternate" type="text/markdown" href="/elevenlabs.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/elevenlabs/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .panel {
+          display: grid !important;
+        }
+        .panel + .panel {
+          border-top: 1px solid var(--rail);
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <div class="banner" data-llm-skip>
+      <p>
+        Applying for {role}
+        <span class="banner-sep" aria-hidden="true"></span>
+        <span class="banner-muted">Remote</span>
+      </p>
+      <a class="btn btn-white btn-xs" href="#letter">Read the letter</a>
+    </div>
+
+    <div class="sheet">
+      <header class="nav">
+        <div class="wrap nav-inner">
+          <a class="brand" href="/elevenlabs" data-top aria-label="Igor Amidzic, back to top">
+            <span class="brand-orb" aria-hidden="true"></span>Igor Amidzic
+          </a>
+          <nav class="nav-links" aria-label="Sections">
+            <a href="#work">Work</a>
+            <a href="#finnear-section">Finnear</a>
+            <a href="#keybank-section">KeyBank</a>
+            <a href="#stack">Stack</a>
+            <a href="#why">Why ElevenLabs</a>
+            <a href="#role">Role</a>
+          </nav>
+          <div class="nav-actions">
+            <a class="btn btn-white btn-sm" href={resume} target="_blank" rel="noopener">Resume</a>
+            <a class="btn btn-black btn-sm" href={mailto}>Email me</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- Hero -->
+        <section class="hero">
+          <div class="wrap">
+            <div class="hero-top">
+              <div>
+                <h1>Building interfaces people want to work in</h1>
+                <div class="hero-actions">
+                  <a class="btn btn-black" href={mailto} data-llm-text={`Email Igor at ${email}`}>Email me</a>
+                  <a class="btn btn-white" href="#letter" data-llm-skip>Read the letter</a>
+                </div>
+              </div>
+              <p class="hero-sub">
+                I'm Igor Amidzic, a frontend-leaning full-stack engineer with 7+
+                years of production web and mobile work. I founded Finnear and
+                Kualia, and build banking and AI agent platforms at KeyBank. I'm
+                applying for {role}.
+              </p>
+            </div>
+
+            <div class="switcher reveal" id="work" data-tabs>
+              <div class="switch-list" role="tablist" aria-label="Work">
+                {
+                  tabs.map((t, i) => (
+                    <button
+                      class={`switch ${i === 0 ? 'is-active' : ''}`}
+                      role="tab"
+                      id={`tab-${t.id}`}
+                      aria-controls={`panel-${t.id}`}
+                      aria-selected={i === 0 ? 'true' : 'false'}
+                      tabindex={i === 0 ? 0 : -1}
+                      type="button"
+                    >
+                      <span class={`dot ${t.dot}`} aria-hidden="true" />
+                      {t.name}
+                    </button>
+                  ))
+                }
+              </div>
+
+              {
+                tabs.map((t, i) => (
+                  <div class={`panel ${i === 0 ? 'is-active' : ''}`} id={`panel-${t.id}`} role="tabpanel" aria-labelledby={`tab-${t.id}`} data-llm-heading={t.name}>
+                    <p class="sr-only">{t.llm}</p>
+                    <div class="panel-stage" aria-hidden="true">
+                      {t.id === 'finnear' && (
+                        <div class="app">
+                          <div class="app-side">
+                            <b>Finnear</b>
+                            <span class="on">Dashboard</span>
+                            <span>Accounts</span>
+                            <span>Transactions</span>
+                            <span>Recurring</span>
+                            <span>Paychecks</span>
+                            <span>Savings</span>
+                            <span>Loans</span>
+                            <span>Retirement</span>
+                          </div>
+                          <div class="app-main">
+                            <div class="app-head">
+                              <p>Dashboard</p>
+                              <span>+ Add card</span>
+                            </div>
+                            <div class="app-grid">
+                              <div class="tile tile-wide">
+                                <small>Balance history</small>
+                                <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+                                  <path class="area" d="M0 62 C30 58 45 50 70 52 S115 40 140 42 S190 30 215 26 S265 18 300 12 V80 H0Z" />
+                                  <path class="line" d="M0 62 C30 58 45 50 70 52 S115 40 140 42 S190 30 215 26 S265 18 300 12" />
+                                </svg>
+                              </div>
+                              <div class="tile">
+                                <small>Spending by category</small>
+                                <div class="bars"><i style="--h:80%"></i><i style="--h:55%"></i><i style="--h:68%"></i><i style="--h:34%"></i><i style="--h:46%"></i></div>
+                              </div>
+                              <div class="tile">
+                                <small>401(k) pace</small>
+                                <div class="ring"><span>On pace</span></div>
+                              </div>
+                              <div class="tile">
+                                <small>Cash cushion</small>
+                                <div class="meter"><i style="--w:72%"></i></div>
+                                <em>Months of spending in cash</em>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                      {t.id === 'kualia' && (
+                        <img
+                          class="shot"
+                          src="/images/kualia-main.png"
+                          alt=""
+                          width="3118"
+                          height="2166"
+                          loading="lazy"
+                        />
+                      )}
+                      {t.id === 'keybank' && (
+                        <div class="flow">
+                          <ol class="flow-steps">
+                            <li class="done">Business details</li>
+                            <li class="done">Applicants</li>
+                            <li class="now">Products</li>
+                            <li>Cart review</li>
+                            <li>Submit</li>
+                          </ol>
+                          <div class="flow-body">
+                            <p class="flow-title">Choose products for this business</p>
+                            <div class="flow-cards">
+                              <span class="pick on">Business account<small>Selected</small></span>
+                              <span class="pick">Add-on product<small>Add</small></span>
+                              <span class="pick">Add-on product<small>Add</small></span>
+                            </div>
+                            <div class="flow-foot">
+                              <span class="flow-badge">Opening time: 60+ min to about 10</span>
+                              <span class="flow-next">Continue to cart review</span>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    <div class="panel-bar">
+                      <span aria-hidden="true" />
+                      <ul class="chips" data-llm-skip>
+                        {t.chips.map((c, j) => (
+                          <li class={j === 0 ? 'on' : ''}>{c}</li>
+                        ))}
+                      </ul>
+                      <a
+                        class="btn btn-black btn-sm"
+                        href={t.cta.href}
+                        target={t.cta.href.startsWith('http') ? '_blank' : undefined}
+                        rel={t.cta.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      >
+                        {t.cta.text}
+                      </a>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <!-- Logo wall -->
+        <section class="logos">
+          <div class="wrap logos-head">
+            <h2 class="small-h">Where I have built product</h2>
+            <a class="btn btn-white" href="/">About me</a>
+          </div>
+          <div class="line-top">
+            <ul class="wrap rails logo-grid">
+              {
+                places.map((p) => (
+                  <li>
+                    <a href={p.href}>
+                      <img src={p.logo} alt="" width="32" height="32" loading="lazy" />
+                      <span>{p.name}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+
+        <!-- Intro -->
+        <section class="line-top">
+          <div class="wrap rails">
+            <div class="intro reveal">
+              <h2 class="h2">Two products of my own, and a day job in banking and AI</h2>
+              <div class="intro-cols">
+                <div>
+                  <h3>Finnear</h3>
+                  <p>A personal finance app that AI assistants can work with.</p>
+                </div>
+                <div>
+                  <h3>Kualia</h3>
+                  <p>An envelope budgeting app on web and iOS, now open source.</p>
+                </div>
+                <div>
+                  <h3>KeyBank</h3>
+                  <p>Account opening for 1,500+ bankers, and an AI agent platform.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Finnear -->
+        <section class="line-top" id="finnear-section">
+          <div class="wrap rails">
+            <div class="feature-head reveal">
+              <div>
+                <p class="eyebrow">Finnear</p>
+                <h2 class="h2">Complicated financial state, made workable</h2>
+                <a class="btn btn-black" href="https://finnear.app" target="_blank" rel="noopener noreferrer">Visit finnear.app</a>
+              </div>
+              <p class="lead">
+                Finnear links checking, credit, loan, and investment accounts
+                through Plaid and adds pay, savings, loan, and retirement
+                planning. I build it in React 19, TypeScript, Tailwind CSS,
+                TanStack Router, and Convex, and ship it to Cloudflare Workers.
+              </p>
+            </div>
+
+            <div class="bento">
+              <article class="card card-art art-warm reveal">
+                <div class="card-stage" aria-hidden="true">
+                  <div class="chat">
+                    <p class="bubble you">What did I spend on groceries last month?</p>
+                    <p class="tool-call"><span></span>summarize_transactions</p>
+                    <p class="bubble">Here is last month's grocery total, next to your usual month.</p>
+                    <p class="pill-done"><span>&#10003;</span> Answered from your Finnear data</p>
+                  </div>
+                </div>
+                <div class="card-copy">
+                  <h3>Remote MCP server</h3>
+                  <p>50+ OAuth-scoped tools so Claude, ChatGPT, and other assistants can read and update a user's finances.</p>
+                </div>
+              </article>
+              <article class="card reveal" style="--d:.06s">
+                <div class="card-stage" aria-hidden="true">
+                  <div class="pipe">
+                    <p class="pipe-raw">SQ *TAKE 5 #0423</p>
+                    <ol>
+                      <li><b>1</b>Your own rules</li>
+                      <li><b>2</b>Rules learned from your corrections</li>
+                      <li><b>3</b>An OpenAI model</li>
+                      <li class="muted"><b>4</b>Plaid's category, as a fallback</li>
+                    </ol>
+                    <p class="pipe-out">Take 5<span>Merchant resolved</span></p>
+                  </div>
+                </div>
+                <div class="card-copy">
+                  <h3>Categorization pipeline</h3>
+                  <p>Applies your rules, then rules learned from your corrections, then a model, and turns raw bank descriptions into real merchants.</p>
+                </div>
+              </article>
+            </div>
+
+            <ul class="minis minis-4">
+              {
+                finnearCards.map((c, i) => (
+                  <li class="card mini reveal" style={`--d:${i * 0.04}s`}>
+                    <span class="icon" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" set:html={icons[c.icon]} />
+                    </span>
+                    <div>
+                      <h3>{c.title}</h3>
+                      <p>{c.body}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="story reveal">
+              <div class="story-logos" aria-hidden="true">
+                <img class="on" src="/logos/kualia.jpg" alt="" width="44" height="44" loading="lazy" />
+                <img src="/logos/finnear.svg" alt="" width="44" height="44" loading="lazy" />
+              </div>
+              <div class="story-text">
+                <h3>Kualia</h3>
+                <p>Built and ran a paid envelope budgeting app on web and iOS, now open source under MIT</p>
+              </div>
+              <a class="btn btn-white" href="https://github.com/igoramidzic/kualia-oss" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- KeyBank -->
+        <section class="line-top" id="keybank-section">
+          <div class="wrap rails">
+            <div class="feature-head reveal">
+              <div>
+                <p class="eyebrow">KeyBank</p>
+                <h2 class="h2">Interfaces for regulated work and AI agents</h2>
+                <a class="btn btn-black" href="/keybank">More about KeyBank</a>
+              </div>
+              <p class="lead">
+                I joined a greenfield business account opening platform from the
+                start and built its core flows. Today I work full stack on an
+                internal AI agent chat platform for KeyBank employees, where I own
+                the React app and a TypeScript and Express backend.
+              </p>
+            </div>
+
+            <div class="bento">
+              <article class="card card-art art-blue reveal">
+                <div class="card-stage" aria-hidden="true">
+                  <div class="chat">
+                    <p class="bubble you">Find related client information for this case.</p>
+                    <p class="bubble">Here is the related client information I found for this case.</p>
+                    <div class="rate"><span>Was this helpful?</span><i>Yes</i><i>No</i></div>
+                  </div>
+                </div>
+                <div class="card-copy">
+                  <h3>AI agent chat platform</h3>
+                  <p>Agents help employees solve cases and give external developers documentation about internal APIs. I built the chat sessions and the feedback on agent responses.</p>
+                </div>
+              </article>
+              <article class="card reveal" style="--d:.06s">
+                <div class="card-stage" aria-hidden="true">
+                  <div class="stats">
+                    <p class="stats-label">Business account opening time</p>
+                    <div class="compare">
+                      <div><span style="--w:100%"></span><em>Before: 60+ min</em></div>
+                      <div><span class="short" style="--w:16%"></span><em>After: about 10 min</em></div>
+                    </div>
+                    <p class="stats-label">Bankers using it</p>
+                    <div class="rollout">
+                      <div><b>18</b><small>First version</small></div>
+                      <div><b>160</b><small>Pilot</small></div>
+                      <div><b>1,500+</b><small>Nationwide</small></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-copy">
+                  <h3>From 60+ minutes to about 10</h3>
+                  <p>The account opening platform grew from 18 bankers to a 160-banker pilot, then 1,500+ bankers nationwide.</p>
+                </div>
+              </article>
+            </div>
+
+            <ul class="minis minis-3">
+              {
+                keybankCards.map((c, i) => (
+                  <li class="card mini reveal" style={`--d:${i * 0.04}s`}>
+                    <span class="icon" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" set:html={icons[c.icon]} />
+                    </span>
+                    <div>
+                      <h3>{c.title}</h3>
+                      <p>{c.body}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <div class="story reveal">
+              <div class="story-logos" aria-hidden="true">
+                <img class="on" src="/logos/foundations-it.svg" alt="" width="44" height="44" loading="lazy" />
+              </div>
+              <div class="story-text">
+                <h3>Foundations IT</h3>
+                <p>Built a customizable website builder for an e-commerce platform, then led a team of 5+ developers</p>
+              </div>
+              <a class="btn btn-white" href="/foundations-it">More about it</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stack, in the API table layout -->
+        <section class="line-top" id="stack">
+          <div class="wrap rails">
+            <div class="feature-head reveal">
+              <div>
+                <p class="eyebrow">Stack</p>
+                <h2 class="h2">What I use, what I have shipped, and what is new</h2>
+              </div>
+              <p class="lead">
+                The posting asks for a strong frontend engineer with enough
+                full-stack range to work across the stack. Here is mine, including
+                the parts of Studio I have not done before.
+              </p>
+            </div>
+          </div>
+          <div class="line-top">
+            <div class="wrap rails">
+              {
+                stackRows.map((r) => (
+                  <div class="api-row">
+                    <div class="api-text">
+                      <h3>{r.title}</h3>
+                      <p class="api-body">{r.body}</p>
+                      <dl class="api-items">
+                        {r.items.map((it) => (
+                          <div data-llm-text={`${it.name}: ${it.note}. `}>
+                            <dt>{it.name}</dt>
+                            <dd>{it.note}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                    <div class="api-code" aria-hidden="true">
+                      <pre>
+                        {r.code.map(([cls, line]) => (
+                          <code class={cls === 'c' ? 'cm' : ''} set:html={line.replace(/<(\/?)(k|v|s|p)>/g, (_m, slash, tag) => (slash ? '</span>' : `<span class="t-${tag}">`))} />
+                        ))}
+                      </pre>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="line-top" id="timeline">
+          <div class="wrap rails">
+            <div class="feature-head reveal">
+              <h2 class="h2">Seven-plus years of building product</h2>
+              <p class="lead">
+                From an internship in 2016 to two products of my own.
+                <span data-llm-skip>Use the arrows to move through it.</span>
+              </p>
+            </div>
+            <ol class="sr-only" data-llm-heading="Timeline">
+              {timeline.map((t) => <li>{`${t.when}: ${t.name}. ${t.body}`}</li>)}
+            </ol>
+            <div class="time card reveal" data-time data-llm-skip>
+              <button class="round" type="button" data-step="-1" aria-label="Earlier">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5" /></svg>
+              </button>
+              <div class="time-track">
+                <div class="ticks" aria-hidden="true">
+                  {
+                    Array.from({ length: tickCount }, (_, k) => {
+                      const idx = majorAt.indexOf(k);
+                      return <i class={idx >= 0 ? 'major' : ''} data-idx={idx >= 0 ? idx : undefined} />;
+                    })
+                  }
+                </div>
+                <div class="time-pin" aria-hidden="true"></div>
+                <div class="time-at" aria-live="polite">
+                  <p class="time-name">{timeline[timeline.length - 1].name}</p>
+                  <div class="time-detail">
+                    <p class="time-body">{timeline[timeline.length - 1].body}</p>
+                    <p class="time-when">{timeline[timeline.length - 1].when}</p>
+                  </div>
+                </div>
+              </div>
+              <button class="round" type="button" data-step="1" aria-label="Later">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg>
+              </button>
+              <script type="application/json" data-time-items set:html={JSON.stringify({ items: timeline, at: majorAt, total: tickCount })} />
+            </div>
+          </div>
+        </section>
+
+        <!-- Why ElevenLabs, in the three-card layout -->
+        <section class="line-top" id="why">
+          <div class="wrap rails">
+            <div class="row-head reveal">
+              <h2 class="h2">Why ElevenLabs Studio</h2>
+              <a class="btn btn-white" href="#letter" data-llm-skip>Read the letter</a>
+            </div>
+            <ul class="why-grid">
+              {
+                reasons.map((r, i) => (
+                  <li class="card why-card reveal" style={`--d:${i * 0.05}s`}>
+                    <div class="why-art" aria-hidden="true">
+                      {r.art === 'layers' && (
+                        <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1">
+                          <rect x="40" y="30" width="110" height="70" rx="8" />
+                          <rect x="52" y="44" width="110" height="70" rx="8" />
+                          <rect x="64" y="58" width="110" height="70" rx="8" fill="var(--card)" />
+                          <path d="M20 128h160" stroke-dasharray="1 4" stroke-linecap="round" />
+                          <path d="M100 10v140" stroke-dasharray="1 4" stroke-linecap="round" />
+                          <path d="M76 80h50M76 92h70M76 104h34" />
+                        </svg>
+                      )}
+                      {r.art === 'controls' && (
+                        <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1">
+                          <path d="M30 40h140M30 70h140M30 100h140" />
+                          <circle cx="62" cy="40" r="7" fill="var(--card)" />
+                          <circle cx="128" cy="70" r="7" fill="var(--card)" />
+                          <circle cx="90" cy="100" r="7" fill="var(--card)" />
+                          <rect x="30" y="122" width="62" height="22" rx="11" />
+                          <rect x="100" y="122" width="70" height="22" rx="11" stroke-dasharray="2 3" />
+                          <path d="M20 20v128" stroke-dasharray="1 4" stroke-linecap="round" />
+                        </svg>
+                      )}
+                      {r.art === 'launch' && (
+                        <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="1">
+                          <path d="M20 136h160" stroke-dasharray="1 4" stroke-linecap="round" />
+                          <path d="M28 128C60 126 70 110 92 96s38-12 52-38 18-30 30-34" />
+                          <circle cx="28" cy="128" r="4" fill="var(--card)" />
+                          <circle cx="92" cy="96" r="4" fill="var(--card)" />
+                          <circle cx="144" cy="58" r="4" fill="var(--card)" />
+                          <circle cx="174" cy="24" r="6" />
+                          <path d="M92 96v40M144 58v78" stroke-dasharray="1 4" stroke-linecap="round" />
+                        </svg>
+                      )}
+                    </div>
+                    <h3>{r.title}</h3>
+                    <p>{r.body}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+
+        <!-- Updates -->
+        <section class="line-top">
+          <div class="wrap rails">
+            <div class="row-head reveal">
+              <h2 class="h2">Latest from Igor</h2>
+              <a class="btn btn-white" href="/">All about me</a>
+            </div>
+            <ul class="posts">
+              {
+                updates.map((u, i) => (
+                  <li class="post reveal" style={`--d:${i * 0.05}s`}>
+                    <a
+                      href={u.href}
+                      target={u.href.startsWith('http') ? '_blank' : undefined}
+                      rel={u.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      data-llm-text={`${u.title} (${u.tag}, ${u.when})`}
+                    >
+                      <span class={`post-art ${u.art}`} aria-hidden="true">
+                        <span>{u.word}</span>
+                      </span>
+                      <span class="post-title">{u.title}</span>
+                      <span class="post-meta">
+                        <b>{u.tag}</b> {u.when}
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+
+        <!-- Statement -->
+        <section class="line-top">
+          <div class="wrap rails">
+            <figure class="quote reveal">
+              <blockquote>
+                "What I bring is years of turning complicated state into
+                interfaces people can work in, and a habit of shipping."
+              </blockquote>
+              <figcaption>Igor Amidzic, from the cover letter</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Role and letter -->
+        <section class="line-top" id="role">
+          <div class="wrap rails">
+            <div class="apply">
+              <article class="card role reveal">
+                <p class="eyebrow">The role</p>
+                <h2 class="role-title">{role}</h2>
+                <p class="role-meta">Remote. I am based in the United States.</p>
+                <p>
+                  A frontend-leaning full-stack engineer with 7+ years in
+                  TypeScript, React, and Angular, two products of my own taken
+                  from an empty repo to shipped, and a banking platform used by
+                  1,500+ bankers.
+                </p>
+                <div class="role-actions">
+                  <a class="btn btn-black" href={resume} target="_blank" rel="noopener">Resume, PDF</a>
+                  <a class="btn btn-white" href={posting} target="_blank" rel="noopener noreferrer">View posting</a>
+                </div>
+              </article>
+
+              <article class="letter reveal" id="letter" style="--d:.06s" data-llm-heading="Cover letter">
+                <p class="eyebrow" data-llm-skip>Cover letter</p>
+                {letter.map((p) => (
+                  <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+                ))}
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="line-top">
+          <div class="wrap rails">
+            <div class="cta reveal">
+              <h2 class="h2">Let's talk about what Studio builds next</h2>
+              <div class="cta-actions">
+                <a class="btn btn-white" href={resume} target="_blank" rel="noopener" data-llm-skip>See the resume</a>
+                <a class="btn btn-black" href={mailto}>Email Igor</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="line-top footer">
+        <div class="wrap rails">
+          <div class="footer-grid">
+            <div class="footer-brand" data-llm-skip>
+              <a class="brand brand-lg" href="/elevenlabs" data-top aria-label="Igor Amidzic, back to top">
+                <span class="brand-orb" aria-hidden="true"></span>Igor Amidzic
+              </a>
+              <p>Software engineer and founder</p>
+            </div>
+            <div data-llm-skip>
+              <h3>Work</h3>
+              <a href="#panel-finnear" data-tab="panel-finnear">Finnear</a>
+              <a href="#panel-kualia" data-tab="panel-kualia">Kualia</a>
+              <a href="#panel-keybank" data-tab="panel-keybank">KeyBank</a>
+              <a href="#stack">Stack</a>
+            </div>
+            <div data-llm-skip>
+              <h3>Application</h3>
+              <a href="#why">Why ElevenLabs</a>
+              <a href="#role">Role</a>
+              <a href="#letter">Cover letter</a>
+              <a href={resume} target="_blank" rel="noopener">Resume</a>
+              <a href={posting} target="_blank" rel="noopener noreferrer">The posting</a>
+            </div>
+            <div>
+              <h3>More</h3>
+              <a href="/">About me</a>
+              <a href="/kualia">Kualia story</a>
+              <a href="https://finnear.app" target="_blank" rel="noopener noreferrer">finnear.app</a>
+              {
+                socials.map((s) => (
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.name}
+                  </a>
+                ))
+              }
+              <a href={`mailto:${email}`}>{email}</a>
+            </div>
+          </div>
+          <p class="footer-note">
+            A personal page by Igor Amidzic, made for the ElevenLabs hiring team.
+            Not affiliated with or endorsed by ElevenLabs.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <a class="float" href={mailto} data-llm-skip>
+      <span class="float-orb" aria-hidden="true"></span>
+      Email Igor
+    </a>
+
+    <script>
+      // Reveal on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Logo: back to the top without leaving the page or adding a hash.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+
+      // Product switcher tabs.
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tabs] .switch')];
+      const panels = [...document.querySelectorAll<HTMLElement>('[data-tabs] .panel')];
+      const select = (id: string, focus = false) => {
+        tabs.forEach((t) => {
+          const on = t.getAttribute('aria-controls') === id;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          if (on && focus) t.focus();
+        });
+        panels.forEach((p) => p.classList.toggle('is-active', p.id === id));
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t.getAttribute('aria-controls')!));
+        t.addEventListener('keydown', (e) => {
+          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          select(next.getAttribute('aria-controls')!, true);
+        });
+      });
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-tab]')) {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          select(a.dataset.tab!);
+          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      // Timeline: arrows and major ticks move the pin.
+      const time = document.querySelector<HTMLElement>('[data-time]');
+      if (time) {
+        const data = JSON.parse(time.querySelector('[data-time-items]')!.textContent || '{}') as {
+          items: { name: string; when: string; body: string }[];
+          at: number[];
+          total: number;
+        };
+        const pin = time.querySelector<HTMLElement>('.time-pin')!;
+        const ticks = [...time.querySelectorAll<HTMLElement>('.ticks i')];
+        const name = time.querySelector<HTMLElement>('.time-name')!;
+        const body = time.querySelector<HTMLElement>('.time-body')!;
+        const when = time.querySelector<HTMLElement>('.time-when')!;
+        const detail = time.querySelector<HTMLElement>('.time-at')!;
+        let current = data.items.length - 1;
+        const show = (i: number) => {
+          current = Math.max(0, Math.min(data.items.length - 1, i));
+          const item = data.items[current];
+          const pct = ((data.at[current] + 0.5) / data.total) * 100;
+          pin.style.left = `${pct}%`;
+          detail.style.left = `${Math.max(18, Math.min(82, pct))}%`;
+          name.textContent = item.name;
+          body.textContent = item.body;
+          when.textContent = item.when;
+          ticks.forEach((t) => t.classList.toggle('is-on', Number(t.dataset.idx) === current));
+          time.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = current === 0;
+          time.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = current === data.items.length - 1;
+        };
+        for (const b of time.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+          b.addEventListener('click', () => show(current + Number(b.dataset.step)));
+        }
+        ticks.forEach((t) => {
+          if (t.dataset.idx === undefined) return;
+          t.addEventListener('click', () => show(Number(t.dataset.idx)));
+        });
+        show(current);
+      }
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #fdfcfc;
+        --ink: #000;
+        --muted: #777169;
+        --faint: #a59f97;
+        --card: #f5f3f1;
+        --card-2: #efece9;
+        --white: #fff;
+        --rail: rgba(0, 0, 0, 0.05);
+        --line: rgba(0, 0, 0, 0.08);
+        --ring:
+          0 0 0 0.5px rgba(0, 0, 0, 0.125),
+          0 1px 1px rgba(0, 0, 0, 0.04),
+          0 2px 4px rgba(0, 0, 0, 0.04);
+        --wrap: 1178px;
+        --gutter: 16px;
+        --inset: 32px;
+        --display: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Inter Variable', Arial, sans-serif;
+        --sans: 'Inter Variable', Inter, Arial, system-ui, sans-serif;
+        --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+        -webkit-text-size-adjust: 100%;
+        background: var(--bg);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 22px;
+        letter-spacing: 0.01em;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd,
+      figure,
+      blockquote,
+      pre {
+        margin: 0;
+        padding: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      svg {
+        display: block;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid #000;
+        outline-offset: 3px;
+        border-radius: 10px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 8px 16px;
+        border-radius: 9999px;
+        background: #000;
+        color: #fff;
+      }
+      .skip:focus {
+        top: 16px;
+      }
+
+      /* ---- layout: a centered column framed by hairline rails ---- */
+      .wrap {
+        width: min(var(--wrap), calc(100% - 2 * var(--gutter)));
+        margin-inline: auto;
+      }
+      .rails {
+        border-inline: 1px solid var(--rail);
+      }
+      .line-top {
+        border-top: 1px solid var(--rail);
+      }
+
+      /* ---- type ---- */
+      h1 {
+        font-family: var(--display);
+        font-size: clamp(36px, 3.4vw, 48px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        max-width: 11em;
+        text-wrap: balance;
+      }
+      .h2 {
+        font-family: var(--display);
+        font-size: clamp(28px, 2.3vw, 34px);
+        font-weight: 300;
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        max-width: 15em;
+        text-wrap: balance;
+      }
+      .small-h {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+      }
+      .eyebrow {
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .lead {
+        max-width: 34em;
+        font-size: 15px;
+        line-height: 22px;
+        text-wrap: pretty;
+      }
+
+      /* ---- buttons: black and white pills ---- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 44px;
+        padding: 0 20px;
+        border-radius: 9999px;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0;
+        white-space: nowrap;
+        transition:
+          background 0.15s var(--ease),
+          box-shadow 0.15s var(--ease),
+          transform 0.15s var(--ease);
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn-black {
+        background: #000;
+        color: #fff;
+      }
+      .btn-black:hover {
+        background: #2b2a28;
+      }
+      .btn-white {
+        background: #fff;
+        color: #000;
+        box-shadow: var(--ring);
+      }
+      .btn-white:hover {
+        background: #f7f6f5;
+      }
+      .btn-sm {
+        height: 36px;
+        padding: 0 14px;
+        font-size: 14px;
+      }
+      .btn-xs {
+        height: 30px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+
+      /* ---- banner + sheet ---- */
+      .banner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        min-height: 48px;
+        padding: 8px 16px 20px;
+        margin-bottom: -12px;
+        background: linear-gradient(90deg, #f8ece6, #f3e3dc 50%, #f6e9e4);
+        font-size: 15px;
+        text-align: center;
+      }
+      .banner p {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      .banner-sep {
+        width: 1px;
+        height: 14px;
+        background: rgba(0, 0, 0, 0.15);
+      }
+      .banner-muted {
+        color: var(--muted);
+      }
+      .sheet {
+        position: relative;
+        border-radius: 16px 16px 0 0;
+        background: var(--bg);
+      }
+
+      /* ---- nav ---- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-radius: 16px 16px 0 0;
+        background: rgba(253, 252, 252, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: box-shadow 0.2s var(--ease);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        height: 64px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--display);
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .brand-orb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 30% 30%, #fbe3c4, transparent 45%),
+          radial-gradient(circle at 70% 70%, #3a6fa3, transparent 60%),
+          radial-gradient(circle at 50% 50%, #8fd0c4, #e1502f);
+      }
+      .brand-lg {
+        font-size: 28px;
+      }
+      .brand-lg .brand-orb {
+        width: 24px;
+        height: 24px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 24px;
+      }
+      .nav-links a {
+        font-size: 15px;
+        transition: color 0.15s var(--ease);
+      }
+      .nav-links a:hover {
+        color: var(--muted);
+      }
+      .nav-actions {
+        display: flex;
+        gap: 8px;
+        margin-left: auto;
+      }
+
+      /* ---- hero ---- */
+      .hero {
+        padding: clamp(56px, 8vw, 112px) 0 clamp(64px, 8vw, 104px);
+      }
+      .hero-top {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        align-items: start;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .hero-sub {
+        max-width: 36em;
+        padding-top: 14px;
+        font-size: 15px;
+        line-height: 22px;
+        text-wrap: pretty;
+      }
+
+      /* ---- product switcher ---- */
+      .switcher {
+        margin-top: 36px;
+        border-radius: 16px;
+        background: var(--card);
+        box-shadow: inset 0 0 0 1px var(--rail);
+        overflow: hidden;
+      }
+      .switch-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        padding: 5px;
+      }
+      .switch {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 44px;
+        border-radius: 10px;
+        font-size: 16px;
+        color: #57534e;
+        transition:
+          background 0.15s var(--ease),
+          color 0.15s var(--ease);
+      }
+      .switch:hover {
+        color: #000;
+      }
+      .switch.is-active {
+        background: #fff;
+        color: #000;
+        box-shadow: var(--ring);
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      .dot-warm {
+        background: radial-gradient(circle at 30% 30%, #f6b36b, #e1502f 70%);
+      }
+      .dot-cool {
+        background: radial-gradient(circle at 30% 30%, #8fd0c4, #3a6fa3 70%);
+      }
+      .dot-grey {
+        background: radial-gradient(circle at 30% 30%, #e6e3df, #8e8a85 70%);
+      }
+      .panel {
+        display: none;
+        grid-template-rows: auto auto;
+        margin: 0 0 0;
+        border-top: 1px solid var(--rail);
+        background: #f8f7f5;
+        border-radius: 14px 14px 0 0;
+      }
+      .panel.is-active {
+        display: grid;
+        animation: fade 0.35s var(--ease);
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      .panel-stage {
+        display: grid;
+        place-items: center;
+        min-height: clamp(320px, 36vw, 470px);
+        padding: clamp(24px, 4vw, 56px) clamp(16px, 6vw, 88px);
+        overflow: hidden;
+      }
+      .panel-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        padding: 14px 16px;
+        border-top: 1px solid var(--rail);
+        background: var(--card);
+      }
+      .panel-bar > .btn {
+        justify-self: end;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+      }
+      .chips li {
+        padding: 7px 14px;
+        border-radius: 9999px;
+        font-size: 15px;
+        color: #57534e;
+      }
+      .chips li.on {
+        background: #fff;
+        color: #000;
+        box-shadow: var(--ring);
+      }
+
+      /* Finnear app mock */
+      .app {
+        display: grid;
+        grid-template-columns: 170px minmax(0, 1fr);
+        width: min(100%, 860px);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow:
+          var(--ring),
+          0 24px 48px -24px rgba(0, 0, 0, 0.18);
+        overflow: hidden;
+        font-size: 13px;
+        line-height: 18px;
+      }
+      .app-side {
+        display: grid;
+        align-content: start;
+        gap: 2px;
+        padding: 14px 10px;
+        border-right: 1px solid var(--line);
+      }
+      .app-side b {
+        padding: 0 8px 10px;
+        font-weight: 600;
+      }
+      .app-side span {
+        padding: 6px 8px;
+        border-radius: 8px;
+        color: #57534e;
+      }
+      .app-side .on {
+        background: var(--card);
+        color: #000;
+      }
+      .app-main {
+        padding: 16px;
+        background: #fbfaf9;
+      }
+      .app-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .app-head p {
+        font-size: 16px;
+      }
+      .app-head span {
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background: #fff;
+        box-shadow: var(--ring);
+        font-size: 12px;
+      }
+      .app-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .tile {
+        display: grid;
+        align-content: start;
+        gap: 10px;
+        min-height: 120px;
+        padding: 12px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: var(--ring);
+      }
+      .tile small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .tile em {
+        font-size: 12px;
+        font-style: normal;
+        color: var(--muted);
+      }
+      .tile-wide {
+        grid-column: 1 / -1;
+      }
+      .tile svg {
+        width: 100%;
+        height: 90px;
+      }
+      .tile .line {
+        fill: none;
+        stroke: #e1502f;
+        stroke-width: 1.6;
+        vector-effect: non-scaling-stroke;
+      }
+      .tile .area {
+        fill: rgba(225, 80, 47, 0.08);
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 70px;
+      }
+      .bars i {
+        flex: 1;
+        height: var(--h);
+        border-radius: 4px 4px 0 0;
+        background: linear-gradient(#3a6fa3, #8fb3d1);
+      }
+      .bars i:nth-child(2n) {
+        background: linear-gradient(#e1502f, #f6b36b);
+      }
+      .ring {
+        display: grid;
+        place-items: center;
+        width: 76px;
+        height: 76px;
+        margin: 0 auto;
+        border-radius: 50%;
+        background:
+          radial-gradient(#fff 58%, transparent 59%),
+          conic-gradient(#2f8f6a 0 78%, var(--card) 78% 100%);
+      }
+      .ring span {
+        font-size: 11px;
+        color: #2f8f6a;
+      }
+      .meter {
+        height: 8px;
+        margin-top: 18px;
+        border-radius: 9999px;
+        background: var(--card);
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        width: var(--w);
+        height: 100%;
+        border-radius: inherit;
+        background: #000;
+      }
+
+      .shot {
+        width: min(100%, 860px);
+        height: auto;
+        border-radius: 14px;
+        box-shadow:
+          var(--ring),
+          0 24px 48px -24px rgba(0, 0, 0, 0.18);
+      }
+
+      /* KeyBank flow mock */
+      .flow {
+        width: min(100%, 760px);
+        padding: 20px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow:
+          var(--ring),
+          0 24px 48px -24px rgba(0, 0, 0, 0.18);
+      }
+      .flow-steps {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        counter-reset: step;
+      }
+      .flow-steps li {
+        position: relative;
+        padding-top: 14px;
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--faint);
+        counter-increment: step;
+      }
+      .flow-steps li::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4px;
+        border-radius: 9999px;
+        background: var(--card);
+      }
+      .flow-steps .done {
+        color: #57534e;
+      }
+      .flow-steps .done::before {
+        background: #000;
+      }
+      .flow-steps .now {
+        color: #000;
+      }
+      .flow-steps .now::before {
+        background: linear-gradient(90deg, #000 50%, var(--card) 50%);
+      }
+      .flow-body {
+        margin-top: 22px;
+      }
+      .flow-title {
+        font-size: 17px;
+        line-height: 24px;
+      }
+      .flow-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .pick {
+        display: grid;
+        gap: 18px;
+        padding: 14px;
+        border-radius: 12px;
+        background: var(--card);
+        font-size: 14px;
+        line-height: 18px;
+      }
+      .pick small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .pick.on {
+        background: #fff;
+        box-shadow: 0 0 0 1.5px #000;
+      }
+      .pick.on small {
+        color: #000;
+      }
+      .flow-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .flow-badge {
+        padding: 6px 12px;
+        border-radius: 9999px;
+        background: #eaf4ee;
+        color: #22694c;
+        font-size: 13px;
+      }
+      .flow-next {
+        padding: 8px 14px;
+        border-radius: 9999px;
+        background: #000;
+        color: #fff;
+        font-size: 13px;
+      }
+
+      /* ---- logo wall ---- */
+      .logos-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+      }
+      .logo-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .logo-grid a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 112px;
+        padding: 0 12px;
+        color: var(--faint);
+        font-size: 15px;
+        text-align: left;
+        transition: color 0.2s var(--ease);
+      }
+      .logo-grid img {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        object-fit: cover;
+        filter: grayscale(1);
+        opacity: 0.55;
+        transition:
+          filter 0.2s var(--ease),
+          opacity 0.2s var(--ease);
+      }
+      .logo-grid a:hover {
+        color: #000;
+      }
+      .logo-grid a:hover img {
+        filter: none;
+        opacity: 1;
+      }
+
+      /* ---- intro + feature heads ---- */
+      .intro {
+        padding: clamp(96px, 11vw, 160px) var(--inset) 64px;
+      }
+      .intro-cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+        margin-top: 40px;
+      }
+      .intro-cols h3,
+      .card h3,
+      .api-text h3 {
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 22px;
+      }
+      .intro-cols p {
+        max-width: 18em;
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 21px;
+        color: var(--muted);
+      }
+      .feature-head {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        align-items: start;
+        padding: clamp(96px, 11vw, 160px) var(--inset) 40px;
+      }
+      .feature-head .btn {
+        margin-top: 24px;
+      }
+      .feature-head .lead {
+        padding-top: 30px;
+      }
+      .row-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: clamp(80px, 10vw, 144px) var(--inset) 28px;
+      }
+
+      /* ---- cards ---- */
+      .card {
+        border-radius: 16px;
+        background: var(--card);
+      }
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 12px;
+      }
+      .bento > .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: clamp(420px, 40vw, 560px);
+        overflow: hidden;
+      }
+      .card-stage {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px 8px;
+      }
+      .card-copy {
+        padding: 20px;
+      }
+      .card-copy p,
+      .mini p,
+      .why-card p {
+        max-width: 34em;
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 21px;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+      .card-art {
+        position: relative;
+        color: #fff;
+        isolation: isolate;
+      }
+      .card-art::after,
+      .post-art::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--grain);
+        opacity: 0.5;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+      }
+      .card-art .card-copy p {
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .art-warm {
+        background:
+          radial-gradient(70% 60% at 20% 85%, #f2a65a 0%, transparent 70%),
+          radial-gradient(60% 55% at 85% 20%, #9b7fd6 0%, transparent 70%),
+          radial-gradient(80% 70% at 60% 70%, #d8442b 0%, transparent 75%),
+          linear-gradient(160deg, #e9c9b6, #c8553b 60%, #7a2c22);
+      }
+      .art-blue {
+        background:
+          radial-gradient(60% 55% at 25% 25%, #b7c7d6 0%, transparent 70%),
+          radial-gradient(70% 60% at 80% 85%, #2a2f55 0%, transparent 70%),
+          radial-gradient(60% 60% at 70% 40%, #6a7fa0 0%, transparent 75%),
+          linear-gradient(160deg, #9eb0c2, #3f4c6b 60%, #161a2c);
+      }
+      .art-green {
+        background:
+          radial-gradient(60% 60% at 25% 75%, #d5c36a 0%, transparent 70%),
+          radial-gradient(70% 60% at 80% 25%, #2f8f6a 0%, transparent 70%),
+          linear-gradient(150deg, #7fae6e, #2f6b4f 60%, #173b2d);
+      }
+
+      /* chat mock inside the art cards */
+      .chat {
+        display: grid;
+        gap: 10px;
+        width: min(100%, 360px);
+        font-size: 14px;
+        line-height: 20px;
+        color: #000;
+      }
+      .bubble {
+        max-width: 88%;
+        padding: 10px 14px;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+      }
+      .bubble.you {
+        justify-self: end;
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(6px);
+      }
+      .tool-call {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.28);
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .tool-call span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #8fe3b4;
+      }
+      .pill-done {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        padding: 6px 14px 6px 6px;
+        border-radius: 9999px;
+        background: #fff;
+        font-size: 13px;
+      }
+      .pill-done span {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #635bff;
+        color: #fff;
+        font-size: 11px;
+      }
+      .rate {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        padding: 6px 6px 6px 14px;
+        border-radius: 9999px;
+        background: #fff;
+        font-size: 13px;
+      }
+      .rate span {
+        margin-right: 4px;
+      }
+      .rate i {
+        padding: 3px 10px;
+        border-radius: 9999px;
+        background: var(--card);
+        font-style: normal;
+      }
+      .rate i:first-of-type {
+        background: #000;
+        color: #fff;
+      }
+
+      /* pipeline mock */
+      .pipe {
+        width: min(100%, 400px);
+        padding: 16px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: var(--ring);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .pipe-raw {
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: var(--card);
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      .pipe ol {
+        display: grid;
+        gap: 2px;
+        margin: 10px 0;
+        padding-left: 10px;
+        border-left: 1px dashed var(--line);
+      }
+      .pipe li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 4px;
+      }
+      .pipe li b {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        background: #000;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .pipe li.muted {
+        color: var(--muted);
+      }
+      .pipe li.muted b {
+        background: var(--card);
+        color: var(--muted);
+      }
+      .pipe-out {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 12px;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1.5px #000;
+        font-size: 15px;
+      }
+      .pipe-out span {
+        font-size: 12px;
+        color: #22694c;
+      }
+
+      /* stats mock */
+      .stats {
+        display: grid;
+        gap: 14px;
+        width: min(100%, 420px);
+        padding: 18px;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: var(--ring);
+      }
+      .stats-label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .compare {
+        display: grid;
+        gap: 10px;
+      }
+      .compare div {
+        display: grid;
+        gap: 4px;
+      }
+      .compare span {
+        display: block;
+        width: var(--w);
+        height: 10px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #e1502f, #f6b36b);
+      }
+      .compare span.short {
+        background: #000;
+      }
+      .compare em {
+        font-size: 13px;
+        font-style: normal;
+      }
+      .rollout {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        align-items: end;
+      }
+      .rollout div {
+        display: grid;
+        gap: 2px;
+        padding: 10px;
+        border-radius: 10px;
+        background: var(--card);
+      }
+      .rollout div:nth-child(2) {
+        padding-top: 22px;
+      }
+      .rollout div:nth-child(3) {
+        padding-top: 40px;
+        background: #000;
+        color: #fff;
+      }
+      .rollout b {
+        font-family: var(--display);
+        font-size: 22px;
+        font-weight: 400;
+        line-height: 26px;
+      }
+      .rollout small {
+        font-size: 12px;
+        opacity: 0.7;
+      }
+
+      /* small cards */
+      .minis {
+        display: grid;
+        gap: 12px;
+        padding: 12px 12px 0;
+      }
+      .minis-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .minis-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .mini {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 56px;
+        min-height: 210px;
+        padding: 20px;
+      }
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: var(--ring);
+      }
+
+      /* customer-story style row */
+      .story {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 32px var(--inset) 40px;
+      }
+      .story-logos {
+        display: flex;
+        gap: 16px;
+      }
+      .story-logos img {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        object-fit: cover;
+        filter: grayscale(1);
+        opacity: 0.35;
+      }
+      .story-logos img.on {
+        filter: none;
+        opacity: 1;
+        box-shadow: var(--ring);
+      }
+      .story-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .story-text h3 {
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 22px;
+      }
+      .story-text p {
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      /* ---- API style stack table ---- */
+      .api-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .api-row + .api-row {
+        border-top: 1px solid var(--rail);
+      }
+      .api-text {
+        padding: 40px var(--inset);
+        border-right: 1px solid var(--rail);
+      }
+      .api-text h3 {
+        font-size: 17px;
+        line-height: 25px;
+      }
+      .api-body {
+        max-width: 30em;
+        margin-top: 8px;
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--muted);
+      }
+      .api-items {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 24px;
+        margin-top: 36px;
+      }
+      .api-items dt {
+        font-size: 15px;
+      }
+      .api-items dd {
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 21px;
+        color: var(--muted);
+      }
+      .api-code {
+        padding: 12px;
+      }
+      .api-code pre {
+        display: grid;
+        height: 100%;
+        min-height: 220px;
+        align-content: start;
+        padding: 24px 20px;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: var(--ring);
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 22px;
+        letter-spacing: 0;
+        white-space: pre;
+        overflow-x: auto;
+      }
+      .api-code code {
+        display: block;
+        min-height: 22px;
+        font: inherit;
+      }
+      .cm {
+        color: var(--faint);
+      }
+      .t-k {
+        color: #d92d20;
+      }
+      .t-v {
+        color: #1d4ed8;
+      }
+      .t-p {
+        color: #2563eb;
+      }
+      .t-s {
+        color: #0b3a8c;
+      }
+
+      /* ---- timeline ---- */
+      .time {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        align-items: center;
+        gap: clamp(12px, 2.4vw, 32px);
+        margin: 0 12px 64px;
+        padding: 0 clamp(16px, 8vw, 128px);
+        min-height: 500px;
+      }
+      .round {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: var(--ring);
+        transition: opacity 0.15s var(--ease);
+      }
+      .round:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .time-track {
+        position: relative;
+        height: 340px;
+      }
+      .ticks {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 14px;
+        translate: 0 -50%;
+      }
+      .ticks i {
+        width: 1px;
+        height: 8px;
+        background: rgba(0, 0, 0, 0.15);
+      }
+      .ticks i.major {
+        height: 12px;
+        background: #000;
+        cursor: pointer;
+        box-shadow: 0 0 0 5px transparent;
+      }
+      .ticks i.is-on {
+        opacity: 0;
+      }
+      .time-pin {
+        position: absolute;
+        top: 50%;
+        width: 18px;
+        height: 132px;
+        border-radius: 9999px;
+        background: #fff;
+        box-shadow: var(--ring);
+        translate: -50% -50%;
+        transition: left 0.45s var(--ease);
+      }
+      .time-pin::after {
+        content: '';
+        position: absolute;
+        inset: 8px auto 8px 50%;
+        width: 1.5px;
+        background: #000;
+        translate: -50% 0;
+      }
+      .time-at {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: min(250px, 62vw);
+        translate: -50% 0;
+        text-align: center;
+        transition: left 0.45s var(--ease);
+      }
+      .time-name {
+        position: absolute;
+        bottom: calc(50% + 80px);
+        left: 0;
+        right: 0;
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .time-detail {
+        position: absolute;
+        top: calc(50% + 80px);
+        left: 0;
+        right: 0;
+        font-size: 14px;
+        line-height: 21px;
+      }
+      .time-when {
+        margin-top: 6px;
+        color: var(--muted);
+      }
+
+      /* ---- why ---- */
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 12px 64px;
+      }
+      .why-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 440px;
+        padding: 20px;
+      }
+      .why-art {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 24px 0 32px;
+        color: #1c1b1a;
+      }
+      .why-art svg {
+        width: min(100%, 220px);
+        height: auto;
+      }
+
+      /* ---- updates ---- */
+      .posts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 12px 72px;
+      }
+      .post a {
+        display: grid;
+        gap: 6px;
+      }
+      .post-art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        margin-bottom: 18px;
+        border-radius: 16px;
+        overflow: hidden;
+        isolation: isolate;
+        transition: transform 0.3s var(--ease);
+      }
+      .post a:hover .post-art {
+        transform: scale(0.99);
+      }
+      .post-art span {
+        font-family: var(--display);
+        font-size: clamp(30px, 3vw, 44px);
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+      .post-title {
+        padding: 0 20px;
+        font-size: 19px;
+        line-height: 27px;
+        text-wrap: pretty;
+      }
+      .post-meta {
+        padding: 0 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .post-meta b {
+        margin-right: 8px;
+        font-weight: 400;
+        color: #000;
+      }
+
+      /* ---- quote ---- */
+      .quote {
+        padding: clamp(80px, 10vw, 144px) var(--inset);
+        text-align: center;
+      }
+      .quote blockquote {
+        max-width: 24em;
+        margin: 0 auto;
+        font-family: var(--display);
+        font-size: clamp(26px, 2.4vw, 34px);
+        font-weight: 300;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+      .quote figcaption {
+        margin-top: 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* ---- role + letter ---- */
+      .apply {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(24px, 5vw, 72px);
+        align-items: start;
+        padding: clamp(80px, 10vw, 144px) 12px clamp(64px, 8vw, 112px);
+      }
+      .role {
+        position: sticky;
+        top: 88px;
+        padding: 28px;
+      }
+      .role-title {
+        font-family: var(--display);
+        font-size: clamp(26px, 2.2vw, 32px);
+        font-weight: 300;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+      .role-meta {
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .role > p:not(.eyebrow):not(.role-meta) {
+        margin-top: 18px;
+        text-wrap: pretty;
+      }
+      .role-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+      }
+      .letter {
+        display: grid;
+        gap: 18px;
+        padding-right: 20px;
+        font-size: 17px;
+        line-height: 28px;
+        letter-spacing: 0;
+      }
+      .letter .eyebrow {
+        margin-bottom: 0;
+      }
+
+      /* ---- cta + footer ---- */
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px;
+        padding: clamp(72px, 9vw, 120px) var(--inset);
+      }
+      .cta-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.1fr repeat(3, minmax(0, 1fr));
+        gap: 40px 24px;
+        padding: clamp(72px, 9vw, 120px) var(--inset) 0;
+      }
+      .footer-brand p {
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .footer h3 {
+        margin-bottom: 12px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .footer-grid a:not(.brand) {
+        display: block;
+        width: fit-content;
+        padding: 3.5px 0;
+        font-size: 14px;
+        line-height: 21px;
+        transition: color 0.15s var(--ease);
+      }
+      .footer-grid a:not(.brand):hover {
+        color: var(--muted);
+      }
+      .footer-note {
+        margin: 72px var(--inset) 0;
+        padding: 24px 0 40px;
+        border-top: 1px solid var(--rail);
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* floating email pill, like their voice chat button */
+      .float {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 60;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 56px;
+        padding: 0 20px 0 10px;
+        border-radius: 9999px;
+        background: #fff;
+        box-shadow:
+          var(--ring),
+          0 12px 32px -12px rgba(0, 0, 0, 0.25);
+        font-size: 16px;
+        transition: transform 0.2s var(--ease);
+      }
+      .float:hover {
+        transform: translateY(-2px);
+      }
+      .float-orb {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 30% 30%, #fbe3c4, transparent 45%),
+          radial-gradient(circle at 70% 70%, #3a6fa3, transparent 60%),
+          radial-gradient(circle at 50% 50%, #8fd0c4, #e1502f);
+      }
+
+      /* ---- reveal ---- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.6s var(--ease) var(--d, 0s),
+          transform 0.6s var(--ease) var(--d, 0s);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---- responsive ---- */
+      @media (max-width: 1080px) {
+        .nav-links {
+          display: none;
+        }
+        .minis-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 900px) {
+        :root {
+          --inset: 20px;
+        }
+        .hero-top,
+        .feature-head,
+        .bento,
+        .api-row,
+        .apply {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .feature-head {
+          gap: 8px;
+        }
+        .feature-head .lead,
+        .hero-sub {
+          padding-top: 0;
+        }
+        .hero-top {
+          gap: 20px;
+        }
+        .api-text {
+          border-right: 0;
+          padding-bottom: 12px;
+        }
+        .minis-3,
+        .why-grid,
+        .posts {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .why-card {
+          min-height: 0;
+        }
+        .why-art svg {
+          width: 160px;
+        }
+        .role {
+          position: static;
+        }
+        .logo-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .logo-grid li:nth-child(n + 4) {
+          border-top: 1px solid var(--rail);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .footer-brand {
+          grid-column: 1 / -1;
+        }
+        .intro-cols {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 20px;
+        }
+        .panel-bar {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .panel-bar > span {
+          display: none;
+        }
+        .chips {
+          justify-content: flex-start;
+        }
+        .post-art {
+          aspect-ratio: 16 / 10;
+        }
+      }
+      @media (max-width: 640px) {
+        :root {
+          --inset: 16px;
+        }
+        .banner {
+          font-size: 14px;
+          line-height: 20px;
+        }
+        .banner .btn,
+        .banner-sep,
+        .banner-muted {
+          display: none;
+        }
+        .nav-actions .btn-white {
+          display: none;
+        }
+        .brand {
+          font-size: 19px;
+        }
+        .switch {
+          gap: 6px;
+          font-size: 14px;
+        }
+        .panel-stage {
+          min-height: 0;
+          padding: 20px 12px;
+        }
+        .panel-bar {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .panel-bar > .btn {
+          justify-self: start;
+        }
+        .chips li {
+          padding: 5px 10px;
+          font-size: 13px;
+        }
+        .app {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .app-side {
+          display: none;
+        }
+        .app-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .app-grid .tile:last-child {
+          display: none;
+        }
+        .flow-steps li {
+          font-size: 0;
+        }
+        .flow-cards {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .minis-4 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .mini {
+          min-height: 0;
+          gap: 28px;
+        }
+        .bento > .card {
+          min-height: 0;
+        }
+        .story {
+          flex-wrap: wrap;
+          gap: 16px;
+        }
+        .story-text {
+          flex-basis: 100%;
+          order: 2;
+        }
+        .story .btn {
+          order: 3;
+        }
+        .logo-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .logo-grid li:nth-child(n + 3) {
+          border-top: 1px solid var(--rail);
+        }
+        .logo-grid a {
+          height: 84px;
+          font-size: 14px;
+        }
+        .api-items {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+          margin-top: 24px;
+        }
+        .api-code pre {
+          min-height: 0;
+          font-size: 11.5px;
+          line-height: 20px;
+        }
+        .time {
+          grid-template-columns: 32px minmax(0, 1fr) 32px;
+          padding: 0 12px;
+          min-height: 420px;
+        }
+        .round {
+          width: 32px;
+          height: 32px;
+        }
+        .time-pin {
+          height: 104px;
+        }
+        .time-detail {
+          top: calc(50% + 66px);
+        }
+        .time-name {
+          bottom: calc(50% + 66px);
+        }
+        .row-head {
+          flex-wrap: wrap;
+        }
+        .letter {
+          padding: 0 8px;
+          font-size: 16px;
+          line-height: 26px;
+        }
+        .role {
+          padding: 22px;
+        }
+        .cta-actions {
+          flex-wrap: wrap;
+        }
+        .float {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        .panel.is-active {
+          animation: none;
+        }
+        .time-pin,
+        .time-at {
+          transition: none;
+        }
+      }
+    </style>
+  </body>
+</html>

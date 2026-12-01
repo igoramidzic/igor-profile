@@ -1,0 +1,14 @@
+Dear ElevenLabs team,
+
+I am applying for the Full-Stack Engineer (Frontend Leaning) role on Studio. The posting asks for a product-minded engineer who writes proposals, gets fast feedback, and owns features through launch. That is how I have worked on my own products for the last three years, and building the tools inside an editor people spend their day in is the frontend work I want to do next.
+
+Most of my career has been complex, interactive UIs. At KeyBank I built core parts of a greenfield business account opening platform: the navigation, progress tracking, product selection, cart review, and long applicant and business forms. It helped cut account opening from 60+ minutes to about 10 and rolled out to 1,500+ bankers. Today I work full stack there on an internal AI agent chat platform, where I own the React application and a TypeScript/Express backend. Earlier, at Foundations IT, I built the interface for a customizable website builder on an e-commerce platform.
+
+The posting asks for evidence of product responsibility through side projects, open source, or product-facing work, and I can point to all three. I founded Kualia, Inc. and built and ran Kualia, a paid envelope budgeting app on web and iOS, where I owned the product decisions, the UX, the data models, and the subscription flows, and used user feedback, analytics, and A/B tests to decide what came next. I open-sourced it under MIT in November. My current product, Finnear (finnear.app), is built in React, TypeScript, and Convex, with customizable dashboards and a remote MCP server that gives Claude and ChatGPT 50+ tools. I build with Claude Code every day.
+
+To be plain about the gaps: I have not built a video editor, a timeline, or color tools, and I would be learning your in-house engine from the start. What I bring is years of turning complicated state into interfaces people can work in, and a habit of shipping. I am based in the US and would work remotely.
+
+Thank you for reading. I would be glad to talk about what Studio is building next.
+
+Best,
+Igor Amidzic
