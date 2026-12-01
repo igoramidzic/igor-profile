@@ -2,7 +2,7 @@
 // uses: the message row, its content box, and the Markdown response.
 import { cn } from "@/lib/utils";
 import type { ComponentProps, HTMLAttributes } from "react";
-import { lazy, memo, Suspense } from "react";
+import { Component, lazy, memo, type ReactNode, Suspense } from "react";
 import type { Streamdown as StreamdownComponent } from "streamdown";
 
 // Streamdown (the Markdown renderer) is most of the chat's JavaScript, and it
@@ -51,25 +51,42 @@ export const MessageContent = ({
 
 export type MessageResponseProps = ComponentProps<typeof StreamdownComponent>;
 
+/** If the Markdown renderer cannot be loaded (a dropped connection), the answer stays readable as plain text. */
+class PlainTextOnError extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
 export const MessageResponse = memo(
-  ({ className, ...props }: MessageResponseProps) => (
+  ({ className, ...props }: MessageResponseProps) => {
     // Until the renderer arrives, the answer shows as plain text.
-    <Suspense
-      fallback={
-        <div className={cn("whitespace-pre-wrap", className)}>
-          {typeof props.children === "string" ? props.children : null}
-        </div>
-      }
-    >
-      <Streamdown
-        className={cn(
-          "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-          className
-        )}
-        {...props}
-      />
-    </Suspense>
-  ),
+    const plain = (
+      <div className={cn("whitespace-pre-wrap", className)}>
+        {typeof props.children === "string" ? props.children : null}
+      </div>
+    );
+    return (
+      <PlainTextOnError fallback={plain}>
+        <Suspense fallback={plain}>
+          <Streamdown
+            className={cn(
+              "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+              className
+            )}
+            {...props}
+          />
+        </Suspense>
+      </PlainTextOnError>
+    );
+  },
   (prevProps, nextProps) => prevProps.children === nextProps.children
 );
 

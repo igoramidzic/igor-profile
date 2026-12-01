@@ -5,7 +5,6 @@ import ChipLink from '../components/ChipLink.astro';
 import Icon from '../components/Icon.astro';
 import Socials from '../components/Socials.astro';
 import FeaturedThreads from '../components/FeaturedThreads.astro';
-import Chat from '../components/chat/Chat';
 import { orgs, site, socials } from '../data/profile';
 
 const { keybank, finnear } = orgs;
@@ -62,23 +61,6 @@ const person = {
         />, a personal finance app.
       </p>
     </header>
-
-    <section
-      class="chat"
-      data-llm-heading="Ask my agent"
-      data-llm-text="On the site, this is a chat with an AI agent that has read Igor's résumé and project notes and answers questions about his work. The pages linked below cover the same material."
-    >
-      <Chat client:only="react">
-        <div slot="fallback" class="chat-fallback" aria-hidden="true">
-          <p class="chat-fallback-title">Ask my agent</p>
-          <p class="chat-fallback-text">
-            It has read my résumé and project notes, and I've told it to be honest with you, gaps
-            included.
-          </p>
-          <div class="chat-fallback-input"></div>
-        </div>
-      </Chat>
-    </section>
 
     <section class="block" aria-labelledby="experience-heading">
       <h2 class="label" id="experience-heading">Experience</h2>
@@ -161,7 +143,7 @@ const person = {
 
   /* ---- hero ---- */
   .hero {
-    padding: clamp(2.75rem, 9vh, 5rem) 0 clamp(2rem, 5vh, 2.75rem);
+    padding: clamp(2.75rem, 9vh, 5rem) 0 0;
   }
   .eyebrow {
     color: var(--muted);
@@ -183,31 +165,6 @@ const person = {
     color: var(--text-dim);
     font-size: clamp(1.02rem, 2.3vw, 1.15rem);
     line-height: 1.65;
-  }
-
-  /* ---- chat: what shows until the island loads ---- */
-  .chat-fallback {
-    padding: 1.25rem 1.5rem 1rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 1.25rem;
-    background: var(--panel);
-    box-shadow: var(--shadow);
-  }
-  .chat-fallback-title {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-  .chat-fallback-text {
-    margin-top: 0.25rem;
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-  .chat-fallback-input {
-    height: 5.25rem;
-    margin: 3.4rem -0.5rem 2.6rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 1rem;
   }
 
   /* ---- sections ---- */

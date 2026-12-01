@@ -1,0 +1,215 @@
+/* ------------------------------------------------------------------ *
+ *  Chat (src/components/chat). Small pieces that are easier to write
+ *  as CSS than as utility classes: the animated marks and the answer's
+ *  Markdown typography.
+ *
+ *  Imported by widget.css, the popup's stylesheet. Everything here is
+ *  colored through the tokens that file derives from the page's theme
+ *  (--accent, --text, --panel-2 ...).
+ * ------------------------------------------------------------------ */
+
+/* The green "live" dot beside the chat's title. */
+.chat-live-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.chat-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: chat-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes chat-ping {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* "Agent is working": a 3x3 grid of dots lit in a diagonal wave. */
+.chat-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 2px;
+  flex: none;
+  padding: 1px;
+}
+.chat-matrix > span {
+  width: 3px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--accent);
+  opacity: 0.18;
+  animation: chat-matrix 1.2s ease-in-out infinite;
+}
+@keyframes chat-matrix {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* A tool call in progress. */
+.chat-spinner {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  border: 1.5px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: chat-spin 0.7s linear infinite;
+}
+@keyframes chat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The check that lands when a tool call finishes. */
+.chat-pop {
+  animation: chat-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* The thinking icon while the model reasons. */
+.chat-breathe {
+  animation: chat-breathe 1.6s ease-in-out infinite;
+}
+@keyframes chat-breathe {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.chat-scroll,
+.chat-thinking {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* The conversation's scroll box. Scrolling to its end does not carry on into the page. */
+.chat-scroll {
+  overscroll-behavior: contain;
+  /* Lets the last turn measure itself against the box (100cqh below). */
+  container-type: size;
+}
+/* The last question and its reply are at least as tall as the box (less its
+   1rem padding top and bottom), so the question can be scrolled to the top
+   while the reply is still short. See ChatMessages.tsx. */
+.chat-turn-last {
+  min-height: calc(100cqh - 2rem);
+}
+
+/* The agent's answer, rendered from Markdown. */
+.chat-answer {
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.chat-answer p,
+.chat-answer ul,
+.chat-answer ol {
+  margin: 0 0 0.75rem;
+}
+.chat-answer ul,
+.chat-answer ol {
+  padding-left: 1.25rem;
+}
+.chat-answer ul {
+  list-style: disc;
+}
+.chat-answer ol {
+  list-style: decimal;
+}
+.chat-answer li {
+  margin: 0.25rem 0;
+  padding-left: 0.15rem;
+}
+.chat-answer li::marker {
+  color: var(--muted);
+}
+.chat-answer strong {
+  font-weight: 600;
+}
+.chat-answer a {
+  color: var(--accent-dim);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-glow);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+.chat-answer a:hover {
+  text-decoration-color: currentColor;
+}
+.chat-answer h1,
+.chat-answer h2,
+.chat-answer h3,
+.chat-answer h4 {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.chat-answer code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--panel-2);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* Text with a highlight sweeping across it, for "the agent is working" labels. */
+.shimmer {
+  display: inline-block;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - var(--shimmer-spread, 40px)),
+      var(--shimmer-highlight, var(--bg)),
+      transparent calc(50% + var(--shimmer-spread, 40px))
+    ),
+    linear-gradient(var(--muted), var(--muted));
+  background-repeat: no-repeat, padding-box;
+  background-size:
+    250% 100%,
+    auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer var(--shimmer-duration, 2s) linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% center;
+  }
+  to {
+    background-position: 0% center;
+  }
+}
+
+/* The chat's text box shows focus on its surrounding frame, not on itself. */
+textarea[data-slot='textarea']:focus-visible {
+  outline: none;
+}

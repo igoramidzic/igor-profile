@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import llms from './integrations/llms.mjs';
 import posthog from './integrations/posthog.mjs';
 import fonts from './integrations/fonts.mjs';
+import chatWidget from './integrations/chat-widget.mjs';
 
 // Where the chat's backend lives.
 // - `astro dev` uses the dev deployment `convex dev` wrote to
@@ -31,7 +32,7 @@ export default defineConfig({
   redirects: {
     '/riot-games': '/riot',
   },
-  integrations: [react(), llms(), posthog(), fonts()],
+  integrations: [react(), llms(), posthog(), fonts(), chatWidget()],
   vite: {
     plugins: [tailwindcss()],
     define: {

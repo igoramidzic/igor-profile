@@ -8,7 +8,7 @@ import { Message, MessageContent, MessageResponse } from '@/components/ai-elemen
 import { Shimmer } from '@/components/ai-elements/shimmer';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { type ComponentProps, useEffect, useRef, useState } from 'react';
+import { type ComponentProps, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { describeTool, formatDuration } from './activity';
 import { Icon } from './Icon';
 import type { ChatMessage, ReasoningPart, ToolPart } from './types';
@@ -26,6 +26,9 @@ type Block =
 function toBlocks(parts: ChatMessage['parts']): Block[] {
   const blocks: Block[] = [];
   for (const part of parts) {
+    // The model often opens a thinking step that ends up with nothing to show.
+    // Leaving those out keeps the trail from flickering in and out between steps.
+    if (part.type === 'reasoning' && !part.text.trim()) continue;
     const last = blocks.at(-1);
     if (part.type === 'text') {
       blocks.push({ kind: 'text', text: part.text });
@@ -41,6 +44,8 @@ function toBlocks(parts: ChatMessage['parts']): Block[] {
 const ERROR_TEXT: Record<string, string> = {
   not_configured: "The agent isn't set up yet: the server has no API key.",
   busy: 'The model is busy right now.',
+  budget:
+    'The agent has hit its monthly budget and is back next month. Everything it knows is on these pages.',
   timeout: 'That took too long and was cancelled.',
   unknown: 'Something went wrong while answering.',
 };
@@ -76,7 +81,12 @@ export function AssistantMessage({
           return block.kind === 'activity' ? (
             <Activity active={live && trailing} key={index} steps={block.steps} />
           ) : (
-            <AnswerText key={index} streaming={live && trailing} text={block.text} />
+            <AnswerText
+              afterTrail={blocks[index - 1]?.kind === 'activity'}
+              key={index}
+              streaming={live && trailing}
+              text={block.text}
+            />
           );
         })}
 
@@ -85,7 +95,7 @@ export function AssistantMessage({
           <div className="flex items-center gap-2 text-sm">
             <ThinkingMark />
             <Shimmer as="span" duration={1.4}>
-              Reading your message
+              {message.status === 'pending' ? 'Reading your message' : 'Working on it'}
             </Shimmer>
           </div>
         )}
@@ -101,7 +111,8 @@ export function AssistantMessage({
             <p className="min-w-0 flex-1 text-ink-dim">
               {ERROR_TEXT[message.error ?? 'unknown'] ?? ERROR_TEXT.unknown}
             </p>
-            {isLast && (
+            {/* Trying again cannot help once the month's budget is spent. */}
+            {isLast && message.error !== 'budget' && (
               <Button onClick={onRetry} size="xs" variant="outline">
                 <Icon name="retry" size={12} />
                 Try again
@@ -129,8 +140,47 @@ const ANSWER_COMPONENTS = { a: AnswerLink };
 // "you are leaving this site" prompt Streamdown adds by default is noise.
 const LINK_SAFETY = { enabled: false };
 
-function AnswerText({ text, streaming }: { text: string; streaming: boolean }) {
-  const shown = useSmoothText(text, streaming);
+/** How long the trail above takes to fold away (the collapsible's animation, plus a breath). */
+const TRAIL_COLLAPSE_MS = 240;
+
+/**
+ * A stretch of the answer. When it arrives live right after the agent's trail
+ * of steps, it waits for the trail to fold away before it starts appearing, so
+ * the two never move at once.
+ */
+function AnswerText({
+  text,
+  streaming,
+  afterTrail,
+}: {
+  text: string;
+  streaming: boolean;
+  afterTrail: boolean;
+}) {
+  // Decided once, when the text first appears. Text that is already there when
+  // the conversation loads (a finished reply, or a reload mid-answer) shows at once.
+  const [held, setHeld] = useState(streaming && afterTrail);
+  useEffect(() => {
+    if (!held) return;
+    const timer = setTimeout(() => setHeld(false), TRAIL_COLLAPSE_MS);
+    return () => clearTimeout(timer);
+  }, [held]);
+  const wasHeld = useRef(held).current;
+
+  if (held) return null;
+  return <AnswerBody fromStart={wasHeld} streaming={streaming} text={text} />;
+}
+
+function AnswerBody({
+  text,
+  streaming,
+  fromStart,
+}: {
+  text: string;
+  streaming: boolean;
+  fromStart: boolean;
+}) {
+  const shown = useSmoothText(text, streaming, fromStart);
   return (
     <MessageResponse
       className="chat-answer"
@@ -148,33 +198,35 @@ function summarize(steps: (ReasoningPart | ToolPart)[]): string {
     (total, step) => total + (step.type === 'reasoning' ? (step.durationMs ?? 0) : 0),
     0,
   );
-  const reads = steps.filter((step) => step.type === 'tool' && step.name === 'read_profile').length;
-  const checks = steps.filter((step) => step.type === 'tool' && step.name !== 'read_profile').length;
+  const count = (name: string) =>
+    steps.filter((step) => step.type === 'tool' && step.name === name && step.state !== 'error')
+      .length;
+  const reads = count('read_profile');
+  const pages = count('read_application_page');
+  const checks = count('list_applications');
 
   const pieces: string[] = [];
   if (steps.some((step) => step.type === 'reasoning')) {
     pieces.push(thoughtMs ? `Thought for ${formatDuration(thoughtMs)}` : 'Thought it through');
   }
   if (reads) pieces.push(`read ${reads} ${reads === 1 ? 'section' : 'sections'}`);
+  if (pages) pieces.push(pages === 1 ? 'read his page' : `read ${pages} pages`);
   if (checks) pieces.push('checked applications');
-  const summary = pieces.join(' · ');
+  const summary = pieces.join(' · ') || 'looked things up';
   return summary.charAt(0).toUpperCase() + summary.slice(1);
 }
 
 function Activity({ steps, active }: { steps: (ReasoningPart | ToolPart)[]; active: boolean }) {
   // Open while the agent is working, including when the page is reloaded
-  // mid-answer. Closes by itself shortly after, unless the visitor has
-  // opened or closed it themselves.
+  // mid-answer. It folds away the moment the answer starts (the answer waits
+  // for it, see AnswerText), unless the visitor has opened or closed it
+  // themselves.
   const [open, setOpen] = useState(active);
   const touched = useRef(false);
   const wasActive = useRef(active);
 
-  useEffect(() => {
-    if (wasActive.current && !active && !touched.current) {
-      const timer = setTimeout(() => setOpen(false), 900);
-      wasActive.current = active;
-      return () => clearTimeout(timer);
-    }
+  useLayoutEffect(() => {
+    if (wasActive.current && !active && !touched.current) setOpen(false);
     wasActive.current = active;
   }, [active]);
 
@@ -276,7 +328,7 @@ function ToolStepRow({ step, last }: { step: ToolPart; last: boolean }) {
       }
       label={
         <span className="inline-flex items-center gap-1.5">
-          {running ? tool.running : tool.done}
+          {running ? tool.running : step.state === 'error' ? tool.failed : tool.done}
           {step.state === 'done' && (
             <Icon className="chat-pop text-signal" name="check" size={12} />
           )}

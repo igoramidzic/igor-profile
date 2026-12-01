@@ -1,0 +1,360 @@
+/* ------------------------------------------------------------------ *
+ *  The popup chat on application pages (src/components/chat/popup).
+ *
+ *  This is a second, separate Tailwind build. It is not linked from any
+ *  page: mount.tsx imports it as text and puts it inside the popup's
+ *  shadow root, so nothing here can touch the page the popup sits on.
+ *
+ *  It has no colors of its own. theme.ts reads the page's background,
+ *  text color, accent, font and button radius and sets them as
+ *  --chat-* on .igor-chat; the tokens the chat components use are all
+ *  derived from those few values below.
+ * ------------------------------------------------------------------ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './chat.css';
+
+@source '../../node_modules/streamdown/dist/*.js';
+
+/* `dark:` utilities in the copied components never apply: dark pages are
+   handled by the tokens below, not by a second set of classes. */
+@custom-variant dark (&:is(.dark *));
+
+/* The color names the shadcn components expect, pointed at the tokens below. */
+@theme inline {
+  --font-sans:
+    'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    'Helvetica Neue', sans-serif;
+  --font-mono:
+    'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Names the shadcn components expect, pointed at the site's own tokens. */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --color-secondary: var(--panel-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--panel-2);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--panel-3);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--red);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-ring: var(--accent);
+  --color-signal: var(--accent);
+  --color-ink-dim: var(--text-dim);
+}
+
+.igor-chat {
+  /* From theme.ts, with the home page's theme as the fallback. */
+  --bg: var(--chat-bg, #fbfaf7);
+  --text: var(--chat-text, #17160f);
+  --accent: var(--chat-accent, #17804f);
+  --primary: var(--chat-primary, var(--accent));
+  --primary-fg: var(--chat-primary-fg, #ffffff);
+
+  /* Surfaces and lines: the page's background, stepped toward its text color. */
+  --panel: color-mix(in oklab, var(--bg) 45%, white);
+  --panel-2: color-mix(in oklab, var(--panel) 94%, var(--text));
+  --panel-3: color-mix(in oklab, var(--panel) 89%, var(--text));
+  --border: color-mix(in oklab, var(--panel) 89%, var(--text));
+  --border-strong: color-mix(in oklab, var(--panel) 80%, var(--text));
+  --text-dim: color-mix(in oklab, var(--text) 84%, var(--panel));
+  --muted: color-mix(in oklab, var(--text) 62%, var(--panel));
+
+  --accent-dim: var(--chat-link, var(--accent));
+  --accent-glow: color-mix(in oklab, var(--accent) 22%, transparent);
+  --red: #b3402b;
+  --shimmer-highlight: var(--panel);
+  --shadow:
+    0 0 0 1px color-mix(in oklab, var(--text) 6%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.06), 0 24px 60px -18px rgba(0, 0, 0, 0.32);
+
+  /* Corners follow the page's buttons: --chat-round is 1 for round brands, less for square ones. */
+  --radius-sm: calc(0.375rem * var(--chat-round, 1));
+  --radius-md: calc(0.5rem * var(--chat-round, 1));
+  --radius-lg: calc(0.625rem * var(--chat-round, 1));
+  --radius-xl: calc(0.75rem * var(--chat-round, 1));
+  --radius-2xl: calc(1rem * var(--chat-round, 1));
+  --chat-panel-radius: calc(1.25rem * var(--chat-round, 1));
+
+  /* The expanded view: one motion for the chat growing and the page stepping back (recede.ts). */
+  --chat-grow: 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* How far the launcher sits above the bottom edge: the page's own sticky bar, if it has one. */
+  --chat-offset: calc(1.25rem + var(--chat-lift, 0px));
+
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+.igor-chat[data-scheme='dark'] {
+  --panel: color-mix(in oklab, var(--bg) 94%, white);
+  --red: #ff8f7a;
+  --shadow:
+    0 0 0 1px color-mix(in oklab, var(--text) 14%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.3), 0 24px 60px -18px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+/* Pills become the page's button shape (square-cornered brands have no pills). */
+.igor-chat .rounded-full {
+  border-radius: var(--chat-pill, 999px);
+}
+
+/* ---- launcher ---- */
+.chat-launcher {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(var(--chat-offset) + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.875rem;
+  padding: 0 1.15rem 0 1rem;
+  border-radius: var(--chat-pill, 999px);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--primary-fg) 14%, transparent),
+    0 2px 5px rgba(0, 0, 0, 0.12), 0 12px 28px -8px rgba(0, 0, 0, 0.35);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
+}
+.chat-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--primary-fg) 14%, transparent),
+    0 4px 8px rgba(0, 0, 0, 0.14), 0 18px 36px -8px rgba(0, 0, 0, 0.4);
+}
+.chat-launcher:active {
+  transform: translateY(0) scale(0.97);
+}
+.chat-launcher:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+/* Before the page's fonts have settled, and while the chat is open, it is out of the way. */
+.chat-launcher[data-ready='false'],
+.igor-chat[data-open] .chat-launcher {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.92);
+}
+/* On the launcher the live dot takes the button's text color, unless the theme names one. */
+.chat-launcher .chat-live-dot,
+.chat-launcher .chat-live-dot::after {
+  background: var(--chat-dot, currentColor);
+}
+
+/* ---- the chat window ---- */
+.chat-popup {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(var(--chat-offset) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  width: min(26rem, calc(100vw - 2.5rem));
+  height: min(40rem, calc(100dvh - 2.5rem - var(--chat-lift, 0px)));
+  overflow: hidden;
+  border-radius: var(--chat-panel-radius);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  /* Grows out of the launcher's corner. */
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  visibility: hidden;
+  transition:
+    opacity 0.16s ease,
+    transform 0.2s cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 0.2s;
+}
+.chat-popup[data-state='open'] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 0.2s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s,
+    right var(--chat-grow),
+    bottom var(--chat-grow),
+    width var(--chat-grow),
+    height var(--chat-grow),
+    box-shadow var(--chat-grow);
+}
+
+/* ---- expanded: a large card in front of the page ---- */
+/* It grows from its corner by moving its edges, so it never jumps: the right
+   and bottom edges pull in, the width and height open up. The margins leave
+   the stepped-back page visible all round. */
+.igor-chat[data-expanded] .chat-popup {
+  --chat-margin-x: max(7vw, calc((100vw - 76rem) / 2));
+  --chat-margin-y: max(7dvh, 3.5rem);
+  right: var(--chat-margin-x);
+  bottom: var(--chat-margin-y);
+  width: calc(100vw - 2 * var(--chat-margin-x));
+  height: calc(100dvh - 2 * var(--chat-margin-y));
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--text) 10%, transparent),
+    0 12px 28px rgba(0, 0, 0, 0.22), 0 48px 120px -24px rgba(0, 0, 0, 0.6);
+}
+/* Lines stay a comfortable length however wide the card gets. */
+.igor-chat[data-expanded] .chat-column {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+/* The page behind, as a card: recede.ts scales and rounds <body>; this sits
+   exactly on top of it to add the shadow it casts and to dim it a little. */
+.chat-page-shade {
+  position: fixed;
+  inset: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 0 0 0 transparent;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    transform var(--chat-grow),
+    border-radius var(--chat-grow),
+    background-color var(--chat-grow),
+    box-shadow var(--chat-grow),
+    visibility 0s linear 0.5s;
+}
+.igor-chat[data-expanded] .chat-page-shade {
+  /* Keep these two in step with SCALE and RADIUS_PX in recede.ts. */
+  transform: scale(0.93);
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.14);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 30px 90px rgba(0, 0, 0, 0.55);
+  visibility: visible;
+  transition:
+    transform var(--chat-grow),
+    border-radius var(--chat-grow),
+    background-color var(--chat-grow),
+    box-shadow var(--chat-grow),
+    visibility 0s;
+}
+.igor-chat[data-scheme='dark'][data-expanded] .chat-page-shade {
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 30px 90px rgba(0, 0, 0, 0.8);
+}
+
+/* Anywhere outside the chat while it is expanded: a click there shrinks it again. */
+.chat-page-catch {
+  position: fixed;
+  inset: 0;
+  display: none;
+  cursor: zoom-out;
+}
+.igor-chat[data-expanded] .chat-page-catch {
+  display: block;
+}
+
+/* Restored after a reload: it was already open, so nothing animates in. */
+.igor-chat[data-instant] .chat-popup,
+.igor-chat[data-instant] .chat-page-shade {
+  transition: none;
+}
+
+.chat-backdrop {
+  display: none;
+}
+
+/* On phones it is a sheet that slides up from the bottom. */
+@media (max-width: 560px) {
+  /* Already full screen, so there is nothing to expand to. */
+  .chat-expand {
+    display: none;
+  }
+  .chat-popup {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100dvh - 2.5rem);
+    border-radius: var(--chat-panel-radius) var(--chat-panel-radius) 0 0;
+    transform-origin: bottom center;
+    transform: translateY(100%);
+    opacity: 1;
+    transition:
+      transform 0.24s cubic-bezier(0.4, 0, 1, 1),
+      visibility 0s linear 0.24s;
+  }
+  .chat-popup[data-state='open'] {
+    transition:
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+  .chat-backdrop {
+    position: fixed;
+    inset: 0;
+    display: block;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .chat-backdrop[data-state='open'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-launcher,
+  .chat-popup,
+  .chat-popup[data-state='open'],
+  .chat-backdrop {
+    transition: opacity 0.12s ease, visibility 0s;
+    transform: none;
+  }
+  /* Expanding switches at once, with a quick fade instead of the growing motion. */
+  .chat-page-shade,
+  .igor-chat[data-expanded] .chat-page-shade {
+    transition: none;
+  }
+  .igor-chat[data-expanded] .chat-popup {
+    animation: chat-fade 0.15s ease !important;
+    animation-duration: 0.15s !important;
+  }
+  .chat-popup:not([data-state='open']) {
+    opacity: 0;
+  }
+  .igor-chat *,
+  .igor-chat *::before,
+  .igor-chat *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@keyframes chat-fade {
+  from {
+    opacity: 0;
+  }
+}

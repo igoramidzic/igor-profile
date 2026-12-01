@@ -8,9 +8,11 @@ import { useEffect, useRef, useState } from 'react';
  * Text that is already there when the component mounts is shown at once:
  * finished messages, and a reply picked up mid-stream after a reload.
  */
-export function useSmoothText(text: string, streaming: boolean): string {
-  const [shown, setShown] = useState(text.length);
-  const shownRef = useRef(text.length);
+export function useSmoothText(text: string, streaming: boolean, fromStart = false): string {
+  // `fromStart` is for text that was held back for a moment and should type in whole.
+  const initial = fromStart && streaming ? 0 : text.length;
+  const [shown, setShown] = useState(initial);
+  const shownRef = useRef(initial);
 
   useEffect(() => {
     if (!streaming || matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -3,11 +3,11 @@
 Personal site for Igor Amidzic — software engineer at KeyBank & founder of
 Finnear (finnear.app).
 
-The home page is a short introduction, a menu of where I've applied, a chat
-with an AI agent that answers questions about my work, and my experience.
-Around it are pages for Finnear, Kualia (sunset), past roles, and a landing
-page for each company I apply to. Written to be easily understood by anyone,
-recruiters included.
+The home page is a short introduction, a menu of where I've applied, and my
+experience. Around it are pages for Finnear, Kualia (sunset), past roles, and a
+landing page for each company I apply to. Every page has a chat in its corner
+with an AI agent that answers questions about my work. Written to be easily
+understood by anyone, recruiters included.
 
 ## Layout
 
@@ -24,10 +24,11 @@ A pnpm + Turborepo monorepo:
 - **Astro** (static output) with **Tailwind CSS v4**. Light theme only: warm
   paper, near-black ink, one green signal color, Geist and Geist Mono
   (`apps/web/src/styles/global.css`).
-- **React** for one island, the chat (`apps/web/src/components/chat`), built
-  from shadcn/ui and [AI Elements](https://ai-sdk.dev/elements) components
-  that were copied in and trimmed (`apps/web/src/components/ui`,
-  `apps/web/src/components/ai-elements`).
+- **React** for one thing, the popup chat (`apps/web/src/components/chat`),
+  built from shadcn/ui and [AI Elements](https://ai-sdk.dev/elements)
+  components that were copied in and trimmed (`apps/web/src/components/ui`,
+  `apps/web/src/components/ai-elements`). It is not an Astro island: a small
+  script injected into every page loads it (see [The chat popup](#the-chat-popup)).
 - **Convex** for the chat's backend, with the official **Anthropic SDK**.
 - **simple-icons** for the GitHub / LinkedIn / Threads marks, and a handful of
   **Nucleo** icons (`apps/web/src/lib/icons.ts`).
@@ -63,9 +64,9 @@ pnpm convex ...  # the Convex CLI, e.g. `pnpm convex dashboard`
 
 ## The agent
 
-The chat on the home page is an AI agent that answers questions about my
-background. It is told to be accurate rather than flattering, including about
-gaps.
+The chat in the corner of every page is an AI agent that answers questions
+about my background. It is told to be accurate rather than flattering,
+including about gaps.
 
 **How a message flows** (`packages/backend/convex`):
 
@@ -74,16 +75,34 @@ gaps.
 2. `agent.respond` first asks a small model whether the message is fit to
    answer (`lib/screen.ts`). Sexual, abusive, or hateful messages are erased
    and get a fixed note instead of an answer.
-3. Otherwise it runs the main model with two tools (`lib/tools.ts`):
-   `read_profile` reads a section of my background and `list_applications`
-   reads my applications. As the model thinks, calls tools, and writes, the
-   reply is saved to the database several times a second.
+3. Otherwise it runs the main model with three tools (`lib/tools.ts`):
+   `read_profile` reads a section of my background, `list_applications` reads
+   my applications, and `read_application_page` reads the page I wrote for one
+   company. As the model thinks, calls tools, and writes, the reply is saved to
+   the database several times a second.
 4. The browser is subscribed to that reply, so it streams in. Because the work
    happens on the server and the state is in the database, reloading the page
    mid-answer picks up exactly where it is.
 
 Visitors are anonymous. The browser keeps a random id in `localStorage`, and
 the conversation is stored under it.
+
+**It knows which company's page it is on.** On a company application page the
+browser sends that page's slug with every call. The backend only accepts a slug
+from the list of application pages (`applicationPages` in `packages/profile`),
+keeps a separate conversation for each page, and adds a short note to the
+agent's instructions saying which company the visitor is looking at and what is
+on record for that application (`pageContext` in `lib/prompt.ts`). Nothing a
+visitor types goes into the instructions. The home page and the pages about my
+past work share one general conversation.
+
+`read_application_page` fetches the page's Markdown twin from the live site
+(`https://amidzic.me/<slug>.md`, see [AI-readable pages](#ai-readable-pages))
+and keeps it in the database for an hour. A page that is not deployed yet
+cannot be read; the agent then answers from my background and says so. Whether
+an application was actually submitted comes only from `list_applications`: a
+company with a page but no entry in `applications.ts` is described as prepared,
+not applied.
 
 **What it knows** is `packages/profile/src/knowledge.ts`, and nothing else.
 That file is public-safe by construction: it holds the same material as my
@@ -102,9 +121,57 @@ that file. Its instructions are in `packages/backend/convex/lib/prompt.ts`.
 | Messages across all visitors | `limits.ts` | 150 an hour, 800 a day           |
 | Longest message              | `limits.ts` | 6,000 characters                 |
 | Longest conversation         | `limits.ts` | 30 messages                      |
+| How long a fetched page is reused | `config.ts` | 1 hour                      |
+| API key and its budget       | Claude Console | Workspace `amidzic.me`, limited to $20 a month |
 
 The limits across all visitors are what cap the API bill if someone scripts
-the chat.
+the chat, and the workspace's monthly limit is the hard stop behind them. When
+that limit is reached the API turns requests down, and the chat says the agent
+has hit its monthly budget instead of showing a generic error (`outOfBudget` in
+`agent.ts`).
+
+## The chat popup
+
+A button in the bottom right corner of every page opens the chat: a window on
+larger screens, a sheet that slides up on phones. The window has an expand
+button that grows it into a large card while the page steps back behind it.
+
+- **How it gets onto every page.** `apps/web/integrations/chat-widget.mjs`
+  injects one small script (`src/components/chat/popup/entry.ts`) into every
+  page, the same way the PostHog snippet is injected. The script waits until
+  the page has loaded and the browser is idle, then loads the chat. A new page
+  needs nothing: do not add the chat to a page by hand.
+- **The list of application pages.** The same integration writes
+  `packages/profile/src/pages.generated.ts` whenever Astro starts: every page
+  file marked `noindex` whose title is `Igor Amidzic for <Company>`, plus the
+  plain job pages. The backend uses it to check the slug a browser sends.
+  Adding or removing a company page changes that file, so commit it and run
+  `pnpm deploy:backend`; until the backend knows a page, the chat on it
+  removes itself the first time someone opens it.
+- **Isolation.** The chat lives in a shadow root (`popup/mount.tsx`) with its
+  own Tailwind build, `src/styles/widget.css`, which is imported as text and
+  never linked from a page. A page's styles cannot reach in and the chat's
+  cannot leak out. Tailwind's `@property` rules do not work inside a shadow
+  root, so `mount.tsx` registers them on the document.
+- **Theme.** On the home page and the pages about my past work the popup uses
+  the site's own look. On a company page it reads that page's look at runtime
+  (`popup/theme.ts`): background and text color from `<body>`, the font, and
+  the accent and corner radius from the page's most common solid button. If a
+  page comes out wrong, add an entry for its slug to `THEME_OVERRIDES` in that
+  file (`accent`, `bg`, `text`, `font`, or `buttonRadius`).
+- **What it says.** The greeting and the opening questions come from
+  `popup/config.ts` and `popup/suggestions.ts`: questions about the company
+  and its roles on an application page, general ones elsewhere.
+- **Scrolling.** The conversation does not follow a reply as it streams. The
+  visitor's question is scrolled to the top once and the reply grows beneath
+  it (`ChatMessages.tsx`).
+- **Expanded view.** `popup/recede.ts` scales and clips `<body>` to make the
+  page look like a card behind the chat, corrects the page's own fixed
+  elements so they do not jump, and removes every style it added when the view
+  closes. The popup's element sits beside `<body>`, not inside it, for this
+  reason.
+- **Opening it from a page.** There is no in-page button; the corner launcher
+  is the only way in.
 
 ## Applications menu
 
@@ -170,6 +237,11 @@ the examples; read one before starting another.
 - **Files**: cover letter text in `apps/web/src/data/<slug>/<role>.txt` (imported with
   `?raw`), resume PDF in `apps/web/public/<slug>/`, both copied from the vault
   application folder.
+- **The chat popup** appears on the page by itself (see
+  [The chat popup](#the-chat-popup)) and takes its colors from the page. Keep
+  the bottom right corner free of the page's own fixed buttons, look at the
+  popup once on the new page, and add a `THEME_OVERRIDES` entry if it picked
+  the wrong accent.
 - **Check it** at desktop and phone widths, with reduced motion in mind, and
   read `apps/web/dist/<slug>.md` after `pnpm build` to see that the Markdown twin reads
   well (`data-llm-skip` and `data-llm-text` fix what does not).
@@ -227,7 +299,9 @@ year, so repeat visits read fonts from the browser cache.
 | What               | Where                                                  |
 | ------------------ | ------------------------------------------------------ |
 | Home page          | `apps/web/src/pages/index.astro`                       |
-| Chat UI            | `apps/web/src/components/chat`                         |
+| Chat UI            | `apps/web/src/components/chat` (the popup itself in `popup/`) |
+| Chat styles        | `apps/web/src/styles/widget.css`, `apps/web/src/styles/chat.css` |
+| What puts the chat on each page | `apps/web/integrations/chat-widget.mjs`     |
 | Agent backend      | `packages/backend/convex`                              |
 | What the agent knows | `packages/profile/src/knowledge.ts`                  |
 | Applications list  | `packages/profile/src/applications.ts`                 |

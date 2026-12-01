@@ -1,4 +1,5 @@
 import type { IconName } from '@/lib/icons';
+import { findApplicationPage } from '@igor/profile';
 
 // Turns the agent's tool calls into something a visitor can read:
 // "Reading about KeyBank" instead of read_profile({"section":"keybank"}).
@@ -24,10 +25,19 @@ export interface ToolStep {
   running: string;
   /** Afterwards: "Read about KeyBank". */
   done: string;
+  /** If it could not be done: "Couldn't open his Hex page". */
+  failed: string;
 }
 
 /** `input` is the tool's arguments as JSON. It can be incomplete while the model is still writing it. */
 export function describeTool(name: string, input: string): ToolStep {
+  const step = describe(name, input);
+  // "Read his Hex page" -> "Couldn't read his Hex page".
+  const [verb, ...rest] = step.done.split(' ');
+  return { ...step, failed: `Couldn't ${verb.toLowerCase()} ${rest.join(' ')}` };
+}
+
+function describe(name: string, input: string): Omit<ToolStep, 'failed'> {
   let args: Record<string, unknown> = {};
   try {
     args = JSON.parse(input || '{}');
@@ -53,6 +63,15 @@ export function describeTool(name: string, input: string): ToolStep {
       icon: 'applications',
       running: company ? `Checking his ${company} application` : 'Checking his applications',
       done: company ? `Checked his ${company} application` : 'Checked his applications',
+    };
+  }
+
+  if (name === 'read_application_page') {
+    const company = typeof args.slug === 'string' && findApplicationPage(args.slug)?.company;
+    return {
+      icon: 'document',
+      running: company ? `Reading his ${company} page` : 'Reading an application page',
+      done: company ? `Read his ${company} page` : 'Read an application page',
     };
   }
 
