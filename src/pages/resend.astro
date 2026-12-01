@@ -1,0 +1,2279 @@
+---
+// A standalone page for the Resend hiring team. Like linear.astro and
+// owner.astro, it skips the Base layout and borrows the company's own
+// landing-page language: Resend's all-black canvas, white-to-grey gradient
+// headings, the big serif hero and closing line, glassy pill buttons with a
+// faint border, hairline-bordered rounded panels with a soft top glow, the
+// purple accent gradient, status badges, a code window with file tabs, and the
+// oversized faded wordmark in the footer.
+// Fonts: Resend sets body text in Inter and code in Commit Mono, both open
+// source, so this page uses them (@fontsource-variable/inter and
+// @fontsource/commit-mono). Its display serif (Domaine) and heading sans
+// (ABC Favorit) are licensed, so Instrument Serif and Inter Tight stand in.
+// No Resend images, logos, or copy are used; every mock-up is HTML and CSS
+// filled with Igor's own facts.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/inter-tight';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/commit-mono/400.css';
+import letterRaw from '../data/resend/software-engineer-developer-tools.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Resend';
+const description =
+  'Igor Amidzic is applying to Resend as a Software Engineer, Developer Tools. Founder of Finnear and Kualia, builder of two remote MCP servers, and a full-stack engineer on an AI agent platform at KeyBank.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=Resend%20%2B%20Igor`;
+const posting = 'https://jobs.ashbyhq.com/resend/53d3710a-2d55-42ac-ba90-cdfd306bf560';
+const resume = '/resend/igor-amidzic-software-engineer-developer-tools.pdf';
+const repo = 'https://github.com/igoramidzic/kualia-oss';
+const mcpUrl = 'https://api.finnear.app/mcp';
+
+const letter = letterRaw
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+const upArrow =
+  '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4 7l4-4 4 4"/></svg>';
+const chevron =
+  '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
+
+// Small line icons, drawn for this page.
+const icons: Record<string, string> = {
+  agent:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v1M15 12v1M9.5 16h5"/></svg>',
+  terminal:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg>',
+  code:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>',
+  plug:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v4"/></svg>',
+  shield:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  mail:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+  branch:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11.2 7.5"/></svg>',
+  rollout:
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 15v-3M12 15V8M17 15V5"/></svg>',
+  copy:
+    '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M3.5 10.5h-.2A1.3 1.3 0 0 1 2 9.2V3.3A1.3 1.3 0 0 1 3.3 2h5.9a1.3 1.3 0 0 1 1.3 1.3v.2"/></svg>',
+};
+
+// Places I have shipped software, shown where Resend shows customer logos.
+const places = ['KeyBank', 'Finnear', 'Kualia', 'Foundations IT', 'Vanguard', 'Diamond Media'];
+
+// Stack tiles above the code window, where Resend lists its SDK languages.
+const tiles = [
+  { mark: 'TS', name: 'TypeScript' },
+  { mark: 'JS', name: 'Node.js' },
+  { mark: '</>', name: 'React' },
+  { mark: 'cx', name: 'Convex' },
+  { mark: 'pg', name: 'PostgreSQL' },
+  { mark: 'ex', name: 'Express' },
+  { mark: 'MCP', name: 'MCP' },
+  { mark: '{ }', name: 'JSON-RPC' },
+  { mark: 'cf', name: 'Workers' },
+  { mark: 'ng', name: 'Angular' },
+  { mark: 'C#', name: '.NET' },
+];
+
+// The same facts as the resume, written as code.
+const files = [
+  {
+    id: 'finnear',
+    name: 'finnear.ts',
+    code: `export const finnear = {
+  role: 'Founder & Software Engineer',
+  url: 'https://finnear.app',
+  stack: ['React 19', 'TypeScript', 'Vite', 'TanStack Router', 'Tailwind CSS'],
+  backend: ['Convex', 'Clerk auth', 'Plaid with webhooks', 'OpenAI', 'PostHog'],
+  mcp: {
+    url: '${mcpUrl}',
+    tools: '50+',
+    auth: 'OAuth sign-in, no API keys',
+    access: ['read-only', 'read-write'],
+    clients: ['Claude', 'ChatGPT', 'other assistants'],
+    settings: 'Connected agents page to see and disconnect them',
+  },
+  categorize: ['user rules', 'learned rules', 'OpenAI model', 'Plaid fallback'],
+  quality: ['Biome', 'Vitest, 60+ test files', 'GitHub Actions CI'],
+  deploy: ['Cloudflare Workers', 'Convex'],
+};`,
+  },
+  {
+    id: 'kualia',
+    name: 'kualia.ts',
+    code: `export const kualia = {
+  what: 'Envelope budgeting app for web and iOS',
+  status: 'Sunset, and open source under MIT',
+  repo: 'github.com/igoramidzic/kualia-oss',
+  stack: ['Angular', 'Flutter', 'SwiftUI', 'Convex', 'PostgreSQL', 'Plaid'],
+  mcp: {
+    transport: 'JSON-RPC over HTTP',
+    tools: 35,
+    scopes: ['app:read', 'budgets:write', 'transactions:write'],
+    revocable: true, // users view and revoke connections in settings
+    tests: ['MCP tools', 'OAuth HTTP', 'OAuth connections', 'reports'],
+  },
+  assistant: 'AI SDK and OpenRouter, sharing the MCP tool registry',
+  contributors: ['pnpm dev', 'CONTRIBUTING.md', 'AGENTS.md', 'CI'],
+};`,
+  },
+  {
+    id: 'keybank',
+    name: 'keybank.ts',
+    code: `export const keybank = {
+  role: 'Senior Software Developer',
+  since: '2022-07',
+  remote: true,
+  now: {
+    product: 'Internal AI agent chat platform',
+    owns: ['React application', 'TypeScript/Express backend'],
+    agents: ['Internal API docs for external developers', 'Client info for cases'],
+  },
+  before: {
+    product: 'Business account opening platform',
+    work: ['API contracts', 'Missing endpoints', 'Jasmine/Karma tests', 'Angular upgrades'],
+    bankers: [18, 160, '1,500+'],
+    openingTime: { before: '60+ min', after: 'about 10 min' },
+  },
+};`,
+  },
+  {
+    id: 'foundations',
+    name: 'foundations-it.ts',
+    code: `export const foundationsIT = {
+  role: 'Software Developer & Team Lead',
+  years: '2018-2022',
+  built: ['Website builder', 'Shopping cart', 'Onboarding flow'],
+  stack: ['Angular', '.NET', 'Node.js'],
+  led: '5+ developers',
+  tooling: ['Postman API scripts', 'Development standards', 'Onboarding'],
+};`,
+  },
+];
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const highlight = (src: string) =>
+  src
+    .split('\n')
+    .map((line) => {
+      const re = /(\/\/.*$)|('(?:[^'\\]|\\.)*')|\b(export|const|true|false)\b|\b(\d+)\b|([A-Za-z_]\w*)(?=\s*:)/g;
+      let out = '';
+      let last = 0;
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(line))) {
+        out += esc(line.slice(last, m.index));
+        const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 'p';
+        out += `<span class="t-${cls}">${esc(m[0])}</span>`;
+        last = re.lastIndex;
+      }
+      return out + esc(line.slice(last));
+    })
+    .join('\n');
+const gutter = (src: string) => src.split('\n').map((_, i) => i + 1).join('\n');
+
+const reasons = [
+  {
+    icon: 'agent',
+    title: 'Agents as users',
+    body: 'The posting asks for someone who thinks about agents as users. On Finnear and Kualia I built OAuth scopes, read-only access, and a page to disconnect agents.',
+  },
+  {
+    icon: 'terminal',
+    title: 'MCP, skills, and the CLI',
+    body: 'The squad builds the interfaces developers and agents use. I have shipped two remote MCP servers and use Claude Code as a daily tool.',
+  },
+  {
+    icon: 'code',
+    title: 'TypeScript and Node.js',
+    body: 'My backends are TypeScript: Express on the KeyBank agent platform, Convex on Finnear and Kualia.',
+  },
+  {
+    icon: 'plug',
+    title: 'Integrations between platforms',
+    body: 'Finnear connects Plaid with webhooks, OpenAI, Clerk, and PostHog. Kualia synced bank data through Plaid in the US and Canada.',
+  },
+  {
+    icon: 'shield',
+    title: 'Software others depend on',
+    body: 'A business account opening platform I helped build rolled out to 1,500+ bankers. Kualia was a paid product with subscribers.',
+  },
+  {
+    icon: 'mail',
+    title: 'Email, from the other end',
+    body: 'Early on I built production HTML emails and set up campaigns through a CRM. React Email would be new to me.',
+  },
+];
+
+const stack = [
+  {
+    state: 'Daily',
+    tone: 'green',
+    rows: [
+      { name: 'TypeScript', note: 'Finnear, Kualia, KeyBank' },
+      { name: 'Node.js', note: 'Express backend at KeyBank' },
+      { name: 'React', note: 'Finnear, KeyBank agent platform' },
+      { name: 'Claude Code', note: 'Daily development tool' },
+    ],
+  },
+  {
+    state: 'Shipped',
+    tone: 'blue',
+    rows: [
+      { name: 'MCP servers', note: '50+ tools on Finnear, 35 on Kualia' },
+      { name: 'OAuth for agents', note: 'Scopes, sign-in, revocation' },
+      { name: 'Integrations', note: 'Plaid webhooks, OpenAI, Clerk' },
+      { name: 'Monitoring', note: 'Honeycomb and Splunk at Vanguard' },
+    ],
+  },
+  {
+    state: 'New to me',
+    tone: 'grey',
+    rows: [
+      { name: 'Published SDKs or CLIs', note: 'MCP servers and an open repo so far' },
+      { name: 'Queues', note: 'Not part of my past work' },
+      { name: 'Many languages', note: 'TypeScript first, C# at Foundations IT' },
+      { name: 'React Email', note: 'Hand-built HTML emails before' },
+    ],
+  },
+];
+
+const results = [
+  { stat: '60+ to 10 min', label: 'Business account opening time at KeyBank' },
+  { stat: '1,500+', label: 'Bankers on the platform, up from 18 in version 1' },
+  { stat: '50+', label: 'Tools on Finnear\'s remote MCP server' },
+  { stat: '35', label: 'Tools on Kualia\'s MCP server, now open source' },
+  { stat: '5+', label: 'Developers led at Foundations IT' },
+  { stat: '7+ years', label: 'Building production software' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="alternate" type="text/markdown" href="/resend.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/resend/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .code-panel[hidden] {
+          display: grid !important;
+          border-top: 1px solid var(--line);
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="/resend" data-top aria-label="Igor Amidzic, back to top">Igor Amidzic</a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#agents">Agents</a>
+          <a href="#why">Why Resend</a>
+          <a href="#stack">Stack</a>
+          <a href="#role">Role</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-login" href={resume} target="_blank" rel="noopener">Resume</a>
+          <a class="btn btn-glass btn-sm" href={mailto}>Email me</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-light" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 class="serif grad">Built for developers and agents</h1>
+            <p class="lead">
+              I'm Igor, a full-stack engineer and founder. I build MCP servers,
+              APIs, and the apps around them in TypeScript, Node.js, and React.
+              I'm applying for Software Engineer, Developer Tools at Resend.
+            </p>
+            <div class="actions">
+              <a class="btn btn-glass" href={mailto}>Email Igor</a>
+              <a class="btn btn-ghost" href="#letter">Read the cover letter</a>
+            </div>
+          </div>
+          <dl class="hero-stats reveal">
+            <div data-llm-text="50+ MCP tools on Finnear. "><dt>50+</dt><dd>MCP tools on Finnear</dd></div>
+            <div data-llm-text="35 MCP tools on Kualia, open source. "><dt>35</dt><dd>MCP tools on Kualia, open source</dd></div>
+            <div data-llm-text="1,500+ bankers on a platform I helped build. "><dt>1,500+</dt><dd>Bankers on a platform I helped build</dd></div>
+            <div data-llm-text="7+ years building production software."><dt>7+ yrs</dt><dd>Building production software</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Places, in the customer-logo panel -->
+      <section class="container">
+        <div class="panel trusted reveal">
+          <p class="lead center">
+            Places I have shipped software, from a bank<br class="br-wide" />
+            to two products of my own.
+          </p>
+          <ul class="places">
+            {places.map((p) => <li>{p}</li>)}
+          </ul>
+          <a class="btn btn-ghost" href="/">
+            More about me <span aria-hidden="true" set:html={chevron} />
+          </a>
+        </div>
+      </section>
+
+      <!-- Work, as a code window -->
+      <section class="section center-head" id="work">
+        <div class="container">
+          <h2 class="h2 grad reveal">Read the work <span class="accent">in code</span></h2>
+          <p class="lead reveal">
+            The same facts as my resume, typed. Pick a file to see what I built,
+            with what, and what it did.
+          </p>
+          <ul class="tiles reveal" data-llm-text="Stack: TypeScript, Node.js, React, Convex, PostgreSQL, Express, MCP, JSON-RPC, Cloudflare Workers, Angular, .NET.">
+            {
+              tiles.map((t, i) => (
+                <li class={i === 0 ? 'is-on' : ''}>
+                  <span class="tile">{t.mark}</span>
+                  <small>{t.name}</small>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="window reveal" data-tabs>
+            <div class="window-bar">
+              <div class="file-tabs" role="tablist" aria-label="Projects">
+                {
+                  files.map((f, i) => (
+                    <button
+                      class={`file-tab ${i === 0 ? 'is-active' : ''}`}
+                      role="tab"
+                      id={`tab-${f.id}`}
+                      aria-controls={`file-${f.id}`}
+                      aria-selected={i === 0 ? 'true' : 'false'}
+                      tabindex={i === 0 ? 0 : -1}
+                      type="button"
+                    >
+                      <span class="ts" aria-hidden="true">TS</span>
+                      {f.name}
+                    </button>
+                  ))
+                }
+              </div>
+              <button class="icon-btn" type="button" data-copy-code aria-label="Copy this file">
+                <span set:html={icons.copy} />
+              </button>
+            </div>
+            {
+              files.map((f, i) => (
+                <div
+                  class="code-panel"
+                  id={`file-${f.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`tab-${f.id}`}
+                  hidden={i !== 0}
+                  data-llm-heading={f.name}
+                >
+                  <pre class="gutter" aria-hidden="true">{gutter(f.code)}</pre>
+                  <pre class="code"><code set:html={highlight(f.code)} /></pre>
+                </div>
+              ))
+            }
+            <div class="window-foot">
+              <a href={repo} target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true" set:html={icons.branch} /> kualia-oss on GitHub
+              </a>
+              <a href={resume} target="_blank" rel="noopener">
+                <span aria-hidden="true" set:html={icons.rollout} /> Resume, PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Developer experience, two feature cards -->
+      <section class="section">
+        <div class="container">
+          <h2 class="h2 grad reveal">Built for the developer <br />on the other side</h2>
+          <p class="lead reveal">
+            Most of my recent work is built for other developers and their agents:
+            MCP servers, an open-source codebase, and an agent that documents
+            internal APIs.
+          </p>
+          <div class="cards two">
+            <article class="card reveal">
+              <div class="card-visual" aria-hidden="true">
+                <div class="term">
+                  <p><span class="dim">$</span> git clone {repo}</p>
+                  <p><span class="dim">$</span> cd kualia-oss &amp;&amp; pnpm dev</p>
+                  <div class="checks">
+                    <span class="badge green">lint</span>
+                    <span class="badge green">typecheck</span>
+                    <span class="badge green">build</span>
+                    <span class="badge green">test</span>
+                  </div>
+                  <p class="dim small">CONTRIBUTING.md / AGENTS.md / MIT</p>
+                </div>
+              </div>
+              <div class="card-copy">
+                <span class="card-icon" aria-hidden="true" set:html={icons.branch} />
+                <h3>Open source, one command</h3>
+                <p>
+                  Ahead of Kualia's sunset I open-sourced it under MIT. One command
+                  runs it locally on Convex, with a contributor guide, an AGENTS.md
+                  for coding agents, and GitHub Actions CI.
+                </p>
+                <a class="more" href={repo} target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              </div>
+            </article>
+            <article class="card reveal" style="--d:.06s">
+              <div class="card-visual" aria-hidden="true">
+                <ol class="timeline">
+                  <li>
+                    <i></i>
+                    <div><span class="badge amber">Version 1</span><span class="when">KeyBank</span></div>
+                    <p>shipped to <b>18 bankers</b></p>
+                  </li>
+                  <li>
+                    <i></i>
+                    <div><span class="badge blue">Pilot</span><span class="when">Version 2</span></div>
+                    <p>piloted with <b>160 bankers</b></p>
+                  </li>
+                  <li>
+                    <i></i>
+                    <div><span class="badge green">Nationwide</span><span class="when">Rollout</span></div>
+                    <p>used by <b>1,500+ bankers</b>, opening time <b>60+ to ~10 min</b></p>
+                  </li>
+                </ol>
+              </div>
+              <div class="card-copy">
+                <span class="card-icon" aria-hidden="true" set:html={icons.rollout} />
+                <h3>Shipped in stages</h3>
+                <p>
+                  At KeyBank I helped build a business account opening platform from
+                  the start, defining API contracts and flagging missing endpoints
+                  with backend engineers. It went from 18 bankers to 1,500+ and cut
+                  opening time from 60+ minutes to about 10.
+                </p>
+                <a class="more" href="/keybank">More about KeyBank</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MCP -->
+      <section class="section center-head" id="agents">
+        <div class="container">
+          <h2 class="h2 grad reveal">Full finance control <br />through MCP</h2>
+          <p class="lead reveal">
+            Finnear's remote MCP server lets Claude, ChatGPT, and other assistants
+            read and update a user's finances after an OAuth sign-in.
+          </p>
+          <div class="actions center reveal">
+            <a class="btn btn-glass" href="https://finnear.app" target="_blank" rel="noopener noreferrer">
+              Visit finnear.app <span aria-hidden="true" set:html={chevron} />
+            </a>
+            <button class="url-pill" type="button" data-copy={mcpUrl} aria-label={`Copy ${mcpUrl}`}>
+              <code>{mcpUrl}</code>
+              <span aria-hidden="true" set:html={icons.copy} />
+            </button>
+          </div>
+
+          <div class="cards two mcp" aria-hidden="true">
+            <article class="card window-card reveal">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <p class="mono dim">Assistant, connected to Finnear (example)</p>
+              <div class="calls">
+                <p><span class="call-dot"></span>summarize_transactions</p>
+                <p><span class="call-dot"></span>get_recurring</p>
+                <p><span class="call-dot"></span>get_401k_pace</p>
+              </div>
+              <div class="prompt mono"><span class="dim">$</span> How did my spending compare to last month?<span class="up" set:html={upArrow} /></div>
+            </article>
+            <article class="card window-card reveal" style="--d:.06s">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div class="agents-head">
+                <p>Connected agents <small class="mono dim">example</small></p>
+                <div class="seg"><span class="on">All</span><span>Read-write</span></div>
+              </div>
+              <div class="agents">
+                <div class="agents-row head"><span>Agent</span><span>Access</span><span></span></div>
+                <div class="agents-row"><span><b class="av">C</b>Claude</span><span class="badge purple">Read-write</span><span class="dis">Disconnect</span></div>
+                <div class="agents-row"><span><b class="av">G</b>ChatGPT</span><span class="badge blue">Read-only</span><span class="dis">Disconnect</span></div>
+                <div class="agents-row"><span><b class="av">A</b>Another assistant</span><span class="badge blue">Read-only</span><span class="dis">Disconnect</span></div>
+              </div>
+            </article>
+          </div>
+          <p class="small-note reveal">Works with Claude, ChatGPT, and other assistants. 50+ tools across accounts, transactions, rules, recurring, paychecks, savings, loans, retirement, and dashboards.</p>
+        </div>
+      </section>
+
+      <!-- Why Resend, in the feature grid -->
+      <section class="container" id="why">
+        <div class="panel why">
+          <h2 class="h2 grad reveal">Why Resend, <span class="soft">and why this squad</span></h2>
+          <ul class="features">
+            {
+              reasons.map((r, i) => (
+                <li class="feature reveal" style={`--d:${(i % 3) * 0.06}s`}>
+                  <span class="card-icon" aria-hidden="true" set:html={icons[r.icon]} />
+                  <h3>{r.title}</h3>
+                  <p>{r.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Quote -->
+      <section class="section quote-wrap">
+        <figure class="quote reveal">
+          <span class="quote-mark" aria-hidden="true">IA</span>
+          <blockquote>
+            "Deciding what an agent may read and what it may change was a large
+            part of that work."
+          </blockquote>
+          <figcaption data-llm-text="Igor Amidzic, founder of Kualia, Inc., on building two MCP servers"><b>Igor Amidzic</b><span>Founder of Kualia, Inc., on building two MCP servers</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- Stack, as a dashboard -->
+      <section class="section" id="stack">
+        <div class="container">
+          <h2 class="h2 grad reveal">Your stack, honestly</h2>
+          <p class="lead reveal">
+            The posting asks for TypeScript and Node.js, with SDKs, CLIs, MCP,
+            React, queues, and monitoring as extras. Here is where I stand on each.
+          </p>
+          <div class="dash reveal">
+            <aside class="dash-side" aria-hidden="true">
+              <p class="dash-brand">Igor Amidzic</p>
+              <span class="on">Stack</span>
+              <span>Projects</span>
+              <span>MCP servers</span>
+              <span>Integrations</span>
+              <span>Settings</span>
+              <p class="dash-user"><b>I</b>{email}</p>
+            </aside>
+            <div class="dash-main">
+              <div class="dash-cards">
+                {
+                  stack.map((col) => (
+                    <div class="dash-card">
+                      <p class="dash-label" data-llm-skip>Status</p>
+                      <h3>{col.state}</h3>
+                      <ul>
+                        {col.rows.map((r) => (
+                          <li data-llm-text={`${r.name}: ${col.state} (${r.note})`}>
+                            <i class={`dot ${col.tone}`} aria-hidden="true"></i>
+                            <span>{r.name}</span>
+                            <small>{r.note}</small>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results, as testimonial cards -->
+      <section class="section center-head">
+        <div class="container">
+          <h2 class="h2 grad reveal">Results so far</h2>
+          <p class="lead reveal">Numbers from my resume, each one traceable to a project above.</p>
+        </div>
+        <ul class="results reveal">
+          {
+            results.map((r) => (
+              <li data-llm-text={`${r.stat}: ${r.label}. `}>
+                <b>{r.stat}</b>
+                <p>{r.label}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Role and letter -->
+      <section class="section" id="role">
+        <div class="container apply">
+          <article class="panel role reveal">
+            <p class="kicker">Remote, Americas or European time zones</p>
+            <h2 class="h3">Software Engineer, Developer Tools</h2>
+            <p>
+              Seven-plus years building production software in TypeScript,
+              Node.js, and React. Two remote MCP servers, an open-source app, an
+              AI agent platform at a bank, and a team I led.
+            </p>
+            <div class="actions">
+              <a class="btn btn-glass" href={resume} target="_blank" rel="noopener">
+                Resume, PDF <span aria-hidden="true" set:html={chevron} />
+              </a>
+              <a class="btn btn-ghost" href={posting} target="_blank" rel="noopener noreferrer">View posting</a>
+            </div>
+          </article>
+
+          <article class="letter reveal" id="letter" style="--d:.06s" data-llm-heading="Cover letter">
+            <h3 data-llm-skip>Cover letter</h3>
+            {letter.map((p) => (
+              <p>{p.split('\n').map((line, j) => (j ? [<br />, line] : line))}</p>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      <!-- Closing call to action -->
+      <section class="cta">
+        <h2 class="serif grad reveal">Tools for developers.<br />Let's talk.</h2>
+        <a class="btn btn-glass reveal" href={mailto} style="--d:.06s">
+          Email Igor <span aria-hidden="true" set:html={chevron} />
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="wordmark" aria-hidden="true">Igor Amidzic</p>
+      </div>
+      <div class="footer-line" aria-hidden="true"></div>
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <p class="footer-addr">Igor Amidzic<br />Full-stack engineer and founder</p>
+          <ul class="footer-social" data-llm-skip>
+            {
+              socials.slice(0, 2).map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                    {s.name === 'GitHub' ? 'gh' : 'in'}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="status" data-llm-skip><i></i>Applying to Resend</p>
+        </div>
+        <div class="footer-col" data-llm-skip>
+          <h3>Work</h3>
+          <a href="#work" data-file="finnear">Finnear</a>
+          <a href="#work" data-file="kualia">Kualia</a>
+          <a href="#work" data-file="keybank">KeyBank</a>
+          <a href="#work" data-file="foundations">Foundations IT</a>
+        </div>
+        <div class="footer-col" data-llm-skip>
+          <h3>Application</h3>
+          <a href="#agents">Agents</a>
+          <a href="#why">Why Resend</a>
+          <a href="#stack">Stack</a>
+          <a href="#role">Role</a>
+        </div>
+        <div class="footer-col" data-llm-skip>
+          <h3>Read</h3>
+          <a href="#letter">Cover letter</a>
+          <a href={resume} target="_blank" rel="noopener">Resume</a>
+          <a href={posting} target="_blank" rel="noopener noreferrer">The posting</a>
+        </div>
+        <div class="footer-col">
+          <h3>More</h3>
+          <a href="/">About me</a>
+          <a href="/kualia">Kualia story</a>
+          <a href="https://finnear.app" target="_blank" rel="noopener noreferrer">finnear.app</a>
+          <a href={repo} target="_blank" rel="noopener noreferrer">kualia-oss</a>
+        </div>
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <a href={`mailto:${email}`}>{email}</a>
+          {
+            socials.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div class="container">
+        <p class="footer-note">
+          A personal page by Igor Amidzic, made for the Resend hiring team. Not
+          affiliated with or endorsed by Resend.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Reveal on scroll.
+      const reveals = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      }
+
+      // Name: scroll to the top of this page without leaving it or adding a hash.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.replaceState(null, '', location.pathname);
+        });
+      }
+
+      // File tabs on the code window.
+      const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tabs] .file-tab')];
+      const panels = [...document.querySelectorAll<HTMLElement>('[data-tabs] .code-panel')];
+      const select = (id: string, focus = false) => {
+        tabs.forEach((t) => {
+          const on = t.getAttribute('aria-controls') === id;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          if (on && focus) t.focus();
+        });
+        panels.forEach((p) => (p.hidden = p.id !== id));
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t.getAttribute('aria-controls')!));
+        t.addEventListener('keydown', (e) => {
+          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          select(next.getAttribute('aria-controls')!, true);
+        });
+      });
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-file]')) {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          select(`file-${a.dataset.file}`);
+          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // Copy buttons: the MCP URL, and the open file in the code window.
+      const flash = (btn: HTMLElement) => {
+        btn.classList.add('is-copied');
+        setTimeout(() => btn.classList.remove('is-copied'), 1200);
+      };
+      const copy = async (text: string, btn: HTMLElement) => {
+        try {
+          await navigator.clipboard.writeText(text);
+          flash(btn);
+        } catch {
+          /* Clipboard can be blocked; nothing else to do. */
+        }
+      };
+      for (const btn of document.querySelectorAll<HTMLElement>('[data-copy]')) {
+        btn.addEventListener('click', () => copy(btn.dataset.copy!, btn));
+      }
+      document.querySelector<HTMLElement>('[data-copy-code]')?.addEventListener('click', (e) => {
+        const open = panels.find((p) => !p.hidden);
+        const code = open?.querySelector('code')?.textContent;
+        if (code) copy(code, e.currentTarget as HTMLElement);
+      });
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #000;
+        --text: #f0f0f0;
+        --heading: rgba(252, 253, 255, 0.937);
+        --muted: #a1a4a5;
+        --faint: rgba(241, 247, 254, 0.71);
+        --line: rgba(214, 235, 253, 0.19);
+        --line-soft: rgba(255, 255, 255, 0.1);
+        --line-code: #212629;
+        --glass: linear-gradient(104deg, rgba(253, 253, 253, 0.05) 5%, rgba(240, 240, 228, 0.1) 100%);
+        --glass-border: rgba(255, 255, 255, 0.05);
+        --heading-grad: linear-gradient(to right bottom, #fff 30%, rgba(255, 255, 255, 0.5));
+        --accent-grad: linear-gradient(to right bottom, #9281f7 0%, #9a54dc 100%);
+        --card-grad: linear-gradient(rgba(80, 80, 80, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+        --glow: radial-gradient(41% 60% at 50% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+        --green: #3dd68c;
+        --green-bg: rgba(34, 197, 94, 0.14);
+        --amber: #f5b83d;
+        --amber-bg: rgba(245, 184, 61, 0.14);
+        --blue: #6cb6ff;
+        --blue-bg: rgba(0, 163, 255, 0.16);
+        --purple: #b9a8ff;
+        --purple-bg: rgba(146, 129, 247, 0.18);
+        --red: #ff6b6b;
+        --serif: 'Instrument Serif', Georgia, serif;
+        --display: 'Inter Tight Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+        --sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+        --mono: 'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --nav-h: 58px;
+        --pad: 24px;
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--nav-h) + 24px);
+        -webkit-text-size-adjust: 100%;
+        background: var(--bg);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd,
+      figure,
+      blockquote,
+      pre {
+        margin: 0;
+        padding: 0;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      svg {
+        display: block;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      ::selection {
+        background: rgba(146, 129, 247, 0.45);
+        color: #fff;
+      }
+      :focus-visible {
+        outline: 2px solid var(--purple);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 200;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: #fff;
+        color: #000;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+      .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding-inline: max(env(safe-area-inset-left), var(--pad)) max(env(safe-area-inset-right), var(--pad));
+      }
+
+      /* ---- type ---- */
+      .grad {
+        background: var(--heading-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .serif {
+        font-family: var(--serif);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+      }
+      .h2 {
+        font-family: var(--display);
+        font-size: clamp(40px, 3.9vw, 56px);
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+      .h2 .accent {
+        background: var(--accent-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .h2 .soft {
+        color: rgba(255, 255, 255, 0.45);
+        -webkit-text-fill-color: rgba(255, 255, 255, 0.45);
+      }
+      .h3 {
+        font-family: var(--display);
+        font-size: clamp(28px, 2.6vw, 36px);
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+      }
+      .lead {
+        max-width: 40em;
+        margin-top: 24px;
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+      .center {
+        text-align: center;
+      }
+      .mono {
+        font-family: var(--mono);
+      }
+      .dim {
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .small {
+        font-size: 12px;
+      }
+
+      /* ---- buttons ---- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 48px;
+        padding: 0 20px;
+        border: 1px solid transparent;
+        border-radius: 16px;
+        font-size: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition:
+          background 0.2s var(--ease),
+          color 0.2s var(--ease),
+          border-color 0.2s var(--ease),
+          transform 0.15s var(--ease);
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn span {
+        transition: transform 0.2s var(--ease);
+      }
+      .btn:hover span {
+        transform: translateX(2px);
+      }
+      .btn-glass {
+        border: 2px solid var(--glass-border);
+        background: var(--glass);
+        color: #fff;
+        box-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.1),
+          0 1px 2px -1px rgba(0, 0, 0, 0.1);
+      }
+      .btn-glass:hover {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: linear-gradient(104deg, rgba(253, 253, 253, 0.09) 5%, rgba(240, 240, 228, 0.16) 100%);
+      }
+      .btn-ghost {
+        color: var(--muted);
+      }
+      .btn-ghost:hover {
+        color: #fff;
+      }
+      .btn-sm {
+        height: 40px;
+        padding: 0 16px;
+        font-size: 14px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        margin-top: 40px;
+      }
+      .actions.center {
+        justify-content: center;
+      }
+
+      /* ---- nav ---- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .nav-inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+        max-width: 1280px;
+        height: var(--nav-h);
+        margin: 0 auto;
+        padding-inline: var(--pad);
+      }
+      .brand {
+        width: fit-content;
+        font-family: var(--display);
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        color: #fff;
+      }
+      .nav-links {
+        display: flex;
+        gap: 4px;
+      }
+      .nav-links a,
+      .nav-login {
+        padding: 4px 12px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        transition: color 0.15s var(--ease);
+      }
+      .nav-login {
+        font-weight: 600;
+      }
+      .nav-links a:hover,
+      .nav-login:hover {
+        color: #fff;
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      /* ---- hero ---- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(96px, 14vw, 200px) 0 clamp(96px, 12vw, 180px);
+      }
+      .hero-light {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(60% 50% at 78% 22%, rgba(255, 255, 255, 0.07), transparent 70%),
+          linear-gradient(170deg, transparent 58%, rgba(255, 255, 255, 0.06) 64%, transparent 72%);
+      }
+      .hero-inner {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        align-items: center;
+        gap: 48px;
+      }
+      .hero-copy {
+        padding-left: clamp(0px, 4.4vw, 64px);
+      }
+      .hero h1 {
+        max-width: 7.6em;
+        font-size: clamp(64px, 7.2vw, 104px);
+        line-height: 0.98;
+        padding-bottom: 0.06em;
+      }
+      .hero .lead {
+        max-width: 30em;
+      }
+      .hero-stats {
+        display: grid;
+        gap: 0;
+        border-left: 1px solid var(--line-soft);
+      }
+      .hero-stats div {
+        padding: 16px 0 16px 28px;
+      }
+      .hero-stats div + div {
+        border-top: 1px solid var(--line-soft);
+      }
+      .hero-stats dt {
+        font-family: var(--display);
+        font-size: 32px;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        color: #fff;
+      }
+      .hero-stats dd {
+        margin-top: 4px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* ---- panels ---- */
+      .panel {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--glow);
+      }
+      .panel::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 50%;
+        width: min(400px, 60%);
+        height: 1px;
+        translate: -50% 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      }
+      .trusted {
+        display: grid;
+        justify-items: center;
+        gap: 48px;
+        padding: clamp(64px, 7vw, 104px) 24px clamp(40px, 4vw, 56px);
+      }
+      .trusted .lead {
+        margin: 0;
+      }
+      .places {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 40px 24px;
+        width: min(100%, 1010px);
+      }
+      .places li {
+        display: grid;
+        place-items: center;
+        min-height: 48px;
+        font-family: var(--display);
+        font-size: clamp(19px, 1.7vw, 24px);
+        font-weight: 650;
+        letter-spacing: -0.04em;
+        color: #fff;
+        text-align: center;
+        line-height: 1.05;
+      }
+
+      /* ---- sections ---- */
+      .section {
+        padding: clamp(96px, 11vw, 160px) 0 0;
+      }
+      .center-head > .container > .h2,
+      .center-head > .container > .lead {
+        margin-inline: auto;
+        text-align: center;
+      }
+      .center-head .h2 {
+        max-width: 13em;
+      }
+
+      /* ---- code window ---- */
+      .tiles {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px 20px;
+        margin-top: 48px;
+      }
+      .tiles li {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        width: 60px;
+      }
+      .tile {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border: 1px solid var(--line-code);
+        border-radius: 16px;
+        background: linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .tiles li.is-on .tile {
+        border-color: rgba(146, 129, 247, 0.6);
+        color: var(--purple);
+        box-shadow: 0 0 24px -6px rgba(146, 129, 247, 0.55);
+      }
+      .tiles small {
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .tiles li.is-on small {
+        color: #fff;
+      }
+      .window {
+        position: relative;
+        max-width: 1024px;
+        margin: 48px auto 0;
+        border: 1px solid var(--line-code);
+        border-radius: 24px;
+        background: linear-gradient(rgba(255, 255, 255, 0.025), rgba(0, 0, 0, 0) 40%);
+        overflow: hidden;
+      }
+      .window-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line-code);
+      }
+      .file-tabs {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .file-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .file-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+        transition:
+          color 0.15s var(--ease),
+          background 0.15s var(--ease);
+      }
+      .file-tab:hover {
+        color: #fff;
+      }
+      .file-tab.is-active {
+        border-color: var(--line-code);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+      .ts {
+        display: grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .file-tab.is-active .ts {
+        background: rgba(146, 129, 247, 0.35);
+      }
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--line-code);
+        border-radius: 8px;
+        color: var(--muted);
+        transition: color 0.15s var(--ease);
+      }
+      .icon-btn:hover,
+      .is-copied {
+        color: #fff !important;
+      }
+      .is-copied {
+        border-color: rgba(61, 214, 140, 0.6) !important;
+      }
+      .code-panel {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 20px;
+        padding: 24px 24px 28px 16px;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .code-panel[hidden] {
+        display: none;
+      }
+      .gutter {
+        text-align: right;
+        color: rgba(255, 255, 255, 0.3);
+        font: inherit;
+        user-select: none;
+      }
+      .code {
+        font: inherit;
+        color: #e6e6e6;
+      }
+      .code code {
+        font: inherit;
+      }
+      .t-k {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .t-s {
+        color: var(--purple);
+      }
+      .t-n {
+        color: #8fd3ff;
+      }
+      .t-p {
+        color: #fff;
+      }
+      .t-c {
+        color: rgba(255, 255, 255, 0.38);
+      }
+      .window-foot {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        padding: 14px 20px;
+        border-top: 1px solid var(--line-code);
+      }
+      .window-foot a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--muted);
+        transition: color 0.15s var(--ease);
+      }
+      .window-foot a:hover {
+        color: #fff;
+      }
+      .window-foot svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* ---- feature cards ---- */
+      .cards {
+        display: grid;
+        gap: 32px;
+        margin-top: 48px;
+      }
+      .cards.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line-soft);
+        border-radius: 24px;
+        background: #000;
+        overflow: hidden;
+      }
+      .card::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 15%;
+        right: 15%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      }
+      .card-visual {
+        display: grid;
+        place-items: center;
+        min-height: 300px;
+        padding: 40px 24px 24px;
+        background: radial-gradient(70% 70% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%);
+      }
+      .card-copy {
+        padding: 8px 40px 40px;
+      }
+      .card-icon {
+        display: block;
+        color: #fff;
+      }
+      .card-copy h3,
+      .feature h3 {
+        margin-top: 16px;
+        font-family: var(--display);
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        color: var(--heading);
+      }
+      .card-copy p,
+      .feature p {
+        max-width: 30em;
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+      .more {
+        display: inline-block;
+        margin-top: 18px;
+        font-size: 14px;
+        color: var(--heading);
+        transition: opacity 0.15s var(--ease);
+      }
+      .more:hover {
+        opacity: 0.7;
+      }
+      .term {
+        display: grid;
+        gap: 10px;
+        width: min(100%, 460px);
+        padding: 20px 22px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        background: linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 6px 0 2px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
+      .badge.green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .badge.amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .badge.blue {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+      .badge.purple {
+        background: var(--purple-bg);
+        color: var(--purple);
+      }
+      .timeline {
+        display: grid;
+        width: min(100%, 440px);
+      }
+      .timeline li {
+        position: relative;
+        display: grid;
+        gap: 8px;
+        padding: 0 0 24px 48px;
+      }
+      .timeline li:last-child {
+        padding-bottom: 0;
+      }
+      .timeline li::before {
+        content: '';
+        position: absolute;
+        top: 34px;
+        bottom: 0;
+        left: 15px;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .timeline li:last-child::before {
+        display: none;
+      }
+      .timeline i {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 31px;
+        height: 31px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 9px;
+        background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85) 0 3px, transparent 4px), #0b0b0b;
+      }
+      .timeline div {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 31px;
+      }
+      .when {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .timeline p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .timeline b {
+        padding: 1px 6px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 6px;
+        font-weight: 400;
+        color: #fff;
+      }
+
+      /* ---- MCP ---- */
+      .url-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        height: 48px;
+        padding: 0 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        color: var(--muted);
+        transition:
+          color 0.15s var(--ease),
+          border-color 0.15s var(--ease);
+      }
+      .url-pill code {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: #e6e6e6;
+      }
+      .url-pill:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+      .mcp {
+        gap: 96px;
+        margin-top: 64px;
+        text-align: left;
+      }
+      .window-card {
+        min-height: 340px;
+        padding: 24px;
+        background: linear-gradient(rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0) 60%), #000;
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 24px;
+      }
+      .dots i {
+        width: 9px;
+        height: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+      }
+      .window-card .mono {
+        font-size: 13px;
+      }
+      .calls {
+        display: grid;
+        gap: 12px;
+        margin: 28px 0;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: #e6e6e6;
+      }
+      .calls p {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .call-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+      }
+      .prompt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+        padding: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 13px;
+        color: #fff;
+      }
+      .up {
+        margin-left: auto;
+        font-family: var(--sans);
+      }
+      .agents-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .agents-head small {
+        margin-left: 6px;
+        font-size: 12px;
+        letter-spacing: 0;
+      }
+      .agents-head p {
+        font-family: var(--display);
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        color: var(--text);
+      }
+      .seg {
+        display: flex;
+        gap: 2px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .seg span {
+        padding: 4px 10px;
+        border-radius: 8px;
+      }
+      .seg .on {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      .agents {
+        margin-top: 20px;
+        font-size: 14px;
+      }
+      .agents-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .agents-row.head {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .agents-row > span:first-child {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .av {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border: 1px solid rgba(146, 129, 247, 0.5);
+        border-radius: 8px;
+        background: rgba(146, 129, 247, 0.14);
+        font-size: 12px;
+        color: var(--purple);
+      }
+      .dis {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .small-note {
+        max-width: 42em;
+        margin: 32px auto 0;
+        text-align: center;
+        font-size: 14px;
+        color: var(--faint);
+      }
+
+      /* ---- why ---- */
+      .why {
+        margin-top: clamp(96px, 11vw, 160px);
+        padding: clamp(64px, 7vw, 104px) clamp(24px, 2vw, 24px) clamp(56px, 6vw, 88px);
+      }
+      .why .h2 {
+        max-width: 12em;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 56px 40px;
+        margin-top: 64px;
+      }
+      .feature h3 {
+        margin-top: 16px;
+      }
+
+      /* ---- quote ---- */
+      .quote-wrap {
+        padding-inline: var(--pad);
+      }
+      .quote {
+        display: grid;
+        justify-items: center;
+        max-width: 760px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .quote-mark {
+        display: grid;
+        place-items: center;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 30%, #1c1c1c, #070707);
+        box-shadow: 0 -30px 60px -30px rgba(255, 255, 255, 0.25);
+        font-family: var(--serif);
+        font-size: 40px;
+        color: #fff;
+      }
+      .quote blockquote {
+        margin-top: 48px;
+        font-family: var(--display);
+        font-size: clamp(22px, 2vw, 28px);
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-wrap: balance;
+      }
+      .quote figcaption {
+        display: grid;
+        gap: 2px;
+        margin-top: 40px;
+        font-size: 16px;
+      }
+      .quote figcaption b {
+        font-weight: 400;
+        color: var(--text);
+      }
+      .quote figcaption span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* ---- stack dashboard ---- */
+      .dash {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        margin-top: 48px;
+        border: 1px solid var(--line-soft);
+        border-radius: 16px;
+        background: linear-gradient(rgba(255, 255, 255, 0.025), rgba(0, 0, 0, 0) 60%);
+        overflow: hidden;
+      }
+      .dash-side {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px 14px;
+        border-right: 1px solid var(--line-soft);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .dash-brand {
+        margin: 2px 8px 14px;
+        font-family: var(--display);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: #fff;
+      }
+      .dash-side span {
+        padding: 7px 10px;
+        border-radius: 8px;
+      }
+      .dash-side .on {
+        background: rgba(255, 255, 255, 0.07);
+        color: #fff;
+      }
+      .dash-user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        padding: 24px 8px 4px;
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .dash-user b {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 20px;
+        height: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        font-size: 10px;
+        font-weight: 500;
+        color: #fff;
+      }
+      .dash-main {
+        padding: 32px;
+      }
+      .dash-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .dash-card {
+        padding: 22px;
+        border: 1px solid var(--line-soft);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .dash-label {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .dash-card h3 {
+        margin-top: 8px;
+        font-family: var(--display);
+        font-size: 24px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+      .dash-card ul {
+        margin-top: 22px;
+      }
+      .dash-card li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+      }
+      .dash-card li span {
+        color: #fff;
+      }
+      .dash-card li small {
+        grid-column: 2;
+        margin-top: 2px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        margin-top: 6px;
+        border-radius: 50%;
+      }
+      .dot.green {
+        background: var(--green);
+      }
+      .dot.blue {
+        background: var(--blue);
+      }
+      .dot.grey {
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      /* ---- results ---- */
+      .results {
+        display: flex;
+        gap: 32px;
+        margin-top: 64px;
+        padding-inline: max(var(--pad), calc((100vw - 1232px) / 2));
+        scroll-padding-inline: max(var(--pad), calc((100vw - 1232px) / 2));
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .results::-webkit-scrollbar {
+        display: none;
+      }
+      .results li {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 40px;
+        width: min(78vw, 360px);
+        min-height: 200px;
+        padding: 32px;
+        border: 1px solid rgba(217, 237, 254, 0.145);
+        border-radius: 16px;
+        background: var(--card-grad);
+        scroll-snap-align: start;
+      }
+      .results b {
+        font-family: var(--display);
+        font-size: 40px;
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        background: var(--heading-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .results p {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      /* ---- role and letter ---- */
+      .apply {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+      .role {
+        position: sticky;
+        top: calc(var(--nav-h) + 24px);
+        padding: clamp(28px, 3vw, 40px);
+      }
+      .kicker {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .role .h3 {
+        margin-top: 14px;
+        color: #fff;
+      }
+      .role > p:not(.kicker) {
+        margin-top: 16px;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+      .role .actions {
+        margin-top: 28px;
+      }
+      .letter {
+        display: grid;
+        gap: 20px;
+        font-size: 17px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .letter h3 {
+        font-family: var(--display);
+        font-size: clamp(24px, 2.2vw, 30px);
+        font-weight: 400;
+        letter-spacing: -0.03em;
+        color: #fff;
+      }
+      .letter p:first-of-type,
+      .letter p:last-of-type {
+        color: var(--text);
+      }
+
+      /* ---- cta ---- */
+      .cta {
+        display: grid;
+        justify-items: center;
+        gap: 40px;
+        padding: clamp(140px, 16vw, 240px) var(--pad);
+        text-align: center;
+      }
+      .cta h2 {
+        font-size: clamp(52px, 5.4vw, 80px);
+        line-height: 1;
+        padding-bottom: 0.06em;
+      }
+
+      /* ---- footer ---- */
+      .footer {
+        padding-bottom: 32px;
+      }
+      .wordmark {
+        font-family: var(--display);
+        font-size: min(15.4vw, 226px);
+        font-weight: 700;
+        line-height: 0.72;
+        letter-spacing: -0.06em;
+        white-space: nowrap;
+        color: #111;
+        height: 0.62em;
+        overflow: hidden;
+        user-select: none;
+      }
+      .footer-line {
+        height: 140px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: radial-gradient(50% 100% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 80%);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.6fr repeat(5, minmax(0, 1fr));
+        gap: 40px 24px;
+      }
+      .footer-addr {
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+      .footer-social {
+        display: flex;
+        gap: 16px;
+        margin-top: 32px;
+      }
+      .footer-social a {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 50%;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: #fff;
+        transition: border-color 0.15s var(--ease);
+      }
+      .footer-social a:hover {
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 32px;
+        padding: 8px 16px 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        font-size: 12px;
+        color: #fff;
+      }
+      .status i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 8px #22c55e;
+      }
+      .footer-col {
+        display: grid;
+        align-content: start;
+        gap: 18px;
+      }
+      .footer-col h3 {
+        font-size: 14px;
+        font-weight: 500;
+        color: #fff;
+      }
+      .footer-col a {
+        width: fit-content;
+        font-size: 14px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+        transition: color 0.15s var(--ease);
+      }
+      .footer-col a:hover {
+        color: #fff;
+      }
+      .footer-note {
+        margin-top: 80px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* ---- reveal ---- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 0.7s var(--ease) var(--d, 0s),
+          transform 0.7s var(--ease) var(--d, 0s);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---- responsive ---- */
+      @media (max-width: 1080px) {
+        .footer-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .footer-about {
+          grid-column: 1 / -1;
+        }
+        .places {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 960px) {
+        .nav-links,
+        .nav-login {
+          display: none;
+        }
+        .nav-inner {
+          grid-template-columns: 1fr auto;
+        }
+        .hero-inner,
+        .cards.two,
+        .apply {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .hero-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          border-left: 0;
+          border-top: 1px solid var(--line-soft);
+        }
+        .hero-stats div {
+          padding: 18px 16px 0 0;
+        }
+        .hero-stats div + div {
+          border-top: 0;
+        }
+        .hero-copy {
+          padding-left: 0;
+        }
+        .mcp {
+          gap: 32px;
+        }
+        .features {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .dash {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .dash-side {
+          display: none;
+        }
+        .dash-cards {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .role {
+          position: static;
+        }
+        .br-wide {
+          display: none;
+        }
+      }
+      @media (max-width: 640px) {
+        .hero h1 {
+          font-size: 64px;
+        }
+        .h2 {
+          font-size: 40px;
+          letter-spacing: -0.035em;
+        }
+        .h2 br {
+          display: none;
+        }
+        .lead {
+          font-size: 17px;
+        }
+        .places {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px 16px;
+        }
+        .features {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 40px;
+        }
+        .card-copy {
+          padding: 8px 24px 32px;
+        }
+        .card-visual {
+          min-height: 0;
+          padding: 32px 16px 16px;
+        }
+        .dash-main {
+          padding: 16px;
+        }
+        .code-panel {
+          font-size: 12.5px;
+          line-height: 18px;
+          gap: 12px;
+          padding: 18px 16px 20px 10px;
+        }
+        .url-pill code {
+          font-size: 12px;
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .letter {
+          font-size: 16px;
+        }
+        .agents-row {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .agents-row .dis,
+        .agents-row.head > span:last-child {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </body>
+</html>
