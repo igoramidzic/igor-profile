@@ -239,13 +239,6 @@ export const applications: Application[] = [
     ],
   },
   {
-    company: 'Resend',
-    logo: 'resend',
-    slug: 'resend',
-    applied: '2026-12-01',
-    roles: [{ title: 'Software Engineer, Developer Tools', status: 'prepared' }],
-  },
-  {
     company: 'Riot Games',
     logo: 'riotgames',
     slug: 'riot',
