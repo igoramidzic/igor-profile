@@ -276,7 +276,7 @@ export const applications: Application[] = [
     applied: '2026-11-29',
     roles: [
       { title: 'Sr. Full Stack Engineer, Finance', status: 'applied' },
-      { title: 'Sr. Software Engineer (Starlink Enterprise)', status: 'applied' },
+      { title: 'Sr. Software Engineer (Starlink Enterprise)', status: 'closed' },
       { title: 'Sr. Full Stack Software Engineer (Starlink)', status: 'applied' },
     ],
   },
@@ -338,11 +338,9 @@ export function companyStatus(application: Application): ApplicationStatus {
     .reduce((best, status) => (STATUS_RANK[status] < STATUS_RANK[best] ? status : best), 'closed');
 }
 
-/** Companies for the menu: furthest along first, then alphabetical. */
+/** Companies for the menu, alphabetical by name. */
 export function sortedApplications(): Application[] {
-  return [...applications].sort(
-    (a, b) =>
-      STATUS_RANK[companyStatus(a)] - STATUS_RANK[companyStatus(b)] ||
-      a.company.localeCompare(b.company),
+  return [...applications].sort((a, b) =>
+    a.company.localeCompare(b.company, 'en', { sensitivity: 'base' }),
   );
 }

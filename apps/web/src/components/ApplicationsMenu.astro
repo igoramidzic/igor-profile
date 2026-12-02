@@ -3,8 +3,12 @@
 // applied to or have an application ready for, with where each one stands. A row links to my landing
 // page for that company when there is one.
 //
+// Companies are listed alphabetically. The filter box at the top is a combobox:
+// typing narrows the list by company, role, or status, the arrow keys move
+// through the matches, and Enter opens the highlighted company's page.
+//
 // It is a <details> element, so it opens without JavaScript; the script at the
-// bottom only adds closing on Escape and on a click outside.
+// bottom adds the filter, closing on Escape, and closing on a click outside.
 import Icon from './Icon.astro';
 import * as simpleIcons from 'simple-icons';
 import type { SimpleIcon } from 'simple-icons';
@@ -66,15 +70,38 @@ const summary = (['offer', 'interviewing', 'applied', 'prepared', 'closed'] as c
     <div class="apps-head">
       <p class="apps-title">Where I've applied</p>
       <p class="apps-summary">{summary}</p>
+      <div class="apps-filter" hidden data-apps-filter>
+        <Icon name="search" size={14} class="apps-filter-icon" />
+        <input
+          type="text"
+          class="apps-filter-input"
+          role="combobox"
+          aria-controls="apps-list"
+          aria-expanded="true"
+          aria-autocomplete="list"
+          aria-label="Filter applications"
+          placeholder="Filter by company, role, or status"
+          autocomplete="off"
+          spellcheck="false"
+          data-apps-input
+        />
+        <button type="button" class="apps-filter-clear" aria-label="Clear filter" hidden data-apps-clear>
+          <Icon name="xmark" size={12} />
+        </button>
+      </div>
     </div>
-    <ul class="apps-list">
+    <ul class="apps-list" id="apps-list" role="listbox" aria-label="Applications">
       {
-        companies.map((company) => {
+        companies.map((company, index) => {
           const Row = company.slug ? 'a' : 'div';
+          const search = [company.company, ...company.roles.map((role) => role.title), STATUS_LABEL[company.status]]
+            .join(' ')
+            .toLowerCase();
           return (
-            <li>
+            <li role="option" id={`apps-option-${index}`} aria-selected="false" data-search={search}>
               <Row
                 class="apps-row"
+                tabindex={company.slug ? '-1' : undefined}
                 href={company.slug ? `/${company.slug}` : undefined}
                 target={company.slug ? '_blank' : undefined}
                 rel={company.slug ? 'noopener' : undefined}
@@ -108,11 +135,92 @@ const summary = (['offer', 'interviewing', 'applied', 'prepared', 'closed'] as c
         })
       }
     </ul>
+    <p class="apps-empty" hidden data-apps-empty>No applications match.</p>
   </div>
 </details>
 
 <script>
   for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-applications-menu]')) {
+    const filter = menu.querySelector<HTMLElement>('[data-apps-filter]')!;
+    const input = menu.querySelector<HTMLInputElement>('[data-apps-input]')!;
+    const clear = menu.querySelector<HTMLButtonElement>('[data-apps-clear]')!;
+    const empty = menu.querySelector<HTMLElement>('[data-apps-empty]')!;
+    const options = [...menu.querySelectorAll<HTMLLIElement>('[role="option"]')];
+    let active = -1;
+
+    // The filter only works with JavaScript, so it stays hidden without it.
+    filter.hidden = false;
+
+    const visible = () => options.filter((option) => !option.hidden);
+
+    function setActive(option: HTMLLIElement | undefined) {
+      options.forEach((o) => o.setAttribute('aria-selected', 'false'));
+      active = option ? options.indexOf(option) : -1;
+      if (option) {
+        option.setAttribute('aria-selected', 'true');
+        input.setAttribute('aria-activedescendant', option.id);
+        option.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function applyFilter() {
+      const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      for (const option of options) {
+        const text = option.dataset.search ?? '';
+        option.hidden = !terms.every((term) => text.includes(term));
+      }
+      const shown = visible();
+      empty.hidden = shown.length > 0;
+      clear.hidden = input.value === '';
+      setActive(terms.length ? shown[0] : undefined);
+    }
+
+    input.addEventListener('input', applyFilter);
+
+    input.addEventListener('keydown', (event) => {
+      const shown = visible();
+      const position = active >= 0 ? shown.indexOf(options[active]) : -1;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!shown.length) return;
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        const next = position < 0 ? (step > 0 ? 0 : shown.length - 1) : (position + step + shown.length) % shown.length;
+        setActive(shown[next]);
+      } else if (event.key === 'Enter' && active >= 0) {
+        event.preventDefault();
+        options[active].querySelector<HTMLAnchorElement>('a.apps-row')?.click();
+      } else if (event.key === 'Escape' && input.value) {
+        // First Escape clears the filter; the next one closes the menu.
+        event.stopPropagation();
+        input.value = '';
+        applyFilter();
+      }
+    });
+
+    clear.addEventListener('click', () => {
+      input.value = '';
+      applyFilter();
+      input.focus();
+    });
+
+    for (const option of options) {
+      option.addEventListener('mousemove', () => {
+        if (!option.hidden && options[active] !== option) setActive(option);
+      });
+    }
+
+    menu.addEventListener('toggle', () => {
+      if (menu.open) {
+        // Skip on touch screens, where focusing would pop up the keyboard.
+        if (window.matchMedia('(pointer: fine)').matches) input.focus();
+      } else if (input.value) {
+        input.value = '';
+        applyFilter();
+      }
+    });
+
     document.addEventListener('click', (event) => {
       if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
     });
@@ -213,6 +321,78 @@ const summary = (['offer', 'interviewing', 'applied', 'prepared', 'closed'] as c
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: 0.01em;
+  }
+  .apps-filter {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 0.65rem;
+  }
+  .apps-filter[hidden] {
+    display: none;
+  }
+  .apps-filter :global(.apps-filter-icon) {
+    position: absolute;
+    left: 0.6rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .apps-filter-input {
+    width: 100%;
+    height: 2rem;
+    padding: 0 2rem 0 1.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--panel-2);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8125rem;
+    outline: none;
+    transition:
+      border-color 0.18s ease,
+      background 0.18s ease;
+  }
+  .apps-filter-input::placeholder {
+    color: var(--muted);
+  }
+  .apps-filter-input:focus {
+    border-color: var(--text);
+    background: var(--panel);
+  }
+  .apps-filter-clear {
+    position: absolute;
+    right: 0.3rem;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .apps-filter-clear:hover {
+    background: var(--panel-2);
+    color: var(--text);
+  }
+  .apps-filter-clear[hidden] {
+    display: none;
+  }
+  .apps-list li[hidden] {
+    display: none;
+  }
+  .apps-list li[aria-selected='true'] .apps-row {
+    background: var(--panel-2);
+  }
+  .apps-empty {
+    padding: 1.25rem 1rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .apps-empty[hidden] {
+    display: none;
   }
   .apps-list {
     max-height: min(24rem, 60vh);
