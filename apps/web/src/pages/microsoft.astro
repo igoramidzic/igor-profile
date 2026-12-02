@@ -1,0 +1,1154 @@
+---
+// A standalone page for the Microsoft hiring teams. Like apple.astro and
+// google.astro, it skips the Base layout and borrows the company's own look:
+// the Microsoft Careers home page (careers.microsoft.com). A thin white top
+// bar with a name, a divider and small links; a wide pale-yellow hero with a
+// bold headline, a white search-style bar and a square purple button; a grey
+// two-column "text and media" band; a row of white cards with a picture strip,
+// a 2px radius and a light two-layer shadow; and a warm off-white footer in
+// small type.
+//
+// Values read from careers.microsoft.com on 2026-12-02: hero h1 42px/52px
+// weight 700, #323130; section h2 28px/36px 600, #171717; card h3 18px/24px
+// 600; band h3 24px/32px 600; body 16px/22px, #646464; card text 14px/20px;
+// primary button #5c1b86, 14px 600, radius 2px, padding 15px; cards radius
+// 2px with box-shadow 0 1.6px 3.6px rgba(0,0,0,.133), 0 .3px .9px
+// rgba(0,0,0,.11); grey band #fafafa; footer #faf9f8, 12px links #323130;
+// side padding about 4.4vw. Link blue #0067b8 is from microsoft.com.
+//
+// Fonts: Microsoft's Segoe UI is licensed, so nothing is loaded from
+// Microsoft. Open Sans (open source, via @fontsource) stands in for it: both
+// are humanist sans serifs with open apertures and similar proportions.
+//
+// Nothing here is Microsoft's: no logo, no photos or illustrations, no copy.
+// The hero has no picture (their banner is a detailed illustration), and the
+// card strips and mock-ups are HTML and CSS drawn for this page.
+import '@fontsource-variable/open-sans';
+import vsCodeRaw from '../data/microsoft/vs-code.txt?raw';
+import commerceRaw from '../data/microsoft/commerce-platforms.txt?raw';
+import minecraftRaw from '../data/microsoft/minecraft.txt?raw';
+import fdeRaw from '../data/microsoft/office-ai-fde.txt?raw';
+import arcRaw from '../data/microsoft/arc.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for Microsoft';
+const description =
+  'Igor Amidzic is applying to Microsoft for full-stack roles on VS Code, Commerce Platforms, Minecraft, Office AI, and Audit, Risk, and Compliance. Senior engineer at KeyBank and founder of Finnear and Kualia.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=Microsoft%20%2B%20Igor`;
+const resume = '/microsoft/igor-amidzic-microsoft-2026-12-02.pdf';
+
+const paragraphs = (raw: string) =>
+  raw
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+const roles = [
+  {
+    id: 'vs-code',
+    team: 'GitHub - CoreAI',
+    title: 'Senior Software Engineer - VS Code',
+    job: '200055141',
+    where: 'Redmond',
+    fit: 'Delegating a task to an agent, inspecting the changes, and validating them. I build agent chat at KeyBank and MCP servers for my own products, and I work in an editor with an agent every day.',
+    href: 'https://apply.careers.microsoft.com/careers/job/1970393556994518',
+    letter: paragraphs(vsCodeRaw),
+  },
+  {
+    id: 'commerce-platforms',
+    team: 'Commerce Platforms',
+    title: 'Software Engineer II / Senior Software Engineer',
+    job: '200063196',
+    where: 'United States',
+    fit: 'Most of my career is money and commerce software: a banking account opening platform, an e-commerce website builder and cart, and two personal finance apps.',
+    href: 'https://apply.careers.microsoft.com/careers/job/1970393557044839',
+    letter: paragraphs(commerceRaw),
+  },
+  {
+    id: 'minecraft',
+    team: 'Mojang Studios',
+    title: 'Senior Engineer, Full-Stack Technology - Minecraft',
+    job: '200062167',
+    where: 'Redmond',
+    fit: 'Interfaces, application logic, services, and data, hands-on in production code. I have built two products end to end and led a team of 5+ developers.',
+    href: 'https://apply.careers.microsoft.com/careers/job/1970393557041533',
+    letter: paragraphs(minecraftRaw),
+  },
+  {
+    id: 'office-ai-fde',
+    team: 'Office AI',
+    title: 'Software Engineer II - Forward Deployed Engineer',
+    job: '200068497',
+    where: 'Redmond',
+    fit: 'Agents that act on real data inside someone else\'s workflow. I built agent workflows at KeyBank and a 50+ tool MCP server that lets assistants work with a user\'s finances.',
+    href: 'https://apply.careers.microsoft.com/careers/job/1970393557078515',
+    letter: paragraphs(fdeRaw),
+  },
+  {
+    id: 'arc',
+    team: 'Audit, Risk, and Compliance',
+    title: 'Software Engineer II',
+    job: '200067801',
+    where: 'Redmond',
+    fit: 'Secure, AI-powered tools for people who handle sensitive data. That is my day job at a bank: agent chat and careful forms in a regulated setting, plus C# and .NET from earlier work.',
+    href: 'https://apply.careers.microsoft.com/careers/job/1970393557075113',
+    letter: paragraphs(arcRaw),
+  },
+];
+
+const stack = [
+  { name: 'TypeScript and JavaScript', note: 'Every project since 2018', state: 'Daily' },
+  { name: 'React', note: 'KeyBank AI agent chat platform, Finnear', state: 'Daily' },
+  { name: 'Node.js and Express', note: 'TypeScript backend at KeyBank', state: 'Daily' },
+  { name: 'AI coding agents', note: 'How I write code every day', state: 'Daily' },
+  { name: 'Angular', note: 'KeyBank account opening, Kualia web, Foundations IT', state: 'Shipped' },
+  { name: 'C# and .NET', note: 'E-commerce platform at Foundations IT', state: 'Shipped' },
+  { name: 'Agent chat interfaces and MCP servers', note: 'KeyBank; 50+ tools in Finnear, 35 in Kualia', state: 'Shipped' },
+  { name: 'PostgreSQL, Convex, Supabase', note: 'Kualia and Finnear data models', state: 'Shipped' },
+  { name: 'Vitest and GitHub Actions CI', note: '60+ test files in Finnear, AI review on pull requests', state: 'Shipped' },
+  { name: 'Rust', note: 'Not yet; I would learn it on the job', state: 'New to me' },
+  { name: 'A codebase the size of VS Code', note: 'Much larger than any TypeScript codebase I have worked in', state: 'New to me' },
+  { name: 'Java backends in production', note: 'Coursework only so far', state: 'New to me' },
+];
+
+const work = [
+  {
+    name: 'KeyBank',
+    strip: 'strip-blue',
+    tag: 'Senior Software Developer',
+    text: 'I own the React app for an internal AI agent chat platform and its TypeScript/Express backend for chat sessions and feedback on agent responses.',
+  },
+  {
+    name: 'Finnear',
+    strip: 'strip-green',
+    tag: 'finnear.app',
+    text: 'A personal finance app in React 19, TypeScript, Vite, and Convex. It links bank, card, loan, and investment accounts through Plaid. Pre-launch.',
+    href: 'https://finnear.app',
+  },
+  {
+    name: 'Kualia',
+    strip: 'strip-yellow',
+    tag: 'Open source, MIT',
+    text: 'A paid envelope budgeting app I built and ran on web (Angular) and iOS, with real-time sync. Sunset in December 2026 and open-sourced.',
+    href: 'https://github.com/igoramidzic/kualia-oss',
+  },
+  {
+    name: 'Foundations IT',
+    strip: 'strip-purple',
+    tag: 'Developer and team lead',
+    text: 'I built an e-commerce website builder, shopping cart, and onboarding flow in Angular, .NET, and Node.js, and led 5+ developers.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="text/markdown" href="/microsoft.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/microsoft/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+
+    <header class="bar" data-llm-skip>
+      <div class="bar-in">
+        <a class="brand" href="/microsoft">Igor Amidzic</a>
+        <span class="brand-div" aria-hidden="true"></span>
+        <span class="brand-sub">for Microsoft</span>
+        <nav class="bar-nav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#roles">Roles</a>
+          <a href="#why">Why Microsoft</a>
+          <a href="#stack">Stack</a>
+        </nav>
+        <a class="bar-mail" href={mailto}>Email Igor</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-text">
+            <p class="eyebrow">Applying to Microsoft</p>
+            <h1>Full-stack engineer for the tools people work in</h1>
+            <p class="hero-lede">
+              I am Igor Amidzic, a senior engineer at KeyBank and the founder of Kualia, Inc. Seven years of web
+              applications in TypeScript, React, and Angular, and the Node.js and .NET services behind them.
+            </p>
+            <div class="finder" data-llm-skip>
+              <span class="finder-field"><span class="finder-label">Roles</span> 5 teams, one resume</span>
+              <span class="finder-field"><span class="finder-label">Location</span> Tampa, relocating to Redmond</span>
+              <a class="btn btn-primary" href="#roles">See the roles</a>
+            </div>
+          </div>
+          <ul class="hero-stats">
+            <li class="stat" data-llm-text="1,500+ bankers use the account opening platform I helped build"><strong>1,500+</strong><span>bankers use the account opening platform I helped build</span></li>
+            <li class="stat" data-llm-text="50+ OAuth-scoped tools in Finnear's MCP server"><strong>50+</strong><span>OAuth-scoped tools in Finnear's MCP server</span></li>
+            <li class="stat" data-llm-text="60 to 10 minutes to open a business account at KeyBank"><strong>60 to 10</strong><span>minutes to open a business account at KeyBank</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap band-in">
+          <div class="media" aria-hidden="true" data-llm-skip>
+            <div class="win">
+              <div class="win-bar"><i></i><i></i><i></i><span>Agent chat</span></div>
+              <div class="win-body">
+                <div class="msg me">Find the related accounts for this case.</div>
+                <div class="msg agent">
+                  <span class="agent-name">Client agent</span>
+                  Three related accounts found. Two share a business owner with the case.
+                  <span class="fb"><i>Helpful</i><i>Not helpful</i></span>
+                </div>
+                <div class="composer">Ask an agent</div>
+              </div>
+            </div>
+          </div>
+          <div class="band-text">
+            <h2 class="h-band">I build the interface between people and their agents</h2>
+            <p>
+              At KeyBank I own the complete React and TypeScript application that employees use to work with AI
+              agents, plus the backend for chat-session retrieval and feedback on agent responses. I built agent
+              workflows that find related client information to help solve cases, and ones that give external
+              developers documentation about KeyBank's internal APIs.
+            </p>
+            <p>
+              Before that I helped build a greenfield Angular and TypeScript business account opening platform from
+              the start. It went from an 18-banker first version to a 160-banker pilot, then to 1,500+ bankers
+              nationwide, and cut opening an account from 60+ minutes to about 10.
+            </p>
+            <p>On my own, I build the other side: servers that let assistants act on a user's data, with permission.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="wrap">
+          <h2 class="h-section">Work</h2>
+          <div class="cards">
+            {
+              work.map((w) => (
+                <article class="card">
+                  <div class={`strip ${w.strip}`} aria-hidden="true" data-llm-skip>
+                    <span>{w.name}</span>
+                  </div>
+                  <div class="card-body">
+                    <h3>{w.name}</h3>
+                    <p class="card-tag">{w.tag}</p>
+                    <p>{w.text}</p>
+                    {w.href && (
+                      <p class="card-link">
+                        <a href={w.href}>{w.href.replace('https://', '')}</a>
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+          <div class="mcp">
+            <div class="mcp-text">
+              <h3>MCP servers</h3>
+              <p>
+                Finnear's remote MCP server has 50+ OAuth-scoped tools, so Claude, ChatGPT, and other assistants can
+                read and update a user's finances, with a settings page to review and disconnect connected agents.
+                Kualia had a 35-tool MCP server over JSON-RPC and an in-app assistant on the same tool registry.
+              </p>
+            </div>
+            <div class="tools" aria-hidden="true" data-llm-skip>
+              <code>get_accounts</code><code>search_transactions</code><code>set_savings_goal</code><code
+                >get_retirement_plan</code
+              ><code>+ 46 more</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band-grey" id="roles">
+        <div class="wrap">
+          <h2 class="h-section">The roles</h2>
+          <p class="section-lede">
+            Five teams, one resume, and a letter for each.
+            <a class="btn btn-primary btn-inline" href={resume}>Resume (PDF)</a>
+          </p>
+          <div class="roles">
+            {
+              roles.map((r) => (
+                <article class="role" id={r.id}>
+                  <p class="role-team">{r.team}</p>
+                  <h3>{r.title}</h3>
+                  <p class="role-meta">
+                    {r.where} &middot; Job {r.job}
+                  </p>
+                  <p class="role-fit">{r.fit}</p>
+                  <p class="role-cta">
+                    <a class="btn btn-primary" href={resume}>
+                      Resume (PDF)
+                    </a>
+                    <a class="btn btn-secondary" href={r.href}>
+                      Read the posting
+                    </a>
+                  </p>
+                  <details data-llm-heading={`Cover letter: ${r.title}, ${r.team}`}>
+                    <summary data-llm-skip>Read the cover letter</summary>
+                    <div class="letter">
+                      {r.letter.map((p) => (
+                        <p>{p}</p>
+                      ))}
+                    </div>
+                  </details>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="why">
+        <div class="wrap why">
+          <h2 class="h-section">Why Microsoft</h2>
+          <div class="prose">
+            <p>
+              I spend most of my working day inside an editor with an AI agent next to me, and on the job I build the
+              chat that puts agents in front of bank employees. The teams I am applying to are building that same
+              loop at a much larger scale: asking an agent for work, seeing what it did, and trusting the result.
+            </p>
+            <p>
+              Most of my career has also been in money and regulated software: banking, e-commerce, and personal
+              finance. That is the ground Commerce Platforms and Audit, Risk, and Compliance cover, and I have worked
+              in C# and .NET as well as TypeScript.
+            </p>
+            <p>
+              I like owning a product after release. Finnear's CI runs lint, typecheck, 60+ Vitest test files,
+              builds, and an advisory AI review on pull requests, and I would bring that habit to any of these
+              teams.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band-grey" id="stack">
+        <div class="wrap">
+          <h2 class="h-section">Stack</h2>
+          <p class="section-lede">What I use every day, what I have shipped, and what would be new.</p>
+          <table class="stack">
+            <thead data-llm-skip>
+              <tr>
+                <th scope="col">Technology</th>
+                <th scope="col">Where</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                stack.map((s) => (
+                  <tr>
+                    <th scope="row" data-llm-text={`${s.name} (${s.state.toLowerCase()}): ${s.note}`}>
+                      {s.name}
+                    </th>
+                    <td data-llm-skip>{s.note}</td>
+                    <td data-llm-skip>
+                      <span class={`pill pill-${s.state.toLowerCase().replace(/ /g, '-')}`}>{s.state}</span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section quote">
+        <div class="wrap">
+          <blockquote>
+            <p>I would rather tell you what is new to me than have you find out later.</p>
+            <footer>Igor Amidzic</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="close">
+        <div class="wrap close-in">
+          <div>
+            <h2 class="h-section">Let's talk</h2>
+            <p>I am in Tampa, Florida, and ready to relocate to Redmond.</p>
+          </div>
+          <p class="close-cta">
+            <a class="btn btn-primary" href={mailto}>{email}</a>
+            {
+              socials
+                .filter((s) => s.name === 'GitHub' || s.name === 'LinkedIn')
+                .map((s) => (
+                  <a class="btn btn-secondary" href={s.url}>
+                    {s.name}
+                  </a>
+                ))
+            }
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>
+          This is a personal page made by Igor Amidzic for the Microsoft hiring teams. It is not affiliated with or
+          endorsed by Microsoft. Its layout is modeled on the Microsoft Careers site; no Microsoft logos, images,
+          fonts, or text are used.
+        </p>
+        <p class="foot-row">
+          <span>Prepared December 2, 2026</span>
+          <a href="/">amidzic.me</a>
+        </p>
+      </div>
+    </footer>
+
+    <style is:global>
+      :root {
+        --ink: #323130;
+        --heading: #171717;
+        --text: #646464;
+        --bar-text: #262626;
+        --white: #ffffff;
+        --grey: #fafafa;
+        --foot: #faf9f8;
+        --hero: #fcf2d4;
+        --purple: #5c1b86;
+        --purple-hover: #4a1570;
+        --link: #0067b8;
+        --rule: #e1dfdd;
+        --shadow: 0 1.6px 3.6px rgba(0, 0, 0, 0.133), 0 0.3px 0.9px rgba(0, 0, 0, 0.11);
+        --shadow-hover: 0 6.4px 14.4px rgba(0, 0, 0, 0.133), 0 1.2px 3.6px rgba(0, 0, 0, 0.11);
+        --radius: 2px;
+        --side: max(20px, 4.4vw);
+        --font: 'Open Sans Variable', 'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 64px;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 22px;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--link);
+      }
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 60px;
+        z-index: 20;
+        background: var(--white);
+        padding: 8px 12px;
+      }
+      .wrap {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 var(--side);
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        color: var(--heading);
+      }
+
+      /* Top bar */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--white);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+      }
+      .bar-in {
+        max-width: 1600px;
+        margin: 0 auto;
+        height: 54px;
+        padding: 0 var(--side);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+      }
+      .brand {
+        color: var(--bar-text);
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .brand-div {
+        width: 2px;
+        height: 24px;
+        background: var(--bar-text);
+      }
+      .brand-sub {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--bar-text);
+        white-space: nowrap;
+        margin-right: 12px;
+      }
+      .bar-nav {
+        display: flex;
+        gap: 4px;
+      }
+      .bar-nav a,
+      .bar-mail {
+        color: var(--bar-text);
+        text-decoration: none;
+        padding: 4px 8px;
+        white-space: nowrap;
+      }
+      .bar-nav a:hover,
+      .bar-mail:hover {
+        text-decoration: underline;
+      }
+      .bar-mail {
+        margin-left: auto;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-block;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        padding: 9px 15px;
+        text-decoration: none;
+        border: 1px solid var(--purple);
+        white-space: nowrap;
+      }
+      .btn-primary {
+        background: var(--purple);
+        color: var(--white);
+      }
+      .btn-primary:hover {
+        background: var(--purple-hover);
+        border-color: var(--purple-hover);
+      }
+      .btn-secondary {
+        background: var(--white);
+        color: var(--purple);
+      }
+      .btn-secondary:hover {
+        background: #f3eef7;
+      }
+
+      /* Hero */
+      .hero {
+        background: var(--hero);
+        overflow: hidden;
+      }
+      .hero-in {
+        min-height: 350px;
+        padding-top: 56px;
+        padding-bottom: 56px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+      }
+      .eyebrow {
+        margin: 0 0 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--purple);
+      }
+      h1 {
+        font-size: 42px;
+        line-height: 52px;
+        font-weight: 700;
+        color: var(--ink);
+        max-width: 720px;
+      }
+      .hero-lede {
+        max-width: 640px;
+        margin: 16px 0 0;
+        color: var(--ink);
+      }
+      .finder {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1px;
+        align-items: stretch;
+      }
+      .finder-field {
+        background: var(--white);
+        min-width: 240px;
+        padding: 14px 14px;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink);
+      }
+      .finder-label {
+        display: block;
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--text);
+      }
+      .finder .btn {
+        padding: 15px;
+        display: flex;
+        align-items: center;
+      }
+      .hero-stats {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .stat {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 16px 20px;
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 16px;
+        align-items: center;
+      }
+      .stat strong {
+        font-size: 28px;
+        line-height: 36px;
+        font-weight: 700;
+        color: var(--purple);
+      }
+      .stat span {
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--text);
+      }
+
+      /* Two-column band */
+      .band {
+        background: var(--grey);
+      }
+      .band-in {
+        padding-top: 64px;
+        padding-bottom: 64px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .h-band {
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      .band-text p {
+        margin: 0 0 16px;
+        color: var(--text);
+      }
+      .win {
+        background: var(--white);
+        border-radius: 4px;
+        box-shadow: var(--shadow-hover);
+        overflow: hidden;
+        max-width: 560px;
+      }
+      .win-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 12px;
+        background: #f3f2f1;
+        font-size: 12px;
+        color: var(--text);
+      }
+      .win-bar i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #c8c6c4;
+      }
+      .win-bar span {
+        margin-left: 8px;
+      }
+      .win-body {
+        padding: 20px;
+        display: grid;
+        gap: 12px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .msg {
+        padding: 10px 14px;
+        border-radius: 4px;
+        max-width: 85%;
+      }
+      .msg.me {
+        justify-self: end;
+        background: var(--purple);
+        color: var(--white);
+      }
+      .msg.agent {
+        background: #f3f2f1;
+        color: var(--ink);
+      }
+      .agent-name {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .fb {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .fb i {
+        font-style: normal;
+        font-size: 12px;
+        padding: 0 8px;
+        border: 1px solid #c8c6c4;
+        border-radius: var(--radius);
+        background: var(--white);
+      }
+      .composer {
+        border: 1px solid #c8c6c4;
+        border-radius: var(--radius);
+        padding: 8px 12px;
+        color: #8a8886;
+      }
+
+      /* Sections */
+      .section {
+        padding: 64px 0;
+      }
+      .band-grey {
+        background: var(--grey);
+      }
+      .h-section {
+        font-size: 28px;
+        line-height: 36px;
+        font-weight: 600;
+      }
+      .section-lede {
+        margin: 8px 0 0;
+        color: var(--text);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 20px;
+      }
+
+      /* Work cards */
+      .cards {
+        margin-top: 32px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+      }
+      .card:hover {
+        box-shadow: var(--shadow-hover);
+      }
+      .strip {
+        height: 95px;
+        display: flex;
+        align-items: flex-end;
+        padding: 12px 16px;
+        font-size: 22px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .strip-blue {
+        background: linear-gradient(120deg, #0f6cbd, #3a96dd);
+      }
+      .strip-green {
+        background: linear-gradient(120deg, #0e700e, #5ec75a);
+      }
+      .strip-yellow {
+        background: linear-gradient(120deg, #c19c00, #f2c94c);
+      }
+      .strip-purple {
+        background: linear-gradient(120deg, #5c1b86, #8e5bb5);
+      }
+      .card-body {
+        padding: 20px 24px 24px;
+      }
+      .card h3 {
+        font-size: 18px;
+        line-height: 24px;
+        font-weight: 600;
+      }
+      .card-tag {
+        margin: 2px 0 8px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 600;
+        color: var(--purple);
+      }
+      .card p {
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--text);
+      }
+      .card-body > p:last-child {
+        margin-bottom: 0;
+      }
+      .card-link a {
+        font-weight: 600;
+      }
+      .mcp {
+        margin-top: 24px;
+        background: var(--grey);
+        border-radius: var(--radius);
+        padding: 28px 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 32px;
+        align-items: center;
+      }
+      .mcp h3 {
+        font-size: 18px;
+        line-height: 24px;
+        font-weight: 600;
+      }
+      .mcp p {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--text);
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tools code {
+        font-family: Consolas, ui-monospace, Menlo, monospace;
+        font-size: 13px;
+        padding: 4px 10px;
+        background: var(--white);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        color: var(--ink);
+      }
+
+      /* Roles */
+      .roles {
+        margin-top: 32px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+      .role {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px;
+      }
+      .role-team {
+        margin: 0 0 4px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 600;
+        color: var(--purple);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      .role h3 {
+        font-size: 18px;
+        line-height: 24px;
+        font-weight: 600;
+      }
+      .role-meta {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--text);
+      }
+      .role-fit {
+        margin: 12px 0 0;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--text);
+      }
+      .role-cta {
+        margin: 16px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      details {
+        margin-top: 16px;
+        border-top: 1px solid var(--rule);
+        padding-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--link);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .letter {
+        margin-top: 10px;
+        font-size: 14px;
+        line-height: 21px;
+        color: var(--ink);
+      }
+      .letter p {
+        margin: 0 0 12px;
+        white-space: pre-line;
+      }
+
+      /* Why */
+      .why {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 48px;
+      }
+      .prose p {
+        margin: 0 0 16px;
+        color: var(--text);
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      /* Stack */
+      .stack {
+        margin-top: 24px;
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .stack th,
+      .stack td {
+        text-align: left;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+      }
+      .stack thead th {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+        background: #f3f2f1;
+      }
+      .stack tbody th {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .stack td {
+        color: var(--text);
+      }
+      .pill {
+        display: inline-block;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: var(--radius);
+        white-space: nowrap;
+      }
+      .pill-daily {
+        background: #ebf3fc;
+        color: #0f548c;
+      }
+      .pill-shipped {
+        background: #f1faf1;
+        color: #0e700e;
+      }
+      .pill-new-to-me {
+        background: #fdf6e3;
+        color: #835b00;
+      }
+
+      /* Quote and close */
+      .quote blockquote {
+        margin: 0;
+        max-width: 900px;
+        border-left: 4px solid var(--purple);
+        padding-left: 24px;
+      }
+      .quote blockquote p {
+        margin: 0;
+        font-size: 28px;
+        line-height: 36px;
+        font-weight: 600;
+        color: var(--heading);
+      }
+      .quote blockquote footer {
+        margin-top: 12px;
+        color: var(--text);
+      }
+      .close {
+        background: var(--hero);
+      }
+      .close-in {
+        padding-top: 48px;
+        padding-bottom: 48px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+      }
+      .close-in p {
+        margin: 8px 0 0;
+      }
+      .close-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* Footer */
+      .foot {
+        background: var(--foot);
+        color: var(--ink);
+        font-size: 12px;
+        line-height: 16px;
+        padding: 24px 0 32px;
+      }
+      .foot p {
+        margin: 0 0 12px;
+        max-width: 900px;
+      }
+      .foot-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid var(--rule);
+        padding-top: 12px;
+        max-width: none !important;
+      }
+      .foot a {
+        color: var(--ink);
+      }
+
+      @media (max-width: 1083px) {
+        .cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero-in,
+        .band-in,
+        .mcp,
+        .why {
+          grid-template-columns: 1fr;
+        }
+        .hero-in,
+        .band-in {
+          gap: 32px;
+        }
+        .why {
+          gap: 16px;
+        }
+      }
+      @media (max-width: 720px) {
+        .bar-nav {
+          display: none;
+        }
+        .brand,
+        .brand-sub {
+          font-size: 16px;
+        }
+        h1 {
+          font-size: 32px;
+          line-height: 40px;
+        }
+        .finder-field {
+          flex: 1 1 100%;
+          min-width: 0;
+        }
+        .finder .btn {
+          flex: 1 1 100%;
+          justify-content: center;
+        }
+        .stat {
+          grid-template-columns: 96px 1fr;
+        }
+        .stat strong {
+          font-size: 24px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .roles {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 48px 0;
+        }
+        .mcp {
+          padding: 24px 20px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: block;
+          border-bottom: 1px solid var(--rule);
+          padding: 10px 16px;
+        }
+        .stack th,
+        .stack td {
+          display: block;
+          border: 0;
+          padding: 2px 0;
+        }
+        .quote blockquote p {
+          font-size: 22px;
+          line-height: 30px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .card {
+          transition: none;
+        }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+Hello Office AI team,
+
+I am applying for the Software Engineer II - Forward Deployed Engineer role. Building agents that act on real data inside someone else's workflow, then turning what worked into reusable connectors, is the work I have been doing on both my day job and my own products.
+
+At KeyBank I own the React and TypeScript application for an internal AI agent chat platform and its backend for chat sessions and feedback on agent responses. I built agent workflows that find related client information to help solve cases, and workflows that give external developers documentation about KeyBank's internal APIs.
+
+On my own, I built Finnear's remote MCP server with 50+ OAuth-scoped tools so Claude, ChatGPT, and other assistants can read and update a user's finances, with a settings page to review and disconnect agents. For Kualia I built a 35-tool MCP server over JSON-RPC and an in-app assistant on the same tool registry. Finnear also tracks model usage and cost, which is the kind of quality, latency, and cost measuring the posting describes.
+
+I am in Tampa and open to relocating to Redmond. Thank you for your time.
+
+Igor Amidzic

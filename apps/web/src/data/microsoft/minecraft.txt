@@ -1,0 +1,11 @@
+Hello Mojang Studios team,
+
+I am applying for the Senior Engineer, Full-Stack Technology role in Redmond. The posting asks for someone who works across user interfaces, application logic, services, and data integration while staying hands-on in production code, and that describes how I have worked for the last several years.
+
+At KeyBank I built core flows of a greenfield account opening platform, from navigation and progress tracking to complex applicant forms, and agreed API contracts with backend engineers along the way. It now serves 1,500+ bankers nationwide. Today I own the full React and TypeScript application for an internal AI agent chat platform and its TypeScript backend. As a founder I built two products end to end, Finnear and Kualia, including their data models, sync, tests, and CI.
+
+I also care about the mentoring side of the role. At Foundations IT I led 5+ developers through planning, code review, and onboarding, and set the team's development standards.
+
+I am in Tampa and ready to relocate to Redmond. Thank you for considering me.
+
+Igor Amidzic

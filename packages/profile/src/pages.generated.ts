@@ -23,6 +23,7 @@ export const GENERATED_PAGES: ReadonlyArray<{ slug: string; company: string; res
   { slug: "livekit", company: "LiveKit", resumes: ["/livekit/igor-amidzic-senior-product-engineer.pdf"] },
   { slug: "massive", company: "Massive", resumes: ["/massive/igor-amidzic-swe-expert.pdf"] },
   { slug: "mercury", company: "Mercury", resumes: ["/mercury/igor-amidzic-senior-full-stack-engineer.pdf"] },
+  { slug: "microsoft", company: "Microsoft", resumes: ["/microsoft/igor-amidzic-microsoft-2026-12-02.pdf"] },
   { slug: "openai", company: "OpenAI", resumes: ["/openai/igor-amidzic-software-engineer-full-stack-chatgpt-voice.pdf","/openai/igor-amidzic-software-engineer-full-stack-dots.pdf","/openai/igor-amidzic-software-engineer-full-stack-people-innovation-labs.pdf"] },
   { slug: "openrouter", company: "OpenRouter", resumes: ["/openrouter/igor-amidzic-software-engineer-developer-products.pdf","/openrouter/igor-amidzic-software-engineer-money-platform.pdf"] },
   { slug: "owner", company: "Owner", resumes: ["/owner/igor-amidzic-senior-software-engineer-full-stack.pdf"] },

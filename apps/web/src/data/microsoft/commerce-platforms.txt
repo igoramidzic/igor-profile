@@ -1,0 +1,11 @@
+Hello Commerce Platforms team,
+
+I am applying for the Software Engineer II / Senior Software Engineer role in Commerce Platforms. Most of my career has been in money and commerce software, and the role's mix of React and TypeScript experiences, APIs, data, and AI-powered features is the work I do every day.
+
+At KeyBank I helped build a greenfield Angular and TypeScript business account opening platform from the start, which cut account opening from 60+ minutes to about 10 and grew from an 18-banker first version to 1,500+ bankers nationwide. I now own the React application for an internal AI agent chat platform, including agent workflows that find related client information to help solve cases. Before KeyBank, I built an e-commerce website builder, shopping cart, and onboarding flow in Angular, .NET, and Node.js, and led a team of 5+ developers.
+
+On my own, I built Finnear, a personal finance app that links bank, card, loan, and investment accounts through Plaid, with a categorization pipeline that layers user rules, rules learned from corrections, and an LLM. Earlier I designed the PostgreSQL data models and performance-sensitive transaction queries for Kualia, a paid budgeting app.
+
+I am based in Tampa and open to relocating to Redmond. Thank you for your time.
+
+Igor Amidzic

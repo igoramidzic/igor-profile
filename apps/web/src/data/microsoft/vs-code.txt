@@ -1,0 +1,11 @@
+Hello VS Code team,
+
+I am applying for the Senior Software Engineer role on VS Code (GitHub - CoreAI). I spend most of my working day inside an editor with an AI agent next to me, and the posting's example of helping a developer delegate a task, inspect the changes, and validate them is exactly the loop I care about getting right.
+
+At KeyBank I own the React and TypeScript application for an internal AI agent chat platform, plus the TypeScript backend for chat sessions and feedback on agent responses. On my own products I have built the other side of that loop: Finnear's remote MCP server exposes 50+ OAuth-scoped tools to Claude, ChatGPT, and other assistants, with a settings page where people review and disconnect the agents they connected. Kualia, which I open-sourced under MIT, had a 35-tool MCP server and an in-app assistant built on the same tool registry.
+
+I like owning a product after release: Finnear's CI runs lint, typecheck, 60+ Vitest test files, builds, and an advisory AI review on pull requests. VS Code is a much larger TypeScript codebase than any I have worked in, and the Rust parts would be new to me; I would expect to learn them on the job.
+
+I am in Tampa today and ready to relocate to Redmond. Thank you for considering me.
+
+Igor Amidzic

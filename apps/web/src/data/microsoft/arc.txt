@@ -1,0 +1,11 @@
+Hello Audit, Risk, and Compliance engineering team,
+
+I am applying for the Software Engineer II role in ARC. Building secure, AI-powered tools for people who work with sensitive data is close to what I do at KeyBank, and the role's mix of TypeScript experiences, APIs, and agentic workflows fits my background.
+
+At KeyBank I own the React and TypeScript application for an internal AI agent chat platform used by employees, plus the backend for chat-session retrieval and feedback on agent responses. I built agent workflows that find related client information to help solve cases. Before that, I helped build a greenfield business account opening platform used by 1,500+ bankers, which meant careful forms, validation, and API contracts in a regulated setting.
+
+I have also worked in C# and .NET, building an e-commerce platform at Foundations IT, and on my own products I have designed PostgreSQL data models and tracked LLM usage and cost.
+
+I am based in Tampa and open to relocating to Redmond. Thank you for considering me.
+
+Igor Amidzic
