@@ -162,8 +162,8 @@ export const applications: Application[] = [
     company: 'Lithic',
     logo: '/logos/companies/lithic.png',
     slug: 'lithic',
-    applied: '2026-12-01',
-    roles: [{ title: 'Senior Software Engineer, Product Platform', status: 'prepared' }],
+    applied: '2026-12-02',
+    roles: [{ title: 'Senior Software Engineer, Product Platform', status: 'applied' }],
   },
   {
     company: 'LiveKit',
