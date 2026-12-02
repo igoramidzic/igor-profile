@@ -169,8 +169,8 @@ export const applications: Application[] = [
     company: 'LiveKit',
     logo: '/logos/companies/livekit.png',
     slug: 'livekit',
-    applied: '2026-12-01',
-    roles: [{ title: 'Senior Product Engineer', status: 'prepared' }],
+    applied: '2026-12-02',
+    roles: [{ title: 'Senior Product Engineer', status: 'applied' }],
   },
   {
     company: 'Massive',
