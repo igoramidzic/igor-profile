@@ -10,6 +10,18 @@ import { loadSession } from './session';
 /** Keep in step with MAX_MESSAGE_CHARS in packages/backend/convex/lib/limits.ts. */
 export const MAX_MESSAGE_CHARS = 6000;
 
+/**
+ * The visitor's PostHog id for the backend, or nothing. Off until the live
+ * backend accepts `analyticsId`: the backend rejects calls with fields it does
+ * not know, so sending it early breaks the chat. Turn on after
+ * `pnpm deploy:backend` has shipped packages/backend/convex/chat.ts.
+ */
+const SEND_ANALYTICS_ID = false;
+function withAnalyticsId(): { analyticsId?: string } {
+  const id = SEND_ANALYTICS_ID ? analyticsId() : undefined;
+  return id ? { analyticsId: id } : {};
+}
+
 /** A short name for why a message could not be sent, for analytics. */
 function failureReason(error: unknown): string {
   if (error instanceof ConvexError) {
@@ -105,7 +117,7 @@ export function useChat(page?: string, company?: string) {
     });
     if (number === 1) track('chat conversation started', { chat_source: suggestion ? 'suggestion' : 'typed' });
     markChatter({ slug: page, company });
-    send({ ...args, text: message, analyticsId: analyticsId() }).catch((error: unknown) => {
+    send({ ...args, text: message, ...withAnalyticsId() }).catch((error: unknown) => {
       track('chat message failed', { chat_failure: failureReason(error) });
       setNotice(explain(error));
       // Give the text back so nothing typed is lost.
@@ -137,7 +149,7 @@ export function useChat(page?: string, company?: string) {
     retry: () => {
       setNotice(null);
       track('chat reply retried');
-      retryMutation({ ...args, analyticsId: analyticsId() }).catch((error: unknown) => {
+      retryMutation({ ...args, ...withAnalyticsId() }).catch((error: unknown) => {
         track('chat message failed', { chat_failure: failureReason(error), chat_retry: true });
         setNotice(explain(error));
       });
