@@ -201,10 +201,10 @@ export const applications: Application[] = [
     company: 'OpenRouter',
     logo: '/logos/companies/openrouter.png',
     slug: 'openrouter',
-    applied: '2026-12-01',
+    applied: '2026-12-02',
     roles: [
-      { title: 'Software Engineer, Money Platform', status: 'prepared' },
-      { title: 'Software Engineer, Developer Products', status: 'prepared' },
+      { title: 'Software Engineer, Money Platform', status: 'applied' },
+      { title: 'Software Engineer, Developer Products', status: 'applied' },
     ],
   },
   {
