@@ -145,8 +145,8 @@ export const applications: Application[] = [
     company: 'LangChain',
     logo: 'langchain',
     slug: 'langchain',
-    applied: '2026-12-01',
-    roles: [{ title: 'Senior Frontend Engineer, AI Observability & Evals Platform', status: 'prepared' }],
+    applied: '2026-12-02',
+    roles: [{ title: 'Senior Frontend Engineer, AI Observability & Evals Platform', status: 'applied' }],
   },
   {
     company: 'Linear',
@@ -259,8 +259,8 @@ export const applications: Application[] = [
     company: 'Sanity',
     logo: 'sanity',
     slug: 'sanity',
-    applied: '2026-12-01',
-    roles: [{ title: 'Senior Software Engineer, Agent and Developer Experience', status: 'prepared' }],
+    applied: '2026-12-02',
+    roles: [{ title: 'Senior Software Engineer, Agent and Developer Experience', status: 'applied' }],
   },
   {
     company: 'SpaceX',
