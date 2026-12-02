@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import type { ComponentProps, HTMLAttributes } from "react";
 import { Component, lazy, memo, type ReactNode, Suspense } from "react";
 import type { Streamdown as StreamdownComponent } from "streamdown";
+import { BasicMarkdown } from "./basic-markdown";
 
 // Streamdown (the Markdown renderer) is most of the chat's JavaScript, and it
 // is only needed once the agent has answered. Loading it on demand keeps the
@@ -67,11 +68,18 @@ class PlainTextOnError extends Component<
 
 export const MessageResponse = memo(
   ({ className, ...props }: MessageResponseProps) => {
-    // Until the renderer arrives, the answer shows as plain text.
+    // Until the renderer arrives, or if it cannot be loaded (a tab opened
+    // before a deploy asks for a file that is gone), a small built-in renderer
+    // shows the answer, links and resume buttons included.
     const plain = (
-      <div className={cn("whitespace-pre-wrap", className)}>
-        {typeof props.children === "string" ? props.children : null}
-      </div>
+      <BasicMarkdown
+        className={cn(
+          "size-full space-y-4 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+          className
+        )}
+        link={props.components?.a as ComponentProps<typeof BasicMarkdown>["link"]}
+        text={typeof props.children === "string" ? props.children : ""}
+      />
     );
     return (
       <PlainTextOnError fallback={plain}>
