@@ -7,6 +7,7 @@ import {
 import { Message, MessageContent, MessageResponse } from '@/components/ai-elements/message';
 import { Shimmer } from '@/components/ai-elements/shimmer';
 import { Button } from '@/components/ui/button';
+import { RESUME_PATHS } from '@igor/profile';
 import { cn } from '@/lib/utils';
 import { type ComponentProps, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { describeTool, formatDuration } from './activity';
@@ -125,8 +126,19 @@ export function AssistantMessage({
   );
 }
 
-/** Links in answers: pages on this site open here, anything else in a new tab. */
+/**
+ * Links in answers: pages on this site open here, anything else in a new tab.
+ * A link to one of Igor's resumes becomes a download button.
+ */
 function AnswerLink({ href = '', children }: ComponentProps<'a'>) {
+  if (RESUME_PATHS.has(href)) {
+    return (
+      <a className="chat-download" download href={href}>
+        <Icon name="download" size={15} />
+        <span>{children}</span>
+      </a>
+    );
+  }
   const internal = href.startsWith('/') && !href.startsWith('//');
   return (
     <a href={href} {...(internal ? {} : { rel: 'noopener noreferrer', target: '_blank' })}>

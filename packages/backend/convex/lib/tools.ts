@@ -36,7 +36,7 @@ const readProfile = betaZodTool({
 const listApplications = betaZodTool({
   name: 'list_applications',
   description:
-    'List the companies Igor has applied to, the roles, and where each application stands (Applied, Interviewing, Offer, or Closed). Use it when a visitor asks where he has applied, how an application is going, or whether he applied to a particular company. Pass a company name to narrow the list. Each entry includes the path of his landing page for that company when one exists.',
+    'List the companies Igor has applied to, the roles, and where each application stands (Applied, Interviewing, Offer, or Closed). Use it when a visitor asks where he has applied, how an application is going, or whether he applied to a particular company. Pass a company name to narrow the list. Each entry includes the path of his landing page for that company and of the resume he tailored for it, when they exist.',
   inputSchema: z.object({
     company: z
       .string()
@@ -60,7 +60,9 @@ const listApplications = betaZodTool({
           .map((role) => `  - ${role.title}: ${STATUS_LABEL[role.status]}`)
           .join('\n');
         const page = application.slug ? ` Landing page: /${application.slug}` : '';
-        return `${application.company} (${STATUS_LABEL[companyStatus(application)]}, first applied ${application.applied}).${page}\n${roles}`;
+        const resumes = findApplicationPage(application.slug)?.resumes ?? [];
+        const resumeLine = resumes.length > 0 ? `\n  Resume: ${resumes.join(', ')}` : '';
+        return `${application.company} (${STATUS_LABEL[companyStatus(application)]}, first applied ${application.applied}).${page}\n${roles}${resumeLine}`;
       })
       .join('\n\n');
   },

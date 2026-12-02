@@ -105,6 +105,15 @@ an application was actually submitted comes only from `list_applications`: a
 company with a page but no entry in `applications.ts` is described as prepared,
 not applied.
 
+**Links and resumes.** The agent links company pages (`/<slug>`) whenever it
+mentions one, from any page. Each page's resume PDFs (`apps/web/public/<slug>/*.pdf`)
+are listed in `pages.generated.ts`; the agent offers the one for the page it is
+on, or for a company a visitor names (`list_applications` returns the paths),
+and the chat shows a link to any of those files as a download button
+(`AnswerLink` in `AssistantMessage.tsx`). There is no general resume, so on the
+home page it asks which company or points to LinkedIn. A new resume needs
+nothing extra: the list is rebuilt whenever Astro starts.
+
 **What it knows** is `packages/profile/src/knowledge.ts`, and nothing else.
 That file is public-safe by construction: it holds the same material as my
 resumes and this site, and leaves out anything I would not put on a resume

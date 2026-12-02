@@ -163,6 +163,29 @@
 .chat-answer a:hover {
   text-decoration-color: currentColor;
 }
+/* A resume link: a button that downloads the PDF. */
+.chat-answer a.chat-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.125rem 0;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.chat-answer a.chat-download:hover {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+.chat-answer a.chat-download svg {
+  color: var(--accent-dim);
+}
 .chat-answer h1,
 .chat-answer h2,
 .chat-answer h3,
