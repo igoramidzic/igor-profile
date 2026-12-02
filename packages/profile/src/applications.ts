@@ -117,13 +117,6 @@ export const applications: Application[] = [
     roles: [{ title: 'Senior Software Engineer, Consumer Revenue', status: 'closed' }],
   },
   {
-    company: 'ElevenLabs',
-    logo: 'elevenlabs',
-    slug: 'elevenlabs',
-    applied: '2026-12-01',
-    roles: [{ title: 'Full-Stack Engineer (Frontend Leaning), Studio', status: 'prepared' }],
-  },
-  {
     company: 'Gamma',
     logo: '/logos/companies/gamma.svg',
     slug: 'gamma',
