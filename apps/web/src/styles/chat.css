@@ -163,7 +163,7 @@
 .chat-answer a:hover {
   text-decoration-color: currentColor;
 }
-/* A resume link: a button that downloads the PDF. */
+/* A resume link: a button that opens the PDF in a new tab. */
 .chat-answer a.chat-download {
   display: inline-flex;
   align-items: center;

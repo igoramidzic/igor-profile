@@ -73,6 +73,8 @@ const summary = (['offer', 'interviewing', 'applied', 'closed'] as const)
               <Row
                 class="apps-row"
                 href={company.slug ? `/${company.slug}` : undefined}
+                target={company.slug ? '_blank' : undefined}
+                rel={company.slug ? 'noopener' : undefined}
                 data-linked={company.slug ? '' : undefined}
               >
                 <span class="apps-logo" aria-hidden="true">

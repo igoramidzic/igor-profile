@@ -128,12 +128,12 @@ export function AssistantMessage({
 
 /**
  * Links in answers: pages on this site open here, anything else in a new tab.
- * A link to one of Igor's resumes becomes a download button.
+ * A link to one of Igor's resumes becomes a button that opens it in a new tab.
  */
 function AnswerLink({ href = '', children }: ComponentProps<'a'>) {
   if (RESUME_PATHS.has(href)) {
     return (
-      <a className="chat-download" download href={href}>
+      <a className="chat-download" href={href} rel="noopener" target="_blank">
         <Icon name="download" size={15} />
         <span>{children}</span>
       </a>

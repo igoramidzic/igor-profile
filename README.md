@@ -109,7 +109,7 @@ not applied.
 mentions one, from any page. Each page's resume PDFs (`apps/web/public/<slug>/*.pdf`)
 are listed in `pages.generated.ts`; the agent offers the one for the page it is
 on, or for a company a visitor names (`list_applications` returns the paths),
-and the chat shows a link to any of those files as a download button
+and the chat shows a link to any of those files as a button that opens it in a new tab
 (`AnswerLink` in `AssistantMessage.tsx`). There is no general resume, so on the
 home page it asks which company or points to LinkedIn. A new resume needs
 nothing extra: the list is rebuilt whenever Astro starts.
@@ -191,7 +191,7 @@ The "Applications" menu on the home page lists every company I've applied to
 and where each stands. It reads `packages/profile/src/applications.ts`:
 
 - Add a company once its application is submitted, with its roles.
-- Set `slug` when the company has a landing page, and the row links to it.
+- Set `slug` when the company has a landing page, and the row opens it in a new tab.
 - Set `logo` to the company's slug on [simpleicons.org](https://simpleicons.org), or, when it
   has none there, to an image saved under `apps/web/public/logos/companies/`
   (the company's own site icon). Without a logo the row shows an initial.
