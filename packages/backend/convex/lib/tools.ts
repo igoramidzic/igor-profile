@@ -36,7 +36,7 @@ const readProfile = betaZodTool({
 const listApplications = betaZodTool({
   name: 'list_applications',
   description:
-    'List the companies Igor has applied to, the roles, and where each application stands (Applied, Interviewing, Offer, or Closed). Use it when a visitor asks where he has applied, how an application is going, or whether he applied to a particular company. Pass a company name to narrow the list. Each entry includes the path of his landing page for that company and of the resume he tailored for it, when they exist.',
+    'List the companies Igor has applied to or prepared an application for, the roles, and where each application stands (Prepared, Applied, Interviewing, Offer, or Closed). Prepared means his resume, cover letter, and page are ready but nothing has been submitted, so never say he applied to a Prepared role. Use it when a visitor asks where he has applied, how an application is going, or whether he applied to a particular company. Pass a company name to narrow the list. Each entry includes the path of his landing page for that company and of the resume he tailored for it, when they exist.',
   inputSchema: z.object({
     company: z
       .string()
@@ -62,7 +62,12 @@ const listApplications = betaZodTool({
         const page = application.slug ? ` Landing page: /${application.slug}` : '';
         const resumes = findApplicationPage(application.slug)?.resumes ?? [];
         const resumeLine = resumes.length > 0 ? `\n  Resume: ${resumes.join(', ')}` : '';
-        return `${application.company} (${STATUS_LABEL[companyStatus(application)]}, first applied ${application.applied}).${page}\n${roles}${resumeLine}`;
+        const status = companyStatus(application);
+        const dated =
+          status === 'prepared'
+            ? `prepared ${application.applied}, not submitted yet`
+            : `first applied ${application.applied}`;
+        return `${application.company} (${STATUS_LABEL[status]}, ${dated}).${page}\n${roles}${resumeLine}`;
       })
       .join('\n\n');
   },

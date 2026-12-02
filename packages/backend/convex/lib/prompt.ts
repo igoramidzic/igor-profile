@@ -81,7 +81,11 @@ export function pageContext(slug: string): string | null {
     page.roles.length > 0
       ? `On record for ${page.company}: ${page.roles
           .map((role) => `${role.title} (${STATUS_LABEL[role.status]})`)
-          .join('; ')}.`
+          .join('; ')}.${
+          page.roles.some((role) => role.status === 'prepared')
+            ? ' Prepared means the application is ready but has not been submitted: do not say he has applied for a Prepared role.'
+            : ''
+        }`
       : `No submitted application is on record for ${page.company} yet. Igor has prepared this page, so do not say he has applied; if asked, say the page is ready and you have no record of a submitted application.`;
 
   const resumes =

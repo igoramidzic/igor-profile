@@ -102,8 +102,8 @@ past work share one general conversation.
 and keeps it in the database for an hour. A page that is not deployed yet
 cannot be read; the agent then answers from my background and says so. Whether
 an application was actually submitted comes only from `list_applications`: a
-company with a page but no entry in `applications.ts` is described as prepared,
-not applied.
+company with a page but no entry in `applications.ts`, or whose roles are all
+`prepared`, is described as prepared, not applied.
 
 **Links and resumes.** The agent links company pages (`/<slug>`) whenever it
 mentions one, from any page. Each page's resume PDFs (`apps/web/public/<slug>/*.pdf`)
@@ -187,15 +187,18 @@ button that grows it into a large card while the page steps back behind it.
 
 ## Applications menu
 
-The "Applications" menu on the home page lists every company I've applied to
-and where each stands. It reads `packages/profile/src/applications.ts`:
+The "Applications" menu on the home page lists every company I've applied to,
+or have an application ready for, and where each stands. It reads `packages/profile/src/applications.ts`:
 
-- Add a company once its application is submitted, with its roles.
+- Add a company when its application is prepared, with its roles as `prepared`
+  (ready, not submitted). Set a role to `applied` once it is submitted, and
+  `applied` (the date) to the submit date. The count on the menu button leaves
+  prepared ones out.
 - Set `slug` when the company has a landing page, and the row opens it in a new tab.
 - Set `logo` to the company's slug on [simpleicons.org](https://simpleicons.org), or, when it
   has none there, to an image saved under `apps/web/public/logos/companies/`
   (the company's own site icon). Without a logo the row shows an initial.
-- Change a role's `status` (`applied`, `interviewing`, `offer`, `closed`) as
+- Change a role's `status` (`prepared`, `applied`, `interviewing`, `offer`, `closed`) as
   things move. A company shows the furthest-along status of its roles.
 
 The agent reads the same file, so it can answer "did he apply to X?".

@@ -1,12 +1,15 @@
-// Every application I've submitted, shown in the "Applications" menu on the
-// home page and readable by the site's agent (the `list_applications` tool).
+// Every application I've submitted or have ready to submit, shown in the
+// "Applications" menu on the home page and readable by the site's agent (the
+// `list_applications` tool).
 //
 // The source of truth is the tracker in my notes; this file is the public copy.
-// Add a company once its application is submitted. Set `slug` when the company
+// Add a company when its application is prepared (status `prepared`: the resume,
+// letter, and page are ready, nothing is submitted yet), and change the role to
+// `applied` once it is submitted. Set `slug` when the company
 // has a landing page at amidzic.me/<slug>, and the row links to it. Set `logo`
 // so the row shows the company's mark.
 
-export type ApplicationStatus = 'applied' | 'interviewing' | 'offer' | 'closed';
+export type ApplicationStatus = 'prepared' | 'applied' | 'interviewing' | 'offer' | 'closed';
 
 export interface ApplicationRole {
   title: string;
@@ -23,12 +26,16 @@ export interface Application {
    * Without one the row shows the company's initial.
    */
   logo?: string;
-  /** Date of the first application, YYYY-MM-DD. */
+  /**
+   * Date of the first application, YYYY-MM-DD. While every role is still
+   * `prepared`, the date the materials were prepared.
+   */
   applied: string;
   roles: ApplicationRole[];
 }
 
 export const STATUS_LABEL: Record<ApplicationStatus, string> = {
+  prepared: 'Prepared',
   applied: 'Applied',
   interviewing: 'Interviewing',
   offer: 'Offer',
@@ -40,7 +47,8 @@ const STATUS_RANK: Record<ApplicationStatus, number> = {
   offer: 0,
   interviewing: 1,
   applied: 2,
-  closed: 3,
+  prepared: 3,
+  closed: 4,
 };
 
 export const applications: Application[] = [
@@ -109,6 +117,13 @@ export const applications: Application[] = [
     roles: [{ title: 'Senior Software Engineer, Consumer Revenue', status: 'applied' }],
   },
   {
+    company: 'ElevenLabs',
+    logo: 'elevenlabs',
+    slug: 'elevenlabs',
+    applied: '2026-12-01',
+    roles: [{ title: 'Full-Stack Engineer (Frontend Leaning), Studio', status: 'prepared' }],
+  },
+  {
     company: 'Gamma',
     logo: '/logos/companies/gamma.svg',
     slug: 'gamma',
@@ -134,6 +149,13 @@ export const applications: Application[] = [
     roles: [{ title: 'Software Engineer, Fullstack', status: 'applied' }],
   },
   {
+    company: 'LangChain',
+    logo: 'langchain',
+    slug: 'langchain',
+    applied: '2026-12-01',
+    roles: [{ title: 'Senior Frontend Engineer, AI Observability & Evals Platform', status: 'prepared' }],
+  },
+  {
     company: 'Linear',
     logo: 'linear',
     slug: 'linear',
@@ -142,6 +164,18 @@ export const applications: Application[] = [
       { title: 'Senior / Staff Product Engineer', status: 'applied' },
       { title: 'Product Engineer', status: 'applied' },
     ],
+  },
+  {
+    company: 'Lithic',
+    slug: 'lithic',
+    applied: '2026-12-01',
+    roles: [{ title: 'Senior Software Engineer, Product Platform', status: 'prepared' }],
+  },
+  {
+    company: 'LiveKit',
+    slug: 'livekit',
+    applied: '2026-12-01',
+    roles: [{ title: 'Senior Product Engineer', status: 'prepared' }],
   },
   {
     company: 'Massive',
@@ -166,6 +200,15 @@ export const applications: Application[] = [
       { title: 'Software Engineer, Full Stack (People Innovation Labs)', status: 'applied' },
       { title: 'Software Engineer, Full Stack, Dots', status: 'applied' },
       { title: 'Software Engineer, Full Stack, ChatGPT Voice', status: 'applied' },
+    ],
+  },
+  {
+    company: 'OpenRouter',
+    slug: 'openrouter',
+    applied: '2026-12-01',
+    roles: [
+      { title: 'Software Engineer, Money Platform', status: 'prepared' },
+      { title: 'Software Engineer, Developer Products', status: 'prepared' },
     ],
   },
   {
@@ -200,6 +243,13 @@ export const applications: Application[] = [
     ],
   },
   {
+    company: 'Resend',
+    logo: 'resend',
+    slug: 'resend',
+    applied: '2026-12-01',
+    roles: [{ title: 'Software Engineer, Developer Tools', status: 'prepared' }],
+  },
+  {
     company: 'Riot Games',
     logo: 'riotgames',
     slug: 'riot',
@@ -208,6 +258,13 @@ export const applications: Application[] = [
       { title: 'Senior Software Engineer, Riot Client', status: 'applied' },
       { title: 'Staff Software Engineer, Enterprise AI', status: 'closed' },
     ],
+  },
+  {
+    company: 'Sanity',
+    logo: 'sanity',
+    slug: 'sanity',
+    applied: '2026-12-01',
+    roles: [{ title: 'Senior Software Engineer, Agent and Developer Experience', status: 'prepared' }],
   },
   {
     company: 'SpaceX',
@@ -225,6 +282,13 @@ export const applications: Application[] = [
     logo: 'supabase',
     applied: '2026-11-27',
     roles: [{ title: 'Software Engineer, AI Tooling', status: 'applied' }],
+  },
+  {
+    company: 'Temporal',
+    logo: 'temporal',
+    slug: 'temporal',
+    applied: '2026-12-01',
+    roles: [{ title: 'Senior Software Engineer, Cloud Applications', status: 'prepared' }],
   },
   {
     company: 'Tesla',

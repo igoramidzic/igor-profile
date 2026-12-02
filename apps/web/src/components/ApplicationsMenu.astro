@@ -1,6 +1,6 @@
 ---
 // The "Applications" menu in the home page's top bar: every company I've
-// applied to, with where each application stands. A row links to my landing
+// applied to or have an application ready for, with where each one stands. A row links to my landing
 // page for that company when there is one.
 //
 // It is a <details> element, so it opens without JavaScript; the script at the
@@ -35,7 +35,10 @@ const companies = sortedApplications().map((application) => ({
   status: companyStatus(application),
   mark: logoFor(application.logo),
 }));
-const open = companies.filter((company) => company.status !== 'closed').length;
+// The badge counts submitted applications that are still open, not prepared ones.
+const open = companies.filter(
+  (company) => company.status !== 'closed' && company.status !== 'prepared',
+).length;
 
 /** "Product Engineer" or "Product Engineer + 2 more". */
 function roleSummary(roles: { title: string }[]): string {
@@ -46,7 +49,7 @@ const counts = companies.reduce<Partial<Record<ApplicationStatus, number>>>((acc
   acc[company.status] = (acc[company.status] ?? 0) + 1;
   return acc;
 }, {});
-const summary = (['offer', 'interviewing', 'applied', 'closed'] as const)
+const summary = (['offer', 'interviewing', 'applied', 'prepared', 'closed'] as const)
   .filter((status) => counts[status])
   .map((status) => `${counts[status]} ${STATUS_LABEL[status].toLowerCase()}`)
   .join(' · ');
@@ -312,6 +315,10 @@ const summary = (['offer', 'interviewing', 'applied', 'closed'] as const)
   .apps-status[data-status='offer'] .apps-dot {
     background: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .apps-status[data-status='prepared'] .apps-dot {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--border-strong);
   }
   .apps-status[data-status='closed'] {
     color: var(--muted);

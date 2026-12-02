@@ -78,13 +78,15 @@ export function applicationSuggestions(page: ApplicationPage): PageSuggestion[] 
   const { company, roles } = page;
   const open = roles.filter((role) => role.status !== 'closed');
   const titles = (open.length > 0 ? open : roles).map((role) => role.title);
+  // Prepared roles are ready but not submitted, so the question must not say he applied.
+  const submitted = open.some((role) => role.status !== 'prepared');
 
   const fit: PageSuggestion =
     titles.length > 1
       ? {
           icon: 'scale',
           label: `Which ${company} role fits him best?`,
-          prompt: `Igor applied to ${titles.length} roles at ${company}: ${titles.join('; ')}. Which one fits his record best, and why?`,
+          prompt: `Igor ${submitted ? 'applied to' : 'has prepared applications for'} ${titles.length} roles at ${company}: ${titles.join('; ')}. Which one fits his record best, and why?`,
         }
       : {
           icon: 'scale',
