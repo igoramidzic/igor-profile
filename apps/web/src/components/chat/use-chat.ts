@@ -4,10 +4,21 @@ import type { Id } from '@igor/backend/dataModel';
 import { useMutation, useQuery } from 'convex/react';
 import { ConvexError } from 'convex/values';
 import { useMemo, useRef, useState } from 'react';
+import { analyticsId, markChatter, track } from './analytics';
 import { loadSession } from './session';
 
 /** Keep in step with MAX_MESSAGE_CHARS in packages/backend/convex/lib/limits.ts. */
 export const MAX_MESSAGE_CHARS = 6000;
+
+/** A short name for why a message could not be sent, for analytics. */
+function failureReason(error: unknown): string {
+  if (error instanceof ConvexError) {
+    const data = error.data as { code?: string; kind?: string; name?: string };
+    if (data.kind === 'RateLimited') return `rate_limited:${data.name ?? 'unknown'}`;
+    if (data.code) return data.code;
+  }
+  return 'network';
+}
 
 /** Why a message could not be sent, as a sentence for the visitor. */
 function explain(error: unknown): string {
@@ -37,8 +48,9 @@ function explain(error: unknown): string {
  *
  * `page` is the application page the chat is on (its slug), or undefined on
  * the home page. Each page has its own conversation for the same visitor.
+ * `company` is that page's company, for analytics.
  */
-export function useChat(page?: string) {
+export function useChat(page?: string, company?: string) {
   const [session] = useState(loadSession);
   const args = useMemo(
     () => (page ? { sessionId: session.id, page } : { sessionId: session.id }),
@@ -77,13 +89,24 @@ export function useChat(page?: string) {
   const text = input.trim();
   const tooLong = text.length > MAX_MESSAGE_CHARS;
 
-  const submit = (value: string) => {
+  /** `suggestion` is the label of the suggestion chip that sent it, if one did. */
+  const submit = (value: string, suggestion?: string) => {
     const message = value.trim();
     if (!message || generating || thread === undefined) return;
     setNotice(null);
     setInput('');
     preloadMessageResponse();
-    send({ ...args, text: message }).catch((error: unknown) => {
+    const number = messages.filter((entry) => entry.role === 'user').length + 1;
+    track('chat message sent', {
+      chat_message_number: number,
+      chat_message_length: message.length,
+      chat_source: suggestion ? 'suggestion' : 'typed',
+      chat_suggestion: suggestion,
+    });
+    if (number === 1) track('chat conversation started', { chat_source: suggestion ? 'suggestion' : 'typed' });
+    markChatter({ slug: page, company });
+    send({ ...args, text: message, analyticsId: analyticsId() }).catch((error: unknown) => {
+      track('chat message failed', { chat_failure: failureReason(error) });
       setNotice(explain(error));
       // Give the text back so nothing typed is lost.
       setInput((current) => current || message);
@@ -107,13 +130,23 @@ export function useChat(page?: string) {
     notice,
     textarea,
     submit,
-    stop: () => void stopMutation(args),
+    stop: () => {
+      track('chat reply stopped');
+      void stopMutation(args);
+    },
     retry: () => {
       setNotice(null);
-      retryMutation(args).catch((error: unknown) => setNotice(explain(error)));
+      track('chat reply retried');
+      retryMutation({ ...args, analyticsId: analyticsId() }).catch((error: unknown) => {
+        track('chat message failed', { chat_failure: failureReason(error), chat_retry: true });
+        setNotice(explain(error));
+      });
     },
     startOver: () => {
       setNotice(null);
+      track('chat new conversation', {
+        chat_previous_messages: messages.filter((entry) => entry.role === 'user').length,
+      });
       setGeneration((value) => value + 1);
       void reset(args);
       textarea.current?.focus();

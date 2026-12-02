@@ -9,6 +9,15 @@
 // The snippet only runs on amidzic.me, so `astro dev`, `astro preview` and
 // `wrangler dev` never send events. The project token is public by design
 // (PostHog's client tokens can only send events, not read them).
+//
+// Every event also carries `site_page` (the page's slug, or "home") and, on a
+// company application page, `company` and `application_page: true`, so
+// pageviews, chat events and the agent's LLM events can all be broken down by
+// which application a visitor was looking at. The chat's own events are in
+// src/components/chat/analytics.ts; the agent's are in
+// packages/backend/convex/lib/analytics.ts.
+import { fileURLToPath } from 'node:url';
+import { findApplicationPages } from './chat-widget.mjs';
 
 const TOKEN = 'phc_kWZSZ4una3XLZWVV2Kte9kJecP4PXAokKG3Q8JuXYta8';
 // Events and the SDK go through the site's own Worker (worker/index.js,
@@ -28,15 +37,21 @@ const LOADER = `!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posth
 const INTERNAL_PARAM = 'internal';
 const INTERNAL_ID = 'igor-amidzic';
 
-const SNIPPET = `if (/(^|\\.)amidzic\\.me$/.test(location.hostname)) {
+const snippet = (pages) => `if (/(^|\\.)amidzic\\.me$/.test(location.hostname)) {
 ${LOADER}
 var internalUrl = new URL(location.href);
 var markInternal = internalUrl.searchParams.has(${JSON.stringify(INTERNAL_PARAM)});
+var pageSlug = location.pathname.split('/').filter(Boolean).join('/');
+var pageCompany = ${JSON.stringify(pages)}[pageSlug];
+var pageProps = { site_page: pageSlug || 'home', application_page: Boolean(pageCompany) };
+if (pageCompany) pageProps.company = pageCompany;
 var config = {
   api_host: ${JSON.stringify(API_HOST)},
   ui_host: ${JSON.stringify(UI_HOST)},
   defaults: '2025-05-24',
   person_profiles: 'identified_only',
+  // Registered before the first pageview is sent.
+  loaded: function (ph) { ph.register(pageProps); },
 };
 if (markInternal) config.capture_pageview = false;
 posthog.init(${JSON.stringify(TOKEN)}, config);
@@ -51,8 +66,11 @@ export default function posthog() {
   return {
     name: 'posthog',
     hooks: {
-      'astro:config:setup': ({ injectScript }) => {
-        injectScript('head-inline', SNIPPET);
+      'astro:config:setup': ({ config, injectScript }) => {
+        const pages = Object.fromEntries(
+          findApplicationPages(fileURLToPath(config.root)).map((page) => [page.slug, page.company]),
+        );
+        injectScript('head-inline', snippet(pages));
       },
     },
   };

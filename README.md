@@ -285,6 +285,28 @@ To keep your own visits out of the stats, open `amidzic.me/?internal=1` once in
 each browser you use. It tags that browser as internal ("Internal / Test users"
 cohort) until its cookies are cleared.
 
+Every event carries `site_page` (the page's slug, or `home`), `application_page`,
+and on company pages `company`, so anything can be broken down by which
+application a visitor was looking at.
+
+The chat adds its own events (`apps/web/src/components/chat/analytics.ts`):
+`chat opened`, `chat closed`, `chat expanded` / `chat shrunk`,
+`chat suggestion clicked`, `chat conversation started`, `chat message sent`
+(message number, length, typed or suggestion), `chat message failed` (why),
+`chat reply stopped`, `chat reply retried` and `chat new conversation`. Sending
+a message creates a person profile for the visitor with their first and last
+chat page and company; visitors who only browse stay anonymous.
+
+The agent reports each reply as PostHog LLM analytics
+(`packages/backend/convex/lib/analytics.ts`): a `$ai_generation` per model
+request (model, tokens, cache use, latency, tools called; PostHog adds the
+cost) and a `$ai_trace` per reply with its outcome (complete, stopped, refused,
+empty, removed, failed). They are filed under the visitor's PostHog id, which
+the browser sends with each message, so they sit next to that visitor's other
+events; see them under LLM analytics in PostHog. The question and answer text
+are included; set `CAPTURE_CONTENT` to `false` in that file to send only the
+numbers. The chat's session id is never sent to PostHog.
+
 ## Font loading
 
 Pages import their fonts from `@fontsource` like normal; nothing else is

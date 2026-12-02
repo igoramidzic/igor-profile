@@ -52,6 +52,12 @@ export default defineSchema({
     status: v.union(v.literal('idle'), v.literal('generating')),
     stopRequested: v.boolean(),
     userMessageCount: v.number(),
+    /**
+     * The visitor's PostHog distinct id, from their latest message, so the
+     * agent's LLM analytics land on the same person (see lib/analytics.ts).
+     * Absent when PostHog isn't running in their browser.
+     */
+    analyticsId: v.optional(v.string()),
   }).index('by_session_page_active', ['sessionId', 'page', 'active']),
 
   messages: defineTable({

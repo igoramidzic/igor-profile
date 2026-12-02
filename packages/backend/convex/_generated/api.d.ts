@@ -10,6 +10,7 @@
 
 import type * as agent from "../agent.js";
 import type * as chat from "../chat.js";
+import type * as lib_analytics from "../lib/analytics.js";
 import type * as lib_config from "../lib/config.js";
 import type * as lib_limits from "../lib/limits.js";
 import type * as lib_prompt from "../lib/prompt.js";
@@ -28,6 +29,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   agent: typeof agent;
   chat: typeof chat;
+  "lib/analytics": typeof lib_analytics;
   "lib/config": typeof lib_config;
   "lib/limits": typeof lib_limits;
   "lib/prompt": typeof lib_prompt;

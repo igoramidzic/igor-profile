@@ -20,7 +20,8 @@ import { join } from 'node:path';
 
 const TITLE = /const title\s*=\s*(['"`])Igor Amidzic for (.+?)\1/;
 
-function findApplicationPages(root) {
+/** Every company application page: `{ slug, company }`, sorted by slug. Also used by posthog.mjs. */
+export function findApplicationPages(root) {
   const pages = [];
 
   const pagesDir = join(root, 'src/pages');

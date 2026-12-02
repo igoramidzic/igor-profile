@@ -9,6 +9,7 @@ import {
   rateLimiter,
   TURN_TIMEOUT_MS,
 } from './lib/limits';
+import { cleanAnalyticsId } from './lib/analytics';
 import { messageStatusValidator, partValidator } from './schema';
 
 // The public API of the chat. Visitors are anonymous: the browser makes up a
@@ -103,7 +104,7 @@ export const thread = query({
 
 /** Send a message. The agent's reply is generated in the background. */
 export const send = mutation({
-  args: { sessionId: v.string(), text: v.string(), page: pageArg },
+  args: { sessionId: v.string(), text: v.string(), page: pageArg, analyticsId: v.optional(v.string()) },
   returns: v.null(),
   handler: async (ctx, args) => {
     requireSession(args.sessionId);
@@ -112,6 +113,7 @@ export const send = mutation({
     if (text.length > MAX_MESSAGE_CHARS) throw new ConvexError({ code: 'too_long' as const });
 
     const page = requirePage(args.page);
+    const analyticsId = cleanAnalyticsId(args.analyticsId);
     let current = await activeThread(ctx, args.sessionId, page);
     if (current?.status === 'generating') throw new ConvexError({ code: 'busy' as const });
     if (current && current.userMessageCount >= MAX_USER_MESSAGES) {
@@ -133,6 +135,7 @@ export const send = mutation({
         status: 'idle',
         stopRequested: false,
         userMessageCount: 0,
+        analyticsId,
       });
       current = (await ctx.db.get(threadId))!;
     }
@@ -155,6 +158,7 @@ export const send = mutation({
       status: 'generating',
       stopRequested: false,
       userMessageCount: current.userMessageCount + 1,
+      ...(analyticsId ? { analyticsId } : {}),
     });
 
     await ctx.scheduler.runAfter(0, internal.agent.respond, {
@@ -170,7 +174,7 @@ export const send = mutation({
 
 /** Try again after a reply failed. Reuses the visitor's message instead of sending it twice. */
 export const retry = mutation({
-  args: { sessionId: v.string(), page: pageArg },
+  args: { sessionId: v.string(), page: pageArg, analyticsId: v.optional(v.string()) },
   returns: v.null(),
   handler: async (ctx, args) => {
     const { sessionId } = args;
@@ -193,7 +197,12 @@ export const retry = mutation({
     await rateLimiter.limit(ctx, 'sendMessageGlobalDaily', { throws: true });
 
     await ctx.db.patch(last._id, { status: 'pending', parts: [], error: undefined });
-    await ctx.db.patch(current._id, { status: 'generating', stopRequested: false });
+    const analyticsId = cleanAnalyticsId(args.analyticsId);
+    await ctx.db.patch(current._id, {
+      status: 'generating',
+      stopRequested: false,
+      ...(analyticsId ? { analyticsId } : {}),
+    });
     await ctx.scheduler.runAfter(0, internal.agent.respond, {
       threadId: current._id,
       userMessageId: previous._id,

@@ -8,6 +8,7 @@ import {
   AGENT_MAX_TOKENS,
   AGENT_MODEL,
 } from './lib/config';
+import { captureReply, type Generation, type Reply } from './lib/analytics';
 import { pageContext, systemPrompt } from './lib/prompt';
 import { shouldRemove } from './lib/screen';
 import { createAgentTools } from './lib/tools';
@@ -66,6 +67,25 @@ export const respond = internalAction({
     if (!turn) return null;
 
     const parts: Part[] = [];
+    const startedAt = Date.now();
+    const generations: Generation[] = [];
+    /** Sends this reply to PostHog, if the visitor's browser gave an id to file it under. */
+    const report = async (outcome: Reply['outcome'], answer: string, error?: string) => {
+      if (!turn.analyticsId) return;
+      await captureReply({
+        distinctId: turn.analyticsId,
+        traceId: assistantMessageId,
+        threadId,
+        page: turn.page,
+        outcome,
+        error,
+        // A removed message's text is erased from the database; it isn't sent either.
+        question: outcome === 'removed' ? '' : turn.userText,
+        answer,
+        generations,
+        latencyMs: Date.now() - startedAt,
+      });
+    };
     const apiKey = process.env.ANTHROPIC_API_KEY;
     if (!apiKey) {
       console.error('ANTHROPIC_API_KEY is not set on this Convex deployment.');
@@ -103,6 +123,7 @@ export const respond = internalAction({
           userMessageId,
           assistantMessageId,
         });
+        await report('removed', '');
         return null;
       }
 
@@ -166,6 +187,7 @@ export const respond = internalAction({
       try {
         rounds: for await (const stream of runner) {
           if (stopRequested) break;
+          const roundStartedAt = Date.now();
           activeStream = stream;
           settleTools();
           // Content block index in this response -> the part it is filling in.
@@ -224,6 +246,16 @@ export const respond = internalAction({
 
           if (stopRequested) break;
           const message = await stream.finalMessage();
+          generations.push({
+            model: message.model,
+            inputTokens: message.usage.input_tokens,
+            outputTokens: message.usage.output_tokens,
+            cacheReadTokens: message.usage.cache_read_input_tokens ?? 0,
+            cacheWriteTokens: message.usage.cache_creation_input_tokens ?? 0,
+            latencyMs: Date.now() - roundStartedAt,
+            stopReason: message.stop_reason,
+            tools: message.content.flatMap((block) => (block.type === 'tool_use' ? [block.name] : [])),
+          });
           if (message.stop_reason === 'refusal') {
             refused = true;
             break;
@@ -280,6 +312,7 @@ export const respond = internalAction({
             { role: 'assistant', content: writtenText || STOPPED_NOTE },
           ] satisfies MessageParam[]),
         });
+        await report('stopped', writtenText);
         return null;
       }
 
@@ -295,6 +328,7 @@ export const respond = internalAction({
             { role: 'assistant', content: text },
           ] satisfies MessageParam[]),
         });
+        await report(refused ? 'refused' : 'empty', text);
         return null;
       }
 
@@ -305,6 +339,7 @@ export const respond = internalAction({
         status: 'complete',
         turn: JSON.stringify(turnMessages),
       });
+      await report('complete', writtenText);
     } catch (error) {
       // Logged for the Convex dashboard. The visitor's text is deliberately left out.
       console.error('Agent reply failed:', error instanceof Error ? error.message : error);
@@ -332,6 +367,7 @@ export const respond = internalAction({
           return part;
         }),
       });
+      await report('failed', '', code);
     } finally {
       clearInterval(stopWatcher);
     }

@@ -14,6 +14,7 @@ import { ChatComposer } from '../ChatComposer';
 import { ChatMessages } from '../ChatMessages';
 import { createConvexClient } from '../convex';
 import { Icon } from '../Icon';
+import { track } from '../analytics';
 import { useChat } from '../use-chat';
 import { holdLayout } from './morph';
 import { rememberOpen, wasExpanded, wasOpen } from './open-state';
@@ -120,6 +121,7 @@ export function ChatPopup({ config, theme }: { config: PopupConfig; theme: Theme
     setInstant(false);
     setOpenedByVisitor((count) => count + 1);
     setOpen(true);
+    track('chat opened');
   };
   // Ends the text hold of a size change that is still under way (see morph.ts).
   const endHold = useRef<(() => void) | null>(null);
@@ -128,6 +130,7 @@ export function ChatPopup({ config, theme }: { config: PopupConfig; theme: Theme
     endHold.current?.();
     setExpanded(false);
     setOpen(false);
+    track('chat closed');
     launcher.current?.focus({ preventScroll: true });
   }, []);
   /** Grow into the expanded card or shrink back, with the text held still while the window moves. */
@@ -137,6 +140,7 @@ export function ChatPopup({ config, theme }: { config: PopupConfig; theme: Theme
     const animated = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     endHold.current = root.current && animated ? holdLayout(root.current, next) : null;
     setExpanded(next);
+    track(next ? 'chat expanded' : 'chat shrunk');
   }, []);
   const toggleExpanded = () => changeExpanded(!expanded);
 
@@ -279,7 +283,7 @@ function PopupChat({
   focusOnOpen: number;
   onClose: () => void;
 }) {
-  const chat = useChat(config.page?.slug);
+  const chat = useChat(config.page?.slug, config.page?.company);
   const loaded = chat.thread !== undefined;
 
   // Typing can start right away. Not on touch screens, where focus would cover
@@ -352,7 +356,8 @@ function PopupChat({
                 disabled={!loaded}
                 key={suggestion.label}
                 onClick={() => {
-                  if (!suggestion.fill) return chat.submit(suggestion.prompt);
+                  track('chat suggestion clicked', { chat_suggestion: suggestion.label, chat_suggestion_fills: Boolean(suggestion.fill) });
+                  if (!suggestion.fill) return chat.submit(suggestion.prompt, suggestion.label);
                   chat.setInput(suggestion.prompt);
                   chat.textarea.current?.focus();
                 }}

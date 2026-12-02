@@ -15,7 +15,12 @@ export const begin = internalQuery({
   args: { threadId: v.id('threads'), userMessageId: v.id('messages') },
   returns: v.union(
     v.null(),
-    v.object({ userText: v.string(), transcript: v.string(), page: v.optional(v.string()) }),
+    v.object({
+      userText: v.string(),
+      transcript: v.string(),
+      page: v.optional(v.string()),
+      analyticsId: v.optional(v.string()),
+    }),
   ),
   handler: async (ctx, args) => {
     const userMessage = await ctx.db.get(args.userMessageId);
@@ -29,6 +34,7 @@ export const begin = internalQuery({
       userText: userMessage.text,
       transcript: transcript?.messages ?? '[]',
       page: thread?.page,
+      analyticsId: thread?.analyticsId,
     };
   },
 });
