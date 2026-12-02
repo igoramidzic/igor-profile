@@ -283,8 +283,8 @@ export const applications: Application[] = [
     company: 'Temporal',
     logo: 'temporal',
     slug: 'temporal',
-    applied: '2026-12-01',
-    roles: [{ title: 'Senior Software Engineer, Cloud Applications', status: 'prepared' }],
+    applied: '2026-12-02',
+    roles: [{ title: 'Senior Software Engineer, Cloud Applications', status: 'applied' }],
   },
   {
     company: 'Tesla',
