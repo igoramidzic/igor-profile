@@ -167,12 +167,14 @@ export const applications: Application[] = [
   },
   {
     company: 'Lithic',
+    logo: '/logos/companies/lithic.png',
     slug: 'lithic',
     applied: '2026-12-01',
     roles: [{ title: 'Senior Software Engineer, Product Platform', status: 'prepared' }],
   },
   {
     company: 'LiveKit',
+    logo: '/logos/companies/livekit.png',
     slug: 'livekit',
     applied: '2026-12-01',
     roles: [{ title: 'Senior Product Engineer', status: 'prepared' }],
@@ -204,6 +206,7 @@ export const applications: Application[] = [
   },
   {
     company: 'OpenRouter',
+    logo: '/logos/companies/openrouter.png',
     slug: 'openrouter',
     applied: '2026-12-01',
     roles: [
