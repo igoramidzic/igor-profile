@@ -10,15 +10,9 @@ import { loadSession } from './session';
 /** Keep in step with MAX_MESSAGE_CHARS in packages/backend/convex/lib/limits.ts. */
 export const MAX_MESSAGE_CHARS = 6000;
 
-/**
- * The visitor's PostHog id for the backend, or nothing. Off until the live
- * backend accepts `analyticsId`: the backend rejects calls with fields it does
- * not know, so sending it early breaks the chat. Turn on after
- * `pnpm deploy:backend` has shipped packages/backend/convex/chat.ts.
- */
-const SEND_ANALYTICS_ID = false;
+/** The visitor's PostHog id for the backend's LLM analytics, or nothing. */
 function withAnalyticsId(): { analyticsId?: string } {
-  const id = SEND_ANALYTICS_ID ? analyticsId() : undefined;
+  const id = analyticsId();
   return id ? { analyticsId: id } : {};
 }
 

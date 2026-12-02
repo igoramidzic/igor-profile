@@ -376,17 +376,16 @@ Its production URL is committed in `apps/web/astro.config.mjs`, which is what a
 site build points the chat at. The Anthropic key is set on the production
 deployment (`pnpm convex env list --prod` shows the names).
 
-The site deploys on every push to `main`; the backend deploys when you run:
+Both deploy on every push to `main`: Cloudflare's build has a Convex deploy
+key, so it deploys the backend first and then the site. If the backend deploy
+fails, the build stops and the live site is left as it was. To deploy the
+backend on its own:
 
 ```bash
 pnpm deploy:backend
 ```
 
-Run it before pushing whenever `packages/backend` or `packages/profile`
-changed (new knowledge, a new application, a prompt edit), so the live agent
-matches the live site.
-
-To make that automatic, give Cloudflare a Convex deploy key. `pnpm build` runs
+How the deploy key is set up (and how to set it again). `pnpm build` runs
 `scripts/build.mjs`, and when `CONVEX_DEPLOY_KEY` is set it runs
 `convex deploy` first and then builds the site against that deployment:
 
