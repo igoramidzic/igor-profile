@@ -114,7 +114,7 @@ export const applications: Application[] = [
     logo: 'discord',
     slug: 'discord',
     applied: '2026-11-30',
-    roles: [{ title: 'Senior Software Engineer, Consumer Revenue', status: 'applied' }],
+    roles: [{ title: 'Senior Software Engineer, Consumer Revenue', status: 'closed' }],
   },
   {
     company: 'ElevenLabs',
