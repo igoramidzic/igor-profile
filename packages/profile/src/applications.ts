@@ -163,7 +163,7 @@ export const applications: Application[] = [
     logo: '/logos/companies/lithic.png',
     slug: 'lithic',
     applied: '2026-12-02',
-    roles: [{ title: 'Senior Software Engineer, Product Platform', status: 'applied' }],
+    roles: [{ title: 'Senior Software Engineer, Product Platform', status: 'closed' }],
   },
   {
     company: 'LiveKit',
@@ -219,7 +219,7 @@ export const applications: Application[] = [
     logo: 'perplexity',
     slug: 'perplexity',
     applied: '2026-11-30',
-    roles: [{ title: 'Member of Technical Staff (Software Engineer, Monetization)', status: 'applied' }],
+    roles: [{ title: 'Member of Technical Staff (Software Engineer, Monetization)', status: 'closed' }],
   },
   {
     company: 'Plaid',
