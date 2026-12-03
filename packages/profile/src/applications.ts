@@ -319,7 +319,7 @@ export const applications: Application[] = [
     logo: 'warp',
     slug: 'warp',
     applied: '2026-11-30',
-    roles: [{ title: 'Senior Software Engineer, Product', status: 'applied' }],
+    roles: [{ title: 'Senior Software Engineer, Product', status: 'closed' }],
   },
   {
     company: 'xAI',
