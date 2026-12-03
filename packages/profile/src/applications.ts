@@ -276,7 +276,7 @@ export const applications: Application[] = [
     logo: 'sanity',
     slug: 'sanity',
     applied: '2026-12-02',
-    roles: [{ title: 'Senior Software Engineer, Agent and Developer Experience', status: 'applied' }],
+    roles: [{ title: 'Senior Software Engineer, Agent and Developer Experience', status: 'closed' }],
   },
   {
     company: 'SpaceX',
