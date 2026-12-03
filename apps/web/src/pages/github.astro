@@ -1,0 +1,1589 @@
+---
+// A standalone page for the GitHub hiring teams. Like microsoft.astro, it
+// skips the Base layout and borrows the company's own look: the github.com
+// home page as of December 2026. A white page framed by thin grey vertical
+// rules; a centered hero with a large light-weight headline, a pill above it,
+// a grey rounded "form" with a green button beside a grey button, and a
+// five-color stripe under it; a framed product walkthrough on a grid-paper
+// background; a mono activity strip; centered section heads; bordered cards
+// with a mock-up panel on top; a quote beside mono green numbers; and a pale
+// green-grey footer with a 2px dark green top rule and mono uppercase labels.
+//
+// Values read from github.com on 2026-12-02 (1440px wide): body 14px/21px
+// #1f2328; hero h1 56px/61.6px weight 440, #000; section h2 40px/48px 400-460;
+// platform card h3 28px/37.8px 400; small card h3 20px/26px 400; lede and card
+// text 18px/27px, letter-spacing .18px, #58635b; quote 32px/43.2px 480; stats
+// mono 34px/44.2px #08872b with mono 14px/21px labels (letter-spacing .21px);
+// primary button #08872b, white text, 14px, radius 6px, padding 6px 20px;
+// secondary button rgba(0,0,0,.06) with a 1px #d2d9d4 border; small buttons
+// 32px tall, padding 0 12px; nav "Sign up" button #000; pill #f9fbf9 with a
+// 1px #e4ebe6 border, link blue #0969da; frame rules #e4ebe6, inner borders
+// #d2d9d4, card radius 8px; content frame about 1169px wide; stripe colors
+// #0377ff, #0fbf3e, #c898fd, #ff80d2, #08872b; footer #f2f5f3 with a 2px
+// #0d6731 top border.
+//
+// Fonts: GitHub's Mona Sans is open source (SIL OFL), so it is used here via
+// @fontsource-variable/mona-sans; no font files are taken from github.com.
+// Mona Sans Mono is not on Fontsource, so Geist Mono (also OFL, already in the
+// site) stands in for it in the mono labels and numbers.
+//
+// Nothing here is GitHub's: no Octocat or other logo, no Mona or other
+// illustrations, no screenshots, no customer logos, and no copy. The
+// walkthrough and card panels are HTML and CSS drawn with Igor's own facts.
+import '@fontsource-variable/mona-sans';
+import '@fontsource-variable/geist-mono';
+import codeReviewRaw from '../data/github/code-and-review.txt?raw';
+import automationsRaw from '../data/github/agent-automations.txt?raw';
+import mcpCoreRaw from '../data/github/mcp-core.txt?raw';
+import { socials } from '../data/profile';
+
+const title = 'Igor Amidzic for GitHub';
+const description =
+  'Igor Amidzic is applying to GitHub for Code and Review, Copilot Agent Automations, and MCP Core. Senior engineer at KeyBank, founder of Finnear and Kualia, builder of two remote MCP servers.';
+const email = 'igor@amidzic.me';
+const mailto = `mailto:${email}?subject=GitHub%20%2B%20Igor`;
+
+const paragraphs = (raw: string) =>
+  raw
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+const roles = [
+  {
+    id: 'code-and-review',
+    team: 'Code and Review',
+    title: 'Senior Software Engineer, Code and Review',
+    req: '7800',
+    fit: 'Product-focused full stack, strongest in React and TypeScript. I own the React app and Express backend for KeyBank\'s internal agent chat platform, and pull requests and code review fill much of my day, often next to AI agents.',
+    resume: '/github/igor-amidzic-github-code-and-review-2026-12-02.pdf',
+    href: 'https://www.github.careers/careers-home/jobs/7800',
+    letter: paragraphs(codeReviewRaw),
+    panel: 'diff',
+  },
+  {
+    id: 'agent-automations',
+    team: 'Copilot Agent Automations',
+    title: 'Senior Software Engineer, Copilot Agent Automations',
+    req: '8362',
+    fit: 'Agents that act on repository events and schedules, reach the tools they need, and stay visible and controllable. I built agent workflows at KeyBank, two MCP servers, and per-step model usage and cost tracking for an in-app assistant.',
+    resume: '/github/igor-amidzic-github-agent-automations-2026-12-02.pdf',
+    href: 'https://www.github.careers/careers-home/jobs/8362',
+    letter: paragraphs(automationsRaw),
+    panel: 'run',
+  },
+  {
+    id: 'mcp-core',
+    team: 'MCP Core',
+    title: 'Software Engineer II, MCP Core',
+    req: '7070',
+    fit: 'The MCP Platform that gives agents secure access to tools and context. I built two remote MCP servers end to end: OAuth sign-in for agents, scoped read and write access, revocable connections, and spec tests.',
+    resume: '/github/igor-amidzic-github-mcp-core-2026-12-02.pdf',
+    href: 'https://www.github.careers/careers-home/jobs/7070',
+    letter: paragraphs(mcpCoreRaw),
+    panel: 'rpc',
+  },
+];
+
+const work = [
+  {
+    name: 'KeyBank',
+    tag: 'Senior Software Developer, 2022 to now',
+    text: 'I own the complete React app for an internal AI agent chat platform and its TypeScript and Express backend for chat sessions and feedback on agent responses. Before that, a greenfield account opening platform that reached 1,500+ bankers.',
+  },
+  {
+    name: 'Finnear',
+    tag: 'Founder, current product',
+    text: 'A personal finance app in React 19, TypeScript, TanStack Router, and Convex, with a remote MCP server of 50+ OAuth-scoped tools and CI on every pull request. Pre-launch.',
+    href: 'https://finnear.app',
+    link: 'finnear.app',
+  },
+  {
+    name: 'Kualia',
+    tag: 'Founder, open source (MIT)',
+    text: 'An envelope budgeting app I built and ran on web and iOS with paid subscribers, now sunset. It shipped a 35-tool MCP server and an in-app assistant on the same tool registry.',
+    href: 'https://github.com/igoramidzic/kualia-oss',
+    link: 'kualia-oss',
+  },
+  {
+    name: 'Foundations IT',
+    tag: 'Developer and team lead',
+    text: 'An e-commerce website builder, shopping cart, and onboarding flow in Angular, .NET, and Node.js. I led 5+ developers, assigned work, and did the code reviews.',
+  },
+];
+
+const stack = [
+  { name: 'TypeScript and React', note: 'KeyBank agent chat platform, Finnear (React 19)', state: 'Daily' },
+  { name: 'Node.js and Express', note: 'TypeScript backend at KeyBank', state: 'Daily' },
+  { name: 'Pull requests with AI agents', note: 'Claude Code is my primary workflow; AI review on every Finnear PR', state: 'Daily' },
+  { name: 'MCP servers and OAuth for agents', note: 'Finnear (50+ tools), Kualia (35 tools, JSON-RPC, scoped OAuth, spec tests)', state: 'Shipped' },
+  { name: 'GitHub Actions CI', note: 'Lint, typecheck, tests, and builds on every change', state: 'Shipped' },
+  { name: 'Agent telemetry', note: 'Per-step model usage and cost in PostHog for Kualia\'s assistant', state: 'Shipped' },
+  { name: 'Convex, PostgreSQL, Supabase', note: 'Finnear and Kualia data models', state: 'Shipped' },
+  { name: 'Vitest, Jasmine, Karma', note: '60+ Vitest files in Finnear; unit tests at KeyBank', state: 'Shipped' },
+  { name: 'Angular, C#, and .NET', note: 'KeyBank account opening, Kualia web, Foundations IT', state: 'Shipped' },
+  { name: 'Ruby on Rails', note: 'A plus for Code and Review; I have not written Ruby yet', state: 'New to me' },
+  { name: 'Azure', note: 'A bonus for MCP Core; my deploys have been Cloudflare Workers and Convex', state: 'New to me' },
+  { name: 'A codebase the size of GitHub\'s', note: 'Far larger than anything I have worked in', state: 'New to me' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="author" content="Igor Amidzic" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="alternate" type="text/markdown" href="/github.md" title="Markdown version" />
+    <link rel="alternate" type="text/plain" href="/github/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to main content</a>
+
+    <header class="nav" data-llm-skip>
+      <div class="nav-in">
+        <a class="brand" href="/github">Igor Amidzic</a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#roles">Roles</a>
+          <a href="#work">Work</a>
+          <a href="#why">Why GitHub</a>
+          <a href="#stack">Stack</a>
+        </nav>
+        <div class="nav-end">
+          <a class="nav-plain" href="/">amidzic.me</a>
+          <a class="btn btn-black" href={mailto}>Email Igor</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="frame">
+        <section class="hero">
+          <a class="pill" href="#roles" data-llm-skip>
+            <span class="pill-dot" aria-hidden="true"></span>
+            Applying to GitHub: 3 roles
+            <span class="pill-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+          <h1>Building the tools developers and their agents work in</h1>
+          <p class="lede">
+            I'm Igor Amidzic, a senior software developer at KeyBank and the founder of Kualia, Inc. Seven years of
+            TypeScript web products and the services behind them, and two remote MCP servers I built end to end.
+          </p>
+          <div class="hero-cta">
+            <div class="mailbar">
+              <span class="mailbar-text" data-llm-skip>{email}</span>
+              <a class="btn btn-green" href={mailto}>Email Igor</a>
+            </div>
+            <a class="btn btn-grey btn-lg" href="#roles" data-llm-skip>See the three roles</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="stripe" aria-hidden="true">
+        <i style="background:#0377ff"></i><i style="background:#0fbf3e"></i><i style="background:#c898fd"></i><i
+          style="background:#ff80d2"></i
+        ><i style="background:#08872b"></i>
+      </div>
+
+      <div class="frame">
+        <section class="walk" aria-label="Product walkthrough" data-llm-skip>
+          <div class="app" aria-hidden="true">
+            <div class="app-side">
+              <p class="side-h">finnear</p>
+              <p class="side-i">Pull requests</p>
+              <p class="side-i">Actions</p>
+              <p class="side-i on">Agent session</p>
+              <p class="side-i">Connected agents</p>
+            </div>
+            <div class="app-chat">
+              <p class="app-title">Agent session</p>
+              <div class="bubble me">How much did I spend on groceries last month?</div>
+              <ul class="calls">
+                <li><span class="ok"></span>Called <code>get_categories</code></li>
+                <li><span class="ok"></span>Called <code>summarize_transactions</code></li>
+                <li><span class="ok"></span>Read-only access, OAuth sign-in</li>
+              </ul>
+              <div class="bubble agent">Here is last month's grocery total, with the merchants behind it.</div>
+              <div class="composer">Ask about your money</div>
+            </div>
+            <div class="app-pr">
+              <p class="pr-title">Pull request <span>finnear / main</span></p>
+              <p class="pr-state"><span class="tag-open">Open</span> wants to merge into main</p>
+              <div class="checks">
+                <p class="checks-h">All checks have passed</p>
+                <p class="check"><span class="ok"></span>Lint<em>Passed</em></p>
+                <p class="check"><span class="ok"></span>Typecheck<em>Passed</em></p>
+                <p class="check"><span class="ok"></span>Test (Vitest, 60+ files)<em>Passed</em></p>
+                <p class="check"><span class="ok"></span>Build<em>Passed</em></p>
+                <p class="check"><span class="ok"></span>Cloudflare validation<em>Passed</em></p>
+                <p class="check"><span class="dot-ai"></span>Claude review<em>Advisory</em></p>
+              </div>
+              <span class="btn btn-green btn-sm">Merge pull request</span>
+            </div>
+          </div>
+        </section>
+
+        <ul class="activity">
+          <li data-llm-text="Remote since 2022, on distributed teams">
+            <strong>2022</strong><span>remote on distributed teams since</span>
+          </li>
+          <li data-llm-text="50+ OAuth-scoped tools in Finnear's MCP server">
+            <strong>50+</strong><span>OAuth-scoped tools in Finnear's MCP server</span>
+          </li>
+          <li data-llm-text="35 tools in Kualia's MCP server, over JSON-RPC">
+            <strong>35</strong><span>tools in Kualia's MCP server, over JSON-RPC</span>
+          </li>
+          <li data-llm-text="1,500+ bankers use the account opening platform I helped build">
+            <strong>1,500+</strong><span>bankers on the platform I helped build</span>
+          </li>
+        </ul>
+
+        <section class="center" id="mcp">
+          <h2 class="h2">I build the tools agents reach for</h2>
+          <p class="sub">
+            Finnear's remote MCP server lets Claude, ChatGPT, and other assistants read and update a user's finances,
+            with OAuth sign-in instead of API keys and a page to see and disconnect every agent. Kualia's used OAuth
+            scopes to keep reads apart from writes.
+          </p>
+          <p class="center-cta">
+            <a class="btn btn-green btn-lg" href="#roles" data-llm-skip>See the roles</a>
+            <a class="btn btn-grey btn-lg" href="https://github.com/igoramidzic/kualia-oss">Read kualia-oss</a>
+          </p>
+          <div class="settings" aria-hidden="true" data-llm-skip>
+            <div class="set-head">
+              <span>Settings</span><span class="sep">/</span><span>Connected agents</span>
+            </div>
+            <div class="set-body">
+              <div class="set-row">
+                <div><p class="set-name">Claude</p><p class="set-meta">Read and write &middot; OAuth</p></div>
+                <span class="btn btn-grey btn-sm">Disconnect</span>
+              </div>
+              <div class="set-row">
+                <div><p class="set-name">ChatGPT</p><p class="set-meta">Read only &middot; OAuth</p></div>
+                <span class="btn btn-grey btn-sm">Disconnect</span>
+              </div>
+              <div class="set-tools">
+                <code>get_accounts</code><code>search_transactions</code><code>save_merchant_rule</code><code
+                  >set_savings_goal</code
+                ><code>get_retirement_plan</code><code>+ 45 more</code>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="roles">
+          <h2 class="h2 block-h">The roles</h2>
+          <p class="sub block-sub">Three teams, a resume tailored to each, and a letter for each. All remote, US.</p>
+          <div class="roles">
+            {
+              roles.map((r) => (
+                <article class="role" id={r.id}>
+                  <div class="panel" aria-hidden="true" data-llm-skip>
+                    {r.panel === 'diff' && (
+                      <div class="mini">
+                        <p class="mini-h">Suggested change</p>
+                        <p class="ln del">- const scopes = ['read'];</p>
+                        <p class="ln add">+ const scopes = canWrite</p>
+                        <p class="ln add">+   ? ['read', 'write'] : ['read'];</p>
+                        <p class="mini-foot">
+                          <span class="btn btn-green btn-xs">Commit suggestion</span>
+                        </p>
+                      </div>
+                    )}
+                    {r.panel === 'run' && (
+                      <div class="mini">
+                        <p class="mini-h">Assistant run (Kualia)</p>
+                        <p class="ln"><span class="ok"></span>step 1: docs MCP lookup</p>
+                        <p class="ln"><span class="ok"></span>step 2: shared tool registry call</p>
+                        <p class="ln"><span class="ok"></span>step 3: answer</p>
+                        <p class="ln muted">usage and cost per step: PostHog</p>
+                      </div>
+                    )}
+                    {r.panel === 'rpc' && (
+                      <div class="mini">
+                        <p class="mini-h">POST /mcp</p>
+                        <p class="ln">{'{"jsonrpc":"2.0","method":"tools/list"}'}</p>
+                        <p class="ln add">35 tools</p>
+                        <p class="ln muted">scopes: app:read budgets:write transactions:write</p>
+                      </div>
+                    )}
+                  </div>
+                  <div class="role-body">
+                    <p class="mono-label">{r.team}</p>
+                    <h3>{r.title}</h3>
+                    <p class="role-meta">Remote, US &middot; Req {r.req}</p>
+                    <p class="role-fit">{r.fit}</p>
+                    <p class="role-cta">
+                      <a class="btn btn-green" href={r.resume}>
+                        Resume (PDF)
+                      </a>
+                      <a class="btn btn-grey" href={r.href}>
+                        Read the posting
+                      </a>
+                    </p>
+                    <details data-llm-heading={`Cover letter: ${r.title}`}>
+                      <summary data-llm-skip>Read the cover letter</summary>
+                      <div class="letter">
+                        {r.letter.map((p) => (
+                          <p>{p}</p>
+                        ))}
+                      </div>
+                    </details>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="block" id="work">
+          <h2 class="h2 block-h">Where I have built</h2>
+          <div class="work">
+            {
+              work.map((w) => (
+                <article class="wcard">
+                  <h3>{w.name}</h3>
+                  <p class="wtag">{w.tag}</p>
+                  <p class="wtext">{w.text}</p>
+                  {w.href && (
+                    <p class="wlink">
+                      <a class="btn btn-grey btn-sm" href={w.href}>
+                        {w.link}
+                      </a>
+                    </p>
+                  )}
+                </article>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="why" id="why">
+          <div>
+            <h2 class="h2-sm">Why GitHub</h2>
+            <p class="why-cta" data-llm-skip><a class="btn btn-grey btn-lg" href={mailto}>Email Igor</a></p>
+          </div>
+          <div class="prose">
+            <p>
+              Pull requests and code review are where I spend much of my day, and more and more of that time is next
+              to an AI agent. Working on diffs, reviews, merging, and the agents that now take part in them would mean
+              building for something I use constantly.
+            </p>
+            <p>
+              Giving agents secure access to the right tools and context is the problem I have spent most of my side
+              project time on over the past year. Building two MCP servers taught me a lot about tool design, scoped
+              access, and how much context an agent actually needs.
+            </p>
+            <p>
+              I have worked remotely on distributed teams since 2022, and I own what I ship: APIs, data models, tests,
+              and the CI that runs on every change.
+            </p>
+          </div>
+        </section>
+
+        <section class="quote">
+          <figure class="q-main">
+            <span class="q-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote>
+              <p>Building alone has taught me to make practical scope decisions and ship in small, useful steps.</p>
+            </blockquote>
+            <figcaption>
+              <span class="q-name">Igor Amidzic</span>
+              <span class="q-role">Founder, Kualia, Inc.</span>
+            </figcaption>
+          </figure>
+          <div class="q-stats">
+            <div data-llm-text="7+ years of professional software experience">
+              <strong>7+</strong><span>years building production software</span>
+            </div>
+            <div data-llm-text="60 to 10 minutes to open a business account at KeyBank">
+              <strong>60 &rarr; 10</strong><span>minutes to open a business account at KeyBank</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="stack">
+          <h2 class="h2 block-h">Stack</h2>
+          <p class="sub block-sub">What I use every day, what I have shipped, and what would be new.</p>
+          <table class="stack">
+            <thead data-llm-skip>
+              <tr>
+                <th scope="col">Technology</th>
+                <th scope="col">Where</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                stack.map((s) => (
+                  <tr>
+                    <th scope="row" data-llm-text={`${s.name} (${s.state.toLowerCase()}): ${s.note}`}>
+                      {s.name}
+                    </th>
+                    <td data-llm-skip>{s.note}</td>
+                    <td data-llm-skip>
+                      <span class={`label label-${s.state.toLowerCase().replace(/ /g, '-')}`}>{s.state}</span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </section>
+
+        <section class="close">
+          <div class="close-l">
+            <p class="mono-label">Tampa, Florida &middot; remote</p>
+            <h2 class="h2-sm">Let's talk about the work</h2>
+          </div>
+          <div class="close-r">
+            <p>Email is the fastest way to reach me. My code and the open-source Kualia app are on GitHub.</p>
+            <div class="mailbar">
+              <span class="mailbar-text" data-llm-skip>{email}</span>
+              <a class="btn btn-green" href={mailto}>Email Igor</a>
+            </div>
+            <p class="close-links">
+              {
+                socials
+                  .filter((s) => s.name === 'GitHub' || s.name === 'LinkedIn')
+                  .map((s) => (
+                    <a class="btn btn-grey btn-sm" href={s.url}>
+                      {s.name}
+                    </a>
+                  ))
+              }
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-in">
+        <p class="mono-label foot-h"><span class="sq" aria-hidden="true"></span>About this page</p>
+        <p class="foot-note">
+          This is a personal page made by Igor Amidzic for the GitHub hiring teams. It is not affiliated with or
+          endorsed by GitHub. Its layout is modeled on github.com; no GitHub logos, images, illustrations, or text are
+          used. Mona Sans is GitHub's open-source typeface (SIL Open Font License).
+        </p>
+        <p class="foot-row">
+          <span>Prepared December 2, 2026</span>
+          <a href="/">amidzic.me</a>
+        </p>
+      </div>
+    </footer>
+
+    <style is:global>
+      :root {
+        --black: #000000;
+        --fg: #1f2328;
+        --muted: #58635b;
+        --white: #ffffff;
+        --green: #08872b;
+        --green-hover: #067424;
+        --green-dark: #0d6731;
+        --blue: #0969da;
+        --rule: #e4ebe6;
+        --border: #d2d9d4;
+        --grey-btn: rgba(0, 0, 0, 0.06);
+        --grey-btn-hover: rgba(0, 0, 0, 0.1);
+        --tint: #f9fbf9;
+        --foot: #f2f5f3;
+        --radius: 6px;
+        --card-radius: 8px;
+        --frame: 1169px;
+        --pad: 48px;
+        --font: 'Mona Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial,
+          sans-serif;
+        --mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--fg);
+        font-family: var(--font);
+        font-size: 14px;
+        line-height: 21px;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--blue);
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 76px;
+        z-index: 30;
+        background: var(--white);
+        padding: 8px 12px;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        color: var(--black);
+        font-weight: 400;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        padding: 0 12px;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        font-size: 14px;
+        line-height: 21px;
+        font-weight: 400;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.15s;
+      }
+      .btn-lg {
+        min-height: 43px;
+        padding: 6px 20px;
+      }
+      .btn-sm {
+        min-height: 28px;
+        padding: 0 10px;
+        font-size: 13px;
+      }
+      .btn-xs {
+        min-height: 24px;
+        padding: 0 8px;
+        font-size: 12px;
+      }
+      .btn-green {
+        background: var(--green);
+        color: var(--white);
+      }
+      .btn-green:hover {
+        background: var(--green-hover);
+      }
+      .btn-grey {
+        background: var(--grey-btn);
+        border-color: var(--border);
+        color: var(--black);
+      }
+      .btn-grey:hover {
+        background: var(--grey-btn-hover);
+      }
+      .btn-black {
+        background: var(--black);
+        color: var(--white);
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .btn-black:hover {
+        background: #24292f;
+      }
+
+      /* Nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--white);
+        border-bottom: 1px solid var(--rule);
+      }
+      .nav-in {
+        height: 68px;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .brand {
+        color: var(--black);
+        font-weight: 600;
+        font-size: 18px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav-links {
+        display: flex;
+        gap: 24px;
+      }
+      .nav-links a,
+      .nav-plain {
+        color: var(--black);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav-links a:hover,
+      .nav-plain:hover {
+        color: var(--muted);
+      }
+      .nav-end {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      /* Frame: the thin grey rules down both sides */
+      .frame {
+        max-width: var(--frame);
+        margin: 0 auto;
+        border-left: 1px solid var(--rule);
+        border-right: 1px solid var(--rule);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 72px var(--pad) 64px;
+        text-align: center;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px 8px 8px;
+        border-radius: 9999px;
+        border: 1px solid var(--rule);
+        background: var(--tint);
+        color: var(--blue);
+        text-decoration: none;
+      }
+      .pill-dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: conic-gradient(#0377ff, #0fbf3e, #c898fd, #ff80d2, #0377ff);
+      }
+      .pill-arrow {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--grey-btn);
+        color: var(--black);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+      h1 {
+        margin: 28px auto 0;
+        max-width: 760px;
+        font-size: 56px;
+        line-height: 61.6px;
+        font-weight: 440;
+        letter-spacing: -0.5px;
+      }
+      .lede,
+      .sub {
+        font-size: 18px;
+        line-height: 27px;
+        letter-spacing: 0.18px;
+        color: var(--muted);
+      }
+      .lede {
+        max-width: 640px;
+        margin: 20px auto 0;
+      }
+      .hero-cta {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+      .mailbar {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 4px 4px 16px;
+        border-radius: var(--card-radius);
+        border: 1px solid var(--border);
+        background: var(--grey-btn);
+        min-width: 360px;
+        justify-content: space-between;
+      }
+      .mailbar-text {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .mailbar .btn {
+        min-height: 35px;
+        padding: 0 20px;
+      }
+
+      /* Five-color stripe */
+      .stripe {
+        display: flex;
+        height: 3px;
+      }
+      .stripe i {
+        flex: 1;
+      }
+
+      /* Walkthrough */
+      .walk {
+        padding: 48px var(--pad);
+        background-color: #f6f8f7;
+        background-image:
+          linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+        background-size: 12px 12px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .app {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--card-radius);
+        display: grid;
+        grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr);
+        overflow: hidden;
+        min-height: 400px;
+      }
+      .app-side {
+        border-right: 1px solid var(--rule);
+        padding: 16px 12px;
+        background: var(--tint);
+      }
+      .side-h {
+        margin: 0 0 12px;
+        font-weight: 600;
+        color: var(--black);
+      }
+      .side-i {
+        margin: 2px 0;
+        padding: 4px 8px;
+        border-radius: var(--radius);
+        color: var(--muted);
+      }
+      .side-i.on {
+        background: var(--grey-btn);
+        color: var(--black);
+      }
+      .app-chat {
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        border-right: 1px solid var(--rule);
+      }
+      .app-title,
+      .pr-title {
+        margin: 0;
+        font-weight: 600;
+        color: var(--black);
+      }
+      .pr-title span {
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .bubble {
+        padding: 10px 14px;
+        border-radius: var(--card-radius);
+        max-width: 90%;
+      }
+      .bubble.me {
+        align-self: flex-end;
+        background: var(--grey-btn);
+        border: 1px solid var(--border);
+      }
+      .bubble.agent {
+        border: 1px solid var(--rule);
+      }
+      .calls {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .calls li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 2px 0;
+      }
+      code,
+      .mini .ln {
+        font-family: var(--mono);
+        font-size: 12.5px;
+      }
+      .ok {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--green);
+        display: inline-block;
+      }
+      .dot-ai {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #c898fd;
+        display: inline-block;
+      }
+      .composer {
+        margin-top: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--card-radius);
+        padding: 10px 12px;
+        color: #8c959f;
+      }
+      .app-pr {
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .pr-state {
+        margin: 0;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tag-open {
+        background: var(--green);
+        color: var(--white);
+        border-radius: 9999px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+      .checks {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--green);
+        border-radius: var(--card-radius);
+        padding: 8px 12px;
+      }
+      .checks-h {
+        margin: 0 0 6px;
+        font-weight: 600;
+        color: var(--black);
+      }
+      .check {
+        margin: 0;
+        padding: 4px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-top: 1px solid var(--rule);
+      }
+      .check em {
+        margin-left: auto;
+        font-style: normal;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      /* Activity strip */
+      .activity {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-bottom: 1px solid var(--rule);
+      }
+      .activity li {
+        padding: 20px 24px;
+        border-right: 1px solid var(--rule);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .activity li:last-child {
+        border-right: 0;
+      }
+      .activity strong {
+        font-family: var(--mono);
+        font-weight: 400;
+        font-size: 22px;
+        line-height: 30px;
+        color: var(--green);
+      }
+      .activity span,
+      .mono-label {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 20px;
+        letter-spacing: 0.21px;
+        color: var(--muted);
+      }
+      .mono-label {
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      /* Centered section */
+      .center {
+        padding: 80px var(--pad);
+        text-align: center;
+        border-bottom: 1px solid var(--rule);
+      }
+      .h2 {
+        font-size: 40px;
+        line-height: 48px;
+        font-weight: 460;
+        letter-spacing: -0.3px;
+      }
+      .h2-sm {
+        font-size: 34px;
+        line-height: 44.2px;
+        font-weight: 460;
+      }
+      .center .sub {
+        max-width: 640px;
+        margin: 16px auto 0;
+      }
+      .center-cta {
+        margin: 28px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+      .settings {
+        margin: 48px auto 0;
+        max-width: 760px;
+        text-align: left;
+        border: 1px solid var(--border);
+        border-bottom: 0;
+        border-radius: var(--card-radius) var(--card-radius) 0 0;
+        overflow: hidden;
+      }
+      .set-head {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px;
+        background: var(--tint);
+        border-bottom: 1px solid var(--rule);
+        color: var(--black);
+        font-weight: 600;
+      }
+      .set-head .sep {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .set-body {
+        padding: 8px 16px 20px;
+      }
+      .set-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .set-name {
+        margin: 0;
+        color: var(--black);
+        font-weight: 600;
+      }
+      .set-meta {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .set-tools {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .set-tools code {
+        padding: 2px 8px;
+        border: 1px solid var(--rule);
+        border-radius: var(--radius);
+        background: var(--tint);
+        color: var(--fg);
+      }
+
+      /* Blocks */
+      .block {
+        padding: 80px var(--pad);
+        border-bottom: 1px solid var(--rule);
+      }
+      .block-h {
+        text-align: center;
+      }
+      .block-sub {
+        text-align: center;
+        max-width: 640px;
+        margin: 12px auto 0;
+      }
+
+      /* Roles */
+      .roles {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+      .role {
+        border: 1px solid var(--border);
+        border-radius: var(--card-radius);
+        overflow: hidden;
+        background: var(--white);
+      }
+      .panel {
+        height: 170px;
+        padding: 20px;
+        background-color: #f6f8f7;
+        background-image:
+          linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+        background-size: 12px 12px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mini {
+        width: 100%;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--card-radius);
+        padding: 10px 12px;
+        overflow: hidden;
+      }
+      .mini-h {
+        margin: 0 0 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--black);
+      }
+      .mini .ln {
+        margin: 0;
+        padding: 1px 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--fg);
+      }
+      .ln.del {
+        background: #ffebe9;
+        color: #82071e;
+      }
+      .ln.add {
+        background: #dafbe1;
+        color: #116329;
+      }
+      .ln.muted {
+        color: var(--muted);
+      }
+      .mini-foot {
+        margin: 8px 0 0;
+        text-align: right;
+      }
+      .role-body {
+        padding: 24px;
+      }
+      .role h3 {
+        margin-top: 6px;
+        font-size: 22px;
+        line-height: 29px;
+      }
+      .role-meta {
+        margin: 6px 0 0;
+        color: var(--muted);
+      }
+      .role-fit {
+        margin: 12px 0 0;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.16px;
+        color: var(--muted);
+      }
+      .role-cta {
+        margin: 20px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      details {
+        margin-top: 20px;
+        border-top: 1px solid var(--rule);
+        padding-top: 14px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--blue);
+      }
+      .letter {
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 22px;
+        color: var(--fg);
+      }
+      .letter p {
+        margin: 0 0 12px;
+        white-space: pre-line;
+      }
+
+      /* Work */
+      .work {
+        margin-top: 48px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: 1px solid var(--rule);
+        border-left: 1px solid var(--rule);
+      }
+      .wcard {
+        padding: 32px;
+        border-right: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      .wcard h3 {
+        font-size: 28px;
+        line-height: 37.8px;
+      }
+      .wtag {
+        margin: 4px 0 0;
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.21px;
+        color: var(--green);
+      }
+      .wtext {
+        margin: 12px 0 0;
+        font-size: 18px;
+        line-height: 27px;
+        letter-spacing: 0.18px;
+        color: var(--muted);
+      }
+      .wlink {
+        margin: 20px 0 0;
+      }
+
+      /* Why */
+      .why {
+        padding: 80px var(--pad);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: 48px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .why-cta {
+        margin: 24px 0 0;
+      }
+      .prose p {
+        margin: 0 0 18px;
+        font-size: 18px;
+        line-height: 27px;
+        letter-spacing: 0.18px;
+        color: var(--muted);
+      }
+      .prose p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Quote and numbers */
+      .quote {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        border-bottom: 1px solid var(--rule);
+      }
+      .q-main {
+        margin: 0;
+        padding: 64px var(--pad);
+        border-right: 1px solid var(--rule);
+      }
+      .q-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius);
+        background: #dafbe1;
+        color: var(--green);
+        font-size: 30px;
+        line-height: 1;
+        padding-top: 10px;
+      }
+      blockquote {
+        margin: 20px 0 0;
+      }
+      blockquote p {
+        margin: 0;
+        font-size: 32px;
+        line-height: 43.2px;
+        font-weight: 480;
+        color: var(--black);
+      }
+      figcaption {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.24px;
+      }
+      .q-name {
+        color: var(--black);
+      }
+      .q-role {
+        color: var(--muted);
+      }
+      .q-stats {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+      }
+      .q-stats div {
+        padding: 40px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+      }
+      .q-stats div + div {
+        border-top: 1px solid var(--rule);
+      }
+      .q-stats strong {
+        font-family: var(--mono);
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 44.2px;
+        color: var(--green);
+      }
+      .q-stats span {
+        font-family: var(--mono);
+        font-size: 14px;
+        line-height: 21px;
+        letter-spacing: 0.21px;
+        color: var(--muted);
+      }
+
+      /* Stack */
+      .stack {
+        margin-top: 40px;
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--border);
+        border-radius: var(--card-radius);
+        overflow: hidden;
+        font-size: 14px;
+        line-height: 21px;
+      }
+      .stack th,
+      .stack td {
+        text-align: left;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+      }
+      .stack tr:last-child th,
+      .stack tr:last-child td {
+        border-bottom: 0;
+      }
+      .stack thead th {
+        background: var(--tint);
+        font-weight: 600;
+        color: var(--black);
+        border-bottom: 1px solid var(--border);
+      }
+      .stack tbody th {
+        font-weight: 600;
+        color: var(--black);
+        width: 30%;
+      }
+      .stack td {
+        color: var(--muted);
+      }
+      .label {
+        display: inline-block;
+        padding: 0 8px;
+        border-radius: 9999px;
+        border: 1px solid;
+        font-size: 12px;
+        line-height: 20px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .label-daily {
+        color: #116329;
+        border-color: #4ac26b;
+        background: #dafbe1;
+      }
+      .label-shipped {
+        color: #0550ae;
+        border-color: #54aeff;
+        background: #ddf4ff;
+      }
+      .label-new-to-me {
+        color: #7d4e00;
+        border-color: #d4a72c;
+        background: #fff8c5;
+      }
+
+      /* Close */
+      .close {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .close-l,
+      .close-r {
+        padding: 64px var(--pad);
+      }
+      .close-l {
+        border-right: 1px solid var(--rule);
+      }
+      .close-l .h2-sm {
+        margin-top: 12px;
+      }
+      .close-r p {
+        margin: 0 0 20px;
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--muted);
+      }
+      .close-r .mailbar {
+        width: 100%;
+        min-width: 0;
+      }
+      .close-links {
+        margin: 16px 0 0 !important;
+        display: flex;
+        gap: 8px;
+      }
+
+      /* Footer */
+      .foot {
+        background: var(--foot);
+        border-top: 2px solid var(--green-dark);
+        padding: 40px 0 48px;
+        color: var(--black);
+      }
+      .foot-in {
+        max-width: var(--frame);
+        margin: 0 auto;
+        padding: 0 var(--pad);
+      }
+      .foot-h {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--black);
+      }
+      .sq {
+        width: 8px;
+        height: 12px;
+        background: var(--green-dark);
+      }
+      .foot-note {
+        margin: 12px 0 0;
+        max-width: 760px;
+        color: var(--muted);
+      }
+      .foot-row {
+        margin: 24px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+      }
+      .foot a {
+        color: var(--black);
+      }
+
+      @media (max-width: 1100px) {
+        .roles {
+          grid-template-columns: 1fr;
+          max-width: 640px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .app {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .app-side {
+          display: none;
+        }
+        .activity {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .activity li:nth-child(2) {
+          border-right: 0;
+        }
+        .activity li:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--rule);
+        }
+      }
+      @media (max-width: 860px) {
+        :root {
+          --pad: 24px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .app {
+          grid-template-columns: 1fr;
+        }
+        .app-chat {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+        .work,
+        .why,
+        .quote,
+        .close {
+          grid-template-columns: 1fr;
+        }
+        .why {
+          gap: 24px;
+        }
+        .q-main,
+        .close-l {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+      }
+      @media (max-width: 600px) {
+        .nav-in {
+          padding: 0 16px;
+          height: 60px;
+        }
+        .nav-plain {
+          display: none;
+        }
+        .btn-black {
+          font-size: 14px;
+        }
+        .hero {
+          padding: 48px var(--pad) 48px;
+        }
+        h1 {
+          font-size: 38px;
+          line-height: 44px;
+        }
+        .lede,
+        .sub,
+        .prose p,
+        .wtext {
+          font-size: 16px;
+          line-height: 24px;
+        }
+        .mailbar {
+          min-width: 0;
+          width: 100%;
+        }
+        .hero-cta .btn-lg {
+          width: 100%;
+        }
+        .walk {
+          padding: 24px 16px;
+        }
+        .app-pr .checks {
+          font-size: 13px;
+        }
+        .activity {
+          grid-template-columns: 1fr;
+        }
+        .activity li {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+        .activity li:last-child {
+          border-bottom: 0;
+        }
+        .center,
+        .block,
+        .why {
+          padding: 56px var(--pad);
+        }
+        .h2 {
+          font-size: 32px;
+          line-height: 40px;
+        }
+        .h2-sm {
+          font-size: 28px;
+          line-height: 36px;
+        }
+        .wcard {
+          padding: 24px;
+        }
+        .wcard h3 {
+          font-size: 24px;
+          line-height: 32px;
+        }
+        blockquote p {
+          font-size: 24px;
+          line-height: 33px;
+        }
+        .q-main {
+          padding: 48px var(--pad);
+        }
+        .q-stats div {
+          padding: 28px var(--pad);
+        }
+        .close-l,
+        .close-r {
+          padding: 48px var(--pad);
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: block;
+          border-bottom: 1px solid var(--rule);
+          padding: 10px 14px;
+        }
+        .stack tr:last-child {
+          border-bottom: 0;
+        }
+        .stack th,
+        .stack td {
+          display: block;
+          border: 0;
+          padding: 2px 0;
+          width: auto !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn {
+          transition: none;
+        }
+      }
+    </style>
+  </body>
+</html>

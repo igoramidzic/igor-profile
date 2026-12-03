@@ -124,6 +124,17 @@ export const applications: Application[] = [
     roles: [{ title: 'Software Engineer, Frontend', status: 'applied' }],
   },
   {
+    company: 'GitHub',
+    logo: 'github',
+    slug: 'github',
+    applied: '2026-12-02',
+    roles: [
+      { title: 'Senior Software Engineer, Code and Review', status: 'prepared' },
+      { title: 'Senior Software Engineer, Copilot Agent Automations', status: 'prepared' },
+      { title: 'Software Engineer II, MCP Core', status: 'prepared' },
+    ],
+  },
+  {
     company: 'Google',
     logo: 'google',
     slug: 'google',

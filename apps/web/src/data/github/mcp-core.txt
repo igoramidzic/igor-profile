@@ -1,0 +1,11 @@
+Hello GitHub MCP Core team,
+
+I'm applying for the Software Engineer II role on MCP Core. Giving agents secure, efficient access to the right tools and context is the problem I have spent most of my side-project time on over the past year, and I'd like to work on it at GitHub's scale.
+
+I have built and shipped two remote MCP servers end to end. Finnear's exposes 50+ tools across accounts, transactions, categories, merchants, rules, paychecks, loans, and dashboards, with OAuth sign-in for agents instead of API keys, read-only or read-write access, and a settings page to disconnect agents. Kualia's exposes 35 tools over JSON-RPC, uses OAuth scopes to separate read access from writes, lets users view and revoke connections, and has spec tests for the tools, the OAuth HTTP flow, and connections. Its in-app assistant shares one tool registry with the MCP server and pulls documentation from a separate docs MCP server, which taught me a lot about tool design and about how much context an agent actually needs.
+
+My day job is at KeyBank, where I own the React application and TypeScript backend for an internal AI agent chat platform and built agent workflows over internal client data and API documentation. Across both I own APIs, data models, tests, and CI, including GitHub Actions pipelines that run lint, typecheck, tests, and builds on every change.
+
+I'd be glad to bring that experience to the MCP Platform. More is at amidzic.me/github. Thank you for your time.
+
+Igor Amidzic

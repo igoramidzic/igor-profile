@@ -15,6 +15,7 @@ export const GENERATED_PAGES: ReadonlyArray<{ slug: string; company: string; res
   { slug: "discord", company: "Discord", resumes: ["/discord/igor-amidzic-senior-software-engineer-consumer-revenue.pdf"] },
   { slug: "elevenlabs", company: "ElevenLabs", resumes: ["/elevenlabs/igor-amidzic-full-stack-engineer-frontend-leaning.pdf"] },
   { slug: "gamma", company: "Gamma", resumes: ["/gamma/igor-amidzic-software-engineer-frontend.pdf","/gamma/igor-amidzic-software-engineer-full-stack.pdf"] },
+  { slug: "github", company: "GitHub", resumes: ["/github/igor-amidzic-github-agent-automations-2026-12-02.pdf","/github/igor-amidzic-github-code-and-review-2026-12-02.pdf","/github/igor-amidzic-github-mcp-core-2026-12-02.pdf"] },
   { slug: "google", company: "Google", resumes: ["/google/igor-amidzic-resume.pdf"] },
   { slug: "hex", company: "Hex", resumes: ["/hex/igor-amidzic-software-engineer-fullstack.pdf"] },
   { slug: "langchain", company: "LangChain", resumes: ["/langchain/igor-amidzic-senior-frontend-engineer-ai-observability.pdf"] },

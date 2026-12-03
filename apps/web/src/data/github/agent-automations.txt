@@ -1,0 +1,11 @@
+Hello GitHub Copilot Agent Automations team,
+
+I'm applying for the Senior Software Engineer role on Copilot Agent Automations. The team is building services and product experiences that let agents act on repository events and schedules, connect to the tools they need, and stay visible and controllable. Most of my recent work has been exactly those pieces, on a smaller scale.
+
+At KeyBank I own the React and TypeScript application for an internal AI agent chat platform and the TypeScript backend for chat sessions and feedback on agent responses. I also built agent workflows that find related client information to help solve cases and give external developers documentation about internal APIs.
+
+As a founder I have built two remote MCP servers. Finnear's has 50+ OAuth-scoped tools that let Claude, ChatGPT, and other assistants read and update a user's finances, and a Connected agents page where the user can see and disconnect every agent with access. Kualia's has 35 tools over JSON-RPC, with OAuth scopes that separate read access from writes and spec tests for the tools and OAuth flow, plus an in-app assistant that shares the same tool registry, pulls documentation from a docs MCP server, and records per-step model usage and cost in PostHog so I can measure it.
+
+I have worked remotely on distributed teams since 2022, Claude Code is my primary development workflow, and every pull request on Finnear gets an AI review in CI. I'd like to help make agent automations something teams trust with real work. More is at amidzic.me/github. Thank you for considering me.
+
+Igor Amidzic

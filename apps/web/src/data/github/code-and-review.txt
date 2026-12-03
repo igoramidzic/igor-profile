@@ -1,0 +1,11 @@
+Hello GitHub Code and Review team,
+
+I'm applying for the Senior Software Engineer role on Code and Review. The posting asks for a product-focused engineer who is strongest in React and TypeScript and still owns the APIs and data behind the interface. That is how I have worked for the last seven years.
+
+At KeyBank I own the complete React and TypeScript application for an internal AI agent chat platform, along with the TypeScript and Express backend for chat-session retrieval and feedback on agent responses. Before that I built core flows of a greenfield account opening platform from the start: navigation, progress tracking, product selection, cart review, and long applicant and business forms. I reviewed mockups and interaction patterns with design, defined API contracts with backend engineers, and owned the unit tests. We shipped it to 18 bankers first, then a 160-banker pilot, then 1,500+ bankers nationwide, and opening a business account went from over an hour to about ten minutes.
+
+On my own time I build whole products end to end. Finnear, my current one, is React 19, TypeScript, TanStack Router, Tailwind CSS, and Convex, with a data model I designed for accounts, transactions, merchants, and rules, and CI that runs lint, typecheck, 60+ Vitest test files, builds, and an AI review on every pull request. Building alone has taught me to make practical scope decisions and ship in small, useful steps.
+
+Pull requests and code review are where I spend a lot of my day, now often alongside AI agents, so working on the experience behind diffs, reviews, and merging would mean building for something I use constantly. You can find more at amidzic.me/github. Thank you for your time.
+
+Igor Amidzic
