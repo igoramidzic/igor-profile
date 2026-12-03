@@ -191,11 +191,11 @@ export const applications: Application[] = [
     slug: 'microsoft',
     applied: '2026-12-02',
     roles: [
-      { title: 'Senior Software Engineer, VS Code (GitHub - CoreAI)', status: 'prepared' },
-      { title: 'Software Engineer II / Senior Software Engineer, Commerce Platforms', status: 'prepared' },
-      { title: 'Senior Engineer, Full-Stack Technology, Minecraft', status: 'prepared' },
-      { title: 'Software Engineer II, Forward Deployed Engineer (Office AI)', status: 'prepared' },
-      { title: 'Software Engineer II, Audit, Risk, and Compliance', status: 'prepared' },
+      { title: 'Senior Software Engineer, VS Code (GitHub - CoreAI)', status: 'applied' },
+      { title: 'Software Engineer II / Senior Software Engineer, Commerce Platforms', status: 'applied' },
+      { title: 'Senior Engineer, Full-Stack Technology, Minecraft', status: 'applied' },
+      { title: 'Software Engineer II, Forward Deployed Engineer (Office AI)', status: 'applied' },
+      { title: 'Software Engineer II, Audit, Risk, and Compliance', status: 'applied' },
     ],
   },
   {
