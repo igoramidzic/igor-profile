@@ -12,4 +12,6 @@ This is a pnpm + Turborepo monorepo. The site is in `apps/web` (pages in `apps/w
 
 The agent's backend deploys on push too: Cloudflare's build has `CONVEX_DEPLOY_KEY`, so `scripts/build.mjs` deploys Convex first and then builds the site against it. If that deploy fails, the build stops and the live site is left as it was. `pnpm deploy:backend` still works for deploying the backend on its own.
 
+`packages/profile/src/applications.ts` is the public copy of the tracker in the vault repo (`~/code/vault/Personal/job-applications.md`, rules in its `AGENTS.md`). Change an application's status in both, committing each in its own repo.
+
 Every page gets the chat popup automatically (`apps/web/integrations/chat-widget.mjs`); never add it to a page by hand. Adding or removing a company page changes `packages/profile/src/pages.generated.ts` the next time `pnpm build` or `pnpm dev` runs. Commit that file with the page and run `pnpm deploy:backend`; until the backend is deployed, the popup on the new page works but answers without that page's context.
