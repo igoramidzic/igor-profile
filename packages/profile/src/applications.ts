@@ -83,7 +83,7 @@ export const applications: Application[] = [
     logo: '/logos/companies/campfire.png',
     slug: 'campfire',
     applied: '2026-11-29',
-    roles: [{ title: 'Software Engineer', status: 'applied' }],
+    roles: [{ title: 'Software Engineer', status: 'closed' }],
   },
   {
     company: 'Cognition',
@@ -308,10 +308,10 @@ export const applications: Application[] = [
     slug: 'tesla',
     applied: '2026-11-29',
     roles: [
-      { title: 'Sr. Fullstack Software Engineer, Energy Products Software', status: 'applied' },
-      { title: 'Sr. Full Stack Engineer, Supply Chain Applications', status: 'applied' },
+      { title: 'Sr. Fullstack Software Engineer, Energy Products Software', status: 'closed' },
+      { title: 'Sr. Full Stack Engineer, Supply Chain Applications', status: 'closed' },
       { title: 'Frontend Software Engineer, Vehicle Test Data Platforms', status: 'applied' },
-      { title: 'Staff Fullstack Software Engineer, Powerwall Sales Tools', status: 'applied' },
+      { title: 'Staff Fullstack Software Engineer, Powerwall Sales Tools', status: 'closed' },
     ],
   },
   {
