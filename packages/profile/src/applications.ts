@@ -140,9 +140,9 @@ export const applications: Application[] = [
     slug: 'google',
     applied: '2026-11-29',
     roles: [
-      { title: 'Senior Software Engineer, Full Stack, Gemini Enterprise', status: 'applied' },
-      { title: 'Senior UX Engineer, Search Ads', status: 'applied' },
-      { title: 'Senior Software Engineer, Full Stack, Forecasting and Projections', status: 'applied' },
+      { title: 'Senior Software Engineer, Full Stack, Gemini Enterprise', status: 'interviewing' },
+      { title: 'Senior UX Engineer, Search Ads', status: 'closed' },
+      { title: 'Senior Software Engineer, Full Stack, Forecasting and Projections', status: 'closed' },
     ],
   },
   {
@@ -188,7 +188,7 @@ export const applications: Application[] = [
     logo: '/logos/companies/massive.png',
     slug: 'massive',
     applied: '2026-11-30',
-    roles: [{ title: 'SWE Expert (AI training project)', status: 'applied' }],
+    roles: [{ title: 'SWE Expert (AI training project)', status: 'interviewing' }],
   },
   {
     company: 'Mercury',
