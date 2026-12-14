@@ -14,6 +14,11 @@ export type ApplicationStatus = 'prepared' | 'applied' | 'interviewing' | 'offer
 export interface ApplicationRole {
   title: string;
   status: ApplicationStatus;
+  /**
+   * A salary target Igor has chosen to share publicly for this role. The
+   * chat agent gives it on that company's page; leave it out everywhere else.
+   */
+  salaryTarget?: string;
 }
 
 export interface Application {
@@ -157,7 +162,7 @@ export const applications: Application[] = [
     logo: '/logos/keybank.jpg',
     slug: 'keybank',
     applied: '2026-12-14',
-    roles: [{ title: 'Gemini AI Technical Lead', status: 'prepared' }],
+    roles: [{ title: 'Gemini AI Technical Lead', status: 'prepared', salaryTarget: '$181,000 base salary' }],
   },
   {
     company: 'LangChain',

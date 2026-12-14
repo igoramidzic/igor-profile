@@ -260,7 +260,7 @@ These are from his student years and are mostly useful as history.
 - Authorized to work in the United States and does not need visa sponsorship.
 - Works in English.
 
-Not covered here: salary expectations, start dates, and notice period. Those are for Igor to discuss directly.
+Not covered here: salary expectations, start dates, and notice period. Those are for Igor to discuss directly, except a salary target he has shared for a specific application, which the note about that company's page gives.
 `.trim(),
   },
   {
