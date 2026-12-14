@@ -155,7 +155,7 @@ export const applications: Application[] = [
   {
     company: 'KeyBank',
     logo: '/logos/keybank.jpg',
-    slug: 'keybank-ai',
+    slug: 'keybank',
     applied: '2026-12-14',
     roles: [{ title: 'Gemini AI Technical Lead', status: 'prepared' }],
   },

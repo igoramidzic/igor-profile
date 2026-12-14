@@ -31,6 +31,7 @@ export default defineConfig({
   // Old job-page slugs that moved.
   redirects: {
     '/riot-games': '/riot',
+    '/keybank-ai': '/keybank',
   },
   integrations: [react(), llms(), posthog(), fonts(), chatWidget()],
   vite: {

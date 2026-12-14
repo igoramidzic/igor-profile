@@ -1,0 +1,30 @@
+---
+import Experience from '../layouts/Experience.astro';
+import { orgs } from '../data/profile';
+---
+
+<Experience org={orgs.keybank}>
+  <p>
+    I'm currently building an internal AI platform that lets KeyBank employees
+    send work to specialized agents through a familiar messaging experience. I
+    created the <strong>React</strong> app, including the live progress shown
+    while an agent works and the response it sends back.
+  </p>
+
+  <p>
+    I'm building the backend too, using <strong>TypeScript</strong> and
+    <strong>Express</strong>, with <strong>Postgres</strong> for sessions and
+    <strong>Google ADK</strong> for the agents. Working across the stack means I
+    spend as much time thinking about session lifecycles, agent integration, and
+    system design as I do about the interface.
+  </p>
+
+  <p>
+    Before this, I spent three years helping build an internal small-business
+    account-opening platform with <strong>Angular</strong> and
+    <strong>TypeScript</strong>. I wrote its first commit, helped shape the
+    frontend architecture and product roadmap, and later took on a lead role.
+    That experience now carries into figuring out what a useful internal AI
+    platform should look like.
+  </p>
+</Experience>

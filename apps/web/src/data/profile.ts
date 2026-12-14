@@ -29,7 +29,7 @@ export interface Org {
 
 export const orgs: Record<string, Org> = {
   keybank: {
-    slug: 'keybank',
+    slug: 'keybank-work',
     label: 'KeyBank',
     logo: '/logos/keybank.jpg',
     role: 'Senior Full Stack Software Engineer',

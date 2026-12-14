@@ -8,6 +8,6 @@ I have led here before. I wrote the first commit of our business account opening
 
 Outside work I have designed and shipped two remote MCP servers. Finnear's has 50+ tools with OAuth sign-in and read-only or read-write access; Kualia's had 35 tools, OAuth scopes that kept reads apart from writes, and spec tests for the tools and the OAuth flow. That experience lines up with the ADK and MCP side of this role. Vertex AI, Gemini, and Apigee are where I would ramp up first.
 
-I'd welcome the chance to talk about it. More is at amidzic.me/keybank-ai. Thank you for your time.
+I'd welcome the chance to talk about it. More is at amidzic.me/keybank. Thank you for your time.
 
 Igor Amidzic
