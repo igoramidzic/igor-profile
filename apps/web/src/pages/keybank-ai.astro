@@ -406,6 +406,14 @@ const roleFacts = [
     </footer>
 
     <script>
+      // Keep section links from scrolling under the sticky header.
+      const header = document.querySelector<HTMLElement>('.header');
+      const setOffset = () => {
+        if (header) document.documentElement.style.setProperty('--header-offset', `${header.offsetHeight}px`);
+      };
+      setOffset();
+      window.addEventListener('resize', setOffset);
+
       for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-top]')) {
         link.addEventListener('click', (e) => {
           e.preventDefault();
@@ -435,6 +443,13 @@ const roleFacts = [
       }
       html {
         scroll-behavior: smooth;
+        /* Section links land below the sticky header (set from its height in the script below). */
+        scroll-padding-top: var(--header-offset, 124px);
+      }
+      /* Targets without their own top padding get a little air. */
+      #lead,
+      #letter {
+        scroll-margin-top: 24px;
       }
       body {
         margin: 0;
