@@ -1,5 +1,6 @@
 ---
-// A standalone page for the KeyBank team hiring a Gemini AI Technical Lead.
+// A standalone page for my internal application (a promotion from Senior
+// Software Developer) to be KeyBank's Gemini AI Technical Lead.
 // The slug is keybank-ai because /keybank is already my employer page (I work
 // at KeyBank today). Like lithic.astro and owner.astro, it skips the Base
 // layout and borrows the bank's own landing-page language: a slate utility
@@ -17,7 +18,7 @@ import { socials } from '../data/profile';
 
 const title = 'Igor Amidzic for KeyBank';
 const description =
-  'Igor Amidzic, a senior software developer at KeyBank building its internal AI agent platform, is applying to be its Gemini AI Technical Lead. Builder of two MCP servers and a former team lead of 5+ developers.';
+  'Igor Amidzic, a Senior Software Developer at KeyBank who builds its internal AI agent platform, is applying internally for promotion to Gemini AI Technical Lead. Builder of two MCP servers and a former team lead of 5+ developers.';
 const email = 'igor@amidzic.me';
 const mailto = `mailto:${email}?subject=Gemini%20AI%20Technical%20Lead`;
 const posting =
@@ -107,7 +108,8 @@ const stack = [
 ];
 
 const roleFacts = [
-  ['Role', 'Gemini AI Technical Lead'],
+  ['Current role', 'Senior Software Developer, KeyBank (since July 2022)'],
+  ['Applying for', 'Gemini AI Technical Lead (internal promotion)'],
   ['Requisition', 'R-43684'],
   ['Location', 'Cleveland, OH or remote (United States)'],
   ['Experience asked', '7+ years. I have 8 since October 2018.'],
@@ -136,7 +138,7 @@ const roleFacts = [
 
     <div class="utility" data-llm-skip>
       <div class="container utility-inner">
-        <span><strong>Personal page</strong> <em>Made by Igor Amidzic for one application</em></span>
+        <span><strong>Internal application</strong> <em>From a current KeyBank Senior Software Developer</em></span>
         <a href={mailto}>Email Igor</a>
       </div>
     </div>
@@ -169,12 +171,12 @@ const roleFacts = [
       <section class="hero">
         <div class="container hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow">Gemini AI Technical Lead</p>
+            <p class="eyebrow">Internal application: Gemini AI Technical Lead</p>
             <h1>building KeyBank's agent platform. ready to lead it.</h1>
             <p class="lede">
-              I'm a senior software developer at KeyBank, where I build the internal AI platform employees use to hand work
-              to agents. Before that I wrote the first commit of our business account opening platform and led its
-              frontend.
+              I'm a Senior Software Developer at KeyBank, applying to step up to Technical Lead. I build the internal AI
+              platform employees use to hand work to agents, and before that I wrote the first commit of our business
+              account opening platform and led its frontend.
             </p>
             <div class="hero-actions">
               <a class="btn btn-red" href="#letter">Read my letter</a>
@@ -296,7 +298,7 @@ const roleFacts = [
             </p>
             <p>
               It also asks for LLM integration, AI agents, ADK, and MCP. I use ADK at work and have shipped two MCP
-              servers on my own. Vertex AI, Gemini, and Apigee are the parts I'd grow into, and I'd rather say so here
+              servers on my own. Vertex AI, Gemini, and Apigee are where I'd ramp up first, and I'd rather say so here
               than have you find out later.
             </p>
             <a class="btn btn-red btn-full" href={mailto}>Talk to me about it</a>
@@ -397,8 +399,8 @@ const roleFacts = [
           </div>
         </div>
         <p class="footer-note">
-          A personal page by Igor Amidzic, made for the team hiring a Gemini AI Technical Lead. Not affiliated with or
-          endorsed by KeyBank.
+          A personal page by Igor Amidzic, made for my internal application to be KeyBank's Gemini AI Technical Lead. A
+          personal page, not an official KeyBank page or endorsed by KeyBank.
         </p>
       </div>
     </footer>
