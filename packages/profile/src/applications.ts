@@ -153,6 +153,13 @@ export const applications: Application[] = [
     roles: [{ title: 'Software Engineer, Fullstack', status: 'applied' }],
   },
   {
+    company: 'KeyBank',
+    logo: '/logos/keybank.jpg',
+    slug: 'keybank-ai',
+    applied: '2026-12-14',
+    roles: [{ title: 'Gemini AI Technical Lead', status: 'prepared' }],
+  },
+  {
     company: 'LangChain',
     logo: 'langchain',
     slug: 'langchain',

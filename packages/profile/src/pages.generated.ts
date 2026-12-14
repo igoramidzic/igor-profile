@@ -18,6 +18,7 @@ export const GENERATED_PAGES: ReadonlyArray<{ slug: string; company: string; res
   { slug: "github", company: "GitHub", resumes: ["/github/igor-amidzic-github-agent-automations-2026-12-02.pdf","/github/igor-amidzic-github-code-and-review-2026-12-02.pdf","/github/igor-amidzic-github-mcp-core-2026-12-02.pdf"] },
   { slug: "google", company: "Google", resumes: ["/google/igor-amidzic-resume.pdf"] },
   { slug: "hex", company: "Hex", resumes: ["/hex/igor-amidzic-software-engineer-fullstack.pdf"] },
+  { slug: "keybank-ai", company: "KeyBank", resumes: ["/keybank-ai/igor-amidzic-gemini-ai-technical-lead.pdf"] },
   { slug: "langchain", company: "LangChain", resumes: ["/langchain/igor-amidzic-senior-frontend-engineer-ai-observability.pdf"] },
   { slug: "linear", company: "Linear", resumes: ["/linear/igor-amidzic-product-engineer.pdf","/linear/igor-amidzic-senior-staff-product-engineer.pdf"] },
   { slug: "lithic", company: "Lithic", resumes: ["/lithic/igor-amidzic-senior-software-engineer-product-platform.pdf"] },
